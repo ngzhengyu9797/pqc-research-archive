@@ -1,0 +1,77 @@
+## Page 1: Anthropic’s lattice cryptography papers and ML-KEM security
+URL: https://kingy.ai/blog/cryptography-incident-review-group/
+
+Skip to main content
+
+Published Nov 29, 2026
+
+Anthropic published four papers on lattice cryptography on November 30, 2026. The lead paper, Galactic quasi-polynomial quantum algorithms for integral and module lattices, describes a quantum algorithm that solves certain problems behind post-quantum cryptography with better theoretical scaling than previously known methods. At the parameter sizes used in practice, the Cryptography Incident Review Group (CIRG) says the new method requires vastly more computation than the best existing attacks, which are themselves out of practical reach. Its advice is to keep deploying post-quantum cryptography. Anthropic’s four papers · CIRG’s initial assessment
+
+The result identifies a way to exploit the same algebraic structure that makes two NIST standards efficient. Anthropic says it has lowered its long-term confidence in structured lattices. The other three papers sharpen the security arguments for systems based on unstructured lattices. For businesses, the release strengthens the case for making cryptography replaceable. For individuals, it supplies no evidence of a password breach or a reason for an emergency reset. Anthropic’s announcement · CIRG’s assessment
+
+December 6 update. The UK’s National Cyber Security Centre says the lattice result poses no threat to deployed ML-KEM or ML-DSA. NIST reaffirmed confidence in its post-quantum standards. Anthropic and OpenAI say their December 5 warning concerns separate findings. Read what the agencies and labs said.
+
+Kingy also traced the RSA-2048 rumor and checked the MIT workshop agenda. The release and CIRG’s assessment give no evidence of a practical RSA-2048 break.
+
+## What ML-KEM and ML-DSA protect
+
+A lattice is a repeating arrangement of points formed by taking integer combinations of a set of vectors. On paper you can draw one as a grid of dots. Cryptography works with many more dimensions, where tasks such as finding a very short lattice vector or recovering a secret from noisy equations can be computationally hard. Module lattices add algebraic structure by organizing the mathematics into polynomial components. That structure helps make key sizes and computation practical. It also gives researchers relationships to examine when looking for shortcuts. Anthropic’s lead paper, overview and §9 · CIRG’s structured and unstructured lattice comparison
+
+Free download
+
+The AI Price Sheet: 26 AI plans and models on one page
+
+December 2026 edition, from official pricing pages. It comes with The Kingy Brief, our free weekly email. Unsubscribe anytime.
+
+Your email
+
+Send me the sheet
+
+Website
+
+See what's in the sheet
+
+| Standard | Job | Where it matters |
+| --- | --- | --- |
+| ML-KEM (FIPS 203, derived from Kyber) | Lets two parties establish a shared secret over a public channel. A protocol can derive symmetric encryption keys from that secret. | The key exchange in a browser session, API connection or other secure channel. NIST FIPS 203 |
+| ML-DSA (FIPS 204, derived from Dilithium) | Uses digital signatures to verify that a trusted key signed a message and that the signed content is intact. | Software updates, firmware, digital certificates and other signed material where the standard is supported. NIST FIPS 204 · NIST transition report |
+
+Post-quantum cryptography runs on ordinary computers. The word quantum describes the attacker that these standards are designed to resist. Anthropic’s new method would require large-scale quantum computation. The public release gives a mathematical analysis and formal proofs. CIRG’s assessment of the real-world work required is an estimate. NIST’s transition report · CIRG’s assessment
+
+## Why the speedup misses deployed keys
+
+The lead paper finds ways to solve several lattice problems, including some versions of search Module Learning with Errors. In this problem, equations contain deliberately added noise, and the task is to recover the hidden values. Some of the paper’s results apply at fixed module rank when the degree of each polynomial component, written n, grows sufficiently large and the other conditions of the theorem hold. At fixed rank, the relevant running-time bound has the form n raised to a power that grows at most on the order of log n. That is the quasi-polynomial scaling in the title. Lead paper, §9 and §12.5 · CIRG’s technical notes
+
+The underlying mathematical tool samples points from a bell-shaped distribution on a related lattice called the dual lattice. It gives the paper a way to tackle geometric problems as well, including finding approximately short vectors and points approximately closest to a target in some module lattices. That makes the technique relevant to lattice researchers beyond the two NIST standards. Lead paper, abstract and overview
+
+The distinction is in which parameter gets larger. In the hypothetical families analyzed by Anthropic, the ring degree grows. In the six standardized ML-KEM and ML-DSA parameter sets, the ring degree stays at 256. Higher security levels use more polynomial components, as the larger matrix dimensions below show. The labels in the two standards name parameter sets. Reading “1024” in ML-KEM-1024 as a ring degree would give the wrong picture of where the theorem applies. NIST FIPS 203, §8 · NIST FIPS 204, §4 and §6 · Anthropic’s parameter-family analysis, §12.5
+
+Sources Anthropic, §12.5 · FIPS 203, Table 2 · FIPS 204, Table 1
+
+The word galactic describes an algorithm with attractive scaling and enormous work at realistic sizes. For a sense of scale, CIRG says that 2¹⁰⁰⁰ quantum operations would still fall far below the cost of this method for ML-KEM-512 and ML-DSA-44, even with assumptions favorable to the attacker. CIRG offers that figure as a scale reference for computational work. The paper also reports that a probability bound provides no usable guarantee for the rounded samples in standardized ML-DSA. Its analysis leaves ML-DSA’s Module-SIS parameters outside its scope. CIRG’s cost note · Lead paper, §9.6 and §12.5
+
+For cryptographers, the change is that the particular structure now has a demonstrated shortcut in a theoretical regime. Future work could improve the method, find another use for its techniques or establish tighter limits. A much better growth rate gives researchers a reason to investigate. CIRG’s estimate at deployed parameters gives operators a reason to continue their migrations. CIRG’s discussion and recommendations
+
+## What the NCSC and NIST said after the lattice papers
+
+December 1. The UK’s National Cyber Security Centre assessed Anthropic’s lattice result and said it posed no threat to deployed ML-KEM or ML-DSA. It kept its migration guidance in place, including the 2031 milestone for high-priority systems and services. UK NCSC assessment
+
+December 3. NIST reaffirmed its confidence in its post-quantum standards after assessing Anthropic’s research. It urged organizations to accelerate planned migrations for high-risk and critical systems and said it would issue a more aggressive timeline for retiring quantum-vulnerable standards. Its statement gave no replacement dates. NIST’s December 3 statement
+
+December 5. Anthropic and OpenAI said their researchers had separately found other mathematical weaknesses while testing unreleased models. The labs said the December 2 U.S. government statement referred to those discoveries. They said the weaknesses were unrelated to Anthropic’s public lattice papers and did not affect NIST’s post-quantum standards. The joint statement names no affected algorithms or key sizes and supplies no evidence of an RSA-2048 break. The labs’ joint statement · December 2 U.S. government statement · Kingy’s reporting on the separate disclosure
+
+## What the other three papers found
+
+The companion papers examine the security foundations of unstructured-lattice cryptography. Their main tool is a reduction. If an efficient solver for one problem could be used to solve another problem that researchers believe is hard, the first problem inherits some of that evidence for hardness. The precise parameters and the strength of the underlying hardness assumption matter. Anthropic’s paper collection · CIRG’s assessment of unstructured lattices
+
+### Approximate search SVP reduces to SIS and SIVP and, quantumly, to LWE and GapSVP
+
+The second paper connects finding an approximately shortest vector to several standard lattice problems. It extends reductions to the Short Integer Solution problem (SIS) and Learning with Errors (LWE) into a regime of narrower noise distributions. Among its results, a classical reduction connects approximate shortest- and closest-vector search to SIS, and a quantum reduction connects approximate shortest-vector search to LWE under specified conditions. That extends the set of hard geometric search problems that can underpin security arguments for these families. Paper 2, abstract and overview
+
+### A converse of the dual attack, and a quantum equivalence of SIVP and LWE at small noise rates
+
+The third paper runs a familiar argument in the reverse direction. Starting with a procedure that distinguishes certain noisy lattice data from uniform data, it shows how a quantum algorithm can recover a short vector in a related lattice. It also proves a two-way relationship between LWE and the Shortest Independent Vectors Problem (SIVP), which asks for a full set of short, independent vectors, in a specified low-noise regime. The results make the connection between distinguishing LWE samples and solving hard geometry more precise. Paper 3, abstract and overview
+
+### Public-key encryption from GapSVP within Õ(n), classically: an adaptive reduction to decision LWE in dimension kn with exponential modulus
+
+The fourth paper improves a classical security reduction from GapSVP, the decision version of the shortest-vector problem, to decision LWE. For a specified version of Regev’s public-key encryption with a very large modulus, it ties privacy against efficient classical adversaries to a ti

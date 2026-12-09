@@ -1,0 +1,69 @@
+## Page 1: Spec (PQ 1.5): Existing group ciphersuite upgrades via RFC 9420 ReInit and resumption PSK
+URL: https://github.com/marmot-protocol/marmot/issues/537
+
+# Spec (PQ 1.5): Existing group ciphersuite upgrades via RFC 9420 ReInit and resumption PSK
+
+- State: closed
+- Author: erskingardner
+- Created: 2026-12-03T10:43:06Z
+- Updated: 2026-12-07T11:43:34Z
+- Repository: marmot-protocol/marmot
+- Number: #537
+
+## Labels
+
+- security
+- spec
+
+---
+
+Parent tracking issue: #413
+
+## Problem
+
+Marmot currently has no specification for RFC 9420 §11.2 `ReInit` or `PreSharedKey` resumption proposals. Upgrading existing `0x0001` groups to `0x0020` (and later upgrading `0x0020` groups to pure-PQ `0x0021` or `0x0022`) requires deterministic authorization, convergence, lifecycle, and `group_id` continuity rules across the spec.
+
+## Required Changes
+
+- **Authorization & upgrade ordering (`protocol-core/group-messaging.md`, `app-components/admin-policy-v1.md`)**:
+ - Authorize `ReInit` as an **admin-only**, sole proposal (no other proposals in the same Commit).
+ - Define an explicit ciphersuite upgrade partial order (e.g., `0x0001 → {0x0020, 0x0021, 0x0022}`, `0x0020 → {0x0021, 0x0022}`, `0x0021 → 0x0022`) forbidding silent downgrade.
+ - Require preserving required lifetime invariants (`0x8003`, `0x8009`, `0x800c`, `0x800d`, `device-roster-v2`, etc.) into the successor group and rotating `nostr_group_id` in successor `marmot.transport.nostr.routing.v1`.
+- **State machine & convergence (`protocol-core/group-state.md`, `protocol-core/convergence.md`)**:
+ - Require a bounded convergence pass (`Stable → Recovering`) on `ReInit` (mirroring `Disbanded`) before freezing the predecessor lineage.
+ - Define a distinct terminal-for-old-lineage state (`Reinitialized` / `Superseded`, separate from `Disbanded`) so UI and features treat it as a seamless continuation rather than a dissolved group.
+- **Member readiness (`ReInitLeafMismatch`)**:
+ - Per RFC 9420 §11.2 (and OpenMLS `StagedWelcome::build_from_reinit`), every member of the predecessor group must appear in the successor group with a valid KeyPackage for the target suite. Specify waiting for 100% `LeafNode.capabilities.ciphersuites` readiness (plus an optional explicit admin flow to remove stale/unupgraded leaves prior to `ReInit`).
+- **`group_id` continuity across features**:
+ - Because RFC 9420 §11.2 requires a new `group_id` for the successor group, specify predecessor→successor linkage (authenticated by the `resumption` PSK's `old_group_id` and/or a GroupContext component) across:
+ - `features/device-group.md`: authenticated `ReInit` + resumption PSK from a trusted device group transfers device-group trust automatically (no SAS re-pairing).
+ - `features/account-sync.md`: small state, history bundles, and backup restore map predecessor/successor chats cleanly.
+ - `features/push-notifications.md`: re-register `SignedRecord` for the successor `group_id` and retire the old registration.
+ - `features/content-moderation.md`: preserve moderation state across `ReInit`.
+- **`changes.md`**: Add normative entry.
+
+## Verification
+
+- `python3 scripts/check_docs.py`
+- `python3 -m unittest discover -s scripts -p 'test_*.py'`
+- Repository boundary `rg` checks per `AGENTS.md`.
+
+## Timeline
+
+- erskingardner added label "security"
+
+- erskingardner added label "spec"
+
+- Referenced by issue #3976: PQ 2.3: Implement RFC 9420 ReInit + resumption PSK group upgrades and successor group_id lineage
+
+- erskingardner parent_issue_added
+
+- Referenced by issue #413: Tracking: Post-quantum migration for Marmot
+
+- Referenced by PR #545: Spec (PQ 1.4): widened device-group bounds and Recovery Key v2
+
+- Referenced by PR #546: Spec (PQ 1.5): existing group ciphersuite upgrades via ReInit and resumption PSK
+
+- erskingardner closed
+
+- Referenced by issue #552: Define ReInit abandonment deadline when a member retains multiple offers

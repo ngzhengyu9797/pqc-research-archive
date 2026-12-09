@@ -1,0 +1,169 @@
+## Page 1: Cobalt: Compact Post-Quantum Key Encapsulation over Artin–Schreier Inert Prime Fields
+URL: https://cobalt769.org/cobalt769.pdf
+
+#### Cobalt: Compact Post-Quantum Key Encapsulation over Artin–Schreier Inert Prime Fields
+
+Chaitanya Mishra · Aditya Singh Bhandari (Mony) Chony chaitanya@chony.si Built with Tow, Fusion, and Dork December 2026 · Protocol & Artifacts: https://cobalt769.org
+
+Abstract Standardized post-quantum key encapsulation mechanisms such as ML-KEM (FIPS 203) concentrate internet security onto a single algebraic family—Module-LWE over power-of-two cyclotomic rings—while transmitting 2, 272 bytes at NIST Category
+
+3 and 3, 136 bytes at Category 5. We introduce Cobalt, a standalone NTRU LWR KEM family instantiated over the Artin–Schreier inert prime field = []/( − − 1) with coinciding prime degree and modulus = = ∈{769, 1033} . By the Artin–Schreier theorem, ≅ is a finite field, guarantee ing 100% key-generation invertibility without retries, while the number field =ℚ[]/( − − 1) has Galois group , trivial automorphism group Aut( /ℚ) ={1} , zero proper subfields, and unramified inertness at (disc ≡ −1 mod ). Combining this field with strided [32, 11, 12] extended BCH error correction and constant-time length-2048 Walsh–Hadamard maximum-likelihood decoding reduces total wire size by 23.5% (Cobalt-769: 922 + 817 = 1, 739 B) at Category 3 and
+
+22.5% (Cobalt-1033: 1, 293 + 1, 138 = 2, 431 B) at Category 5 while maintaining higher generic lattice-estimator margins than ML-KEM (204.3 / 164.0 vs. 196.2 / 155.7 bits at Category 3; 269.1 / 224.4 vs. 262.2 / 215.4 bits at Category 5). To eliminate the heuristic rounding-independence assumption (“Assumption H”) entirely, we also introduce Cobalt-769D (1, 810 B, −20.3% ), which uses uniform integer dithered rounding to prove a per-key Hoeffding bound DFR ≤ 2−142 (under fresh uniform encryption coins, i.e., in the random-oracle model for the KEM) verified by an exact integer Walsh–Hadamard certificate over 24, 379, 392 signed weight-12linear forms. Finally, we engineer a pure safe Rust core (#![forbid(unsafe_code)]) running in 17.9 µs (Encaps) / 20.6 µs (Decaps) on AMD EPYC 9B45, with zero hardware div/idiv instructions across opt-level = z, s, 2, 3, 100, 000ASan+UBSan roundtrips passed, and dudect || ≤ 1.623 .
+
+1 Introduction 
+Post-quantum key encapsulation mechanisms (KEMs) have crossed the threshold from 
+academic prototypes to global infrastructure. With the standardization of ML-KEM (FIPS 
+203) [1], internet protocols such as TLS 1.3 and SSH now negotiate post-quantum shared 
+secrets at scale. Yet standardization has also concentrated the ecosystem onto a single 
+algebraic structure: Module-LWE over the power-of-two cyclotomic ring ℤ[]/( 256 + 1) with 
+= 3329 . 
+That concentration carries two measurable costs. First, wire size: an ML-KEM-768 hand 
+shake transmits 1, 184 bytes of public key and 1, 088 bytes of ciphertext (2, 272 bytes total), 
+Preprint · Technical Report · December 2026 
+
+Cobalt: Artin–Schreier NTRU-LWR Key Encapsulation 2 and ML-KEM-1024 transmits 3, 136 bytes. On constrained links, single-MTU handshake budgets, DNSSEC, and mobile networks, every hundred bytes above 1.5 KB increases packet fragmentation and tail latency. Second, algebraic monoculture: the power-of-two cyclotomic field ℚ(512) possesses a rich tower of proper subfields (ℚ ⊊ ℚ(4) ⊊ ℚ(8) ⊊ ⋯ ⊊ℚ(512) ) and a full Galois group of order 256 acting by automorphisms that preserve coefficient norms. Although no practical attack on ML-KEM is known, relying on a single cyclotomic family for the entire internet creates a correlated failure mode. This paper introduces Cobalt, a family of standalone post-quantum KEMs designed from first principles to reduce wire size by more than 20% relative to ML-KEM while eliminating cyclotomic structure altogether. Cobalt instantiates single-polynomial NTRU-LWR over the Artin–Schreier inert prime field = []/( − − 1), (1) where the polynomial degree and the public modulus coincide at the same prime = = ∈ {769, 1033} . By the Artin–Schreier theorem, − − 1 is irreducible over , so is a finite field : every nonzero element is invertible, guaranteeing 100% key-generation invertibility without retries. Over ℚ , the discriminant of − − 1 satisfies disc( − −1) ≡ −1 mod , making the prime unramified and inert, while the number field =ℚ[]/( − − 1) has Galois group , trivial automorphism group Aut( /ℚ) = {1} , and zero proper subfields. To convert this compact algebraic core into a practical KEM without sacrificing decryption reliability, Cobalt combines three ideas: 1. Strided [32, 11, 12] extended BCH error correction packed across 769 = 24 × 32 +1 (or 1033 = 32 × 32 + 9 ) polynomial coefficients, paired with a constant-time length-2048Walsh–Hadamard maximum-likelihood (ML) decoder that exploits the exact 1 -torus metric on ℤ 2 . 2. Per-key integer Walsh–Hadamard DFR certificates, together with an assumption free dithered variant (Cobalt-769D) that adds uniform integer dither ∼ {0, …, −1} during ciphertext rounding to replace the heuristic independence assumption (“Assump tion H”) with an exact Hoeffding bound holding unconditionally for every key pair (, )and every encapsulation randomness . 3. Constant-time systems engineering in pure safe Rust (#![forbid(unsafe_code)]), including dual 16-bit CRT NTT multiplication, a 5-level Barrett remainder tree for radix- packing, and complete elimination of hardware div/idiv instructions across all compiler optimization levels (z, s, 2, 3). Table 1 summarizes the three Cobalt parameter sets against ML-KEM-768 and ML KEM-1024. At NIST Category 3, Cobalt-769 transmits 1, 739 bytes (−23.5% ), achieves higher lattice-estimator margins (204.3 classical / 164.0 quantum bits vs. 196.2 / 155.7), and runs in 17.920.6 µs on a single AMD EPYC 9B45 core. Cobalt-769D trades 71 bytes of ciphertext (1, 810 bytes total, −20.3% ) to eliminate all heuristic DFR assumptions, certifying DFR ≤2−142 unconditionally. At Category 5, Cobalt-1033 transmits 2, 431 bytes (−22.5% ) with 269.1 / 224.4 bits of estimated security.
+
+| | | | | | | |
+| --- | --- | --- | --- | --- | --- | --- |
+| Scheme | PK (B) | CT (B) | Wire (B) | vs ML-KEM | MATZOV ChaLoy | / Enc / Dec (µs) |
+| ML-KEM-768 | 1,184 | 1,088 | 2,272 | baseline | 196.2 / 155.7 | — |
+| Cobalt-769 | 922 | 817 | 1,739 | −23.5% | 204.3 / 164.0 | 17.9 / 20.6 |
+| Cobalt-769D | 922 | 888 | 1,810 | −20.3% | 197.4 / 156.7 | 24.2 / 27.5 |
+| ML-KEM-1024 | 1,568 | 1,568 | 3,136 | baseline | 262.2 / 215.4 | — |
+| Cobalt-1033 | 1,293 | 1,138 | 2,431 | −22.5% | 269.1 / 224.4 | 64.0 / 79.1 |
+
+Table 1: Summary of the Cobalt KEM family versus NIST FIPS 203 ML-KEM. Security estimates are worst-case lattice-estimator-rs primal/dual-hybrid costs (MATZOV classical, ChaLoy21 quantum). Timings are native AVX-512 medians in pure safe Rust on AMD EPYC 9B45.
+
+| | 1,184 | | 1,088 | | 2,272 | B | Category | 3 |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| ML-KEM-768 | | | | | | | | |
+| Cobalt-769 | 922 | 817 | 1,739 | B | (−23.5%) | | | |
+| Cobalt-769D | 922 | 888 | 1,810 | | B (−20.3%) | | | |
+
+Category 5
+
+| ML-KEM-1024 | | 1,568 | | 1,568 | | | 3,136 | B |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| | | | | | Cobalt | PK | ML-KEM | PK |
+| Cobalt-1033 | 1,293 | | | 1,138 | 2,431 | B (−22.5%) | | |
+| | | | | | Cobalt | CT | ML-KEM | CT |
+| 0 | 500 | 1000 | 1500 | 2000 | 2500 | 3000 | | 3500 |
+
+Wire Size per Key Exchange (bytes)
+
+Figure 1: Wire size per key exchange (public key + ciphertext) across NIST Category 3 and
+
+### Category 5. All three Cobalt suites reduce total handshake bytes by 20.3% to 23.5% relative to ML-KEM while preserving higher generic lattice security margins.
+
+Scope and honest epistemic status. ML-KEM has undergone a decade of public crypt analysis. Cobalt has been analyzed intensively by its authors and automated red-team passes, including a dedicated attack study of the = Frobenius endomorphism ↦ + 1 , but it is not a NIST standard. The central open question of this paper is whether setting = in []/( − − 1) enables any structured attack faster than generic lattice reduction. We present our complete construction, proofs, negative results from six discarded prototypes, and full red-team analysis so the cryptography community can scrutinize and attempt to break it.
+
+##### 2 Preliminaries and Notation
+
+Let ℤ denote the integers, ℚ the rationals, and = ℤ/ ℤ the prime field of order . For any modulus ≥ 2 , we write [] for the unique representative of mod in the centered interval [−⌊ −12⌋, ⌈ −12⌉] and mod+ ∈ {0, 1, …, − 1} for the canonical unsigned representative. For a polynomial () = ∑ −1=0 ∈ ℤ[]/( − − 1) , we denote its coefficient vector by = ( 0, …, −1) ∈ ℤ , its Euclidean norm by ‖‖2 = (∑ 2 ) 12, and its ℓ∞ norm by ‖‖∞ =max| | .
+
+##### 2.1 Centered Binomial Distributions and Sub-Gaussian Tail Bounds
+
+Definition 1 (Centered Binomial Distribution). For an integer ≥ 1 , the cen tered binomial distribution CBD on {−, …, } is the law of ∑=1( − ′) , where 1, …, , ′1, …, ′ are independent uniform bits in {0, 1} . Its mean is 0 and its variance is 2 =2 .
+
+Cobalt: Artin–Schreier NTRU-LWR Key Encapsulation 4 
+Throughout Cobalt, secret polynomials are sampled coordinate-wise from CBD1 (i.e., 
+Pr[−1] = Pr[1] =14 , Pr[0] =12 , variance 12 ). In particular, all three Cobalt suites use = 1 +2 ′ and undoubled with ′, ∼ CBD1 , and encapsulation randomness ∼ CBD1 . 
+Lemma 2 (Hoeffding’s Lemma [2]). Let be a real-valued random variable with 
+[ ] = 0 and ∈ [, ] almost surely. Then for every ∈ ℝ , 
+[ ] ≤ exp( 2( − )2 
+8 ). (2) 
+Equivalently, is sub-Gaussian with variance proxy =(−)2 
+4 . 
+2.2 Key Encapsulation Mechanisms and IND-CCA2 Security 
+A Key Encapsulation Mechanism KEM = (KeyGen,Encaps, Decaps) over key space ︀ ={0, 1}256 consists of three algorithms: KeyGen() outputs a public/secret key pair (pk,sk) ; 
+Encaps(pk) outputs a ciphertext ct and shared secret ∈ ︀ ; and Decaps(sk, ct) outputs a shared secret ′ ∈ ︀ . The decryption failure rate (DFR) of a key pair (pk,sk) is 
+
+DFR(pk,sk) = Pr(ct, )← Encaps(pk)[Dec
+
+---
+
+## Page 2: Kaiburr: ML-KEM at (much) higher security
+URL: https://eprint.iacr.asia/2026/2730.pdf
+
+## Kaiburr: ML-KEM at (much) higher security Swechchha Adhikari1, Vadim Lyubashevsky2 and Peter Schwabe3,4
+
+1 Brigham Young University, Provo, USA, mail@swechchhaa.com 2 IBM Research, Zurich, Switzerland, vad@zurich.ibm.com 3 Max Planck Institute for Security and Privacy, Bochum, Germany, peter@cryptojedi.org 4 Radboud University, Nijmegen, The Netherlands
+
+Abstract. With deployment of standardized post-quantum cryptography well on the way, discussions continue about concrete choices of schemes and parameter sets. For example, while NIST standardized structured-lattice-based ML-KEM, Eu ropean agencies like BSI and ANSSI favor unstructured-lattice-based FrodoKEM. Another discussion revolves around different approaches to hybrid deployments – ei ther combining post-quantum schemes with “traditional” elliptic-curve cryptography (or RSA) or combining multiple different post-quantum schemes. The typical ques tion for systems engineers to ask is what the “best” or “most conservative” approach is within a certain performance budget. In this paper we add a data point to this discussion by investigating how to scale ML-KEM to (much) higher security levels of the underlying MLWE problem. We first observe that increasing security simply by increasing the module rank k quickly reaches a limit imposed by decryption failure probability. We then propose a gen eralization of the noise distribution, which enables scaling to much larger module rank and MLWE hardness, while preserving the essence of ML-KEM, most notably arithmetic in the ring Z3329[X]/(X 256 + 1) and a simple and constant-time secret / noise generation. We select three concrete parameter sets of this high-security variant of ML-KEM, which we call Kaiburr. We present benchmarking results for optimized implemen tations of Kaiburr on 64-bit Intel CPUs and on the Asymmetric Cryptography Coprocessor (ACC) of the Pavona open-source silicon framework. Based on these benchmarks, we argue that, for example, a hybrid of FrodoKEM-976 and Kaiburr 1792 not only offers better performance than FrodoKEM-1344, it also offers protec tion against a broader range of hypothetical future attacks against (M)LWE. Keywords: (M)LWE hardness, CRYSTALS-Kyber, ML-KEM, lattice-based KEMs
+
+### 1 Introduction
+
+After a multi-year, multi-round public competition, NIST published its first post-quantum standards FIPS-203 [Nat24b], FIPS-204 [Nat24a], and FIPS-205 [Nat24c] in 2024, speci fying ML-KEM, ML-DSA, and SLH-DSA, respectively, with FN-DSA to follow in FIPS 206 [Per25]. In 2025, NIST selected an additional KEM, HQC, for standardization in the fourth round [ABC+25]. Unlike ML-KEM, which is based on Module Learning With Errors (MLWE), HQC relies on the Quasi-Cyclic Syndrome Decoding (QCSD) prob lem [HQC25], providing diversity beyond lattice-based assumptions. Among lattice-based designs, the Round 3 KEMs [Nat20] span a spectrum of algebraic structure, from unstruc tured LWE (FrodoKEM [BCD+16]), through cyclotomic modules (Kyber [BDK+18] and Saber [DKRV18]), to prime-degree number fields (NTRU LPRime [BCLvV17]), reflecting a trade-off between efficiency and conservatism. ML-KEM’s module structure gives small keys and fast NTT arithmetic, but is also seen as a potential attack surface, which some
+
+other designs avoid; FrodoKEM, for example, rests on plain LWE, which is the reason that 
+it was recommended by BSI, ENISA, and NLNCSA [The26] and recently standardized by 
+ISO [ISO26]. 
+Structure, margin, and diversity. The efficiency-vs.-conservatism framing bundles to 
+gether two notions of conservatism that concern different classes of attacks. The first arises 
+from the choice of the hardness assumption: FrodoKEM is based on unstructured LWE 
+to avoid a hypothetical attack that would exploit the algebraic structure of ring/module 
+LWE but not apply directly to plain LWE. The second is the security margin a scheme car 
+ries above its target level, which protects against advances in the best known attacks, such 
+as improved lattice reduction, dual attacks, or sharper cost models. Such advances (e.g. 
+hypothetical major advances of [GJ21, MAT22, CMST25, GHH26]) would affect the con 
+crete security of every lattice scheme at its current parameters, including FrodoKEM. A 
+third, orthogonal, hedge is to change the hardness assumption, as HQC does by relying on 
+QCSD instead of LWE. This provides diversity, and at first glance, some additional assur 
+ance since a break of LWE could still leave HQC secure. However, it is not entirely certain 
+that the two hardness assumptions are cryptanalytically independent. Recent work has 
+shown connections between lattice and code-based cryptanalysis, including adaptations 
+of lattice-sieving techniques to codes [DEEK24]. The quasi-cyclic structure of HQC has 
+also been noted to have important parallels with the ring and module structures used in 
+structured lattice schemes [NIS25]. 
+Combining schemes. Since margin comes at a growing cost, and it is impossible to pre 
+dict which of the (hypothetical) breakthroughs above is most likely, a natural response 
+is also to combine schemes. Hybrid key exchange, which combines two KEMs so that 
+an attacker has to break both [GHP18, BBF+19], is already standard practice in the 
+post-quantum transition, where it typically pairs a post-quantum KEM with a classical 
+one, as in the X25519+ML-KEM combinations now deployed in TLS [KKWS26]. There, 
+the classical component is a safety net, as post-quantum schemes are younger and have 
+received less cryptanalytic scrutiny than their classical counterparts. Against a quantum 
+adversary, however, the classical component offers no protection, so for long-term confi 
+dentiality the combination is only as strong as its post-quantum half. This same principle 
+extends naturally to combining two post-quantum KEMs, each covering a different failure 
+mode. 
+Beyond FrodoKEM-1344. Of the standalone schemes available today, FrodoKEM-1344 
+comes closest to covering both the structure and margin hedges, as it avoids algebraic 
+structure entirely and carries the largest security estimate among the standardized lat 
+tice KEMs. It is also by far the most expensive, with public keys and ciphertexts 
+of over 21 KB each, more than an order of magnitude larger than those of ML-KEM 
+1024 [BCD+16, Nat24b]. This cost reflects the fact that structure determines the price of 
+buying margin. At matched security, an unstructured scheme already needs roughly an 
+order of magnitude more bandwidth and considerably more computation than a module 
+scheme [BCD+16, BDK+18]. Within FrodoKEM’s communication budget, a structured 
+scheme can therefore afford far larger parameters, and, combined in a hybrid with a smaller 
+FrodoKEM parameter set, potentially cover both hedges more cheaply than FrodoKEM 
+1344 alone. 
+Scaling ML-KEM. The natural way to obtain such a module scheme is to scale ML-KEM 
+itself, whose parameter sets already differ mainly in their module rank k, so it allows lattice 
+security to be adjusted by changing k while reusing the same ring arithmetic [BDK+18]. 
+Recent work has explored the analogous high-margin regime for unstructured LWE in 
+
+the form of KyFrog [MB25], which increases the LWE dimension and adjusts the noise 
+distribution to reach substantially higher security estimates at the cost of much larger 
+ciphertexts. What has received less attention is how far module rank can be pushed 
+before the correctness limit discussed above takes over, and what it costs to push past it. 
+We therefore ask: 
+Can a scaled ML-KEM remain correct and efficient within FrodoKEM’s tight 
+est communication budget, and, combined with FrodoKEM in a hybrid, provide 
+a better hedge than FrodoKEM-1344? 
+Our approach. We argue for both parts affirmatively through Kaiburr1, which in 
+creases the module rank k in ML-KEM, replaces its centered binomial distribution with 
+a generalized one-parameter family that remains easy to sample, and removes ciphertext 
+compression. The ring, NTT arithmetic, symmetric primitives, and FO transform are 
+unchanged, so existing optimized ML-KEM software and hardware can largely be reused. 
+We instantiate Kaiburr up to lattice dimension 6144, reaching 1717 bits of classical Core 
+SVP security within FrodoKEM-640’s communication budget, and show that a hybrid of 
+Kaiburr with FrodoKEM hedges against both structural attacks and improvements to 
+lattice attacks at lower cost than FrodoKEM-1344. 
+Our contributions. We make several contributions in this work, summarized below. 
+• A generalized noise distribution that lifts the correctness limit. Raising the module rank k alone, with Kyber’s noise and modulus fixed, keeps decryption failure below 2−128 only up to k = 7 (Section 3). We therefore introduce f(t), a one-parameter family that generalizes Kyber’s centered binomial distribution and retains simple constant-time sampling. Tuning t against k keeps decryption failure below 2−128 as k grows (Section 4). 
+• Concrete parameter sets with large margins within FrodoKEM-640’s communica tion budget. We define three parameter sets, Kaiburr-1792, -4608, and -6144, at k = 7, 18, 24, whose classical/quantum Core-SVP security climbs from 479/434 to 1717/1557 bits, while their public keys and ciphertexts remain smaller than even those of FrodoKEM-640, the instantiation of FrodoKEM with around 160 bits of claimed security (Section 4). 
+• A formally verified bound on decryption failure. Building on the EasyCrypt frame work of [BKL+25], we show that removing ciphertext compression makes this bound provable, closing the gap between provable and heuristic bounds that compression causes for ML-KEM (Section 5). 
+• Implementations across three targets. Since Kaiburr keeps ML-KEM’s ring, NTT arithmetic, and symmetric primitives, existing implementation techniques carry over. We implement all three parameter sets in C, in Jasmin with machine-checked constant-time verification, and as an ACC variant targeting the Pav

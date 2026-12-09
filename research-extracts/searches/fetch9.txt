@@ -1,0 +1,171 @@
+## Page 1: Average-Case Hardness of Lattice Problems in Special Genera of Fixed Rank
+URL: https://eprint.iacr.asia/2026/2411.pdf
+
+### Average-Case Hardness of Lattice Problems in Special Genera of Fixed Rank
+
+Koen de Boer 1, Maxime Bombar 2, Aurel Page 3, and Wessel van Woerden 4
+
+1 Independent Researcher, the Netherlands 
+2 Univ. Bordeaux, CNRS, Bordeaux INP, IMB, UMR 5251, F-33400, Talence, France 
+3 Inria, Univ. Bordeaux, CNRS, Bordeaux INP, IMB, UMR 5251, F-33400, Talence, 
+France 
+4 PQShield, the Netherlands 
+
+Abstract. The distinguishing variant ∆LIP of the Lattice Isomorphism Problem underlies the security proofs of a growing family of lattice-based schemes. As the special genus is the strongest efficiently computable invariant of a lattice, such a proof may replace the lattice used by the scheme with a random lattice of the same genus. This raises the question of how hard lattice problems actually are on such random lattices. We answer it, under GRH, with a worst-case to average-case reduction inside any special genus G of Hermitian lattices of fixed rank r ⩾ 2 over a cyclotomic field K of degree d: for each of (H)SVP, HCVP, (∆)BDD, DSP and DGS, solving the problem on a random class of G , drawn from its natural distribution, is as hard as solving it on the worst-case lattice of G , at the cost of a factor p = poly(d)· detQ(Λ) Or(1)/d in the approximation factor. The reduction is a random walk on the Kneser p-neighbour graph of G : neighbours stay close enough to transfer problem instances, while the walk equidistributes quickly, a fact we deduce from spectral bounds for the associated Hecke operators. As an application we give a direct and tight security proof for a minimal LIP-based KEM, resting on two independent assumptions: that the lattice it uses is indistinguishable from a random lattice of its genus, and that ∆BDD is hard on that genus. Unlike existing LIP-based proofs, this requires neither an ad-hoc lattice of the form qΛ ⊕ (q + 1)Λ, nor the tightness loss caused by the dense sublattice such proofs rely on.
+
+1 Introduction
+
+The Lattice Isomorphism Problem (LIP) [PS97,HR14,LJS19] asks, given two isometric lattices, to recover an isometry mapping one onto the other. It has emerged as an alternative foundation for lattice-based cryptography [DvW22,BG PSD23,DPPvW22], and has since driven work on search-to-distinguish reduc tions [Szy03,vGvW25,BW25], on the genus and other invariants [BDG23,LLM24, vW24,vG25,Mur25], and an active cryptanalytic effort on module-LIP and its instantiation in Hawk [DG23,MPPW24,LJPW24,APMvW25,vGP25,CME +25, CM25,SW26,MPM26]. Alongside it one considers its distinguishing variant ∆LIP: given a sample Λ ← [Λb] from one of two distinct isomorphism classes [Λ1], [Λ2], recover b ∈ { 1, 2} . Just as for LWE, the search problem often appears as the underlying key-recovery or decryption problem 5, while the distinguishing variant of the problem allows for GPV [GPV08] and lossy-trapdoor-like [PW08] security proofs. Indeed, in this way the distinguishing variant allows for basic encryption and signature schemes [DvW22,BGPSD23,BZI +24,ARLW24], but also for ad vanced cryptographic constructions like identity-based encryption [BLSD26] and (fully) homomorphic encryption [BMM25,LRvW25,BLSD26]. Invariants are the natural way to attack ∆LIP. The determinant is the simplest example: whenever det([Λ1]) ̸ = det([Λ2]), computing det(Λ) already solves the problem. The strongest efficiently computable invariant is the (spinor) genus gen(Λ) of a lattice: two integral lattices lie in the same genus when they are equivalent over the p-adic integers Zp for every prime p. The notion extends to module lattices over a number field K, replacing Zp by the p-adic integers O K,p for every prime ideal p of O K. For a CM field it sharpens further to the special genus sgen(Λ) of a Hermitian lattice Λ, which was investigated in the context of Hawk in [Mur25]. Since no stronger efficient invariant is known, ∆LIP over a CM field is typically assumed to be hard when the two classes it asks to distinguish lie in the same special genus. Such a ∆LIP assumption buys freedom in a security proof: the lattice Λ1 used by the scheme may be replaced by any lattice Λ2 ∈ sgen(Λ1). That freedom is finite, as a (special) genus contains only a finite number of isomorphism classes [Λ1], . . . , [ΛN ], but N can grow rather large, and the genus comes with a natural distribution H over them. One idea is thus to replace Λ1 by such a random lattice Λ2 ← H (sgen(Λ1)). For K = Q it was shown in [vW24] that lattices drawn from this distribution behave like truly random ones: their minima, covering radius and smoothing parameter all match those of a uniformly random lattice. In particular, they provably follow the Gaussian Heuristic. Geometrically, one therefore expects such a random lattice to be among the hardest in its genus: for example that finding a short vector in it is at least as hard as in any other, worst-case, lattice of the same genus. It is precisely this that we would like to assume once the replacement in a security proof has been made. Since the works of Ajtai [Ajt96] and Regev [Reg09], the standard way to justify an assumption of this shape is a worst-case to average-case reduction, which raises the question: can the intuition above be formalized into such a reduction within a genus?
+
+Contribution 1: a worst-case to average-case reduction in special genera of fixed rank We answer this question affirmatively, for any special genus of fixed rank r ⩾ 2 and a large variety of lattice problems. This result rests on sharp spectral bounds for the Hecke operators attached to Kneser p-neighbours, which we obtain from deep results in the representation theory of p-adic groups when r ⩾ 3, and in the theory of automorphic forms when r = 2. 5 The search LIP variant also led to interesting constructions based on cryptographic group actions, but these are outside the scope of this work.
+
+2
+
+Theorem 1.1 (Informal). Let the rank r ⩾ 2 be fixed, let K be a cyclotomic number field of degree d, and assume the generalized Riemann hypothesis (GRH). For the lattice problems P ∈ { (H)SVP, HCVP,(∆)BDD, DSP, DGS} (see Sec tion 4), solving P on a rank r Hermitian lattice Λ efficiently reduces to solv ing P on a random Λ′ ← H (G ), where G = G (Λ) is the special genus of Λ and H (G ) the Haar-uniform distribution on it. The reduction loses a factor p = poly(d) · detQ(Λ) Or(1)/d in the approximation factor of P . The reduction is polynomial-time in the degree d of K and the normalized rational determinant of the lattice, which also accounts for the discriminant of the field. The loss is squared for those problems whose approximation factor scales with the lattice itself, for example for SVP and BDD; Section 4 treats both cases. We state the result for cyclotomic K out of technical convenience. This covers most module lattices used in lattice cryptography, and in particular it covers the rank 2 and power-of-two cyclotomic case of Hawk [DPPvW22]. The machinery we develop applies to any CM field, but there is a small caveat regarding the existence and efficient computability of a suitable rational prime p (see Remark 3.7), which is easily resolved for most CM fields. GRH plays the same limited role: we assume it only to find such a p efficiently (Lemma 3.6), the reduction itself being unconditional.
+
+Contribution 2: a direct and tight security proof for LIP-based schemes Our second contribution shows what such a reduction buys on the cryptographic side. The security proofs of current LIP-based schemes [DvW22, BGPSD23, BZI +24,ARLW24,BMM25,BLSD26] all reduce to a single ∆LIP instance. The trick is that the lattice Λ1 = qΛ ⊕ (q + 1)Λ used by the scheme is replaced, in the proof, by the auxiliary lattice Λ2 = Λ ⊕ q(q + 1)Λ of the same genus, which contains the dense sublattice Λ; the existence of that dense sublattice then gives information-theoretic security. While this leads to a reduction to a single LIP problem, it comes with two significant drawbacks: 1. Ad-hoc. The scheme has to use the lattice Λ1 = qΛ ⊕ (q + 1)Λ, rather than a lattice chosen for efficiency or functionality; 2. Tightness loss. The auxiliary lattice Λ2 contains a dense sublattice and is therefore easier to distinguish than the lattice Λ1 actually used, so the assumption one has to make is stronger than the one the scheme appears to rely on. The tightness loss can be improved upon using [vW24], but the ad-hoc instantia tion remains. Following a suggestion made informally in [LRvW25, Appendix A.2], we propose instead to split the security of a LIP-based scheme into two indepen dent assumptions: (i) the lattice used by the scheme is hard to distinguish from a random lattice of its (special) genus, and (ii) the underlying lattice problem is hard on a random lattice of that genus.
+
+3
+
+Assumption (i) matches the state of the art on invariants, namely that the (spinor/special) genus is the strongest efficiently computable one, and it constrains the scheme only through the genus it lives in. Assumption (ii) is exactly what Contribution 1 turns into worst-case hardness. In Section 5 we make this formal for a minimal key encapsulation mechanism Π0. Theorem 1.2 (Informal, see Theorem 5.3 and Corollary 5.5). The KEM Π0 built on a Hermitian lattice Λ0 ∈ G with an efficient decoder of radius ρ is IND-CPA secure, assuming (i) that a random class of G is indistinguishable from [Λ0], and (ii) that ∆BDD is hard in the worst case on every lattice of G , at a decoding distance within a poly(d) factor of ρ. There is no dense sublattice left, and no unexplained gap between the instance the scheme uses and the instance assumed to be hard: Π0 may be built on any lattice admitting an efficient decoder, and the proof loses nothing beyond the two assumptions themselves. The reduction is moreover tight with respect to the attacks we know: the natural way to break such a scheme is either to solve LIP through ∆LIP, which is (i), or to solve the underlying decoding problem in a lattice that cannot be distinguished from a random one, wh
+
+---
+
+## Page 2: On one-way functions by Anshel and Goldfeld
+URL: https://www.jstage.jst.go.jp/article/jsiaml/17/0/17_29/_article/-char/en
+Published: 2025-05-10T00:00:00.000Z
+
+On one-way functions by Anshel and Goldfeld
+
+On one-way functions by Anshel and Goldfeld
+
+Rirong Huang , Shigenori Uchiyama
+
+Author information
+
+- Rirong Huang Corresponding author 
+
+ Corporate Solution Division, Mitsubishi UFJ Trust Systems Co. Ltd. 
+- Shigenori Uchiyama
+
+ Graduate School of Science, Tokyo Metropolitan University 
+
+- Published: 2025 Received: September 23, 2024 Released on J-STAGE: May 10, 2025 Accepted: March 06, 2025 Advance online publication: - Revised: -
+
+Abstract
+
+One-way functions play fundamental role in public-key cryptography. In this paper, one-way functions proposed by Anshel and Goldfeld in 1997 are reformulated, and their computational complexity and applications are discussed. Their one-way functions are constructed using L-functions associated with elliptic curves defined over the rational number field. Their functions are unique and also have potential applications in post-quantum cryptography.
+
+---
+
+## Page 3: L-Functions of Elliptic Curves as a Post-Quantum Key-Derivation Primitive: Construction, Spectral Evidence, and a Concrete Cryptanalysis of the Anshel-Goldfeld One-Way Functions
+URL: https://doi.org/10.5281/zenodo.24610579
+Published: 2026-11-27T00:00:00.000Z
+
+# L-Functions of Elliptic Curves as a Post-Quantum Key-Derivation Primitive: Construction, Spectral Evidence, and a Concrete Cryptanalysis of the Anshel-Goldfeld One-Way Functions
+
+Zenodo (CERN European Organization for Nuclear Research). Published: 2026-11-27. Preprint. 0 citations.
+
+## Authors
+
+- Abdelkarim Bencherif (Ministry of National Education, Algeria): h-index 0; 0 citations; corresponding author
+
+## Topics
+
+- Cryptography and Data Security
+- Cryptography and Residue Arithmetic
+- Coding theory and cryptography
+
+## Identifiers
+
+- DOI: 10.5281/zenodo.24610579
+
+---
+
+## Abstract
+
+RSA and elliptic-curve cryptography are broken by Shor's algorithm on a large fault-tolerant quantum computer. Number-theoretic alternatives that do not rest on hidden periodicity therefore deserve study. We revisit the proposal of Anshel and Goldfeld (1997) to build oneway functions from the coefficients c E (n) of L-functions of elliptic curves E/Q. We turn it into an explicit, runnable key-derivation construction, and then analyse its security concretely. Construction and evidence. We give a corrected reference implementation and explain precisely why "the c E (n) are not periodic" is not a quantum-security proof. A classical spectral test confirms the narrow claim that these coefficients lack the Fourier signature exploited by Shor's algorithm. Cryptanalysis. (i) We prove a local-determination property: F B and G B are functions of the reductions of the curve modulo small primes. (ii) We prove that the coefficient map is never injective, since E a,b ∼ = E u 4 a,u 6 b . (iii) We compute exactly the Shannon entropy of a p for all primes 5 ≤ p < 400 and its collision entropy for p ≤ 137, finding H(a p ) = log 2 (4 √ p) -0.27 bits. This caps the entropy of a nominal 256-bit derived key at about 146 bits for 32 coefficients, and shows that the parity variant G B leaks only ≈ 0.92 bits per prime. (iv) We introduce a local CRT-sieve inversion attack. We prove a formula for its expected cost in terms of collision entropies, and validate it on 120 random instances with box sizes up to 2 19 . All 120 secrets were recovered uniquely, with work growing as (2n) 1.08 instead of (2n) 2 for brute force, within a factor of about two of the model. (v) Extrapolating the validated model, we derive the first explicit parameters for this primitive against classical and quantum adversaries. For example, 128-bit classical security requires log 2 (2n) ≥ 106 and at least 47 coefficients. The construction is therefore not broken. It is, however, much weaker than its parameter sizes suggest, and it can now be parametrised on a measured basis. All code and data are public.
+
+## Introduction 1.The quantum threat to public-key cryptography
+
+Shor's algorithm [1] solves integer factorisation and discrete logarithms, including the ellipticcurve discrete logarithm problem, in polynomial time on a quantum computer. RSA and ECC underpin most deployed public-key infrastructure, so a sufficiently large fault-tolerant quantum computer would break them. The "harvest now, decrypt later" threat model makes this a present concern for long-lived sensitive data. It has driven NIST's post-quantum standardisation, which produced lattice-based (ML-KEM/Kyber), code-based (Classic McEliece) and hash-based (SPHINCS+) schemes resting on decades of public cryptanalysis [7] .
+
+## Why Shor's algorithm succeeds against RSA and ECC
+
+At its core, Shor's algorithm is an efficient quantum period-finding procedure built on the Quantum Fourier Transform (QFT). For RSA it finds the order of an element of (Z/N Z) * ; for ECC it solves the discrete logarithm by finding the period of a related function on the curve's group. Both problems are instances of the Hidden Subgroup Problem (HSP) over abelian groups, which the QFT solves efficiently.
+
+## Research question
+
+Can cryptographic primitives be built from mathematical objects that do not obviously reduce to an abelian HSP? We study one candidate: the coefficients c E (n) of the L-function of an elliptic curve E/Q. Their distribution is governed by the Sato-Tate law, and they have no evident small period. The absence of an obvious period is necessary for Shor's specific attack to fail, but it is not sufficient for quantum resistance (Section 5). It says nothing at all about classical attacks. The question this paper answers is therefore a concrete one: how hard is it, in practice, to invert the Anshel-Goldfeld functions as they would actually be instantiated?
+
+## Construction
+
+A precise statement of the Anshel-Goldfeld functions F B , G B and of the open assumption they rely on (Condition C). We then give a key-derivation construction with a corrected, runnable reference implementation (Sections 2-6).
+
+## Security methodology
+
+An analysis of why "non-periodicity implies Shor-resistance" is not a proof, and of what a real argument would need (Section 5). A classical spectral test then checks the narrow non-periodicity claim (Section 9.4).
+
+## Structural results
+
+We prove a local-determination proposition and a collision proposition. We also give an information bound with exact entropy tables, including the parity function G B (Section 7).
+
+## A new attack
+
+The local CRT-sieve, with a proven expected-cost formula based on collision entropy and an experimental validation on 120 instances (Section 8).
+
+Parameters. Explicit parameters derived from the validated model, a corrected performance analysis, and an updated comparison with NIST standards (Sections 9-10).
+
+6. Open problems, reordered in the light of these results (Section 11).
+
+## Result Statement
+
+Local determination (Prop. 7.
+
+1) F B (a, b) and G B (a, b) depend only on the reduction of E a,b modulo primes p ≤ m B + l B (respectively p ≤ p l B +2 ), which are polylogarithmic in B. Collisions (Prop. 7.3) E a,b ∼ = E u 4 a,u 6 b over Q; whole isogeny classes share all a p . Entropy (Table 3) H(a p ) = log 2 (4 √ p) -0.27; H 2 (a p ) = log 2 (4 √ p) -0.49; H(a p mod 2) → 0.92 bits. Key entropy (Cor. 7.5) With 32 coefficients the "256-bit" key carries at most ≈ 146 bits. Sieve cost (Prop. 8.1) E|C P | = p∈P N p 2 -H2(ap) ; measured within a factor of about 2. Attack (Table 4) 120/120 secrets recovered uniquely; work ∝ (2n) 1.08 versus (2n) 2 . Parameters (Table 6) 128-bit classical security: log 2 (2n) ≥ 106, ℓ ≥ 47; 128-bit quantum: log 2 (2n) ≥ 202, ℓ ≥ 80. 2 Mathematical preliminaries 2.1 Elliptic curves Definition 2.1. An elliptic curve E over a field K (of characteristic ̸ = 2, 3) is a smooth projective curve of genus one with a distinguished rational point O. It is given in short Weierstrass form by E a,b :
+
+y 2 = x 3 + ax + b, a, b ∈ K, 4a 3 + 27b 2 ̸ = 0.
+
+Theorem 2.2 (Hasse, 1933) . For E over a finite field F q , #E(F q ) -(q + 1) ≤ 2 √ q.
+
+## Definition 2.3. The zeta function of E/F
+
+q is Z(E/F q ; T ) = exp n≥1 #E(F q n ) T n /n .
+
+Theorem 2.4 (Weil, 1949 [5] ). Z(E/F q ; T ) = 1 -aT
+
++ qT 2 (1 -T )(1 -qT )
+
+with a = q + 1 -#E(F q ), and the roots of 1 -aT + qT 2 satisfy |T | = q -1/2 . This is the Riemann Hypothesis for elliptic curves over finite fields, a theorem in this setting.
+
+Definition 2.5. For E/Q with discriminant ∆, write
+
+a p = c E (p) = p + 1 -#E(F p ) for p ∤ ∆. The L-function is L E (s) = n≥1 c E (n) n s = p∤∆ 1 -a p p -s + p 1-2s -1 p|∆ 1 -c E (p)p -s -1 ,
+
+with c E (p) ∈ {0, ±1} at primes of bad reduction [4, 6] .
+
+Expanding the Euler product gives two facts that we use repeatedly:
+
+• c E is multiplicative: c E (mn) = c E (m)c E (n) whenever gcd(m, n) = 1.
+
+c E (p k+1 ) = a p c E (p k ) -p c E (p k-1 ) for p ∤ ∆.
+
+Remark 2.6 (Sato-Tate). For non-CM curves, the normalised traces a p /(2 √ p) = cos θ p are equidistributed with respect to 2 π sin 2 θ dθ. This is a theorem for elliptic curves over Q. It is the rigorous form of the informal statement that c E (n) "looks pseudorandom". It is not by itself a statement about periodicity or about the hardness of inversion. Section 7 uses the finite-field analogue: for fixed p and (a, b) uniform modulo p, the law of a p is close to a semicircle on the Hasse interval.
+
+## The Anshel-Goldfeld one-way functions
+
+Anshel and Goldfeld [2] proposed L-function coefficients as a basis for one-way functions. For a discriminant parameter B and a box parameter n, let
+
+S B,n = {(a, b) ∈ Z 2 : B ≤ |∆ a,b | ≤ 2B, -n ≤ a, b < n}.
+
+With m B ≈ (log B) ν and l B ≈ (log B) µ (µ > 2, ν > 0), define
+
+F B (a, b) = c E a,b (m B ), . . . , c E a,b (m B + l B ) , G B (a, b) = c E a,b (3) mod 2, . . . , c E a,b (p l B +2 ) mod 2 .
+
+Condition C (open assumption). F B and G B are one-way: recovering (a, b), or any curve with the same image, from the coefficient tuple is computationally infeasible for classical and quantum adversaries. Huang and Uchiyama [3] reformulate these functions and discuss their complexity. To date, no unconditional proof and no reduction to a standard hard problem has been published. To our knowledge, Section 8 gives the first explicit inversion attack with measured costs. It does not refute Condition C, but it bounds the security it can provide.
+
+## Family
+
+Hard problem Status Lattice-based (ML-KEM) LWE / SVP-type NIST standard; extensively cryptanalysed Code-based (McEliece) Syndrome decoding NIST candidate/standard; 40+ years of analysis Hash-based (SPHINCS+) Preimage / collision NIST standard; minimal structural assumptions Isogeny-based (SIKE) Isogeny finding Broken in 2022 by a classical attack [12] L-function-based (this work) Inversion of F B , G B (Condition C) No formal reduction; first explicit attack and parameters given here (Sections 8, 10); independent analysis still needed Table 1 : Positioning relative to NIST-era post-quantum families.
+
+The isogeny example is included deliberately. SIKE was a NIST round-3 candidate that appeared secure for years before a classical polynomial-time key-recovery attack was found [12] . New number-theoretic proposals, including this one, therefore require sustained cryptanalysi

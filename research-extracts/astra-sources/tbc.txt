@@ -1,0 +1,81 @@
+## Page 1: Transcript-Bound Combiners for Downgrade-Resilient Hybrid Post-Quantum Key Establishment: Definition, Proof, and Embedded-Device Cost
+URL: https://arxiv.org/html/2609.21273
+Published: 2026-09-18T00:00:00.000Z
+
+# Transcript-Bound Combiners for Downgrade-Resilient Hybrid Post-Quantum Key Establishment: Definition, Proof, and Embedded-Device Cost
+
+arXiv (Cornell University). Published: 2026-09-18. Preprint. 0 citations.
+
+## Authors
+
+- Bhanwar Gupta (Maharishi Markandeshwar University, Mullana): h-index 0; 0 citations
+- Sanjeev Rana (Maharishi Markandeshwar University, Mullana): h-index 1; 2 citations
+
+## Topics
+
+- Cryptography and Data Security
+- Advanced Authentication Protocols Security
+- Quantum Information and Cryptography
+
+## Identifiers
+
+- DOI: 10.48550/arxiv.2609.21273
+- arXiv: 2609.21273
+
+---
+
+[1]Bhanwar Gupta
+
+[1]Department of Computer and Software Engineering, Maharishi Markandeshwar (Deemed to be University), Mullana, Ambala, 133207, Haryana, India
+
+## Abstract
+
+Hybrid key establishment runs a post-quantum key-encapsulation mechanism (KEM) alongside a classical Diffie–Hellman primitive, so that the session key stays secure while either component resists attack. This design is now standardized in the Transport Layer Security protocol, Secure Shell, and the Internet Key Exchange, with the standardized module-lattice KEM (ML-KEM) as the post-quantum component. A hybrid KEM secures the derived key, but not the integrity of the negotiation that selects which primitives are used. Full protocols authenticate that negotiation through a handshake transcript; a hybrid KEM deployed as a standalone drop-in primitive, or inside a minimal handshake without transcript authentication, inherits no such guarantee, and an active attacker can strip the post-quantum option. We ask what the key schedule alone must contain to make downgrade resilience a local property of the combiner. We give a game-based definition at the combiner layer and prove a two-sided separation: a combiner that ignores the transcript is downgraded with certainty, whereas one that binds the session key and the confirmation tag to a hash of the transcript blocks every such attempt, up to a term negligible for a 256-bit transcript hash. We also give an explicit strongest-link security bound. Using a calibrated cost model composed from published Cortex-M4 measurements, transcript binding adds one hash per party—about 11.8% of handshake computation but only 1.5% of radio-inclusive energy—and adds no messages or bytes on the wire. Every reported number is produced by a released harness that passes a 30-check validation gate.
+
+###### keywords:
+
+post-quantum cryptography, hybrid key encapsulation, downgrade resilience, ML-KEM, transcript binding, constrained devices
+
+## 1 Introduction
+
+Shor’s algorithm solves the discrete-logarithm and integer-factoring problems efficiently on a large quantum computer [1]. The public-key primitives underlying today’s infrastructure—RSA, elliptic-curve Diffie–Hellman, and DSA—all rest on one of these problems. The timeline for a cryptographically relevant quantum computer is uncertain, but a harvest-now, decrypt-later adversary records encrypted traffic today and decrypts it once such a machine exists. Quantum-resistant key establishment must therefore be deployed before the machine arrives.
+
+NIST’s first standardization round concluded in 2024 with ML-KEM (FIPS 203), ML-DSA (FIPS 204), and SLH-DSA (FIPS 205) [2, 3, 4, 5]. ML-KEM, descended from CRYSTALS-Kyber [6], is the designated key-encapsulation mechanism (KEM). Its security rests on the Module Learning-With-Errors problem, a lattice assumption that is young relative to the decades of cryptanalysis behind elliptic-curve Diffie–Hellman. The classical break of SIKE in 2022 [7] illustrates how quickly confidence in a new assumption can erode [8].
+
+The pragmatic response, already standardized in the Transport Layer Security (TLS) protocol, Secure Shell, and the Internet Key Exchange, is the hybrid KEM. Two peers run a post-quantum KEM and a classical Diffie–Hellman primitive in parallel and derive one session key from both shared secrets. The channel stays secure as long as either primitive survives. Internet-scale experiments with hybrid key exchange [9, 10] and later TLS performance studies [11, 12] established that the approach is practical, and its TLS 1.3 design rationale is documented in an IETF draft [13].
+
+### 1.1 The negotiation problem
+
+A hybrid KEM secures the key once both parties have agreed on which suite to use. It says nothing about the integrity of the negotiation that precedes that agreement. In a configurable deployment, each device advertises the suites it supports and the peers select one. An attacker who controls the network can intercept those advertisements, delete the post-quantum option, and force both peers onto a classical-only handshake that neither would have chosen.
+
+This threat is concrete. The Logjam attack forced TLS peers onto export-grade Diffie–Hellman that the attacker could then factor in real time [14]. The analogous move during the quantum transition strips the post-quantum KEM, so two peers that prefer hybrid security complete a purely classical handshake—the exact outcome that motivated deploying ML-KEM.
+
+Standardized full protocols already prevent this. TLS 1.3 folds the negotiated parameters into a hash of the complete handshake transcript and authenticates that hash in a Finished message [15]; Bhargavan et al. formalized this pattern and proved it yields downgrade resilience at the protocol layer [16]. A hybrid KEM embedded in TLS 1.3 inherits that protection. The lightweight authenticated key exchange EDHOC [17] likewise secures its cipher-suite negotiation: the initiator’s advertised list is processed so that the responder can verify the selected suite is the initiator’s most preferred mutually supported one, giving downgrade-protected negotiation even on constrained devices.
+
+### 1.2 The gap and this work
+
+The gap appears when a hybrid KEM is used outside a protocol that binds the negotiation. This is not a corner case. A modern hybrid KEM such as X-Wing [18] is deliberately specified as a standalone drop-in primitive with no notion of negotiation, so that it can replace a single KEM anywhere; its own security relies on the surrounding protocol for non-malleability of context. An implementer who pairs two raw KEMs in a bespoke minimal handshake, or who adds a hybrid suite to a custom constrained-device protocol without replicating transcript authentication, obtains a combiner whose key schedule is blind to what was advertised. As we show, a downgrade attack then succeeds with certainty. In such a deployment, downgrade resilience is only as reliable as the correctness of a protocol layer that the combiner cannot see.
+
+We ask a sharp question: what is the minimal change to the hybrid key schedule that makes downgrade resilience a local property of the combiner, independent of whether the surrounding protocol authenticates the transcript?
+
+The answer is one hash. Including a hash of the negotiation transcript in the inputs to both the key-derivation function and the key-confirmation code binds the derived session key to the parameters that were actually observed. If an attacker rewrites those parameters, the two parties assemble different transcripts, derive different keys, and the initiator’s tag verification fails and aborts. No extra messages, round trips, public-key operations, or wire bytes are introduced.
+
+We are explicit about the size of this claim. The security mechanism is a direct, expected specialization of the transcript-binding principle of Bhargavan et al. [16] from the protocol layer to the combiner layer; we do not claim a new cryptographic technique. Our contribution is the combiner-local definition and instantiation, a concrete two-sided bound with an explicit constant for this specific construction, and an engineering-cost account of the mechanism on constrained hardware.
+
+#### Contributions.
+
+1. A game-based definition of downgrade resilience for hybrid key establishment at the combiner layer, with an active man-in-the-middle adversary, Send oracles, and a matching predicate for the bad event (Section 4).
+2. A two-sided separation (Section 6): the combiner that ignores the transcript is downgraded with probability $1$; the transcript-bound combiner has downgrade advantage at most $q_{H}/2^{n}+\mathrm{Adv}^{\mathrm{euf\text{-}cma}}_{\mathrm{MAC}}$, with $n$ the transcript-hash length. Both sides are confirmed in executed code.
+3. An explicit strongest-link IND-CCA bound for the concrete combiner, with reductions to the component KEMs in the random-oracle model (Section 6), corroborated by an exposed-component distinguisher whose success rate tracks the analytic term with $R^{2}=0.98$.
+4. An engineering account for constrained devices: a constant-time discussion of the added mechanism, and a calibrated cost model composed from published Cortex-M4 per-primitive measurements [19, 20] with a radio-inclusive energy budget (Sections 7 and 8).
+5. A worked mapping of the combiner into an EDHOC message flow, and a released harness whose 30-check validation gate must pass before any number is reported (Section 7, Appendices).
+
+#### Worked motivation.
+
+Consider an initiator $I$ and a responder $R$ that both prefer the hybrid suite mlkem768_x25519 but also advertise classical x25519 for interoperability, paired directly through a combiner rather than through TLS or EDHOC. With the plain combiner $K=\mathrm{KDF}(K_{\mathrm{pq}}\,\|\,K_{\mathrm{ec}})$, an attacker deletes every post-quantum entry from both advertised lists. $R$ sees only x25519, selects it, and both parties derive a purely classical key, because the key schedule never recorded what was advertised. We reproduce this downgrade at a 100% rate. Binding the key to a hash of the transcript closes the gap: the transcripts diverge, the keys diverge, and the handshake aborts every time.
+
+## 2 Background and Notation
+
+### 2.1 Cryptographic primitives
+
+A KEM is a triple $(\mathsf{KeyGen},\mathsf{Encaps},\mathsf{Decaps})$. $\mathsf{KeyGen}$ outputs an encapsulation key $ek

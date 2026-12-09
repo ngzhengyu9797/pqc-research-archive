@@ -1,0 +1,138 @@
+## Page 1: A year of lattice cryptanalysis
+URL: http://cr.yp.to/talks/2026.10.09/slides-djb-20261009-lattice-4x3.pdf
+
+### A year of lattice cryptanalysis
+
+Daniel J. Bernstein
+
+- For 10 years I’ve been recommending PQ rollout as ECC+PQ (even for hash-based signatures).
+
+- For 10 years I’ve been recommending PQ rollout as ECC+PQ (even for hash-based signatures). , In 2024, Cisco said it was pushing “pure ML-KEM” because that’s what NSA was “willing to buy”. , 2025 NSA: “Our interactions with vendors suggests that this won’t be a problem in most cases.”
+
+- For 10 years I’ve been recommending PQ rollout as ECC+PQ (even for hash-based signatures). , In 2024, Cisco said it was pushing “pure ML-KEM” because that’s what NSA was “willing to buy”. , 2025 NSA: “Our interactions with vendors suggests that this won’t be a problem in most cases.” - 2026: 82 people filed unambiguous objections to IETF issuing an RFC on solo ML-KEM in TLS.
+
+- For 10 years I’ve been recommending PQ rollout as ECC+PQ (even for hash-based signatures). , In 2024, Cisco said it was pushing “pure ML-KEM” because that’s what NSA was “willing to buy”. , 2025 NSA: “Our interactions with vendors suggests that this won’t be a problem in most cases.” - 2026: 82 people filed unambiguous objections to IETF issuing an RFC on solo ML-KEM in TLS. , But many votes for solo PQ: e.g., 6 NSA employees, 4 Cisco employees, 3 GCHQ employees, etc.
+
+## Confidence in lattices?
+
+20260303 Daniel Apon: “full decade . . . process. ML-KEM was fully vetted through this process”
+
+## Confidence in lattices?
+
+20260303 Daniel Apon: “full decade . . . process. ML-KEM was fully vetted through this process” 20261003 Matthew Green: “What I’m interested in, in principle, is any result that calls into question our confidence about LWE (and very explicitly: module LWE) cryptosystems at current proposed ‘safe’ parameter sizes. . . . [such as reducing] the estimated cost of ML-KEM-768 by at least ∼20 bits versus the FIPS 203 analysis . . . [or] the best known exponent for SVP/BDD at cryptographically relevant approximation factors . . . [or] anything subexponential for LWE with polynomial modulus.” Daniel J. Bernstein 3 A year of lattice cryptanalysis
+
+Let’s review the lattice-cryptanalysis papers 
+that have appeared on eprint 
+within the past 365 days. 
+Caveat: 
+proofs often have big gaps; 
+proofs are rarely computer-checked; 
+experiments often have big gaps. 
+Sometimes papers are wrong. 
+
+20251012: MLWE 2025/1904, L´eo Ducas, Lynn Engelberts, Paola de Perthuis, “Predicting Module-Lattice Reduction”: “Is module-lattice reduction better than unstructured lattice reduction? . . . For power-of-two cyclotomic fields, we . . . conclude that module-BKZ requires a blocksize larger than its unstructured counterpart by d − 1 + o(1).”
+
+20251012: MLWE 
+2025/1904, L´eo Ducas, Lynn Engelberts, Paola de 
+Perthuis, “Predicting Module-Lattice Reduction”: 
+“Is module-lattice reduction better than 
+unstructured lattice reduction? . . . For 
+power-of-two cyclotomic fields, we . . . conclude 
+that module-BKZ requires a blocksize larger than its 
+unstructured counterpart by d − 1 + o(1).” 
+— Seems to justify the Kyber submission: “The 
+best known attacks against the underlying MLWE 
+problem in Kyber do not make use of the structure 
+in the lattice. We therefore analyze the hardness of 
+the MLWE problem as an LWE problem.” 
+Daniel J. Bernstein 5 A year of lattice cryptanalysis 
+
+## Non-power-of-2 cyclotomics
+
+2025/1904 continues: “for other cyclotomic fields, especially those whose conductor has one or more small odd prime factors, we predict a rather substantial gain . . . module-BKZ over the third cyclotomic field is predicted to gain 20 more dimensions on the blocksize at NIST security level 1”.
+
+## Non-power-of-2 cyclotomics
+
+2025/1904 continues: “for other cyclotomic fields, 
+especially those whose conductor has one or more 
+small odd prime factors, we predict a rather 
+substantial gain . . . module-BKZ over the third 
+cyclotomic field is predicted to gain 20 more 
+dimensions on the blocksize at NIST security level 
+1”. 
+— Sounds like several bits of security loss for some 
+lattice KEMs, such as NTRU+. 
+
+## 20251013: hybrid attacks
+
+2025/1910, Alexander Karenin, Elena Kirshanova, Alexander May, Julian Nowakowski, “Fast Slicer for Batch-CVP: Making Lattice Hybrid Attacks Practical”: “We study the practicality of a primal hybrid lattice attack on LWE. Despite significant research efforts, the state-of-the-art in practical LWE record computations so far is the plain primal attack . . . Building on an idea by Espitau and Kirchner, Bernstein proposed in 2023 an LWE hybrid attack that asymptotically outperforms the primal attack. . . . The practical implications of this attack however remain widely unclear.” Daniel J. Bernstein 7 A year of lattice cryptanalysis
+
+Hybrid attacks, continued “. . . we provide an efficient Slicer implementation that includes all required algorithmic ingredients like locality sensitive hashing. . . .
+
+Hybrid attacks, continued “. . . we provide an efficient Slicer implementation that includes all required algorithmic ingredients like locality sensitive hashing. . . . We choose two ternary LWE secrets with different entropies H(D) as used in NTRU, and the centered binomial distribution as used in Kyber. For all three distributions in all tested LWE dimensions n ∈ [160, 210], our Slicer-based implementation practically demonstrates measurable speedups over the primal attack, up to a factor of 5.”
+
+Write R = Z[x]/(xn + 1). Goal: find secrets a, e ∈ R given G ∈ R/q and A = aG + e ∈ R/q.
+
+Write R = Z[x]/(xn + 1). Goal: find secrets a, e ∈ R given G ∈ R/q and A = aG + e ∈ R/q. Standard primal attack: Pick β, κ. Define L as the set of all (α, ϵ, γ) ∈ R × Z κ × Z such that Firstκ(γA − αG) ≡ ϵ (mod q). Use BKZ-β to reduce L, hope that it outputs ±(a, Firstκ(e), 1).
+
+Write R = Z[x]/(xn + 1). Goal: find secrets a, e ∈ R given G ∈ R/q and A = aG + e ∈ R/q. Standard primal attack: Pick β, κ. Define L as the set of all (α, ϵ, γ) ∈ R × Z κ × Z such that Firstκ(γA − αG) ≡ ϵ (mod q). Use BKZ-β to reduce L, hope that it outputs ±(a, Firstκ(e), 1). There’s a standard heuristic choice of β, κ depending on n, q, and size of a, e coeffs. Typical examples end up with, e.g., β ≈ 0.8n.
+
+Simplest case of 2007 Nick Howgrave-Graham: Define L′as the set of all (ω, ϵ) ∈ R × Z κsuch that Firstσ(ω) = 0 and Firstκ(− ωG) ≡ ϵ (mod q).
+
+Simplest case of 2007 Nick Howgrave-Graham: Define L′as the set of all (ω, ϵ) ∈ R × Z κsuch that Firstσ(ω) = 0 and Firstκ(− ωG) ≡ ϵ (mod q). Try guessing u = Firstσ a. If guess is correct then (a − u, Firstκ(e + uG − A)) is in L′and is close to the known vector (0, Firstκ(uG − A)).
+
+Simplest case of 2007 Nick Howgrave-Graham: Define L′as the set of all (ω, ϵ) ∈ R × Z κsuch that Firstσ(ω) = 0 and Firstκ(− ωG) ≡ ϵ (mod q). Try guessing u = Firstσ a. If guess is correct then (a − u, Firstκ(e + uG − A)) is in L′and is close to the known vector (0, Firstκ(uG − A)). Apply a close-vector algorithm using BKZ-β. Dim L′is only n + κ − σ. (Dim L was n + κ + 1.) Larger σ → smaller dim → smaller β → saves time.
+
+Or do we? — My 2023 paper says no:
+
+Or do we? — My 2023 paper says no: 1. Idea noted briefly by 2007 Howgrave-Graham, analyzed by 2020 Thomas Espitau–Paul Kirchner: Apply BKZ-β to reduce L′. Then use a CVP-β algorithm to find a vector in β-dimensional projection of L′closest to projection of target.
+
+Or do we? — My 2023 paper says no: 1. Idea noted briefly by 2007 Howgrave-Graham, analyzed by 2020 Thomas Espitau–Paul Kirchner: Apply BKZ-β to reduce L′. Then use a CVP-β algorithm to find a vector in β-dimensional projection of L′closest to projection of target. 2. CVP algorithms from 2016 Thijs Laarhoven, 2019 Emmanouil Doulgerakis–Laarhoven–Benne de Weger, and 2020 Ducas–Laarhoven–Wessel van Woerden handle many targets at low cost after one lattice precomputation.
+
+Does the reduced exponent matter? ≤5× speedup in experiments.
+
+Does the reduced exponent matter? ≤5× speedup in experiments. — True. However:
+
+• These attacks contradict the NewHope paper claiming that hybrid attacks are “induced by the fact that secrets are ternary”. 
+
+Does the reduced exponent matter? ≤5× speedup in experiments. — True. However:
+
+• These attacks contradict the NewHope paper claiming that hybrid attacks are “induced by the fact that secrets are ternary”. 
+• The savings should be ≈exponential in the dimension. >10 bits for Kyber-768? 
+
+## Does the reduced exponent matter?
+
+≤5× speedup in experiments. — True. However:
+
+• These attacks contradict the NewHope paper claiming that hybrid attacks are “induced by the fact that secrets are ternary”. 
+• The savings should be ≈exponential in the dimension. >10 bits for Kyber-768? 
+• Some papers (e.g., 2003, 2007, 2016, 2021, 2022) plausibly say: collisions and multi-level collisions speed up u search. So try this too. 
+
+## Does the reduced exponent matter?
+
+≤5× speedup in experiments. — True. However:
+
+• These attacks contradict the NewHope paper claiming that hybrid attacks are “induced by the fact that secrets are ternary”. 
+• The savings should be ≈exponential in the dimension. >10 bits for Kyber-768? 
+• Some papers (e.g., 2003, 2007, 2016, 2021, 2022) plausibly say: collisions and multi-level collisions speed up u search. So try this too. 
+• Also try dual attacks, which supposedly beat primal attacks for batch close vectors. 
+
+## 20251030: hybrid attacks
+
+2025/1990, Ludo N. Pulles, Paul Vi´e, 
+“Accelerating the Primal Hybrid Attack 
+against Sparse LWE using GPUs” 
+— Less scalable type of hybrid 
+(no slicer; only codimension-1 colattices), 
+focusing on a “sparse” case with very low noise. 
+But more GPU software speeds up experiments. 
+Would be good to see more advanced GPU attacks. 
+
+## 20251202: tuple lattice sieving
+
+2025/2189, Lynn Engelberts, Yanlin Chen, Amin 
+Shiraz Gilani, Maya-Iggy van Hoof, Stacey Jeffery, 
+Ronald de Wolf, “An Improved Quantum Algorithm 
+for 3-Tuple Lattice Sieving”: 
+“we improve the quantum time complexity of 
+3-tuple sieving from 20.3098d to 20.2846d . . .

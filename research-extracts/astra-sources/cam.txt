@@ -1,0 +1,202 @@
+## Page 1: draft-acosta-crypto-agility-manifest-02 - A Well-Known Crypto-Agility Manifest
+URL: https://datatracker.ietf.org/doc/draft-acosta-crypto-agility-manifest/
+
+draft-acosta-crypto-agility-manifest-02 - A Well-Known Crypto-Agility Manifest 
+
+# A Well-Known Crypto-Agility Manifest draft-acosta-crypto-agility-manifest-02 
+
+ This document is an Internet-Draft (I-D). Anyone may submit an I-D to the IETF. This I-D is not endorsed by the IETF and has no formal standing in the IETF standards process. 
+
+| Document | Type | Active Internet-Draft (individual) |
+| --- | --- | --- |
+| | Author | Leon Nicolas Acosta (leon%40quantakrypto.com) |
+| | Last updated | 2026-10-13 |
+| | RFC stream | (None) |
+| | Intended RFC status | (None) |
+| | Formats | txt html xml htmlized bibtex bibxml |
+| Stream | Stream state | (No stream defined) |
+| | Consensus boilerplate | Unknown |
+| | RFC Editor Note | (None) |
+| IESG | IESG state | I-D Exists |
+| | Telechat date | (None) |
+| | Responsible AD | (None) |
+| | Send notices to | (None) |
+
+ draft-acosta-crypto-agility-manifest-02 
+
+```
+Network Working Group                                          L. Acosta
+Internet-Draft                                              QuantaKrypto
+Intended status: Informational                           13 October 2026
+Expires: 16 April 2027
+
+                  A Well-Known Crypto-Agility Manifest
+                draft-acosta-crypto-agility-manifest-02
+
+Abstract
+
+   This document defines a small JSON discovery manifest for
+   cryptographic migration assessment.  It distinguishes declarations,
+   runtime observations and consumer verification, and separates key
+   establishment from authentication.  It covers heterogeneous endpoint
+   profiles and evidence references.  It does not define cryptographic
+   negotiation, an attestation format, a scoring system, or authority to
+   modify systems.
+
+Status of This Memo
+
+   This Internet-Draft is submitted in full conformance with the
+   provisions of BCP 78 and BCP 79.
+
+   Internet-Drafts are working documents of the Internet Engineering
+   Task Force (IETF).  Note that other groups may also distribute
+   working documents as Internet-Drafts.  The list of current Internet-
+   Drafts is at https://datatracker.ietf.org/drafts/current/.
+
+   Internet-Drafts are draft documents valid for a maximum of six months
+   and may be updated, replaced, or obsoleted by other documents at any
+   time.  It is inappropriate to use Internet-Drafts as reference
+   material or to cite them other than as "work in progress."
+
+   This Internet-Draft will expire on 16 April 2027.
+
+Copyright Notice
+
+   Copyright (c) 2026 IETF Trust and the persons identified as the
+   document authors.  All rights reserved.
+
+Acosta                    Expires 16 April 2027                 [Page 1]
+Internet-Draft           Crypto-Agility Manifest            October 2026
+
+   This document is subject to BCP 78 and the IETF Trust's Legal
+   Provisions Relating to IETF Documents (https://trustee.ietf.org/
+   license-info) in effect on the date of publication of this document.
+   Please review these documents carefully, as they describe your rights
+   and restrictions with respect to this document.  Code Components
+   extracted from this document must include Revised BSD License text as
+   described in Section 4.e of the Trust Legal Provisions and are
+   provided without warranty as described in the Revised BSD License.
+
+Table of Contents
+
+   1.  Introduction  . . . . . . . . . . . . . . . . . . . . . . . .   2
+   2.  Discovery and Versioning  . . . . . . . . . . . . . . . . . .   2
+   3.  Data Model  . . . . . . . . . . . . . . . . . . . . . . . . .   3
+   4.  Observations and Verification . . . . . . . . . . . . . . . .   5
+   5.  Compatibility and Monitoring  . . . . . . . . . . . . . . . .   6
+   6.  Security and Privacy Considerations . . . . . . . . . . . . .   7
+   7.  IANA Considerations . . . . . . . . . . . . . . . . . . . . .   7
+   8.  Normative References  . . . . . . . . . . . . . . . . . . . .   7
+   9.  Informative References  . . . . . . . . . . . . . . . . . . .   8
+   Appendix A.  JSON Schema  . . . . . . . . . . . . . . . . . . . .   9
+   Appendix B.  Minimal Example  . . . . . . . . . . . . . . . . . .  17
+   Author's Address  . . . . . . . . . . . . . . . . . . . . . . . .  17
+
+1.  Introduction
+
+   Cryptographic migration decisions need discoverable information about
+   a specific system.  A public manifest supplies declarations and
+   evidence references; it cannot establish that every client, device or
+   network path uses the declared algorithms.  This individual proposal
+   has no IETF consensus and does not claim universal post-quantum
+   security.
+
+   The key words "MUST", "MUST NOT", "REQUIRED", "SHALL", "SHALL NOT",
+   "SHOULD", "SHOULD NOT", "RECOMMENDED", "NOT RECOMMENDED", "MAY", and
+   "OPTIONAL" in this document are to be interpreted as described in BCP
+   14 [RFC2119] [RFC8174] when, and only when, they appear in all
+   capitals, as shown here.
+
+2.  Discovery and Versioning
+
+   A producer publishes the manifest at /.well-known/crypto-agility.json
+   on an HTTPS origin, using application/json [RFC8615] [RFC9110].  An
+   origin is a scheme, host and port tuple [RFC6454].  This profile uses
+   port 443 and DNS hostnames.  Consumers MUST authenticate the HTTPS
+   server and MUST NOT follow redirects automatically.  Publication by
+   an origin establishes only who served the declaration.
+
+Acosta                    Expires 16 April 2027                 [Page 2]
+Internet-Draft           Crypto-Agility Manifest            October 2026
+
+   The relying party MUST configure the expected subject independently.
+   For subject.kind origin, subject.id MUST equal the configured HTTPS
+   origin serialized under [RFC6454].  Other kinds require an
+   independently configured mapping from the discovery origin to the
+   exact subject.id.  Consumers MUST NOT infer authority over sibling
+   hosts, repositories, fleets or deployment environments from a shared
+   publisher.
+
+   The contract identifier is the JSON integer version value 2.
+   Producers serve one representation at the discovery location;
+   consumers MUST reject unsupported versions rather than reinterpret
+   their fields.  Any adapter for a separately supported source format
+   MUST retain its evidence provenance and MUST NOT promote a source
+   declaration or score into a runtime observation.  There is no
+   downgrade or content-negotiation protocol in this document.
+
+   Producers SHOULD supply ETag or Last-Modified validators and Cache-
+   Control.  Consumers SHOULD use conditional GET under [RFC9110] and
+   [RFC9111], honor no-store and revalidation directives, and impose a
+   local maximum cache age.  A 304 response reuses bytes but MUST NOT
+   extend manifest, evidence or observation validity.  HTTP errors and
+   unavailable manifests yield unknown posture, never unsupported
+   cryptography.
+
+   Optional external change feeds MAY trigger a bounded refresh of the
+   configured discovery origin.  This document defines no feed URL,
+   event schema, signing scheme or hash chain.  Notifications MUST NOT
+   replace snapshot validation, authorize execution, or redirect
+   evidence fetching.  Polling with backoff remains a recovery
+   mechanism.
+
+3.  Data Model
+
+   The JSON object MUST conform to the schema in Appendix A, using JSON
+   Schema 2020-12 [JSONSCHEMA] [JSONVALIDATION].  Strings are case-
+   sensitive.  Unknown properties and duplicate JSON member names MUST
+   be rejected.  Producers MUST use UTF-8 [RFC8259].  Documents MUST NOT
+   exceed 1048576 octets or 16 nested containers.  Each array has at
+   most 256 entries, except profiles, which has at most 64; strings have
+   at most 2048 Unicode code points unless the schema sets a stricter
+   bound.
+
+   Timestamps use a restricted [RFC3339] form: uppercase T and Z, UTC,
+   zero through six fractional-second digits, and no leap-second value.
+   Consumers MUST validate calendar values and reject expiresAt less
+   than or equal to generatedAt.  They MUST NOT treat expired data as
+   current.  A local clock-skew allowance MAY be used; the reference
+   consumer permits at most 300 seconds for future timestamps.
+
+Acosta                    Expires 16 April 2027                 [Page 3]
+Internet-Draft           Crypto-Agility Manifest            October 2026
+
+   Every id MUST be unique within its collection.  References in
+   evidenceIds and profileIds MUST resolve within this manifest.
+   Missing references, contradictory supported and unsupported values
+   for one capability, and future observations MUST produce findings
+   rather than a passing security decision.
+
+   The required version is the integer 2 and manifestType is crypto-
+   agility. generatedAt identifies document generation and expiresAt its
+   validity limit.  Neither timestamp establishes when any endpoint was
+   measured. subject contains required kind and id; optional environment
+   and commit narrow descriptive context and do not prove deployed code.
+
+   observations is a required array, possibly empty.  Each entry
+   contains id, capability, value (supported, unsupported or unknown),
+   method (declared, inferred or observed), observedAt and optional
+   evidenceIds.  For declared and inferred methods, observedAt is when
+   the assertion was recorded.  Capability names are descriptive
+   identifiers; this document defines no global capability registry.
+   Producers SHOULD use a protocol-specific registered algorithm
+   identifier or an unambiguous implementation name where available.
+
+   evidence is an optional array.  Each entry contains id, mediaType,
+   digest and subjectId; uri is optional. subjectId MUST equal manifest
+   subject.id.  The digest object contains algorithm (sha-256, sha-384
+   or sha-512) and the exact lowercase hexadecimal value, respectively
+   64, 96 or 128 digits [RFC6234].  Hashing covers the complete evidence
+   bytes before parsing or reserialization; HTTP content codings, if
+   used, are removed first.  Consumers MUST verify the digest before
+   interpreting evidence.  A digest match establishes byte

@@ -1,0 +1,66 @@
+== 1. client with no accepted suite
+no accepted suite; refusing to run
+== 2. estimator pass under the baseline attack model
+ML-KEM-512   block  406  classical  118.6  quantum  107.6  below target
+ML-KEM-768   block  626  classical  182.8  quantum  165.9  ok
+ML-KEM-1024  block  878  classical  256.4  quantum  232.7  ok
+REVIEW NEEDED: proposal for version 1 staged, NOT published: ML-KEM-768 + Classic-McEliece-460896f
+(exit 10)
+== 3. client is handed the unapproved proposal directly
+REJECTED: missing or bad signature
+== 4. human approves version 1
+Proposal version 1
+  current : none + none
+  proposed: ML-KEM-768 (182.8 classical / 165.9 quantum bits) + Classic-McEliece-460896f (192 bits nominal)
+  attack model: {"code_loss_bits": 0, "sieve_exponent_classical": 0.292, "sieve_exponent_quantum": 0.265, "target_code_bits": 192, "target_lattice_classical_bits": 170, "target_lattice_quantum_bits": 150}
+Type "approve 1" to sign and publish, anything else to reject: APPROVED by reviewer-demo; version 1 signed and published
+
+ACCEPTED version 1: ML-KEM-768 + Classic-McEliece-460896f (approved by reviewer-demo)
+suite used: manifest version 1, ML-KEM-768 + Classic-McEliece-460896f
+public key 525344 B, ciphertext 1244 B, secret key 16008 B
+keygen 319618648 cycles (single run)
+encaps median 146072 cycles, decaps median 324936 cycles
+ML-KEM-768 encaps alone median 35542 cycles -> ratio 4.11x
+round trips: 500/500 agree; tampered ciphertexts rejected: 500/500
+== 5. simulated better sieving (exponents 0.292->0.250, 0.265->0.225): estimator flags a review
+ML-KEM-512   block  406  classical  101.5  quantum   91.4  below target
+ML-KEM-768   block  626  classical  156.5  quantum  140.8  below target
+ML-KEM-1024  block  878  classical  219.5  quantum  197.6  ok
+REVIEW NEEDED: proposal for version 2 staged, NOT published: ML-KEM-1024 + Classic-McEliece-460896f
+(exit 10)
+-- before approval the client still uses:
+suite used: manifest version 1, ML-KEM-768 + Classic-McEliece-460896f
+== 6. human declines
+Proposal version 2
+  current : ML-KEM-768 + Classic-McEliece-460896f
+  proposed: ML-KEM-1024 (219.5 classical / 197.6 quantum bits) + Classic-McEliece-460896f (192 bits nominal)
+  attack model: {"code_loss_bits": 0, "sieve_exponent_classical": 0.25, "sieve_exponent_quantum": 0.225, "target_code_bits": 192, "target_lattice_classical_bits": 170, "target_lattice_quantum_bits": 150}
+Type "approve 2" to sign and publish, anything else to reject: REJECTED by reviewer-demo; nothing signed
+
+manifest.json
+manifest.json.sig
+-- client still uses:
+suite used: manifest version 1, ML-KEM-768 + Classic-McEliece-460896f
+== 7. estimator flags again, human approves version 2
+REVIEW NEEDED: proposal for version 2 staged, NOT published: ML-KEM-1024 + Classic-McEliece-460896f
+Proposal version 2
+  current : ML-KEM-768 + Classic-McEliece-460896f
+  proposed: ML-KEM-1024 (219.5 classical / 197.6 quantum bits) + Classic-McEliece-460896f (192 bits nominal)
+  attack model: {"code_loss_bits": 0, "sieve_exponent_classical": 0.25, "sieve_exponent_quantum": 0.225, "target_code_bits": 192, "target_lattice_classical_bits": 170, "target_lattice_quantum_bits": 150}
+Type "approve 2" to sign and publish, anything else to reject: APPROVED by reviewer-demo; version 2 signed and published
+
+ACCEPTED version 2: ML-KEM-1024 + Classic-McEliece-460896f (approved by reviewer-demo)
+suite used: manifest version 2, ML-KEM-1024 + Classic-McEliece-460896f
+public key 525728 B, ciphertext 1724 B, secret key 16776 B
+keygen 409830128 cycles (single run)
+encaps median 174904 cycles, decaps median 345586 cycles
+ML-KEM-768 encaps alone median 36432 cycles -> ratio 4.80x
+round trips: 500/500 agree; tampered ciphertexts rejected: 500/500
+== 8. older suite (version 1) replayed
+REJECTED: version 1 is not newer than 2
+== 9. unauthorized: version 3 signed by a different key
+REJECTED: missing or bad signature
+== 10. unauthorized: approved version 2 edited, original signature reused
+REJECTED: missing or bad signature
+-- client still uses:
+suite used: manifest version 2, ML-KEM-1024 + Classic-McEliece-460896f

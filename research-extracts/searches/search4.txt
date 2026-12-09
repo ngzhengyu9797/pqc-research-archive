@@ -1,0 +1,104 @@
+===== McEliece cryptosystem hyperbolic surface codes OR "hyperbolic tessellation" classical code public key
+ - Studies of Statistical-Mechanical Models Related to Quantum Codes | https://escholarship.org/uc/item/5vf166gs
+      Published: 2021-01-01T00:00:00.000Z One of the most famous examples of stabilizer codes, the toric code, has the limitation that it only encodes 2 qubits regardless of how many physical qubits are used. To overcome this limitation
+ - Systematic Approach to Hyperbolic Quantum Error Correction Codes | https://arxiv.org/abs/2504.07800
+      Published: 2025-04-10T14:38:10.000Z quant-ph, cs.DS, math.AG, math.DG, math.GR. Submitted 2025-04-10. Latest version v2, 2026-04-04. ## Authors Ahmed Adel Mahmoud, Kamal Mohamed Ali, Steven Rayan ## Details - DOI: https://doi.org/
+ - Systematic Approach to Hyperbolic Quantum Error Correction Codes | https://doi.org/10.1103/95mp-w7kr
+      Published: 2025-04-10T00:00:00.000Z ## Abstract Hyperbolic quantum error correction codes (HQECCs) leverage the unique geometric properties of hyperbolic space to enhance the capabilities and performance of quantum error correctio
+ - Tessellation codes: encoded quantum gates by geometric rotation | https://doi.org/10.48550/arxiv.2410.18713
+      Published: 2024-10-24T00:00:00.000Z Yixu Wang, 1, ∗ Yijia Xu (许逸葭), 2, 3, † and Zi-Wen Liu 4, ‡ 1Institute for Advanced Study, Tsinghua University, Beijing, 100084, China 2Joint Center for Quantum Information and Computer Science,
+ - Erasure Thresholds for Hyperbolic and Semi-Hyperbolic Surface Codes | https://arxiv.org/html/2602.10423
+      Published: 2026-03-18T00:00:00.000Z ###### Abstract We extend the circuit-level erasure noise model and Wang et al. quadratic expansion fitting of Chang et al. from planar surface codes to hyperbolic CSS surface codes. Under Chang
+ - CSS codes from the Bruhat order of Coxeter groups | https://arxiv.org/abs/2603.16036
+      Published: 2026-03-17T00:00:00.000Z ## Abstract I introduce a method to generate families of CSS codes with interesting code parameters. The object of study is Coxeter groups, both finite and infinite (reducible or not), and a geo
+===== code-based cryptography Tanner codes Ramanujan complexes OR "high dimensional expander" McEliece public key encryption
+ - Decodable Quantum LDPC Codes beyond the $\sqrt{n}$ Distance Barrier Using High-Dimensional Expanders | https://epubs.siam.org/doi/10.1137/20M1383689
+      Published: 2022-06-14T00:00:00.000Z ## Abstract Constructing quantum LDPC codes with a minimum distance that grows faster than a square root of the length has been a major challenge of the field. With this challenge in mind, we in
+ - High-dimensional expander (HDX) code | Error Correction Zoo | https://errorcorrectionzoo.org/c/ramanujan_tensor_product
+      # High-dimensional expander (HDX) code [1, 2] ## Description CSS code obtained by applying the generalized distance-balancing/product construction of Ref. [2] to a Ramanujan-complex quantum code and an asymptotically good classica
+ - ECCC - TR23-127 | https://eccc.weizmann.ac.il/report/2023/127/
+      Alternatively, they are Tanner codes on high dimensional expanders, where the coordinates of the codeword correspond to triangles of a 2-dimensional expander, such that around every edge the local view forms a Reed-Solomon codewor
+ - Quantum Tanner codes | https://ieee-focs.org/FOCS-2022-Papers/pdfs/FOCS2022-4Bu7jGV9xIcveUWYj3oWoi/551900a872/551900a872.pdf
+      ## Quantum Tanner codes Anthony Leverrier Inria Paris, France anthony.leverrier@inria.fr Gilles Zemor ´ Institut de Mathematiques de Bordeaux, UMR 5251 ´ Bordeaux, France zemor@math.u-bordeaux.fr Abstract—Tanner codes are long err
+ - UC Irvine | https://escholarship.org/content/qt2gr0d13f/qt2gr0d13f.pdf
+      The second viewpoint of the thesis begins in Chapter 3, where we closely examine one par ticular class of codes inhabiting the composition OrdSimpComp → Ch(Bin) → CSSPair from simplicial complexes to quantum codes in our overall f
+ - New Codes on High Dimensional Expanders | https://eccc.weizmann.ac.il/report/2023/127/download/
+      New Codes on High Dimensional Expanders Irit Dinur ∗ Weizmann Institute of Science Siqi Liu † UC Berkeley Rachel Yun Zhang ‡ MIT August 30, 2023 Abstract We describe a new parameterized family of symmetric error-correcting codes w
+===== sequential rotating KEM ratchet one assumption per epoch "amortized" hybrid security passive adversary root key lattice then code-based
+ - docs/TRIPLE_RATCHET_DESIGN.md | https://github.com/zerionproject/Zerion/blob/0ad92a02/docs/TRIPLE_RATCHET_DESIGN.md
+      2. **Encapsulation**: Other party encapsulates to the public key ... **Secret Derivation**: Both parties derive shared PQ secret ... Epoch 1 ... │ Alice generates ek, sends chunks ... rk ... -256( ... key: rk, ... chain_key: 32-by
+ - Triple Ratchet: A Bandwidth Efficient Hybrid-Secure Signal Protocol | https://cs.nyu.edu/~dodis/ps/triple-ratchet.pdf
+      scenario, quickly deteriorates in other still realistic scenarios; causing many consecutive (rather than 1 in 50) re-transmissions of the same Kyber public keys and ciphertexts ... (TR) protocol. ... First, it uses erasure codes t
+ - Benchmarking of the Amortized Post Quantum Combiner for MLS | https://opencryptology.org/2026/034.pdf
+      in ... Full Commits can be interspersed or scheduled on a less frequent basis than Partial Commits ... Thus, a quantum attack on the Partial Commit does not lead to leakage of the session ... Meanwhile, PQ FS is still achieved und
+ - Triple Ratchet: A Bandwidth Efficient Hybrid-Secure Signal Protocol | https://eprint.iacr.org/2025/078.pdf
+      ratchet)”. 6 Formally, instead of composing a (classical) CKA protocol with the standard symmetric ratchet, we will compose the symmetric ratchet with two different CKA protocols. (In practice, we envision using the standard “opti
+ - How to Compare Bandwidth Constrained Two-Party Secure Messaging Protocols: A Quest for A More Effici | https://www.usenix.org/system/files/usenixsecurity25-auerbach.pdf
+      1, following the basic structure to those of CKA’s [2]. In line with the CKA security experiment of [2], we consider passive adversaries only, which can delay and reorder but not modify SCKA messages.3 The main difference compared
+ - Signal >> Specifications >> The ML-KEM Braid Protocol | https://signal.org/docs/specifications/mlkembraid/
+      - When A receives all of ct1 they begin acknowledging the receipt in future messages sent to B. ... - When A receives all of ct2, they decapsulate the shared secret: shared_secret = ML-KEM-Decaps(dk, ct1, ct2). - Now A and B switc
+===== LWE instance and LIP instance sharing same secret "joint" assumption rotated LWE unknown lattice "LWE over" hidden rotation Z^n decoding
+ - Beyond LWE: a Lattice Framework for Homomorphic Encryption | https://eprint.iacr.org/2025/1171.pdf
+      The Lattice Isomorphism Problem Our lattice framework can directly be instantiated with lattices constructed from LWE, NTRU and related assump tions. However, a new assumption of interest that fits well within our framework is the
+ - Discrete vs. Continuous Assumptions | https://www.alonrosen.net/cryptoml/files/chapter%202.pdf
+      LPN gives noisy linear equations over a finite field. Learning with errors (LWE) uses the same template over Zq, with noise concentrated on small residues. Definition 2 (Learning with errors (LWE)). Fix an integer q and choose a s
+ - Hollow LWE: A New Spin | https://eprint.iacr.org/2025/340.pdf
+      Our main idea is to instead take a random lattice isometry O ∈ O n(R) and rotate the public key into A0 = O · A · U and u0 = U T · u, where U is a wlog. the systematic form transformation, but can in principle be any random basis 
+ - Lecture: Lecture | https://wesselvanwoerden.com/talk/2025-09-16-cwifest-lip/2025_CWIfest_LIP.pdf
+      ### Lattice Isomorphism Problem: yes, we can! 2 / 12 Lattice L (B) := {P i xibi : x ∈ Z n } ⊂ R n b1 b2 integer lattice Z n 2 / 12 Lattice L (B) := {P i xibi : x ∈ Z n } ⊂ R n b1 b2 integer lattice Z n decoding easy 2 / 12 Lattice
+ - Fully-Homomorphic Encryption from Lattice Isomorphism | https://eprint.iacr.org/2025/993.pdf
+      We construct a fully-homomorphic encryption scheme, with a reduction to (a circular variant of) LIP [PS97, HR14]. Specifically, we consider the following variant of the problem, formally introduced in [Dv22] and referred to as dis
+ - Discrete vs. Continuous Assumptions | https://www.alonrosen.net/cryptoml/files/lecture%202.pdf
+      #### 1 Learning with errors LPN gives noisy linear equations over a finite field. Learning with errors (LWE) uses the same template over Zq, with noise concentrated on small residues. Definition 1 (Learning with errors (LWE)). Fix
+===== learning with errors unknown orthogonal transformation "hidden rotation" lattice trapdoor Barnes-Wall decoding LIP encryption scheme KEM sizes
+ - On the hull attacks against Construction A lattices | https://sacworkshop.org/SAC26/preproceedings/SAC2026_1-final42.pdf
+      The lattice isomorphism problem (LIP) asks, given two full-rank lattices Λ1, Λ2 ⊂R n (typically represented by bases), to decide whether there exists an orthogonal transformation O ∈ O(n) such that O(Λ1) = Λ2, and in the search ve
+ - Hawk: Module LIP makes Lattice Signatures Fast, Compact and Simple | https://eprint.iacr.org/2022/1155.pdf
+      We propose the signature scheme Hawk, a concrete instan tiation ... This simplicity stems from LIP, which allows the use of lattices such as Z n, leading to signature algorithms with no floats, no rejection sampling, and compact p
+ - A Concrete LIP-Based KEM With Simple Lattices | https://doi.org/10.1109/access.2024.3358670
+      Published: 2024-01-01T00:00:00.000Z ## Abstract Recent developments have been made in the construction of cryptosystems with security based on the hardness of the lattice isomorphism problem (LIP). Due to lattice conjectures, one 
+ - Lattice cryptography, from cryptanalysis to new foundations | https://ir.cwi.nl/pub/32912
+      Published: 2023-01-01T00:00:00.000Z Then, the instantiated KEM appears to resist concrete lattice reduction attacks down to ... The trivial lattice Z n gives all three factors f, f ′ , f * of the order Θ( √ n). The Barnes-Wall lat
+ - On the Lattice Isomorphism Problem, Quadratic Forms, Remarkable Lattices, and Cryptography | https://eprint.iacr.org/2021/1332.pdf
+      Abstract. A natural and recurring idea in the knapsack/lattice cryp tography literature is to start from a lattice with remarkable decoding capability as your private key, and hide it somehow to make a public key. This is also how
+ - Public-Key Encryption from the Lattice Isomorphism Problem | https://inria.hal.science/hal-04924507v1/document
+      Published: 2024-06-17T00:00:00.000Z At a high level our assumption ∆LIPpke states that this variant remains secure when one restricts the set of possible instances to those where the smoothing parameter differ significantly betwee
+===== post-quantum KEM parameters automatically generated per user "personalized parameters" OR "per-key ring" random modulus polynomial multi-target
+ - On The Multi-target Security of Post-Quantum Key Encapsulation Mechanisms | https://doi.org/10.62056/a63zl83y6
+      Published: 2026-05-04T00:00:00.000Z ## Abstract Practical deployments of key encapsulation mechanisms (KEMs) may entail large servers each using their public keys to communicate with potentially millions of clients simultaneously.
+ - Tight Multi-Target Security for Key Encapsulation Mechanisms | https://hdl.handle.net/10012/20956
+      Published: 2024-08-29T00:00:00.000Z We make use of two parameters, n representing the total number of challenge ciphertexts, and u representing the total number of users. In this particular paper multi-target security refers to bo
+ - draft-longa-cfrg-frodokem-03 - FrodoKEM: key encapsulation from learning with errors | https://datatracker.ietf.org/doc/draft-longa-cfrg-frodokem/
+      5. Parameters The FrodoKEM parameters are implicit inputs to the FrodoKEM algorithms defined in the next sections. A FrodoKEM parameter set specifies the following: * A positive integer D <= 16 that defines the modulus parameter q
+ - SABER: Mod-LWR based KEM (Round 2 Submission) | https://www.esat.kuleuven.be/cosic/pqcrypto/saber/files/saberspecround2.pdf
+      ### 2.1 Notation We denote with Zq the ring of integers modulo an integer q with representants in [0, q) and for an integer z, we denote with z mod q the reduction of z in [0, q). Rq is the quotient ring Zq[X]/(X n + 1) with n a f
+ - Algorithm Specification | https://light-lattice.org/zen/specifications/20261030/ZEN-20261030.pdf
+      platforms. ... 2.1 Ring, Polynomial, and Distribution Throughout the document, n is a power of two and R n = Z[x]/(x n + 1), R n,q = Zq[x]/(x n + 1). ... 5.4 Multi-target Security Standard IND-CPA and IND-CCA notions are usually f
+ - client/node_modules/@noble/post-quantum/src/ml-kem.ts at 427b8c1f0d53ac1cba1bac28f763ed6e09024e1d -  | https://laantungir.net/git/laantungir/client/src/commit/427b8c1f0d53ac1cba1bac28f763ed6e09024e1d/node_modules/@noble/post-quantum/src/ml-kem.ts
+      | | `/** FIPS 203: 7. Parameter Sets */ ` | | | `/** Public ML-KEM parameter-set description. */ ` | | | `export type KEMParam = { ` | | | ` /** Polynomial size. */ ` | | | ` N: number; ` | | | ` /** Module rank. */ ` | | | ` K: n
+===== cryptosystem based on "isospectral" lattices OR manifolds theta series one-way function post-quantum
+ - Public-Key Encryption from the Lattice Isomorphism Problem | https://inria.hal.science/hal-04924507v1/document
+      Published: 2024-06-17T00:00:00.000Z Léo Ackermann, Adeline Roux-Langlois, Alexandre Wallet. Public-Key Encryption from the Lattice Isomorphism Problem. WCC 2024 - The Thirteenth International Workshop on Coding and Cryptog raphy, 
+ - The isospectral problem for flat tori from three perspectives | https://arxiv.org/abs/2110.09457
+      Published: 2021-10-18T16:51:08.000Z A closely related spectral invariant is the theta series. **Definition 2.14 (Theta series).** Let $\Gamma$ be a lattice. Then we define the theta series of the lattice (and flat torus) as $$\the
+ - In which dimensions do there exist inequivalent lattices with the same theta function? | https://math.stackexchange.com/questions/4428707/in-which-dimensions-do-there-exist-inequivalent-lattices-with-the-same-theta-fun
+      The theta function of $L$ is the generating function $\theta_{L}$ which counts the number of lattice points of a given squared-distance from the origin in $L$: ... Thus any pair of inequivalent lattices with the same theta functio
+ - Isospectral non-isometric lattices and methods of distinction | https://doi.org/10.82308/43340
+      Published: 2025-01-01T00:00:00.000Z Two lattices are called isospectral if they share the same theta series (length spectra) and isometric if they differ by an isometry. Isometric lattices are always isospectral, but the converse 
+ - "TECHNICAL DISCLOSURE SPECIFICATION: ISOSPECTRAL CRYPTOGRAPHIC LATTICE " by Christopher L. Eckes | https://www.tdcommons.org/dpubs_series/12178/
+      # TECHNICAL DISCLOSURE SPECIFICATION: ISOSPECTRAL CRYPTOGRAPHIC LATTICE KEYS FOR POST-QUANTUM INFORMATION SECURITY ACCROSS NONERGODIC MANIFOLDS ## Inventor(s) - Christopher L. Eckes Follow ## Abstract This specification formalizes
+ - Milnor's isospectral tori and harmonic maps | https://arxiv.org/pdf/2008.01043
+      Published: 2020-08-03T17:30:32.000Z The theta series [8, 15] of degree $d$ associated to the lattice $\Lambda$ is $$\Theta_{\Lambda}^{(d)}(Z)=\sum_{x\in\Lambda^{d}}e^{\pi i\mathrm{Tr}(Q(x)Z)}$$ where $Z\in\mathcal{H}_{d}$. The the
+===== lattice-based KEM "decryption failure" intentional noise flooding receiver learns attack rate adaptive error correction rekey protocol
+ - Bootstrapping the search for failures in lattice-based | https://eprint.iacr.asia/2019/1399.pdf
+      Abstract. Lattice-based encryption schemes are often subject to the possibility of decryption failures, in which valid encryptions are decrypted incorrectly. Such failures, in large number, leak information about the secret key, e
+ - Kyber – Design | https://cryptojedi.org/peter/data/cmmrs-20240731.pdf
+      • ... • Narrow, centered binomial noise with k = 2 or k = 3 • Three parameter sets: Kyber-512, Kyber-768, Kyber-1024 ... • No error-correcting codes; simple encoding of bits into coefficients • Negligible probability of decryption
+ - When Frodo Flips: End-to-End Key Recovery on FrodoKEM via Rowhammer | https://par.nsf.gov/servlets/purl/10408878
+      Decryption Failure Attacks. We begin with an observation made previously [35] that many lattice-based KEMs, including FrodoKEM, have a non-zero decryption failure rate (DFR),1and this may lead to a security vulnerability. That is,
+ - HILA5 Pindakaas: On the CCA security of lattice-based encryption with error correction | https://yx7.cc/docs/hila5/hila5-cca_slides.pdf
+      I Standard noisy Diffie–Hellman with new reconciliation. I Ring: Z[x]/(q, x 1024 + 1) where q = 12289.1 I Noise distribution χ: Ψ16.1 on {− 16, ..., 16} 1same as New Hope. 11 / 20 I Standard noisy Diffie–Hellman with new reconcili
+ - Lecture 17 | https://mfelemban.github.io/files/SEC595-261/Handouts/SEC595-L17.pdf
+      3.4 Decryption Failure Probability FIPS 203 computes the failure probability exactly, by convolving the distributions: | | ML-KEM-512 | ML-KEM-768 | ML-KEM-1024 | | --- | --- | --- | --- | | failure probability | 139 2− | 164 2− |
+ - On the impact of decryption failures on the security of LWE/LWR based schemes | https://eprint.iacr.org/2018/1089.pdf
+      Abstract In this paper we investigate the impact of decryption failures on the chosen-ciphertext security of (Ring/Module)-Learning With Er rors and (Ring/Module)-Learning with Rounding based primitives. Our analysis is split in t

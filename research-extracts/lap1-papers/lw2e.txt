@@ -1,0 +1,76 @@
+## Page 1: Post-Quantum PKE from Unstructured Noisy Linear Algebraic Assumptions: Beyond LWE and Alekhnovich’s LPN
+URL: https://eprint.iacr.org/2025/844.pdf
+
+#### Post-Quantum PKE from Unstructured Noisy Linear Algebraic Assumptions: Beyond LWE and Alekhnovich’s LPN
+
+Riddhi Ghosal * UCLA
+
+Aayush Jain † CMU
+
+Paul Lou ‡ UCLA
+
+Amit Sahai § UCLA
+
+Neekon Vafa ¶ MIT
+
+Abstract Noisy linear algebraic assumptions with respect to random matrices, in particular Learning with Errors (LWE) and Alekhnovich Learning Parity with Noise (Alekhnovich LPN), are among the most investigated assumptions that imply post-quantum public-key encryption (PKE). They enjoy elegant mathematical structure. Indeed, efforts to build post-quantum PKE and advanced primitives such as homomorphic encryption and indistinguishability obfuscation have increasingly focused their attention on these two assumptions and their variants. Unfortunately, this increasing reliance on these two assumptions for building post-quantum cryptog raphy leaves us vulnerable to potential quantum (and classical) attacks on Alekhnovich LPN and LWE. Quantum algorithms is a rapidly advancing area, and we must stay prepared for unexpected cryptana lytic breakthroughs. Just three decades ago, a short time frame in the development of our field, Shor’s algorithm rendered most then-popular number theoretic and algebraic assumptions quantumly broken. Furthermore, within the last several years, we have witnessed major classical and quantum breaks on sev eral assumptions previously introduced for post-quantum cryptography. Therefore, we ask the following question: In a world where both LWE and Alekhnovich LPN are broken, can there still exist noisy linear assumptions that remain plausibly quantum hard and imply PKE? To answer this question positively, we introduce two natural noisy-linear algebraic assumptions that are both with respect to random matrices, exactly like LWE and Alekhnovich LPN, but with different error distributions. Our error distribution combines aspects of both small norm and sparse error distri butions. We design a PKE from these assumptions and give evidence that these assumptions are likely to still be secure even in a world where both the LWE and Alekhnovich LPN assumptions are simulta neously broken. We also study basic properties of these assumptions, and show that in the parameter settings we employ to build PKE, neither of them are “lattice” assumptions in the sense that we don’t see a way to attack them using a lattice closest vector problem solver, except via NP-completeness reductions.
+
+##### 1 Introduction
+
+Constructing post-quantum public-key encryption (PKE) is of the utmost concern due to the possibility of 
+practical quantum computing in the near future. Over the past two decades, there has been growing interest 
+*riddhi@cs.ucla.edu 
+†aayushja@andrew.cmu.edu 
+‡pslou@cs.ucla.edu 
+§sahai@cs.ucla.edu 
+¶nvafa@mit.edu 
+
+in post-quantum PKE from noisy linear algebraic assumptions, namely assumptions of the form (A, As+e) being computationally indistinguishable from (A, u) for polynomial-time adversaries, where A ∈ F m× n q is a uniform random expanding matrix (m > n), s is uniform over F n q, u is uniform over F m q , and e ∈ F m q is “noise” that satisfies some structural constraint. Two key assumptions in this category are (1) Learning with Errors (LWE) [Reg09] where the error vector e has small integer entries from a discrete gaussian distribution centered at zero, and (2) Alekhnovich’s setting for Learning Parity with Noise [Ale03] (Alekhnovich LPN) where e is a sparse vector with roughly mn−
+
+1 
+2 many non-zero entries that are uniform over Fq. In general, 
+LPN is said to be δ-dense if the probability of non-zero entries is n− δ, and Alekhnovich’s LPN is the special 
+case of δ = 1 2. The simple mathematical structure of these two noisy linear algebraic assumptions, involving 
+only unstructured noisy linear equations over finite fields is versatile for designing cryptographic primitives 
+(see, e.g. [Gen10, BV11, BGV12, GSW13, GVW12, BGG +14, GKP +13, WZ17, PS19, JLS21, VWW22]). 
+How worried should we be about a (quantum) break on assumptions such as LWE and Alekhnovich 
+LPN? The short history of modern cryptography teaches us that it is vital to prepare ourselves against un 
+expected cryptanalytic breakthroughs. Only 30 years ago, a minuscule time-frame in the development of a 
+scientific field, Shor’s algorithm [Sho94] single-handedly quantumly broke the two most centrally used cryp 
+tographic assumptions at the time, the hardness of factoring and the hardness of discrete logarithm. More 
+surprisingly, there have even been classical attacks on isogeny [Rob23] and multivariate quadratic [Beu22] 
+based assumptions that were initially believed to be quantum safe. Therefore, as things stand, we have very 
+few well-studied assumptions that are potentially quantum safe, let alone being suitable for constructing 
+PKE. Moreover, in recent times, there have been some serious (albeit failed) attempts to break LWE quan 
+tumly [ES16, Che24] and quantum speed-ups against certain LPN type assumptions [Has19, SOKB24]. At 
+the same time, noisy linear algebraic assumptions have proven extremely versatile. Given that our under 
+standing of quantum algorithms is nascent and that quantum algorithms is a rapidly advancing area of study, 
+it is imperative to explore new presumably quantum safe noisy linear algebraic assumptions beyond LWE 
+and LPN. In the context of this discussion, we address the following primary question in this work: 
+In a world where both LWE and Alekhnovich LPN are polynomially broken, 
+are there noisy linear assumptions that remain plausibly quantum polynomially-hard and imply PKE? 
+In this work, we provide evidence that the answer is yes, indeed for assumptions that only assume polyno 
+mial hardness. We introduce two noisy linear algebraic assumptions that together imply PKE in a parameter 
+regime in which both assumptions are potentially quantum-secure even if both LWE and Alekhnovich LPN 
+are (quantum)-broken. 
+Indeed for our two new assumptions, we give evidence that they are not subject to complexity-theoretic 
+reductions to lattice assumptions nor to typical cryptanalytical strategies applicable to lattice assumptions. 
+On the other hand, we also give evidence that only by decoding random linear codes from sparse errors that 
+are well beyond the Alekhnovich barrier (δ = 1 2) in terms of density, can our new assumptions be plausibly 
+attacked. 
+Moreover, exactly like LWE and LPN as described above, our assumptions are also defined with respect 
+to polynomial-time adversaries and truly random and unstructured matrices A, differing only in the noise 
+model. This is in contrast to structured variants of LWE and LPN such as sparse [DIJL23, DJ24, CDMT24], 
+ring [HPS98, LPR10, DP12, LPR13, PRS17] and McEliece’s [McE78] variants of these assumptions, which 
+have previously leveraged their structure, or 2 ω(n 1/2)-subexponentially strong LPN assumptions [YZ16] to 
+give PKE constructions beyond the Alekhnovich barrier [Ale03]. 
+Furthermore, our construction of PKE from our new assumptions is natural and exploits a new kind of 
+asymmetry, as we will describe shortly. We now describe both of our assumptions: 
+1. The Learning with Two Errors (LW2E) assumption consists of unstructured linear equations per 
+turbed by both an LWE error term and an LPN sparse error term (over Fq), i.e., it has the form As + e 
+
+where e = e1 + e2. Here e1 is the short LWE error and e2 is the sparse LPN error. The aggregate error term is therefore neither sparse nor small. From a complexity-theoretic viewpoint, we prove that this assumption is at least as hard as both LWE and Alekhnovich LPN, while intuitively being strictly harder than both. We concretely support this intuition in Section 6, where we provide strong evidence that hardness would be preserved even in the presence of oracles that could break both LWE and Alekhnovich LPN. 2. The Denser-than-Alekhnovich Learning with Short and Sparse Errors assumption (LWSSE) consists of perturbing uniform random linear equations by a sparse error e that has a small ℓ2-norm error but that is denser than the Alekhnovich regime. We introduce the assumption in the parameter regime where the matrix A ∈ F (m− n)× m q is nearly square, that is with secret dimension (m − n) and sample count m. It is convenient to think of the density parameter as 0.1 (much denser than the Alekhnovic 0.5 setting); that is, with probability (m − n)− 0.1 an error coordinate is non-zero. The parameters used to construct our PKE have been chosen particularly to ensure that they are (1) beyond the Alekhnovich regime and (2) outside of the regime in which LWSSE reduces to LW2E or LWE. We also introduce an equivalent dual form of this assumption called the Inhomogeneous Short and Sparse Integer Solution (ISSIS) which is inspired from the dual analogue of the LWE problem, namely that Inhomogeneous Shortest Integer Solution (ISIS). As a decision problem, ISSIS states that (A⊥, e⊤A⊥) is computationally indistinguishable from (A⊥, u) for uniform random u ∈ F n q and A⊥ : AA⊥ = 0. Similar to ISIS, this problem also has a “total” regime where the decision problem is information theoretically hard. However, as we detail shortly, we will always operate with parameters in the “planted” regime where the decision problem is only computationally hard. A more detailed overview on the hardness and complexity-theoretic relations of these two assumptions will be discussed in Section 1.2. We now elaborate on how we combine the two assumptions to construct our PKE.
+
+1.1 PKE from LW2E and LWSSE Beyond LWE and Alekhnovich
+
+The well-known PKE constructions from LWE due to Regev [Reg09] and from LPN due to Alekhnovich [Ale03] follow a similar template. Typically, these constructions rely on the special structure of the error vector. In particular, the crucial property that ensures decryption correctness is the following: (1) In the case of LWE, the inner product of two vectors with small entries is small compared to the prime modulus q,

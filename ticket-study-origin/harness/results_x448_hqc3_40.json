@@ -1,0 +1,614 @@
+[
+ {
+  "cfg": {
+   "mode": "stock",
+   "kex": "dhe",
+   "early": 0,
+   "strict": 0,
+   "ga": "X25519MLKEM768",
+   "gb": "x448_hqc3",
+   "pct_b": 30,
+   "upd": 50,
+   "n": 40,
+   "withdrawn": "X25519MLKEM768"
+  },
+  "p1": {
+   "p50_us": 1449
+  },
+  "transition": {
+   "conns": 40,
+   "ok": 40,
+   "resumed": 40,
+   "full": 0,
+   "hrr": 11,
+   "bad_sess": 0,
+   "bad_early_accepted": 0,
+   "bad_early_sent": 0,
+   "bad_auth": 24,
+   "early_ok": 0,
+   "p50_us": 4058,
+   "p95_us": 9067,
+   "srv_cpu_us_per_conn": 2468,
+   "eligible": 16,
+   "eligible_resumed": 16
+  },
+  "steady": {
+   "conns": 40,
+   "ok": 40,
+   "resumed": 40,
+   "full": 0,
+   "hrr": 11,
+   "bad_sess": 0,
+   "bad_early_accepted": 0,
+   "bad_early_sent": 0,
+   "bad_auth": 0,
+   "early_ok": 0,
+   "p50_us": 3246,
+   "p95_us": 3809,
+   "srv_cpu_us_per_conn": 1632
+  },
+  "fails": 0,
+  "profile": "A: fresh exchange, no early data"
+ },
+ {
+  "cfg": {
+   "mode": "flush",
+   "kex": "dhe",
+   "early": 0,
+   "strict": 0,
+   "ga": "X25519MLKEM768",
+   "gb": "x448_hqc3",
+   "pct_b": 30,
+   "upd": 50,
+   "n": 40,
+   "withdrawn": "X25519MLKEM768"
+  },
+  "p1": {
+   "p50_us": 1918
+  },
+  "transition": {
+   "conns": 40,
+   "ok": 40,
+   "resumed": 0,
+   "full": 40,
+   "hrr": 11,
+   "bad_sess": 0,
+   "bad_early_accepted": 0,
+   "bad_early_sent": 0,
+   "bad_auth": 0,
+   "early_ok": 0,
+   "p50_us": 3816,
+   "p95_us": 6069,
+   "srv_cpu_us_per_conn": 1866,
+   "eligible": 16,
+   "eligible_resumed": 0
+  },
+  "steady": {
+   "conns": 40,
+   "ok": 40,
+   "resumed": 40,
+   "full": 0,
+   "hrr": 11,
+   "bad_sess": 0,
+   "bad_early_accepted": 0,
+   "bad_early_sent": 0,
+   "bad_auth": 0,
+   "early_ok": 0,
+   "p50_us": 3561,
+   "p95_us": 6190,
+   "srv_cpu_us_per_conn": 1997
+  },
+  "fails": 0,
+  "profile": "A: fresh exchange, no early data"
+ },
+ {
+  "cfg": {
+   "mode": "selective",
+   "kex": "dhe",
+   "early": 0,
+   "strict": 0,
+   "ga": "X25519MLKEM768",
+   "gb": "x448_hqc3",
+   "pct_b": 30,
+   "upd": 50,
+   "n": 40,
+   "withdrawn": "X25519MLKEM768"
+  },
+  "p1": {
+   "p50_us": 1615
+  },
+  "transition": {
+   "conns": 40,
+   "ok": 40,
+   "resumed": 40,
+   "full": 0,
+   "hrr": 11,
+   "bad_sess": 0,
+   "bad_early_accepted": 0,
+   "bad_early_sent": 0,
+   "bad_auth": 24,
+   "early_ok": 0,
+   "p50_us": 3384,
+   "p95_us": 6336,
+   "srv_cpu_us_per_conn": 1684,
+   "eligible": 16,
+   "eligible_resumed": 16
+  },
+  "steady": {
+   "conns": 40,
+   "ok": 40,
+   "resumed": 40,
+   "full": 0,
+   "hrr": 11,
+   "bad_sess": 0,
+   "bad_early_accepted": 0,
+   "bad_early_sent": 0,
+   "bad_auth": 0,
+   "early_ok": 0,
+   "p50_us": 3666,
+   "p95_us": 7585,
+   "srv_cpu_us_per_conn": 1991
+  },
+  "fails": 0,
+  "profile": "A: fresh exchange, no early data"
+ },
+ {
+  "cfg": {
+   "mode": "stock",
+   "kex": "dhe",
+   "early": 1,
+   "strict": 0,
+   "ga": "X25519MLKEM768",
+   "gb": "x448_hqc3",
+   "pct_b": 30,
+   "upd": 50,
+   "n": 40,
+   "withdrawn": "X25519MLKEM768"
+  },
+  "p1": {
+   "p50_us": 1552
+  },
+  "transition": {
+   "conns": 40,
+   "ok": 40,
+   "resumed": 29,
+   "full": 11,
+   "hrr": 11,
+   "bad_sess": 0,
+   "bad_early_accepted": 0,
+   "bad_early_sent": 11,
+   "bad_auth": 0,
+   "early_ok": 16,
+   "p50_us": 4151,
+   "p95_us": 9907,
+   "srv_cpu_us_per_conn": 2457,
+   "eligible": 16,
+   "eligible_resumed": 16
+  },
+  "steady": {
+   "conns": 40,
+   "ok": 40,
+   "resumed": 29,
+   "full": 11,
+   "hrr": 11,
+   "bad_sess": 0,
+   "bad_early_accepted": 0,
+   "bad_early_sent": 0,
+   "bad_auth": 0,
+   "early_ok": 29,
+   "p50_us": 3014,
+   "p95_us": 4274,
+   "srv_cpu_us_per_conn": 1591
+  },
+  "fails": 0,
+  "profile": "B: fresh exchange + 0-RTT"
+ },
+ {
+  "cfg": {
+   "mode": "flush",
+   "kex": "dhe",
+   "early": 1,
+   "strict": 0,
+   "ga": "X25519MLKEM768",
+   "gb": "x448_hqc3",
+   "pct_b": 30,
+   "upd": 50,
+   "n": 40,
+   "withdrawn": "X25519MLKEM768"
+  },
+  "p1": {
+   "p50_us": 2813
+  },
+  "transition": {
+   "conns": 40,
+   "ok": 40,
+   "resumed": 29,
+   "full": 11,
+   "hrr": 11,
+   "bad_sess": 0,
+   "bad_early_accepted": 0,
+   "bad_early_sent": 11,
+   "bad_auth": 0,
+   "early_ok": 16,
+   "p50_us": 3407,
+   "p95_us": 8851,
+   "srv_cpu_us_per_conn": 1926,
+   "eligible": 16,
+   "eligible_resumed": 16
+  },
+  "steady": {
+   "conns": 40,
+   "ok": 40,
+   "resumed": 29,
+   "full": 11,
+   "hrr": 11,
+   "bad_sess": 0,
+   "bad_early_accepted": 0,
+   "bad_early_sent": 0,
+   "bad_auth": 0,
+   "early_ok": 29,
+   "p50_us": 3895,
+   "p95_us": 8203,
+   "srv_cpu_us_per_conn": 2550
+  },
+  "fails": 0,
+  "profile": "B: fresh exchange + 0-RTT"
+ },
+ {
+  "cfg": {
+   "mode": "selective",
+   "kex": "dhe",
+   "early": 1,
+   "strict": 0,
+   "ga": "X25519MLKEM768",
+   "gb": "x448_hqc3",
+   "pct_b": 30,
+   "upd": 50,
+   "n": 40,
+   "withdrawn": "X25519MLKEM768"
+  },
+  "p1": {
+   "p50_us": 3253
+  },
+  "transition": {
+   "conns": 40,
+   "ok": 40,
+   "resumed": 29,
+   "full": 11,
+   "hrr": 11,
+   "bad_sess": 0,
+   "bad_early_accepted": 0,
+   "bad_early_sent": 11,
+   "bad_auth": 0,
+   "early_ok": 16,
+   "p50_us": 3243,
+   "p95_us": 4993,
+   "srv_cpu_us_per_conn": 1710,
+   "eligible": 16,
+   "eligible_resumed": 16
+  },
+  "steady": {
+   "conns": 40,
+   "ok": 40,
+   "resumed": 29,
+   "full": 11,
+   "hrr": 11,
+   "bad_sess": 0,
+   "bad_early_accepted": 0,
+   "bad_early_sent": 0,
+   "bad_auth": 0,
+   "early_ok": 29,
+   "p50_us": 3362,
+   "p95_us": 6611,
+   "srv_cpu_us_per_conn": 1809
+  },
+  "fails": 0,
+  "profile": "B: fresh exchange + 0-RTT"
+ },
+ {
+  "cfg": {
+   "mode": "stock",
+   "kex": "ke",
+   "early": 0,
+   "strict": 0,
+   "ga": "X25519MLKEM768",
+   "gb": "x448_hqc3",
+   "pct_b": 30,
+   "upd": 50,
+   "n": 40,
+   "withdrawn": "X25519MLKEM768"
+  },
+  "p1": {
+   "p50_us": 1712
+  },
+  "transition": {
+   "conns": 40,
+   "ok": 40,
+   "resumed": 27,
+   "full": 13,
+   "hrr": 0,
+   "bad_sess": 11,
+   "bad_early_accepted": 0,
+   "bad_early_sent": 0,
+   "bad_auth": 11,
+   "early_ok": 0,
+   "p50_us": 2764,
+   "p95_us": 6911,
+   "srv_cpu_us_per_conn": 1161,
+   "eligible": 16,
+   "eligible_resumed": 16
+  },
+  "steady": {
+   "conns": 40,
+   "ok": 40,
+   "resumed": 40,
+   "full": 0,
+   "hrr": 0,
+   "bad_sess": 11,
+   "bad_early_accepted": 0,
+   "bad_early_sent": 0,
+   "bad_auth": 11,
+   "early_ok": 0,
+   "p50_us": 985,
+   "p95_us": 1144,
+   "srv_cpu_us_per_conn": 371
+  },
+  "fails": 0,
+  "profile": "C: PSK-only resumption"
+ },
+ {
+  "cfg": {
+   "mode": "flush",
+   "kex": "ke",
+   "early": 0,
+   "strict": 0,
+   "ga": "X25519MLKEM768",
+   "gb": "x448_hqc3",
+   "pct_b": 30,
+   "upd": 50,
+   "n": 40,
+   "withdrawn": "X25519MLKEM768"
+  },
+  "p1": {
+   "p50_us": 1861
+  },
+  "transition": {
+   "conns": 40,
+   "ok": 40,
+   "resumed": 0,
+   "full": 40,
+   "hrr": 11,
+   "bad_sess": 0,
+   "bad_early_accepted": 0,
+   "bad_early_sent": 0,
+   "bad_auth": 0,
+   "early_ok": 0,
+   "p50_us": 4041,
+   "p95_us": 10010,
+   "srv_cpu_us_per_conn": 2302,
+   "eligible": 16,
+   "eligible_resumed": 0
+  },
+  "steady": {
+   "conns": 40,
+   "ok": 40,
+   "resumed": 40,
+   "full": 0,
+   "hrr": 0,
+   "bad_sess": 0,
+   "bad_early_accepted": 0,
+   "bad_early_sent": 0,
+   "bad_auth": 0,
+   "early_ok": 0,
+   "p50_us": 1270,
+   "p95_us": 1384,
+   "srv_cpu_us_per_conn": 503
+  },
+  "fails": 0,
+  "profile": "C: PSK-only resumption"
+ },
+ {
+  "cfg": {
+   "mode": "selective",
+   "kex": "ke",
+   "early": 0,
+   "strict": 0,
+   "ga": "X25519MLKEM768",
+   "gb": "x448_hqc3",
+   "pct_b": 30,
+   "upd": 50,
+   "n": 40,
+   "withdrawn": "X25519MLKEM768"
+  },
+  "p1": {
+   "p50_us": 1961
+  },
+  "transition": {
+   "conns": 40,
+   "ok": 40,
+   "resumed": 16,
+   "full": 24,
+   "hrr": 11,
+   "bad_sess": 0,
+   "bad_early_accepted": 0,
+   "bad_early_sent": 0,
+   "bad_auth": 0,
+   "early_ok": 0,
+   "p50_us": 3791,
+   "p95_us": 4704,
+   "srv_cpu_us_per_conn": 1406,
+   "eligible": 16,
+   "eligible_resumed": 16
+  },
+  "steady": {
+   "conns": 40,
+   "ok": 40,
+   "resumed": 40,
+   "full": 0,
+   "hrr": 0,
+   "bad_sess": 0,
+   "bad_early_accepted": 0,
+   "bad_early_sent": 0,
+   "bad_auth": 0,
+   "early_ok": 0,
+   "p50_us": 998,
+   "p95_us": 2141,
+   "srv_cpu_us_per_conn": 381
+  },
+  "fails": 0,
+  "profile": "C: PSK-only resumption"
+ },
+ {
+  "cfg": {
+   "mode": "stock",
+   "kex": "dhe",
+   "early": 0,
+   "strict": 1,
+   "ga": "X25519MLKEM768",
+   "gb": "x448_hqc3",
+   "pct_b": 30,
+   "upd": 50,
+   "n": 40,
+   "withdrawn": "X25519MLKEM768"
+  },
+  "p1": {
+   "p50_us": 1641
+  },
+  "transition": {
+   "conns": 40,
+   "ok": 40,
+   "resumed": 40,
+   "full": 0,
+   "hrr": 11,
+   "bad_sess": 0,
+   "bad_early_accepted": 0,
+   "bad_early_sent": 0,
+   "bad_auth": 24,
+   "early_ok": 0,
+   "p50_us": 3260,
+   "p95_us": 7356,
+   "srv_cpu_us_per_conn": 1758,
+   "eligible": 16,
+   "eligible_resumed": 16
+  },
+  "steady": {
+   "conns": 40,
+   "ok": 40,
+   "resumed": 40,
+   "full": 0,
+   "hrr": 11,
+   "bad_sess": 0,
+   "bad_early_accepted": 0,
+   "bad_early_sent": 0,
+   "bad_auth": 0,
+   "early_ok": 0,
+   "p50_us": 3034,
+   "p95_us": 4003,
+   "srv_cpu_us_per_conn": 1524
+  },
+  "fails": 0,
+  "profile": "D: withdrawn family breakable in real time"
+ },
+ {
+  "cfg": {
+   "mode": "flush",
+   "kex": "dhe",
+   "early": 0,
+   "strict": 1,
+   "ga": "X25519MLKEM768",
+   "gb": "x448_hqc3",
+   "pct_b": 30,
+   "upd": 50,
+   "n": 40,
+   "withdrawn": "X25519MLKEM768"
+  },
+  "p1": {
+   "p50_us": 1781
+  },
+  "transition": {
+   "conns": 40,
+   "ok": 40,
+   "resumed": 0,
+   "full": 40,
+   "hrr": 11,
+   "bad_sess": 0,
+   "bad_early_accepted": 0,
+   "bad_early_sent": 0,
+   "bad_auth": 0,
+   "early_ok": 0,
+   "p50_us": 4138,
+   "p95_us": 10740,
+   "srv_cpu_us_per_conn": 2550,
+   "eligible": 16,
+   "eligible_resumed": 0
+  },
+  "steady": {
+   "conns": 40,
+   "ok": 40,
+   "resumed": 40,
+   "full": 0,
+   "hrr": 11,
+   "bad_sess": 0,
+   "bad_early_accepted": 0,
+   "bad_early_sent": 0,
+   "bad_auth": 0,
+   "early_ok": 0,
+   "p50_us": 3436,
+   "p95_us": 5502,
+   "srv_cpu_us_per_conn": 1783
+  },
+  "fails": 0,
+  "profile": "D: withdrawn family breakable in real time"
+ },
+ {
+  "cfg": {
+   "mode": "selective",
+   "kex": "dhe",
+   "early": 0,
+   "strict": 1,
+   "ga": "X25519MLKEM768",
+   "gb": "x448_hqc3",
+   "pct_b": 30,
+   "upd": 50,
+   "n": 40,
+   "withdrawn": "X25519MLKEM768"
+  },
+  "p1": {
+   "p50_us": 1715
+  },
+  "transition": {
+   "conns": 40,
+   "ok": 40,
+   "resumed": 16,
+   "full": 24,
+   "hrr": 11,
+   "bad_sess": 0,
+   "bad_early_accepted": 0,
+   "bad_early_sent": 0,
+   "bad_auth": 0,
+   "early_ok": 0,
+   "p50_us": 3641,
+   "p95_us": 5519,
+   "srv_cpu_us_per_conn": 1697,
+   "eligible": 16,
+   "eligible_resumed": 16
+  },
+  "steady": {
+   "conns": 40,
+   "ok": 40,
+   "resumed": 40,
+   "full": 0,
+   "hrr": 11,
+   "bad_sess": 0,
+   "bad_early_accepted": 0,
+   "bad_early_sent": 0,
+   "bad_auth": 0,
+   "early_ok": 0,
+   "p50_us": 3241,
+   "p95_us": 5096,
+   "srv_cpu_us_per_conn": 1636
+  },
+  "fails": 0,
+  "profile": "D: withdrawn family breakable in real time"
+ }
+]

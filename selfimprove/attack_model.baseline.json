@@ -1,0 +1,8 @@
+{
+  "sieve_exponent_classical": 0.292,
+  "sieve_exponent_quantum": 0.265,
+  "code_loss_bits": 0,
+  "target_lattice_classical_bits": 170,
+  "target_lattice_quantum_bits": 150,
+  "target_code_bits": 192
+}

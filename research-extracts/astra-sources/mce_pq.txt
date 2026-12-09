@@ -1,0 +1,110 @@
+## Page 1: Classic McEliece: BSI Advises Against New Deployments
+URL: https://postquantum.com/security-pqc/classic-mceliece-key-recovery-bsi/
+
+## Table of Contents
+
+October 2, 2026 – Germany’s Federal Office for Information Security (BSI) advised organizations on October 1 not to use Classic McEliece in new developments or when planning new cryptographic applications. In a note published in English and a German press release, the agency cited significant progress in the cryptanalysis of the code-based post-quantum key-encapsulation mechanism and said its security level is substantially lower than previously assumed.
+
+BSI said no practical attack is currently possible against the parameter sets recommended in its Technical Guideline TR-02102-1, which has listed Classic McEliece since 2020 and has recommended it only in combination with a classical key-agreement scheme. Such hybrid deployments still provide at least the security of the classical scheme, the agency said. BSI is still evaluating the findings and expects to revise the guideline’s Classic McEliece entries in its next edition, in early 2027.
+
+No one has publicly recovered a key or decrypted a ciphertext for any real Classic McEliece parameter set, and the researchers behind the new attacks say none of the attacks can be run on existing hardware. Three research groups have nonetheless published key-recovery cost estimates that are below the security level claimed for every Classic McEliece parameter set. Germany’s federal cybersecurity agency, which had recommended the scheme since 2020, now wants no new projects built on it.
+
+Tobias Hemmert announced the statement on NIST’s pqc-forum mailing list on behalf of BSI’s cryptography division. Hemmert has published structural attacks on McEliece himself: a key-recovery method this summer and, with Andreas Wiemers, the higher-order-vanishing distinguisher presented at CRYPTO 2026, both estimated well above the claimed security levels.
+
+Classic McEliece is a key-encapsulation mechanism built on Robert McEliece’s 1978 public-key cryptosystem, which disguises a binary Goppa code as the public key. Across its five main parameter sets, public keys range from about 261 KB to 1.36 MB and ciphertexts from 96 to 208 bytes.
+
+NIST advanced Classic McEliece to the fourth round of its post-quantum standardization process but chose HQC (Hamming Quasi-Cyclic) in March 2025 as its code-based backup to ML-KEM (formerly CRYSTALS-Kyber), explaining the decision in NIST IR 8545. ISO added Classic McEliece, ML-KEM and FrodoKEM to its asymmetric-cipher standard in ISO/IEC 18033-2:2006/Amd 2:2026, published in June 2026.
+
+$$
+2^{124}
+$$
+
+A revision on August 27 added details of a heuristic key-recovery algorithm that the first version had outlined, and postquantum.com/ analyzed the original version on August 10.
+
+The method looks for low-degree polynomials that vanish to high order at every column of the public key except one held-out column. On a genuine Classic McEliece key the polynomials also vanish at the held-out column, while on a random matrix they vanish there only by chance.
+
+Researchers then turned this holdout test into key recovery. Kirill Vedenev of CryptoPro and Southern Federal University posted an extension on August 22, Markku-Juhani O. Saarinen of Tampere University began a public cost tally on August 24, and Stephen A. Weis of Anthropic submitted an improved key-recovery analysis on September 11.
+
+$$
+2^{272}
+$$
+
+$$
+2^{102}
+$$
+
+$$
+2^{128}
+$$
+
+End-to-end attacks have worked only on toy-sized codes. Weis recovered the secret key of instance 253 in the Technology Innovation Institute’s 2023 McEliece key-recovery challenges, a code of length 214 over a field of 256 elements, using about 700 core-hours for each of two kernel computations. Saarinen solved instance 254 with a variant of the method, and both researchers stated that these challenge codes are far smaller than any Classic McEliece parameter set and say nothing direct about the security of the real sets.
+
+$$
+2^{266}
+$$
+
+In later posts that he labeled as his own views, Bernstein argued that the key-recovery estimates leave out the cost of moving data and of parallel hardware, and that the new attacks gain nothing from multiple targets or from quantum computers. He also wrote that no nation-state has the resources to run any of them against a Classic McEliece parameter set. On September 30 he wrote that the papers had not changed his assessment that ML-KEM carries higher risk than McEliece.
+
+Saarinen wrote on September 16 that multiple independent tallies agree the key-recovery cost is below the claimed level for every parameter set, and that he and other researchers were ready to recommend against using Classic McEliece at its stated security levels. John Preuß Mattsson of Ericsson said that would also be his recommendation. Filippo Valsorda asked the team twice whether it still recommends the standardized parameter sets as alternatives to ML-KEM; by October 2, no answer labeled as a team statement had appeared on the forum.
+
+BSI said ML-KEM, FrodoKEM and HQC are not affected, that ML-KEM and FrodoKEM should be preferred to Classic McEliece, and that it will recommend HQC once a standard is available. Saarinen and Sophie Schmieg of Google wrote on the forum that the attacks have no bearing on lattice-based schemes. Saarinen added that HQC uses neither Goppa codes nor the hidden structure the attacks exploit.
+
+The ISO amendment covers four base parameter sets, mceliece460896, mceliece6688128, mceliece6960119 and mceliece8192128, each with f, pc and pcf variants, according to the Classic McEliece team’s ISO page. The amendment does not include mceliece348864. Excerpts that a forum participant posted after buying the standard show informative annexes that recommend, without requiring, that any upgrade from classical encryption keep that classical layer and add the post-quantum scheme to it.
+
+Mullvad VPN uses Classic McEliece together with ML-KEM to exchange a pre-shared key for its WireGuard tunnels, a feature on by default on all its desktop apps since a January 2025 release. Rosenpass, a post-quantum key exchange for WireGuard, uses Classic McEliece 460896 for static keys and Kyber-512 for ephemeral keys. PQConnect, which Bernstein works on, pairs X25519 with mceliece6960119 for long-term keys and with the lattice-based sntrup761 for short-term keys.
+
+European agencies had already diverged on the scheme. The Dutch PQC Migration Handbook from AIVD, CWI and TNO rated Classic McEliece acceptable in its 2024 second edition, as a more conservative option than ML-KEM. Mattsson and Demi Marie Obenour, who started the forum discussion, wrote that France’s ANSSI rated it lower in confidence than ML-KEM, FrodoKEM and HQC.
+
+Sweden’s NCSC recommends only algorithms standardized through open processes and already in large-scale use, a test it says only NIST’s five standards meet.
+
+## My Analysis
+
+### What Changed Since My August 10 Analysis of the Distinguisher
+
+On August 10 I wrote that the Ghoshal, Ishai, Jain and Sun distinguisher was not a break, because recognizing a Classic McEliece public key violates no security property the team ever claimed. The team designs the underlying encryption for one-way security and builds its IND-CCA2 KEM on that foundation. A distinguisher attacks neither, and that reading still holds for the paper as it was posted in August.
+
+Key recovery defeats one-way security directly: an attacker who recovers the private key can decrypt every ciphertext sent to it. Ghoshal and his co-authors added the details of their key-recovery algorithm on August 27, and by mid-September three groups had estimated key recovery below the claimed level of every parameter set. My line that no security claim had fallen no longer fits the published estimates, and I am adding a note to the August article that points here.
+
+$$
+2^{52.1}
+$$
+
+The migration advice in the August piece, to keep Classic McEliece inside hybrids and to look for any standalone use, matches what BSI now says.
+
+### Key-Recovery Estimates for Each Parameter Set
+
+All figures below are modeled bit-operation costs with no charge for memory. The three key-recovery columns are conditional estimates that depend on heuristic assumptions, and none has been run at these sizes.
+
+| Parameter set | AES gate reference | Generic decoding (ISD) | Ghoshal et al. key recovery | Saarinen | Weis |
+| --- | --- | --- | --- | --- | --- |
+| mceliece348864 (Category 1) | | | | | |
+| mceliece460896 (Category 3) | | | | | |
+| mceliece6688128 (Category 5) | | | | | |
+| mceliece6960119 (Category 5) | | | | | |
+| mceliece8192128 (Category 5) | | | | | |
+
+The AES gate reference is NIST’s classical-gate estimate for key search on the AES variant that defines each claimed category. Generic decoding figures are from Bernstein and Chou’s CryptAttackTester as quoted by Weis. The Ghoshal et al. figures are from Table 3 of their August 27 revision, Saarinen’s from his September 15 revision, and Weis’s from the optimized single-run variant in his Table 1. mceliece348864 is not part of the ISO standard.
+
+$$
+2^{128}
+$$
+
+The three analyses are related rather than independent. Weis builds on the key-recovery algorithm of Ghoshal and his co-authors, Saarinen costs a version of the same attack, and Weis reproduced their cost formulas to two decimal places before improving on them. Their agreement checks the accounting within one framework; the assumptions the three papers share still need testing at full size.
+
+### Daniel Bernstein’s Objection on Memory and Parallel Hardware
+
+$$
+2^{93}
+$$
+
+$$
+2^{36}
+$$
+
+For mceliece348864 the memory-charged estimate is 25 bits under the Category 1 level, a gap that a harsher cost model could plausibly close, and ISO left that set out of its standard. For the Category 3 and 5 sets the memory-charged gap is 82 to 145 bits, and nobody in the forum discussion has offered a cost model that adds that much.
+
+$$
+2^{141}
+$$
+
+The Category 3 and 5 gaps here are 82 bits or more under either accounting. Mike Hamburg pointed out on the forum that the attack

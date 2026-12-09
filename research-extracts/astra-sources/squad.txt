@@ -1,0 +1,20 @@
+## Page 1: BSI publishes Guidance on recent Developments concerning Classic McEliece - SQuaD - Quantenkommunikation in Deutschland
+URL: https://www.squad-germany.de/en/bsi-publishes-guidance-on-recent-developments-concerning-classic-mceliece/
+Published: 2026-10-10T07:05:19.000Z
+
+BSI publishes Guidance on recent Developments concerning Classic McEliece - SQuaD - Quantenkommunikation in Deutschland
+
+# BSI publishes Guidance on recent Developments concerning Classic McEliece
+
+- 10/10/2026 
+- 09:05 
+
+## Cryptographic Key Agreement Scheme should currently no longer be used in new Developments or when planning new cryptographic Applications:
+
+Classic McEliece is a cryptographic key agreement scheme based on the McEliece cryptosystem, which was published in 1978, making it one of the oldest public-key cryptosystems. Classic McEliece was a candidate in the fourth round of the standardization process for Post-Quantum Cryptography conducted by the US National Institute of Standards and Technology (NIST). In June 2026, the scheme was also standardized by ISO/IEC. Since 2020, the Bundesamt für Sicherheit in der Informationstechnik (BSI) has listed Classic McEliece with selected parameter sets as a recommended scheme in its Technical Guideline TR-02102-1.
+
+Classic McEliece is characterized by particularly small ciphertexts but comparatively large public keys. The scheme is therefore primarily suited to specific use cases, such as applications involving long-term static keys, where numerous ciphertexts are transmitted. As the BSI announced in early October 2026 in a notice addressing recent developments in cryptanalysis, Classic McEliece should currently no longer be used in new developments or when planning new cryptographic applications. Instead, the BSI recommends using FrodoKEM or ML-KEM for key establishment, in accordance with the recommendations set out in Technical Guideline TR-02102-1. HQC is also a potential alternative once the corresponding standard has been published.
+
+The current recommendation for Classic McEliece in TR-02102-1 is limited to hybrid use. In this approach, the key established using Classic McEliece is combined with another key established using a classical cryptographic scheme. The combination is designed to ensure that its security is maintained as long as at least one of the two schemes remains secure. Since the classical scheme is still considered secure, such a hybrid combination currently provides, according to the BSI, at least the security level of the classical scheme. The BSI also refers to its ongoing analysis of recent developments, the results of which are expected to be published in early 2027. Click here for more information about the use of Classic McEliece.
+
+Source reference: https://www.bsi.bund.de/SharedDocs/Downloads/DE/BSI/Krypto/Hinweis_Classic_McEliece.pdf?__blob=publicationFile&v=2

@@ -1,0 +1,17 @@
+demo_out/
+__pycache__/
+*.sk
+*.pk
+*.sig
+*.pem
+*.key
+*.sess
+*.meta
+ext/
+build*/
+dualkem/dualkem
+dualkem/hedge_bench
+dualkem/hedge_bench_lean
+selfimprove/manifest_tool
+selfimprove/blocksize_cache.json
+tk

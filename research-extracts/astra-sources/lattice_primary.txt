@@ -1,0 +1,263 @@
+## Page 1: lattices/README.md
+URL: https://github.com/anthropics/formal-math/blob/main/lattices/README.md
+
+# lattices/README.md
+
+- Branch: main
+- Repository: anthropics/formal-math
+
+---
+
+# Four papers on lattices: a Lean 4 formalization
+
+This folder holds four papers on lattice problems and lattice-based cryptography, and a Lean 4 formalization of their results.
+
+The results were discovered by an internal research Claude model. The formalization was written by AI models.
+
+Research artifact. Not maintained and not accepting contributions.
+
+## The papers
+
+| Paper | Title | Start at | Main statements | Further statements |
+|---|---|---|---|---|
+| 1 | Galactic quasi-polynomial quantum algorithms for integral and module lattices | `P01.lean` | 81 | 104 |
+| 2 | Approximate search SVP reduces to SIS and SIVP and, quantumly, to LWE and GapSVP | `P02.lean` | 24 | 35 |
+| 3 | A converse of the dual attack, and a quantum equivalence of SIVP and LWE at small noise rates | `P03.lean` | 19 | 35 |
+| 4 | Public-key encryption from GapSVP within Õ(n), classically: an adaptive reduction to decision LWE in dimension kn with exponential modulus | `P04.lean` | 8 | 16 |
+
+## What is formalized
+
+The main theorems are stated in `PaperDefs/`, under their printed numbers. They assume no conjecture and no published theorem: the cited results that the proofs use are formalized as well, with their proofs. Algorithms are programs of a quantum word RAM, defined in about 1,000 lines in `CryptoDefs/`, and time is the number of its steps.
+
+| What | Stated in | Checked by |
+|---|---|---|
+| The main theorems: 132 statements | `PaperDefs/` | Comparator |
+| Intermediate theorems, remarks and detailed forms: 190 statements | `PaperDetails/` | Comparator |
+| The machine defines the standard P, BPP, PSPACE and BQP; simulations, oracles, resources: 63 theorems | `Challenge/Machine.lean` | Comparator |
+| The papers' lemmas, and that explicit programs execute the printed algorithms | `proof/QLStatement/`, `proof/QL/` | `lake build` |
+
+A good place to start is `PaperDefs/P01/Cases.lean`, which states eight results on paper 1 in a few lines each. For example, one quantum program solves search Module-LWE in quasi-polynomial time, for every fixed rank, all large degrees, moduli above a polynomial bound and almost all square matrices:
+
+```lean
+def ModuleLWETheorem : Prop :=
+  ∃ program : QuantumProgram, ∃ c : ℕ, ∀ rank ≥ (1 : ℕ),
+    ∀ᶠ n : ℕ in largePowersOfTwo, ∀ noise ≥ 1, ∀ q ∈ Set.Icc (11 * rank * noise ^ 2 * n) (2 ^ n),
+      ForAllButFraction (2 ^ (-(n : ℝ) / (240 * rank))) fun A : Fin rank → Fin rank → Fin n → Fin q =>
+        program.SolvesEveryInstance (moduleLWE A noise) (told := [n, rank, rank])
+          (time := 2 ^ (c * rank ^ 8 * n.log2 ^ 2))
+```
+
+The results are asymptotic, and the algorithms are not practical for the parameter sets of ML-KEM and ML-DSA.
+
+## Not formalized, or formalized weaker than printed
+
+Running times count steps of the machine, so some bounds differ from the printed ones by logarithmic factors. That a program executes a printed algorithm means that it records the printed values and makes the printed calls and random choices, in order. Where a paper cites a subroutine without giving it, the programs use one of ours. Two remarks, one heuristic and one with open questions, are not formalized, and Remark 7.17 of paper 4 is conditional on an open question, as in the paper. `docs/departures.md` lists the differences between the Lean statements and the text.
+
+## How to check it
+
+With elan installed, in this folder:
+
+```sh
+lake exe cache get
+lake build
+lake env lean scripts/PrintAxioms.lean
+```
+
+The build takes a little over an hour on 12 cores, with 12 GB of memory and 21 GB of disk. Only `Challenge/` contains `sorry`. The last command prints the axioms behind each compared theorem: `propext`, `Classical.choice` and `Quot.sound`.
+
+The fuller check is Comparator (`bash ../.github/scripts/comparator-check.sh`, on Linux). It verifies that `Solution/` proves exactly the statements of `Challenge/`, from these three axioms, and replays the proofs in Lean's kernel and in the independent kernel `nanoda`. Its three configurations take about 60, 40 and 5 minutes and up to 14 GB of memory.
+
+**What a reader has to trust:** the statements and the definitions that they use (`CryptoDefs/`, `PaperDefs/`, `PaperDetails/`, `ConsistencyDefs/`, Mathlib), `Challenge/`, the configuration files, and the checkers; for the last row of the table above, also the statements in `proof/`. That the statements say what the papers say is for the reader to judge; AI readers have compared them with the text.
+
+**Security.** Building downloads the Lean toolchain, Mathlib and Mathlib's compiled files, and compiling Lean code runs its tactics and macros with the rights of your user.
+
+## How the files are laid out
+
+| Path | What it holds |
+|---|---|
+| `papers/` | the four papers |
+| `CryptoDefs/` | the machine, resources and problems |
+| `ConsistencyDefs/` | Turing machines, circuits and classes, against which `Challenge/Machine.lean` holds the machine |
+| `PaperDefs/` | the main theorems |
+| `PaperDetails/` | the further statements |
+| `Challenge/`, `comparator-*.json` | one theorem for each statement, with `sorry` in place of its proof; which theorems Comparator compares |
+| `Solution/` | one file for each file of `Challenge/`, which imports the proofs and adds nothing |
+| `proof/Crypto/` | the library on the machine: a language, its compiler, circuits |
+| `proof/CryptoConsistency/` | the proofs of the theorems on the machine; end theorems in `Theorems/` |
+| `proof/QLStatement/` | the full statements, with the printed algorithms |
+| `proof/QL/` | the proofs: mathematics (`Tactic/` to `Lattice/`), computation (`Tree/` to `Quantum/`), `Algo/`, `Crypto/`, `Cited/`, one folder for each paper; `Papers/` has nearly all compared theorems, `Named/` the theorems on named programs |
+| `proof/CryptoMeta/`, `proof/QLMeta/` | tactics and programs on terms that import Lean alone; Lake compiles them to native code (untrusted) |
+| `docs/departures.md` | where the Lean statements differ from the papers |
+| `docs/INDEX.md` | the papers item by item |
+| `scripts/PrintAxioms.lean` | prints the axioms behind the compared theorems |
+
+`QL.P04.Corollary_1_4a` is Corollary 1.4 (a) of paper 4, and `QL.P04.corollary_1_4a` says that it holds. `docs/INDEX.md` leads from a printed number to the Lean declarations. `proof/QLStatement/README.md` explains the statements on explicit programs, the marks in doc comments and the keys of cited works. In the documents, a path that begins with `QL/`, `QLStatement/`, `Crypto/` or `CryptoConsistency/` is a file of `proof/`.
+
+## License
+
+Apache 2.0; see LICENSE and NOTICE.
+
+---
+
+## Page 2: CIRG: Cryptography Incident Review Group and Its Statement
+URL: https://rsa2048.org/cirg
+
+CIRG: Cryptography Incident Review Group and Its Statement
+
+# What is the Cryptography Incident Review Group (CIRG)?
+
+Short answer
+
+CIRG is a group of 21 cryptographers, serving in a personal capacity, who advise on how to disclose a cryptographic break, how to communicate with those affected, and how to plan for resilience. On Nov 30, 2026 it published its first statement: an initial assessment of Anthropic's findings on lattice cryptography. It concludes the new quantum attack falls far short of compromising today's post-quantum standards. The statement does not mention RSA.
+
+Reviewed Dec 3, 2026 · by the rsa2048.org editorial team
+
+The Cryptography Incident Review Group, or CIRG, is the group whose statement showed that the AI result behind the 2048-bit RSA rumor was about lattice cryptography, not RSA. Here is what it is, who is in it, and what its first statement says. We are not affiliated with CIRG; everything below comes from its public website, cirg.org, and linked public posts.
+
+> Update, Dec 3, 2026: On Dec 2 the NSA said frontier AI companies had disclosed discoveries impacting some cryptographic systems in use, and Amazon, Anthropic, Apple, Cloudflare, Google, Meta, Microsoft, OpenAI and Oracle said in a joint statement that they strongly support the US guidance to move to NIST's post-quantum standards as soon as possible. Early on Dec 3 Cloudflare CEO Matthew Prince wrote on X that Cloudflare had been briefed on something that is "a big deal", and in a reply advised: "Assume anything that uses RSA or Elliptic Curve cryptography." None of these says whether it relates to the lattice results CIRG reviewed, and CIRG has not commented on them.
+
+## What CIRG does
+
+According to its website, CIRG is a group of cryptographers aiming to review and help navigate cryptanalytic advances. It advises on three things:
+
+1. How to disclose a break. When a cryptographic attack is found, when and how to make it public.
+2. How to communicate with those affected. Getting the right information to vendors, operators and users.
+3. How to plan for cryptographic resilience. Helping systems move to stronger algorithms.
+
+## Its first statement (Nov 30, 2026)
+
+Title: Initial Assessment of Anthropic's Findings on Lattice Cryptography. Summarized in our words:
+
+- What happened. On Nov 16, Anthropic shared a set of mathematical results about lattice cryptography with several CIRG members. Lattices are the basis of leading post-quantum schemes, built to resist future quantum computers.
+- The main claim. A quantum algorithm that runs in quasi-polynomial time against certain module-lattice problems, including some versions of Ring-LWE and Module-LWE.
+- Practical impact. Against the NIST standards ML-KEM and ML-DSA, the attack needs vastly more computation than the best earlier attacks, which were already out of reach, and it requires large-scale quantum computation. Even 2^1000 quantum operations would fall far short of its cost for the smallest parameter sets (ML-KEM-512 and ML-DSA-44), and the standards reach higher security by raising the module rank, which the attack handles poorly. The group describes the scale as "galactic".
+- Why it still matters. The result is asymptotic: if these schemes were scaled up in a certain way, their quantum security would grow much more slowly than believed. The group expects the attack may be improved, and the key question is whether that will reduce the cost of breaking real-world parameters.
+- Good news for other lattices. Anthropic reported no improvement in classical attacks on mainstream lattice systems, or in quantum attacks on unstructured lattices, and other findings strengthen the theory behind unstructured lattices.
+
+### Its recommendations
+
+- Keep moving to post-quantum cryptography. Delaying would mean relying longer on systems that a quantum computer could break with far fewer resources than this attack needs.
+- Use the highest security level each application can support.
+- Prefer hybrids that combine schemes based on different math, and build systems that can swap algorithms quickly.
+- NIST and others should standardize more diverse public-key schemes.
+- AI labs should work with cryptographers and share what they tried, including what resisted attack.
+
+## The 21 members
+
+The website lists these cryptographers, noting that members serve in a personal capacity and that affiliations are for identification only.
+
+| Divesh Aggarwal | Dan Boneh | Alessandro Chiesa |
+| --- | --- | --- |
+| Giacomo Fenzi | Matthew Green | Nadia Heninger |
+| Aayush Jain | Yael Tauman Kalai | Huijia (Rachel) Lin |
+| Vadim Lyubashevsky | Alexander May | Daniele Micciancio |
+| Phong Nguyen | Chris Peikert | Jonathan Rouach |
+| Noah Stephens-Davidowitz | Stefano Tessaro | Justin Thaler |
+| Eran Tromer | Vinod Vaikuntanathan | Ryan Williams |
+
+## Is CIRG connected to Anthropic?
+
+Accounts differ. On Nov 29, 2026, Steve Weis, a security engineer who works at Anthropic, shared the CIRG website on X; some readers took it as a hint about Anthropic, and he clarified that CIRG is an independent review group, not an Anthropic group. Read his clarification. In his Nov 30 post, Scott Aaronson describes CIRG as the group Anthropic assembled. CIRG's own statement says only that Anthropic shared its results with several members on Nov 16, and that members serve in a personal capacity. Anthropic's Nov 30 post on X says it shared the drafts with a group of outside cryptographers and the US government, and links to the group's statement. Anthropic's post For the full picture, see what Anthropic found.
+
+## What it means for you
+
+Nothing in the statement concerns RSA, Bitcoin or AES. It covers Anthropic's lattice findings only. On Dec 2 US agencies said AI companies have disclosed discoveries affecting some cryptography, without naming which or saying whether they include these findings, and on Dec 3 Cloudflare's CEO advised assuming anything that uses RSA or elliptic-curve cryptography (see the home page). For people running systems, it supports the steps on our migration checklist: keep hybrid post-quantum key exchange on and plan for algorithm changes.
+
+## Common questions
+
+What does CIRG stand for?
+
+Cryptography Incident Review Group.
+
+Did CIRG say RSA-2048 was cracked?
+
+No. Its Nov 30 statement is about Anthropic's findings on lattice cryptography and does not mention RSA.
+
+What did CIRG conclude about Anthropic's attack?
+
+That against the NIST standards ML-KEM and ML-DSA it needs vastly more computation than earlier attacks and a large quantum computer, so it falls far short of compromising them. It also expects the attack may be improved and says researchers should keep assessing it.
+
+What does CIRG recommend?
+
+Continue moving to post-quantum cryptography, choose the highest security level each application supports, use hybrids that combine different kinds of math, design systems that can swap algorithms quickly, and standardize more diverse public-key schemes.
+
+Is CIRG part of Anthropic?
+
+Members serve in a personal capacity. Steve Weis, who works at Anthropic and shared the site on X, said it is independent and not an Anthropic group, while Scott Aaronson describes it as the group Anthropic assembled. CIRG's statement says Anthropic shared its results with several members on Nov 16 for review.
+
+Who are the members of CIRG?
+
+21 cryptographers, including Dan Boneh, Matthew Green, Nadia Heninger, Chris Peikert, Vinod Vaikuntanathan and Ryan Williams. The full list is on this page.
+
+© 2026 rsa2048.org
+
+---
+
+## Page 3: Post-Quantum Migration Paths Using Tamarin
+URL: https://eprint.iacr.org/2026/819.pdf
+
+## Topology-Driven Symbolic Verification of
+
+## Post-Quantum Migration Paths Using Tamarin
+
+## Prover
+
+Vishnu Ajith, Muhammed Ibrahim, and Muhammed Sihan Haroon
+
+Abstract—The transition from classical public-key cryptog raphy to post-quantum cryptography introduces protocol-level risks that are not fully addressed by configuration review, per formance benchmarking, or endpoint reachability testing. Under the current abstraction, deployments may appear operationally correct while still permitting secrecy, authentication, or forward secrecy violations at the protocol level. This paper presents a topology-driven symbolic verification workflow that translates distributed-system communication graphs into Tamarin mod els for analysis under the Dolev–Yao adversary model. The workflow derives protocol roles, communication constraints, and migration policies from a graph-based deployment represen tation, producing .spthy models and associated lemmas for executability, secrecy, authentication, and forward secrecy. A canonical topology representation is used to ensure deterministic model generation from semantically equivalent graph inputs. Experimental evaluation across five scenarios indicates that the framework produces discriminative symbolic outcomes rather than uniform failure reports. A registration-only control scenario verifies all reported lemmas, while the remaining scenarios exhibit two distinct falsification patterns: secrecy and forward secrecy failures in three scenarios, and authentication failure in one scenario. These results indicate that symbolic verification provides a complementary assurance layer for post-quantum migration analysis and can reveal protocol-level risks that are not observable through operational testing alone. Index Terms—Post-Quantum Cryptography, Tamarin Prover, Symbolic Verification, Security Protocols, Distributed Systems, Forward Secrecy, Authentication, Graph-Based Modeling.
+
+I. INTRODUCTION
+
+Post-quantum migration is no longer only an algorithm selection problem; it is also a protocol-correctness problem. The standardization of ML-KEM, ML-DSA, and SLH-DSA by NIST has accelerated adoption efforts across distributed sys tems, service meshes, gateways, and application-layer security protocols [1]–[5]. However, replacing or augmenting classical primitives does not by itself guarantee that the surrounding protocol logic remains secure. A recurring difficulty is that migration decisions are made at multiple layers simultaneously: key-exchange policy, certifi cate handling, fallback behavior, gateway mediation, and end point capability constraints. A system may therefore satisfy op erational expectations—for example, endpoints are reachable and cryptographic primitives execute successfully—while still violating deeper security properties such as forward secrecy
+
+V. Ajith, M. Ibrahim, and M. S. Haroon are Lecturers in Computing at Ulster University (via QA Higher Education), UK. V. Ajith is also an R&D Engineer at Quentangle Quantum Systems, UK.
+
+or peer authentication. This distinction is especially important in transitional hybrid deployments, where classical and post quantum mechanisms may coexist. Symbolic verification provides a rigorous way to rea son about such protocol behaviors. The Tamarin Prover has been successfully applied to TLS 1.3, 5G authentication, the Noise framework, EMV payment protocols, and recent post quantum-secure messaging designs [6]–[12]. Yet, in practice, symbolic analysis is often performed manually on standalone models detached from actual deployment structure. This cre ates a modeling gap between system topology and formal protocol reasoning. This paper focuses specifically on topology-conditioned symbolic checking for post-quantum migration scenarios. The central idea is to represent a distributed deployment as a directed graph, derive a canonical symbolic model from that graph, and use Tamarin to check whether the migration path preserves key security properties under an active adversary. The aim is not to symbolically model the internal mathemat ics of ML-KEM or ML-DSA. Instead, the workflow checks protocol-level consequences of deployment policy, topology, and mixed migration states. The contributions of this paper are as follows: 1) We define a topology-driven method for generat ing Tamarin models from distributed-system migration graphs. 2) We formalize a compact graph semantics for migration aware protocol checking, including endpoint capability and channel policy constraints. 3) We introduce a canonical topology representation en abling deterministic symbolic model generation from semantically equivalent graph inputs. 4) We report per-scenario symbolic outcomes together with executability checks so that meaningful verification can be distinguished from aggregate verdicts. 5) We experimentally show that protocol-level vulnerabil ities can be exposed even when deployment posture appears stronger under runtime or policy-level interpre tation. The remainder of this paper is structured as follows. Sec tion II reviews related work. Section III presents the system model. Section IV describes the Tamarin-based methodology. Section V reports results. Section VI discusses limitations. Section VII concludes.
+
+II. RELATED WORK
+
+A. Symbolic Verification of Security Protocols The Tamarin Prover is a mature framework for the symbolic analysis of security protocols under an adversary with full network control [6], [7]. It has been used to verify major real-world protocols, including TLS 1.3 [8], [9], 5G authen tication [10], the Noise framework [11], and EMV payment protocols [12]. These studies show that symbolic methods can reveal subtle attack traces that are invisible to conventional testing. Recent work has also examined the ProVerif tool as a complementary framework for automated symbolic analy sis [16], and formal verification has been applied to post quantum secure channel protocols [17].
+
+B. Post-Quantum Protocol Assurance Recent research has expanded from post-quantum algorithm design to deployment assurance. NIST standardized ML-KEM, ML-DSA, and SLH-DSA in 2024 [3]–[5], and prior work has benchmarked post-quantum key exchange and signatures in TLS and related protocols [13]. Machine-checked verification of Kyber-family implementations has further demonstrated the importance of high-assurance validation beyond benchmark driven evaluation [14]. Hybrid key exchange combining clas sical and post-quantum primitives has been formally analyzed as a migration strategy [18]. However, most existing work either focuses on primitive correctness or protocol verification in isolation. Less attention has been given to automatically de riving symbolic protocol models from distributed deployment structure during post-quantum migration.
+
+C. Graph-Based and Topology-Aware Security Analysis Graph-based representations of distributed systems have been used in network security analysis and attack graph research [19], [20]. However, the use of deployment topology graphs as the direct source for generating symbolic protocol models remains largely unexplored, particularly in the PQC migration context. Our work bridges this gap by deriving Tamarin specifications directly from annotated communication graphs.
+
+D. Gap Addressed in This Paper The gap addressed here is not the design of a new crypto graphic primitive, but the formal checking of migration behav ior in a system topology. Our focus is a workflow that links deployment graphs to Tamarin models and evaluates whether migration posture, channel policy, and capability asymmetry introduce protocol-level risk.
+
+III. SYSTEM MODEL
+
+We model a distributed deployment as a directed graph
+
+G = (V, E), (1) where V is the set of nodes and E ⊆ V × V is the set of directed communication edges.
+
+A. Node Semantics Each node v ∈ V is associated with an attribute tuple α(v) = (ρv, ηv, κv, σv), (2)
+
+where ρv denotes the functional role (e.g., client, server, gateway), ηv denotes the endpoint identifier, κv ∈ { 0, 1}indicates whether the node is configured to support post quantum cryptography, and σv ∈ { 0, 1} indicates whether strict PQ-only operation is enforced.
+
+B. Edge Policy Semantics Each edge e = (u, v) ∈ E carries a communication policy π(e) ∈ { classical, hybrid, pqc_only} . (3)
+
+This policy constrains how the channel should be modeled and what forms of fallback are admissible.
+
+C. Security Goals For a generated symbolic model M(G), the main property classes considered in this paper are executability, secrecy, authentication, and forward secrecy. At a conceptual level, these correspond to the following security intentions: Secrecy: session data should not become derivable by the adversary. Authentication: a completed receive event should correspond to a prior matching send event. Forward Secrecy: later compromise should not re veal previously established protected data. These expressions are schematic and are included only to summarize the intended security goals. The concrete Tamarin lemmas used in the implementation are generated from sce nario structure and may also include executability sanity lem mas and auxiliary policy-consistency lemmas when supported by the scenario.
+
+D. Canonical Representation To ensure stable symbolic model generation, the input topology is transformed into a canonical representation:
+
+C(G) = Norm(V, E, α, π, ω), (4)
+
+where ω denotes relevant observed wire-evidence fields. Se mantically equivalent topologies should therefore produce the same normalized representation even when incidental ordering differs in the source input.
+
+IV. TOPOLOGY-DRIVEN TAMARIN METHODOLOGY
+
+A. Overview 
+The proposed workflow maps a deployment graph into a 
+Tamarin model in three steps: 
+1) Canonicalize the graph and extract role and channel 
+semantics. 
+2) Generate a symbolic protocol model and associated 
+lemmas. 
+3) Execute Tamarin and classify the resulting per-lemma 
+outcomes. 
+
+Topology graph G = (V, E)
+
+Canonical repre

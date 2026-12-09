@@ -1,0 +1,64 @@
+## Page 1: Structural cryptanalysis of classic McEliece: Assessment of claims, costs and evidence
+URL: https://arxiv.org/html/2610.31196
+Published: 2026-10-22T00:00:00.000Z
+
+# Structural cryptanalysis of classic McEliece: Assessment of claims, costs and evidence
+
+Published: 2026-10-22.
+
+## Authors
+
+Ramses Fernandez
+
+---
+
+# Structural cryptanalysis of classic McEliece: Assessment of claims, costs and evidence
+
+Ramses Fernandez[0000-0002-8959-636X]
+
+AegisQ Technologies rfernandez@aegisq.tech
+
+October 23, 2026
+
+## Abstract
+
+For the last two years, classical structural attacks on McEliece with binary Goppa codes progressed further, at the parameters of Classic McEliece, than in the previous four decades: a subexponential and then a quasi-polynomial distinguisher, key recoveries for public challenges with brute-force labels up to 254, and conditional key-recovery estimates of about 289 to 2128 per run of a large sparse linear-algebra computation, depending on the parameter set and on whether and how memory access is charged. On September 2026 the German BSI advised against new deployments of the scheme. This paper gives a version-aware critical assessment of these results. It separates proved distinguishers, conditional cost estimates and actual recoveries; analyses in detail Saarinen’s HOVER algorithm, his conditional cost analysis and his recovery of the TII-254 challenge, together with Weis’s cost study of Holdout/Hermite key recovery; and compares the other key-recovery routes and the objections raised against them. Our own analysis finds that the cost model is now the main quantitative uncertainty, with about thirty bits between the cheapest and the most expensive model for the same computation; that for the four larger parameter sets every model considered leaves the conditional estimates far below the targeted levels, whereas for mceliece348864 the shortfall is of the order of the spread between models; that the structural estimates are lower than Grover-accelerated information-set decoding for the four larger sets in essentially every model and comparable for mceliece348864; and that none of this is a demonstrated attack, since the underlying heuristics have been tested only on instances tens of thousands to hundreds of thousands of times smaller than the target. We close with open questions. Keywords: Classic McEliece; binary Goppa codes; structural cryptanalysis; key recovery; post-quantum cryptography.
+
+## 1. Introduction
+
+Classic McEliece. McEliece’s cryptosystem of 1978, one of the oldest public-key cryptosystems, hides a binary Goppa code behind a disguised generator matrix [36]; Niederreiter’s dual version publishes a disguised parity-check matrix [41]. Its security has rested on two pillars. The first is the difficulty of decoding a random linear code: the best generic attacks, refinements of Prange’s information-set decoding (ISD), have improved only slightly over six decades [42, 16]. The second is the difficulty of recognising or recovering the hidden Goppa structure: until recently the best key recovery for realistic parameters cost more than 23000 operations [47, 16]. Classic McEliece, the modern Niederreiter-style key-encapsulation mechanism with binary Goppa codes, therefore sets its parameters by generic decoding [3, 4]. It was a fourth-round candidate in the NIST process that NIST did not select [40]; selected parameter sets were standardised by ISO/IEC in June 2026 [32, 17]; and the German Federal Office for Information Security (BSI) has recommended the scheme since 2020 [16].
+
+0 .3 6 v
+
+R ]
+
+O c t
+
+The 2024–2026 wave. Starting with Randriambololona’s syzygy distinguisher in 2024 [43], a sequence of classical structural attacks changed this picture within two years: higher-order vanishing distinguishers and key recovery [31, 30], a polynomial-time attack at very high rates [7], a heuristic subexponential key recovery [15], and the quasi-polynomial Holdout/Hermite distinguisher of Ghoshal, Ishai, Jain and Sun [27], on which a series of key-recovery algorithms and cost analyses has been built [52, 44, 53, 46]. Public key-recovery challenges with brute-force labels up to 254 were solved along the way [7, 30, 45, 53, 46]. The lowest published estimates for the Classic McEliece parameter sets are now conditional figures of about 289 to 2128 per run of a large sparse linear-algebra computation, from bit operations with free memory to memory charged costs, depending on the parameter set and the cost model [53]. On 29 September 2026 the BSI advised against new deployments of Classic McEliece, while recording that the published results do not yet enable a practical attack on its recommended parameter sets [16]. Contributions.
+
+• A structured account of the 2024–2026 structural attacks (Section 3 and Table 2) that separates proved distinguishers, conditional key-recovery estimates and recoveries of public challenges.
+• Detailed analyses of Saarinen’s three contributions, the HOVER algorithm, a conditional cost analysis of Holdout key recovery and the recovery of the TII-254 challenge (Section 4), and of Weis’s cost study, with its figures per parameter set and cost model (Section 5 and Table 4), re-checked against the cited versions.
+• A comparison of the other key-recovery routes and of the objections raised against them, keeping version-specific claims apart (Section 6).
+• Our own assessment (Section 7): the cost model as the main quantitative uncertainty; the margins below the NIST levels for each parameter set; a comparison with Grover-accelerated ISD; a reconciliation of the figure quoted by the BSI with Weis’s figures; the practicality of a full-size run; and what a repair would require. Section 8 relates these findings to standardisation and deployment guidance, and Section 9 collects open questions.
+Relation to a companion survey. The attacks discussed here are classical; none uses a
+quantum algorithm or a hidden-shift structure. A companion survey [25] asks which post
+quantum assumptions would be affected by an efficient quantum algorithm for the dihedral coset
+problem. For binary Goppa codes it finds no attack certificate in the reductions it analyses, and
+it summarises the present paper for the purposes of its classification. The two papers can be
+read independently.
+Organisation. Section 2 recalls linear codes, Goppa codes and Classic McEliece, generic decod
+ing, the structural attacks before 2024, the cost models used later, and quantum considerations.
+Section 3 surveys the 2024–2026 wave, and Sections 4 to 6 analyse Saarinen’s contributions,
+Weis’s cost study and the other key-recovery routes. Section 7 gives our assessment, Section 8
+turns to standardisation, deployment guidance and consequences, and Section 9 lists open
+questions and concludes.
+
+## 2. Background
+
+2.1 Linear codes and decoding Decoding problems. A linear [n, k] code over Fq is a k-dimensional subspace C ⊆ F n q, given by a generator matrix G ∈ F k× n q or a parity-check matrix H ∈ F (n− k)× n q with C = { c : Hc⊤ = 0}.
+
+The syndrome decoding problem asks, given H, a syndrome s and a weight w, for an error e of Hamming weight w with He⊤ = s. Berlekamp, McEliece and van Tilborg proved its decision version NP-complete [9], whereas cryptographic security requires hardness of the particular average-case distribution. Worst-case NP-completeness alone does not establish average-case hardness for random codes, Goppa codes or deployed parameters. The original McEliece scheme and Classic McEliece use algebraic codes, whose struc ture provides an efficient decoder. A generalised Reed–Solomon (GRS) code of dimension k over Fq, with distinct evaluation points α1, . . . , αn and nonzero multipliers y1, . . . , yn, is {(y1f(α1), . . . , ynf(αn)) : f ∈ Fq[x], deg f < k}. It can be decoded efficiently up to half its minimum distance n − k + 1, but its structure is easy to recover from any generator matrix [49]; this is why McEliece-type schemes hide a code related to a GRS code rather than a GRS code itself. 2.2 Goppa codes, McEliece and Niederreiter Let q = 2 m, let α = (α1, . . . , αn) be distinct elements of Fq, and let g ∈ Fq[x] be a polynomial of degree t with g(αi) ̸= 0 for all i. The binary Goppa code Goppa(α, g) consists of the vectors c ∈ F n 2 with
+
+X n i=1 ci
+
+α j i g(αi) = 0 in Fq, 0 ≤ j < t. (1) Each of these t conditions over Fq amounts to m binary conditions, so Goppa(α, g) has dimension k ≥ n − mt, with equality for the parameters considered here. The conditions (1) say that Goppa(α, g) is the subfield subcode C ∩ F n 2 of the dual C of the GRS code of dimension t with evaluation points α and multipliers g(αi)−1: binary Goppa codes are alternant codes, and the subfield restriction is what hides the GRS structure. For square-free g, a binary Goppa code has an efficient decoder that corrects t errors, which is what McEliece’s cryptosystem exploits [36]; the support α and the polynomial g form the secret key. For square-free g one also has Goppa(α, g) = Goppa(α, g2), so the code lies in a GRS code of dimension n − 2t; this sharper inclusion is the starting point of the Holdout/Hermite attacks (Section 5). McEliece and Niederreiter. In McEliece’s 1978 cryptosystem the secret is such a binary Goppa code; the public key is a disguised generator matrix Gpub = SGP with S invertible and P a permutation; a message µ is encrypted as c = µGpub + e with e of weight t, and decrypted by undoing P, decoding, and undoing S [36]. Niederreiter’s dual version publishes a disguised parity-check matrix and encrypts by encoding the message into the error vector, the ciphertext being its syndrome [41]. Classic McEliece, a modern instantiation, is a Niederreiter-style KEM with binary Goppa codes and a public key in systematic form; its five parameter sets are listed in Table 1 [3]. Classic McEliece was a fourth-round NIST candidate that NIST did not select [40]; it was standardised by ISO/IEC in June 2026 and has been recommended by the BSI since 2020, a recommendation now restricted (Section 8) [32, 16]. 2.3 Generic decoding Information-set decoding. The generic attack on syndrome decoding goes back to Prange [

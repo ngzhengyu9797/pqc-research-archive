@@ -1,0 +1,75 @@
+## Page 1: Post-Quantum PKE and More from a Noisy Unstructured Linear Algebraic Assumption: Beyond LWE and LPN
+URL: https://eprint.iacr.org/2026/2113.pdf
+
+### Post-Quantum PKE and More from a Noisy Unstructured Linear Algebraic Assumption: Beyond LWE and LPN
+
+Riddhi Ghosal * Nokia Bell Labs
+
+Paul Lou † Bocconi University
+
+Amit Sahai ‡ UCLA
+
+Abstract Noisy linear algebraic assumptions (NLAs), such as LWE and Alekhnovich’s LPN, have long served as the most reliable sources of post-quantum hardness. However, a series of recent classical attacks on assumptions once believed to be quantum-secure, coupled with the rapid progress in quantum technology, underscores the urgent need for assumptions that are plausibly hard even if both LWE and LPN turn out to be broken. A fascinating recent work of Ghosal et al. (Eurocrypt 2025) takes an important first step in this direction, constructing a PKE scheme by combining two NLAs that remain plausibly secure even if LWE and Alekhnovich’s parameter regime for LPN were to be polynomially broken. A critical weakness of their work, however, is that it is still LPN-broken: namely, an oracle that breaks LPN with n− δ noise rate can break their NLA, for some δ > 0. We ask: can this barrier be overcome? We answer this question positively, by introducing an NLA that is plausibly hard given an oracle that breaks even constant noise rate LPN, while still being plausibly hard given an oracle that breaks LWE. Along the way, we improve upon the work of Ghosal et al. significantly in several dimensions. Specifically, we introduce a single new natural NLA and provide constructions of (i) public key encryption and (ii) two-round maliciously secure oblivious transfer protocol from this single assumption. We also construct a one-time circular-secure secret-key encryption from a binary variant of this assumption. Our assumption takes the form (A, As + e), where A is a random unstructured square matrix, the secret s has short and sparse entries, and the error e is a mixture of two components: a small but-dense error combined with a large-but-sparse error. We provide a comprehensive initial cryptanalysis, ruling out (1) efficient combinatorial attacks that exploit sparsity such as information set decoding, (2) dimension reduction attacks, and (3) dual lattice attacks. We also prove, via a reduction, that our assumption, and its binary variant, is at-least as hard as LWE. Additionally, we show that for a broad range of parameters including those used by our constructions, our assumption does not appear to fall within the class of “lattice” assumptions, that is, there seems to be no reduction to approximate shortest vector problem solvers, and, crucially, it is plausibly hard even given an oracle that breaks LPN for any noise density parameter.
+
+#### 1 Introduction
+
+In recent years, quantum technology has seen remarkable advances, with significant innovation in both algorithmic development [Sho94, Pre12, CHSH69, BCM +18, BKVV20, KMCVY22, KLVY23, JSW +24, Hal07, BBS09, YZ22, BDG +25, BBW25] and hardware capabilities [IBM25, Gam23, Nev24, Bol25]. This has made the construction of post-quantum secure public-key cryptography (with classical secrets and ciphertexts) a matter of utmost importance. Yet, despite years of effort, the number of plau sible assumptions capable of yielding post-quantum security remains very limited. These include isoge nies [ABLJK18, CLM +18, Cou06, RS06], multivariate polynomial based assumptions [Pat96, DS05a,
+
+*riddhi.ghosal@nokia-bell-labs.com †paul.lou@unibocconi.it ‡sahai@cs.ucla.edu
+
+TDTD13, KPG99, DS05b, PGC98, CFMR +17, ZT15], minrank based [CMV26, DAGNR25], graphs 
+with hidden structure based assumptions [ABW10, BKR23, GHJS25], and noisy linear algebraic as 
+sumptions (NLAs) that includes the very popular Learning with Errors (LWE) [Reg09] and Learning 
+Parity with Noise (LPN) [BFKL94, Ale03], among others [GJL +25]. 
+The state of affairs has become more worrisome after recent discoveries of classical attacks on some 
+isogeny [Rob23] and multivariate quadratic polynomial [Beu22] based assumptions that were initially 
+believed to be quantum safe. This should raise alarms because the short history of modern cryptography 
+has taught us that it is crucial to remain prepared for cryptanalytic breakthroughs. Indeed, it was not too 
+long ago when Shor’s algorithm [Sho94] single-handedly quantumly broke the two most centrally used 
+cryptographic assumptions at the time, the hardness of factoring and the hardness of discrete logarithm 
+(including over elliptic curve groups). Certainly, if a similar algorithm that broke the (quantum) security 
+of LWE or LPN were to appear, it could prove catastrophic to the world of post-quantum cryptography. 
+In recent times, there certainly have been some serious (albeit failed) attempts to break LWE quan 
+tumly [ES16, Che24] and quantum speed-ups against certain LPN type assumptions [Has19, SOKB24]. 
+Therefore, as things stand, there are too few well-understood hardness assumptions that can plausibly 
+be quantum-safe, and our community’s reliance on LPN and especially LWE is extremely high. 
+At the same time, NLAs remain the most resilient, versatile and most well-studied family of as 
+sumptions. NLAs are assumptions of the form (A, As + e) being computationally indistinguishable 
+from (A, u) for polynomial-time adversaries, where A ∈ F m× n q is a typically an expanding matrix 
+(m > n), s is typically uniform over F n q, u is typically uniform over F m q , and e ∈ F m q is “noise” from 
+an appropriate distribution with some underlying structure. Two key assumptions in this category are 
+(1) Learning with Errors (LWE) [Reg09] where the error vector e has small integer entries from a dis 
+crete gaussian distribution centered at zero, and (2) Learning Parity with Noise [BFKL94, Ale03, IPS09] 
+where e is a sparse vector with roughly mn− δ many non-zero entries that are uniform over Fq. In gen 
+eral, LPN is said to be δ-dense if the probability of non-zero entries is n− δ, and Alekhnovich’s LPN 
+is the special case of δ = 1 2. Due to their simple mathematical structure, LWE and LPN can be used 
+to build a plethora of primitives (in different parameter regimes) starting from public key encryption 
+(PKE) [Reg09, Ale03, YZ16], non-interactive proof systems [PS19, BKM20, DJJ24], to advanced prim 
+itives like round optimal oblivious transfer [DGH +20], fully homomorphic encryption [Gen10, BV11, 
+BGV12, GSW13], functional encryption [ABV +12, AFV11], indistinguishability obfuscation [JLS21], 
+and more [GPV08, Lyu12, WZ17]. 
+
+New Noisy Linear Assumptions. With this in mind, a natural direction to improve the state-of-affairs in terms of post-quantum secure hardness assumptions is to explore new noisy linear algebraic assump tions that can be plausibly hard even if LWE and LPN turn out to be broken. In a fascinating recent work, [GJL +25] took a significant step in this direction. They proposed two new NLAs, namely, (1) Learning with Two Errors (LW2E) where the error e = e1 + e2, with e1 being short LWE error and e2 being sparse LPN error, and (2) Learning with Short and Sparse Errors (LWSSE) where e is a sparse error with low ℓ2 norm, but is denser than Alekhnovich’s LPN, i.e., the probability of error is n− γ for γ < 1 2. They showed that both assumptions together imply PKE in a parameter regime in which both assumptions are potentially quantum-secure even if LWE is broken and LPN is broken, albeit only in the Alekhnovich parameter regime of δ = 1 2. In more detail, they give evidence that the two new assumptions are not subject to complexity-theoretic reductions to lattice assumptions nor to typical cryptanalytical strategies applicable to lattice assumptions. Notably, however, they do concede that LWSSE is broken by an LPN solver for some constant δ > 0. We ask: Is this limitation surmountable? In other words, is it possible to develop an NLA that allows us to construct a PKE, yet remains secure in the presence of any LWE and LPN breaking oracle?
+
+Our Contribution. In our work, we answer this question in the affirmative. In particular, we introduce a new noisy linear algebraic assumption and argue that for a wide range of parameters, it appears to be quantum-secure even if both LPN (with any parameters) and LWE are (quantum)-broken. Indeed,
+
+we also show that in the same parameter regime, our assumption can be used to construct public key 
+encryption and more! 
+To support our claim, we provide comprehensive analysis that it is unlikely that our assumption 
+reduces to LPN with sparsity n− δ for any δ > 0. In fact, based on our analysis, we make a stronger 
+conjecture that our assumption is likely to remain secure even if LPN with constant sparsity (probability 
+of errors is 1 
+2 − ε) is broken. We provide a reduction from LWE to our assumption. Additionally, 
+for our assumption, we give evidence that it is not subject to complexity-theoretic reductions to lattice 
+assumptions or to typical cryptanalytical strategies applicable to lattice assumptions. 
+Our work also resolves another shortcoming of [GJL +25]. In order to construct the PKE, [GJL +25] 
+needed to use two different new NLAs. Developing comprehensive cryptanalysis for two new assump 
+tions requires significant effort. Indeed, it is essential to carefully understand the security guaranteed 
+by both their underlying assumptions, and two separate assumptions also mean two potential points of 
+failure. 
+In such a situation, our result improves the state of affairs by providing a single cryptanalytic target. 
+We also show that our assumption can be used to construct advanced primitives beyond public key 
+encryption. Specifically, we also build two-round secure malicious oblivious transfer [CCM98, NP01, 
+AIR01, PVW08, DGH +20]. 
+
+Our assumption. Similar to LWE, LPN, LW2E and LWSSE, our assumption is also defined with re spect to polynomial-time adversaries and holds for random unstructured matrices A. We call such assumptions Noisy Unstructured Linear Assumptions (NULAs). This is in contrast to structured and/or subexponentially strong variants of L

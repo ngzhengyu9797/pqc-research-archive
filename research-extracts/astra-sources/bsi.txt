@@ -1,0 +1,12 @@
+## Page 1: BSI  -  Bundesamt für Sicherheit in der Informationstechnik - Notes on recent developments concerning Classic McEliece
+URL: https://www.bsi.bund.de/SharedDocs/Downloads/EN/BSI/Crypto/Notes_Classic_McEliece.html
+
+BSI - Bundesamt für Sicherheit in der Informationstechnik - Notes on recent developments concerning Classic McEliece
+
+# Notes on recent developments concerning Classic McEliece
+
+ date 01.10.2026 
+
+In 2026, significant progress was made in the cryptanalysis of the Classic McEliece key agreement scheme. The BSI is evaluating these findings and monitoring further developments. A recent advisory recommends that Classic McEliece should no longer be used for new developments or in the planning of new cryptographic applications at this time. However, the results to date do not allow for a practical attack on Classic McEliece using the parameter sets recommended in TR-02102-1. Further developments and improvements are, however, possible and to be expected.
+
+- PDF, 151KB download

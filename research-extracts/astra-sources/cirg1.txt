@@ -1,0 +1,94 @@
+## Page 1: Anthropic lattice paper: ML-KEM is not broken | Incidenture
+URL: https://incidenture.com/2026/anthropic-lattice-paper-ml-kem-ml-dsa/
+Published: 2026-12-01T00:00:00.000Z
+
+Anthropic lattice paper: ML-KEM is not broken | Incidenture
+
+# Anthropic's lattice paper: a galactic algorithm, not a break of ML-KEM
+
+Anthropic published four lattice papers on 30 November 2026. A galactic quasi-polynomial quantum algorithm does not break ML-KEM or ML-DSA at real sizes.
+
+By Henry Bridge · 1 December 2026 · 11 min read
+
+## Key facts
+
+Severity
+
+Theoretical. The paper calls the algorithms galactic: asymptotically faster than previous methods, but too slow at realistic sizes.
+
+Affected
+
+Asymptotic families that extend ML-KEM (FIPS 203) and ML-DSA (FIPS 204) to a growing ring degree n. The standards themselves fix n = 256. RSA, ECDSA, Ed25519 and unstructured-lattice designs are outside this attack. Falcon keys are not treated.
+
+Confirmed by
+
+Anthropic's announcement and papers; initial assessment by the Cryptography Incident Review Group, 30 November 2026.
+
+Status
+
+Published 30 November 2026 on GitHub (anthropics/formal-math). The algorithms are not practical for the parameter sets of ML-KEM or ML-DSA.
+
+What to do now
+
+Continue the post-quantum transition. Prefer hybrids and crypto-agile systems. Choose the highest security level each application can support. Do not delay PQC because of this paper, and do not panic-migrate off ML-KEM or ML-DSA.
+
+Anthropic has published the lattice papers that the cryptography community has been waiting on for days. On 30 November 2026 at 23:01 UTC, the company announced four theoretical papers, found with unreleased Claude models, and pointed to a GitHub release plus an initial assessment by the Cryptography Incident Review Group (CIRG). I have read the announcement, the CIRG statement, the four PDFs and the repository README.
+
+The short version is the one Anthropic and CIRG both give: this is a real theoretical result against structured lattices, it is not a practical break of ML-KEM or ML-DSA as standardized, and the post-quantum migration should continue.
+
+## What happened
+
+In mid-November, cryptographers at an MIT lattice workshop learned that Anthropic had a result. CIRG says Anthropic shared the work with several of its members on 16 November, and later with a wider group of outside cryptographers and the US government. Over the following weekend CIRG put up a placeholder for a forthcoming statement, and speculation ran well ahead of any paper.
+
+On 30 November, before the text was public, Charles Hoskinson posted a SHA-256 hash of a title, and Nadim Kobeissi posted a SHA3-256 hash of the same string. The title that matches both hashes, with that exact capitalization and with no trailing period, is:
+
+> Quasi-polynomial quantum algorithms for integral lattices and module lattices of small rank over power-of-two cyclotomic rings
+
+Anyone can reproduce the SHA-256 check:
+
+```
+printf '%s' 'Quasi-polynomial quantum algorithms for integral lattices and module lattices of small rank over power-of-two cyclotomic rings' | sha256sum
+```
+
+The digest is `cfbaf75b3a174da179befb0af94421f60a2cdfcf94b24ab1aa565978d6f335a4`. A hash of a title only proves that the people who posted the digest had committed to that string. It does not prove the mathematics.
+
+The published paper has a shorter title: Galactic quasi-polynomial quantum algorithms for integral and module lattices, dated November 2026 and signed simply “Anthropic”. It is the first of four PDFs in the `lattices/papers` directory of the `anthropics/formal-math` repository, alongside a Lean 4 formalization. I did not find a matching research post on Anthropic’s news or research index at the time of writing; the primary public sources are the X announcement, the GitHub release and the CIRG statement. I also did not find a public statement from NIST, BSI or ANSSI in the hours after the release.
+
+This is the same research group that, on 28 July 2026, published a classical key-recovery attack on HAWK, then a candidate in NIST’s additional digital signature process. The new paper notes that HAWK was withdrawn from that process in July 2026 after that attack. Today’s result is broader and is a quantum algorithm, but the practical conclusion is much milder than the HAWK break.
+
+## What the paper actually shows
+
+Paper 1 gives quasi-polynomial-time quantum algorithms for several lattice problems. The main tool, in the authors’ words, samples discrete Gaussians, at widths down to the order of the square root of the rank, on the dual of any integral lattice.
+
+On module lattices of rank at most polylogarithmic in the ring degree n, over the power-of-two cyclotomic ring Z[x]/(x^n + 1), the algorithms:
+
+- compute a canonical filtration of the module lattice
+- approximate the shortest vector, shortest independent vectors and closest vector problems (SVP, SIVP, CVP) within a factor linear in the dimension
+- solve random instances of search Module-LWE with a short secret and error, for suitable moduli of polynomial size, once n is large enough
+- on some NTRU lattices, find the densest rank-one submodule, which contains the key when the key is short enough; the paper does not treat recovering the key from that submodule, and it says the keys of Falcon are not treated
+
+CIRG restates the headline running time, ignoring polynomial factors in the input length, as n^{poly(k) log n} for module lattices of rank k over those rings; for fixed rank k that is n^{O(log n)}. The repository’s Lean statement for one Module-LWE theorem is in the same quasi-polynomial family: a bound of the form 2^{c · rank^8 · (log n)^2} for a constant c, for every fixed rank, all large powers of two n, and moduli in a stated range.
+
+The word galactic is in the published title for a reason. In the limitations section the authors write that the running-time bounds are asymptotic, that the algorithms are “asymptotically fast but too slow for inputs of realistic size”, and that “they are not practical for the parameter sets of cryptographic standards.” For a concrete sense of scale, the paper says that for ML-KEM-512 (ring degree n = 256 and rank parameters d = m = 2) the algorithm computes the canonical filtration of a module lattice of rank 5, and that some of the sampling instances have rank over the integers greater than 2^{10400} (written in the paper as n^{52·5^2}). CIRG, which says it used AI models to help optimize the current attack and estimate its cost, wrote that even 2^{1000} quantum operations would be far below that cost for the smallest parameter sets, ML-KEM-512 and ML-DSA-44, even under assumptions favourable to the attacker.
+
+Two further caveats are in the paper and are easy to miss. First, the interesting speed-up is asymptotic in the ring degree n. ML-KEM and ML-DSA fix n = 256 and reach higher security levels by increasing the module rank. CIRG makes the same point: the new algorithm would matter for families that scale n, which is not how the standards are built. The paper does define such families in section 12.5, and it is careful to say that those families “are not part of the standards.” Second, for the rounded samples of the three ML-DSA parameter sets, the authors report that a proven success-probability bound in Theorem C is vacuous (the first term of the bound exceeds 1). That is a gap in the analysis at those sizes, not evidence that the attack works there.
+
+Paper 1 is also explicit about what it does not do. It does not give a sub-exponential bound for unstructured LWE or SIS. It treats the search version of Module-LWE, not every decision variant. It does not treat number fields other than this power-of-two cyclotomic ring in its main Module-LWE theorems, and it does not treat the rings of NTRU-HPS, NTRU-HRSS or NTRU Prime. In several of the algorithms the number of qubits is bounded only by the number of steps, which, given the running times above, is not a practical resource bound.
+
+## Which standards are, and are not, in scope
+
+The structure in the title and in the paper is the one ML-KEM and ML-DSA use: module lattices of small rank over a power-of-two cyclotomic ring, with n = 256 in every standardized parameter set. FN-DSA, still in development and based on Falcon, uses NTRU lattices; the paper discusses NTRU lattices of this ring in general but states that Falcon keys are not treated.
+
+| Scheme | Basis | In scope of paper 1? | Practical break at standardized sizes? |
+| --- | --- | --- | --- |
+| ML-KEM (FIPS 203) | Module-LWE over Z[x]/(x^{256}+1), ranks 2, 3 or 4 | The structure is in scope; the paper analyzes ML-KEM-512 and asymptotic families | No. The authors call the algorithms not practical for these parameter sets |
+| ML-DSA (FIPS 204) | Module-LWE and a Module-SIS variant, same ring | The structure is in scope; Module-SIS parameters of ML-DSA are not treated | No. Same practicality claim; the proven probability bound at the rounded parameter sets is vacuous |
+| Falcon / FN-DSA | NTRU lattices | NTRU over this ring is discussed; “the keys of Falcon are not treated” | Not claimed |
+| SLH-DSA (FIPS 205) | Hash-based signatures | Outside the paper | No |
+| HQC | Code-based KEM | Outside the paper | No |
+| Unstructured lattices (for example FrodoKEM-style designs) | LWE / SIS without the cyclotomic module structure | Outside the attack in paper 1 | No. Papers 2 to 4 are written as support for this family |
+| RSA, ECDSA, Ed25519 | Integer factoring and elliptic-curve discrete logarithms | Outside the papers | No. The quantum threat to these remains Shor’s algorithm |
+
+CIRG says Anthropic found no improvement in classical attacks on any mainstream lattice cryptosystem, and no improvement in quantum attacks on unstructured lattices. Anthropic’s announcement goes further on the last point: the other three papers “raise our overall confidence in unstructured lattices.”
+
+Those three papers are reductions, not attacks on the NIST module-lattice standards. Paper 2 extends worst-case to average-case reductions for SIS and, quantumly, for LWE and GapSVP, including below the smoothing parameter. Paper 3 proves a converse of the dual attack a

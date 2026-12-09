@@ -1,0 +1,22 @@
+## Page 1: EasyCrypt Documentation | EasyCrypt
+URL: https://easycrypt.gitlab.io/easycrypt-web/
+
+EasyCrypt Documentation | EasyCrypt
+
+# EasyCrypt
+
+Machine-Checked Cryptographic Proofs
+
+EasyCrypt is an interactive framework for verifying the security of cryptographic constructions in the computational model. EasyCrypt adopts the code-based approach, in which security goals and hardness assumptions are modelled as probabilistic programs (called experiments or games) with unspecified adversarial code, and uses tools issued from program verification and programming language theory to rigorously justify cryptographic reasoning.
+
+### Focused on Flexibility
+
+EasyCrypt is flexible, and can adapt to formalize proofs that have never been formalized, or security in new contexts—for example implementation security.
+
+### Standard-Tested
+
+EasyCrypt has been used to formally verify security claims about cryptographic standards such as CMAC, SHA3, XMSS, ML-KEM and SLH-DSA.
+
+### An Ecosystem
+
+EasyCrypt is a core component, with Jasmin, of the Formosa Crypto initiative.

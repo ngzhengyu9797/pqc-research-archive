@@ -1,0 +1,192 @@
+## Page 1: 
+URL: https://www.rfc-editor.org/rfc/rfc5698.html
+Published: 2008-11-10T00:00:00.000Z
+
+```
+Network Working Group                                            T. Kunz
+Request for Comments: 5698                                Fraunhofer SIT
+Category: Standards Track                                     S. Okunick
+                                                    pawisda systems GmbH
+                                                             U. Pordesch
+                                                 Fraunhofer Gesellschaft
+                                                           November 2009
+
+              Data Structure for the Security Suitability
+                   of Cryptographic Algorithms (DSSC)
+
+Abstract
+
+   Since cryptographic algorithms can become weak over the years, it is
+   necessary to evaluate their security suitability.  When signing or
+   verifying data, or when encrypting or decrypting data, these
+   evaluations must be considered.  This document specifies a data
+   structure that enables an automated analysis of the security
+   suitability of a given cryptographic algorithm at a given point of
+   time, which may be in the past, the present, or the future.
+
+Status of This Memo
+
+   This document specifies an Internet standards track protocol for the
+   Internet community, and requests discussion and suggestions for
+   improvements.  Please refer to the current edition of the "Internet
+   Official Protocol Standards" (STD 1) for the standardization state
+   and status of this protocol.  Distribution of this memo is unlimited.
+
+Copyright Notice
+
+   Copyright (c) 2009 IETF Trust and the persons identified as the
+   document authors.  All rights reserved.
+
+   This document is subject to BCP 78 and the IETF Trust's Legal
+   Provisions Relating to IETF Documents
+   (http://trustee.ietf.org/license-info) in effect on the date of
+   publication of this document.  Please review these documents
+   carefully, as they describe your rights and restrictions with respect
+   to this document.  Code Components extracted from this document must
+   include Simplified BSD License text as described in Section 4.e of
+   the Trust Legal Provisions and are provided without warranty as
+   described in the BSD License.
+
+Kunz, et al.                Standards Track                     [Page 1]
+```
+
+```
+
+RFC 5698                          DSSC                     November 2009
+
+   This document may contain material from IETF Documents or IETF
+   Contributions published or made publicly available before November
+   10, 2008.  The person(s) controlling the copyright in some of this
+   material may not have granted the IETF Trust the right to allow
+   modifications of such material outside the IETF Standards Process.
+   Without obtaining an adequate license from the person(s) controlling
+   the copyright in such materials, this document may not be modified
+   outside the IETF Standards Process, and derivative works of it may
+   not be created outside the IETF Standards Process, except to format
+   it for publication as an RFC or to translate it into languages other
+   than English.
+
+Kunz, et al.                Standards Track                     [Page 2]
+```
+
+```
+
+RFC 5698                          DSSC                     November 2009
+
+Table of Contents
+
+   1. Introduction ....................................................4
+      1.1. Motivation .................................................4
+      1.2. Terminology ................................................5
+           1.2.1. Conventions Used in This Document ...................5
+      1.3. Use Cases ..................................................5
+   2. Requirements and Assumptions ....................................5
+      2.1. Requirements ...............................................6
+      2.2. Assumptions ................................................6
+   3. Data Structures .................................................7
+      3.1. SecuritySuitabilityPolicy ..................................7
+      3.2. PolicyName .................................................8
+      3.3. Publisher ..................................................9
+      3.4. PolicyIssueDate ............................................9
+      3.5. NextUpdate .................................................9
+      3.6. Usage ......................................................9
+      3.7. Algorithm ..................................................9
+      3.8. AlgorithmIdentifier .......................................10
+      3.9. Evaluation ................................................10
+      3.10. Parameter ................................................11
+      3.11. Validity .................................................12
+      3.12. Information ..............................................12
+      3.13. Signature ................................................12
+   4. DSSC Policies ..................................................13
+   5. Definition of Parameters .......................................13
+   6. Processing .....................................................14
+      6.1. Inputs ....................................................14
+      6.2. Verify Policy .............................................14
+      6.3. Algorithm Evaluation ......................................15
+      6.4. Evaluation of Parameters ..................................15
+      6.5. Output ....................................................16
+   7. Security Considerations ........................................16
+   8. IANA Considerations ............................................18
+   9. References .....................................................23
+      9.1. Normative References ......................................23
+      9.2. Informative References ....................................24
+   Appendix A.  DSSC and ERS .........................................27
+     A.1.  Verification of Evidence Records Using DSSC
+           (Informative) .............................................27
+     A.2.  Storing DSSC Policies in Evidence Records (Normative) .....27
+   Appendix B.  XML Schema (Normative) ...............................28
+   Appendix C.  ASN.1 Module in 1988 Syntax (Informative) ............30
+   Appendix D.  ASN.1 Module in 1997 Syntax (Normative) ..............32
+   Appendix E.  Example ..............................................34
+
+Kunz, et al.                Standards Track                     [Page 3]
+```
+
+```
+
+RFC 5698                          DSSC                     November 2009
+
+1.  Introduction
+
+1.1.  Motivation
+
+   Digital signatures can provide data integrity and authentication.
+   They are based on cryptographic algorithms that are required to have
+   certain security properties.  For example, hash algorithms must be
+   resistant to collisions, and in case of public key algorithms,
+   computation of the private key that corresponds to a given public key
+   must be infeasible.  If algorithms lack the required properties,
+   signatures could be forged, unless they are protected by a strong
+   cryptographic algorithm.
+
+   Cryptographic algorithms that are used in signatures shall be
+   selected to resist such attacks during their period of use.  For
+   signature keys included in public key certificates, this period of
+   use is the validity period of the certificate.  Cryptographic
+   algorithms that are used for encryption shall resist such attacks
+   during the period it is planned to keep the information confidential.
+
+   Only very few algorithms satisfy the security requirements.  Besides,
+   because of the increasing performance of computers and progresses in
+   cryptography, algorithms or their parameters become insecure over the
+   years.  The hash algorithm MD5, for example, is unsuitable today for
+   many purposes.  A digital signature using a "weak" algorithm has no
+   probative value, unless the "weak" algorithm has been protected by a
+   strong algorithm before the time it was considered to be weak.  Many
+   kinds of digital signed data (including signed documents, timestamps,
+   certificates, and revocation lists) are affected, particularly in the
+   case of long-term archiving.  Over long periods of time, it is
+   assumed that the algorithms used in signatures become insecure.
+
+   For this reason, it is important to periodically evaluate an
+   algorithm's fitness and to consider the results of these evaluations
+   when creating and verifying signatures, or when maintaining the
+   validity of signatures made in the past.  One result is a projected
+   validity period for the algorithm, i.e., a prediction of the period
+   of time during which the algorithm is fit for use.  This prediction
+   can help to detect whether a weak algorithm is used in a signature
+   and whether that signature has been properly protected in due time by
+   another signature made using an algorithm that is suitable at the
+   present point of time.  Algorithm evaluations are made by expert
+   committees.  In Germany, the Federal Network Agency annually
+   publishes evaluations of cryptographic algorithms [BNetzAg.2008].
+   Examples of other European and international evaluations are
+   [ETSI-TS102176-1-2005] and [NIST.800-57-Part1.2006].
+
+Kunz, et al.                Standards Track                     [Page 4]
+```
+
+```
+
+RFC 5698                          DSSC                     November 2009
+
+   These evaluations are published in documents intended to be read by
+   humans.  Therefore, to enable automated processing, it is necessary
+   to define a data structure that expresses the content of the
+   evaluations.  This standardized data structure can be used for
+   publication and can be interpreted by signature generation and
+   verification tools.  Algorithm evaluations are pooled in a security
+   suitability policy.  In this document, a data structure for a
+   security suitability policy is specified.  Therefore, the document
+   provides a framework for expressing evaluations of cryptographic
+   algorithms.  This document does not

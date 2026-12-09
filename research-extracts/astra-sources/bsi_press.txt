@@ -1,0 +1,28 @@
+## Page 1: BSI  -  Presse - Fortschritte in der Kryptoanalyse von Classic McEliece
+URL: https://www.bsi.bund.de/DE/Service-Navi/Presse/Alle-Meldungen-News/Meldungen/2026/Classic-McEliece_261001.html
+
+BSI - Presse - Fortschritte in der Kryptoanalyse von Classic McEliece
+
+# Fortschritte in der Kryptoanalyse von Classic McEliece
+
+Datum 01.10.2026
+
+ 
+
+ © sesame GettyImages 
+
+Das Bundesamt für Sicherheit in der Informationstechnik (BSI) empfiehlt, das kryptographische Verfahren Classic McEliece derzeit nicht für Neuentwicklungen zu verwenden. Das geht aus einem am 1. Oktober 2026 veröffentlichten Hinweis zu aktuellen Entwicklungen um Classic McEliece hervor. In jüngster Vergangenheit wurden deutliche Fortschritte in der Kryptoanalyse von Classic McEliece erzielt. Diese lassen auf ein wesentlich geringeres Sicherheitsniveau als bislang angenommen schließen und schwächen das Vertrauen in das Verfahren.
+
+## Hybrider Ansatz bietet aktuell Schutz - Anpassung der TR-02102 erforderlich
+
+Seit 2020 ist Classic McEliece in der BSI TR-02102 aufgeführt. Die Technische Richtlinie gibt Empfehlungen zu kryptographischen Verfahren und Schlüssellängen und wird jährlich aktualisiert. Werden die in BSI TR-02102-1 empfohlenen Parametersätze genutzt, ist aktuell noch kein praktischer Angriff auf Classic McEliece möglich. Zusätzlich wird in der BSI TR-02102 von Beginn an empfohlen, Classic McEliece nur in Kombination mit einem weiteren klassischen Schlüsseleinigungsverfahren zu verwenden. Aktuell bietet solch eine hybride Kombination daher noch mindestens die Sicherheitsleistung des klassischen Verfahrens.
+
+Das BSI beobachtet und bewertet aktuelle Forschungsergebnisse und Entwicklungen fortlaufend. So lässt sich in den letzten Monaten eine wesentliche Verbesserung in strukturellen Angriffen gegen das McEliece-Kryptosystem erkennen. Ebenso sind Weiterentwicklungen und Verbesserungen der bisher veröffentlichten Resultate denkbar und zu erwarten. Basierend auf der laufenden Analyse der Entwicklungen wird das BSI die Aussagen zu Classic McEliece in der BSI TR-02102-1 in der nächsten Version überarbeiten. Die Veröffentlichung ist für Anfang 2027 geplant.
+
+## Einordnung zur Umstellung auf Post-Quanten-Kryptographie
+
+Bei Classic McEliece handelt es sich um ein Verfahren der Post-Quanten-Kryptographie. Es soll sowohl Schutz gegen klassische als auch gegen Quantencomputer bieten. Die aktuelle Empfehlung, Classic McEliece nicht mehr neu einzusetzen, ändert nichts an der Dringlichkeit der Umstellung auf Post-Quanten-Kryptographie. Die genannten Kryptoanalyseergebnisse beziehen sich explizit auf Classic McEliece. Die anderen in der BSI TR-02102-1 empfohlenen Post-Quanten-Verfahren zur Schlüsseleinigung, FrodoKEM und ML-KEM, sind nicht von den Entwicklungen betroffen. Sie sollten dem Einsatz von Classic McEliece vorgezogen werden. Auch das Verfahren HQC ist nicht betroffen. Dieses wird empfohlen, sobald der entsprechende Standard verfügbar ist. Für alle Post-Quanten-Verfahren zur Schlüsseleinigung gilt die Empfehlung des hybriden Einsatzes in Kombination mit einem klassischen Verfahren.
+
+## BSI TR-02102: kryptographische Grundlage und Hilfestellung
+
+Die Empfehlungen der BSI TR-02102 dienen unter anderem als kryptographische Grundlage für die Vorgaben des BSI im Mindeststandard TLS und der Technischen Richtlinie BSI TR-03116 Kryptographische Vorgaben für Projekte der Bundesregierung. Auch für die Entwicklung und Evaluierung einer sicheren IT des Bundes sind sie von Bedeutung. Die Empfehlungen bieten aber auch eine allgemeine Hilfestellung für Personen aus Administration und Entwicklung, die kryptographische Entscheidungen treffen.

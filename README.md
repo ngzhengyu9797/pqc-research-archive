@@ -1,2 +1,42 @@
 # pqc-research-archive
-Private archive of shelved post-quantum research prototypes: killed Kyber-family candidates, dual KEM, signed policy updates, hedge, and lab notes
+
+Private archive of shelved prototypes from a search for a key-encapsulation mechanism (KEM) better than ML-KEM-768 (Kyber).
+Nothing here is new mathematics, and nothing here is reviewed or safe to deploy. It is kept as research history.
+
+The one line of work that was completed is the TLS resumption-ticket case study:
+[tls-ticket-provenance-study](https://github.com/ngzhengyu9797/tls-ticket-provenance-study).
+
+Baseline for every comparison (same machine, AVX2 build): ML-KEM-768 encapsulation about 35,000 cycles, core-SVP 183 bits classical,
+failure probability 2^-165, public key 1,184 B, ciphertext 1,088 B.
+
+## Prototypes
+
+| Prototype | Goal | Strongest evidence | Known limitations | Why shelved |
+|---|---|---|---|---|
+| Five Kyber-family candidates (notes only, no code) | Add hidden noise or structure to Kyber for more security at the same speed | Estimator runs: doubling noise variance buys 18 bits; 12 hidden transform dimensions move the failure rate from 2^-165 to 2^-75 | Hand estimates, no implementation, no independent review | Best gain under 10 bits; every receiver-removable noise costs decryption margin at about the rate it buys security; a sixth idea was published first as Cobalt |
+| Dual KEM, `dualkem/dualkem.c` | Shared key stays secret unless both ML-KEM and Classic McEliece are broken | 3,000 of 3,000 round trips agree and 3,000 of 3,000 tampered ciphertexts rejected; encapsulation 98,494 cycles (2.83x) at category 1 and 147,924 (4.21x) at category 3 | No security proof, no constant-time audit, no known-answer tests; public key 262 KB to 525 KB, too large for a TLS key share | Misses "close to Kyber" speed; the combiner is a known design; BSI advised against Classic McEliece for new developments on 1 October 2026 |
+| Signed policy updates, `selfimprove/` | Change cipher parameters safely: estimator flags a review, a human approves, clients reject rollback and forgery | Demo: unapproved proposal, replayed older version, wrong-key signature and edited manifest all rejected; client reports the suite it used (`selfimprove/demo_output.txt`) | Attack is a hand-edited model; one approver; signing key is a plain file; client state unprotected; both ends in one process; protects future traffic only | Signed updates, rollback protection and suite manifests already exist (TUF, RFC 5698, crypto-agility manifest draft); any approved list can be shipped through them |
+| Amortized hedge, `dualkem/hedge_bench.c` | Pay for the second cipher once, then run at Kyber speed | 20,000 of 20,000 keys agree; 35,806 cycles per message against 34,736 for plain ML-KEM-768 (1.03x); ciphertext unchanged at 1,088 B | No proof; needs state on both sides; breaks on lost or reordered messages without resynchronisation; device theft falls back to Kyber alone | It is the known "mix in a pre-shared key and ratchet" pattern (RFC 8784, RFC 9973, Rosenpass, Signal) |
+| Pre-release policy checker (idea only, no code) | Catch unsafe policy changes before release, including mixed-version fleets | Reasoning only: any list the checker approves can be expressed in a signed allowlist, so runtime guarantees are equal | Not built; cannot force an out-of-date machine | Useful as an operator-error check, not as research; close prior work exists (ePrint 2026/819) |
+| Ticket-study first run, `ticket-study-origin/` | Test whether safe TLS tickets can be kept after a policy change | First 1,000-connection matrix and the Go two-ticket check | Superseded: the first-run result files predate the fail-closed history rule and the independent cross-check; the harness source here is the later, corrected version | Completed and moved to the study repository linked above |
+
+Figures are from one cloud VM (Intel Xeon Platinum 8259CL, gcc 11.4.0); see `LAB_NOTES.md` for the full record, including corrections made along the way.
+
+## Contents
+
+- `LAB_NOTES.md`: the original running notes, unedited.
+- `dualkem/`, `selfimprove/`: original source.
+- `ticket-study-origin/`: the original two-ticket specification, harness and first-run results.
+- `reviews/`: the two external reviews that redirected the work.
+- `research-extracts/`: raw text of web searches and fetched sources. Several fetches are truncated. Third-party material, not for redistribution.
+
+## Not included
+
+- Signing keys, signatures and client state produced by the demo (`selfimprove/demo_out/`). The demo regenerates them.
+- Compiled binaries and third-party checkouts. Pinned versions: pq-crystals/kyber `3edd5af5991927164edd4aacebfcbee00b8064e7`,
+  pq-crystals/security-estimates `75c26949a902ca297b181375bfb7cfaf22cce784`, liboqs `d6f82bfb3b3b3e15e8f981045186565eeda386d7`
+  (built with `-DOQS_ENABLE_KEM_CLASSIC_MCELIECE=ON`).
+- Downloaded papers and the RFC 9846 text; they are cited in `LAB_NOTES.md`.
+- `loop.py`, the first version of the estimator loop. It was replaced in place by `selfimprove/review.py` and no copy was kept.
+
+The sources expect those checkouts under an `ext/` directory beside them; the build commands were run by hand and were not all recorded, so a rebuild is not guaranteed to work as is.

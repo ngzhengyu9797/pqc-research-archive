@@ -1,0 +1,148 @@
+===== ratchet alternating different KEM assumptions per epoch lattice code isogeny rotation post-quantum messaging assumption diversity
+ - A Hybrid Post-Quantum KEM for the Messaging Layer Security (MLS) Protocol | https://www.ietf.org/archive/id/draft-adyta-mls-pq-00.html
+      ## Abstract This document specifies a hybrid classical/post-quantum Key Encapsulation Mechanism (KEM) for use in the ratchet trees of the Messaging Layer Security (MLS) protocol. Each parent node of the ratchet tree carries both a classical and a post-quantum 
+ - Triple Ratchet: A Bandwidth Efficient Hybrid-Secure Signal Protocol | https://cs.nyu.edu/~dodis/ps/triple-ratchet.pdf
+      First, the classical and post-quantum CKA protocols are no longer synchronized, and there are situations ... We resolve it by having two root keys, carefully deriving two separate message keys (also using two separate 7 symmetric ... And then providing concret
+ - The Swell Protocol: Invite-Bound Hybrid Key Agreement, a Double Ratchet with an ML-KEM Epoch Ratchet, and a Si | https://getswell.org/swell/swell-protocol-paper.pdf
+      We describe the Swell Protocol, the end-to-end encryption protocol of the Swell messenger, as fixed by draft 3 of its specification. First contact uses an out-of-band invite code instead of a server-held prekey directory: a hybrid X25519/ML-KEM-768 handshake i
+ - Q-Ratchet: Four Parallel Ratchets — QERYX Research | https://qeryx.com/research/q-ratchet
+      Published: 2026-05-01T20:54:10.000Z The Q-Ratchet is the per-message key ratchet that runs after the handshake bootstraps a session. It is a four-chain design — a classical `X25519` ratchet, an `ML-KEM-1024` epoch ratchet, a symmetric `HKDF-SHA-512` chain, and
+ - A Comprehensive Survey on Post-Quantum TLS | https://doi.org/10.62056/ahee0iuc
+      Published: 2024-07-08T00:00:00.000Z Isogeny-based KEMs. SIKE [JAC+20] is the only isogeny-based KEM that was tested in TLS, in fact in [Wel20, DG22, SSW20, TLF+22]. The advantage of SIKE over code based or lattice-based schemes (see above) is its key and ciphe
+ - Triple Ratchet: A Bandwidth Efficient Hybrid-Secure Signal Protocol | https://eprint.iacr.org/2025/078.pdf
+      In fact, ... which roughly ... In theory, instantiating RKEMs from lattices is trivial, as standard KEMs are special cases of RKEMs. Indeed, the CKAs built from such RKEMs is exactly the generic construction of CKA based on KEMs by [ACD19]. ... a 
+ - Shadowfax: Hybrid Security and Deniability for AKEMs | https://usenix.org/conference/usenixsecurity26/presentation/gajland
+      Published: 2026-01-01T00:00:00.000Z While classical protocols like X3DH key agreement (used in Signal and WhatsApp) provide deniability, post-quantum protocols like PQXDH and Apple's iMessage with PQ3 do not. This work addresses this gap by investigating how t
+===== post-quantum ratchet "heterogeneous" KEMs epochs "different hardness assumptions" continuous key agreement
+ - How to Compare Bandwidth Constrained Two-Party Secure Messaging Protocols: A Quest for A More Efficient and Se | https://eprint.iacr.org/2025/2267.pdf
+      SCKA internalizes the management of keys by having the sender learn the epoch t snd IA of the latest key that is ... As such, SCKA moves the protocol specific complexity of the key management from the SM protocol back into the key agreement abstraction. 
+ - Migrating Protocols to the Post-Quantum Setting: The Case of Signal’s Double Ratchet | https://cs.nyu.edu/~dodis/ps/migrating.pdf
+      A security flaw and a fix. We notice that Katana-CKA is closely related to what previous works called “optimized” lattice-based CKA [ACD19,LKS23], but instantiated with a carefully chosen variant of Kyber. As we men tioned, however, we identify a critical flaw
+ - Post-Quantum Ratcheting for Signal | https://csrc.nist.gov/csrc/media/events/2025/sixth-pqc-standardization-conference/post-quantum%20ratcheting%20for%20signal.pdf
+      For example, in the famous Double Ratchet [MP16] protocol, it consists of a single 32-byte group element. Moreover, ... equal to the sum of encapsulation key and ciphertext sizes per message [ACD19]. In principle, this means ... Unfortunately, post-quantum enc
+ - Signal >> Specifications >> The ML-KEM Braid Protocol | https://signal.org/docs/specifications/mlkembraid/
+      The ML-KEM Braid is a Sparse Continuous Key Agreement (SCKA) protocol that uses NIST standardized ML-KEM [1] to allow two parties to produce a sequence of post-quantum secure shared secrets. These shared secrets have Forward Secrecy (FS) and Post-Compromise Se
+ - The Swell Protocol: Invite-Bound Hybrid Key Agreement, a Double Ratchet with an ML-KEM Epoch Ratchet, and a Si | https://getswell.org/swell/swell-protocol-paper.pdf
+      The first epoch whose ML-KEM key pair is generated af ter the compromise is unknown to the adversary even with every X25519 key, provided the EK and ct of that epoch were delivered unmodified; every later epoch key descends from it. ... This is the 
+ - How to Compare Bandwidth Constrained Two-Party Secure Messaging Protocols: A Quest for A More Efficient and Se | https://eprint.iacr.asia/2025/2267.pdf
+      SCKA internalizes the management of keys by having the sender learn the epoch t snd IA of the latest key that is ... As such, SCKA moves the protocol specific complexity of the key management from the SM protocol back into the key agreement abstraction. 
+ - On the Tight Security of the Double Ratchet | https://doi.org/10.1145/3658644.3690360
+      Published: 2024-12-02T00:00:00.000Z It consists of two core components, one of which is the Double Ratchet protocol that has been the subject of a line of work that aims to understand and formalise exactly what security it provides. Existing models capture str
+===== module lattice isomorphism problem quaternion order noncommutative Hawk generalization "quaternion" LIP
+ - Algebraic Analysis of the Module Lattice Isomorphism Problem | https://doi.org/10.13016/6hln-csli
+      Published: 2026-10-27T00:00:00.000Z ## Abstract This thesis studies the Module Lattice Isomorphism Problem (MLIP) over Complex Multiplication (CM) fields and the isogeny-finding problem for supersingular elliptic curves over finite fields, with the goal of ill
+ - QuaILLL: Quaternion Ideal LLL and BKZ | https://eprint.iacr.org/2026/1755
+      ##### Abstract The current state of the art for cryptanalysis generic rank-2 module LIP schemes invokes an SVP oracle on the canonical real embedding, discarding the quaternionic structure made available by the reduction of rank-2 module LIP to the reduced-nor
+ - A reduction from Hawk to the principal ideal problem in a quaternion algebra | https://eprint.iacr.org/2025/287
+      Published: 2025-02-19T10:11:34.000Z In some particular cases, these elements can be computed in polynomial time, making the reduction uniform. This is the case for the Hawk signature scheme: we show that breaking Hawk is no harder than solving a variant of the
+ - a single real embedding is all it takes | https://eprint.iacr.org/2025/280.pdf
+      This attack did not affect HAWK as it is instantiated over the totally imaginary cyclotomic field Q[x]/(x n + 1), where n is a power of two. In fact, a similar approach as in the totally real case here reduces the rank-2 module-LIP problem in cyclotomic fields
+ - A reduction from Hawk to the principal ideal problem in a quaternion algebra | https://eprint.iacr.org/2025/287.pdf
+      . ... Abstract. In this article we present a non-uniform reduction from rank 2 module-LIP over Complex Multiplication fields, to a variant of the Principal Ideal Problem, in some fitting quaternion algebra. This reduction is classical deterministic polynomial-
+ - Cryptanalysis of HAWK: a Guessing Game | https://eprint.iacr.org/2026/1318.pdf
+      Abstract. HAWK is a signature scheme that was introduced in 2022, and uses the lattice isomorphism problem (LIP) as a basis for post quantum cryptography. In this work, we describe a classical algorithm that recovers the HAWK secret key in probabilistic polyno
+ - { c.ling,andrew.mendelsohn18,c.porter17} | https://eprint.iacr.org/2025/1448.pdf
+      Abstract. We study the approximate Hermite Shortest Vector Problem (HSVP) in ideal lattices in orders of quaternion algebras. For one- and two-sided ideals respectively, we show that for almost all ideals we may solve HSVP in a sublattice of dimension at most 
+===== cryptographic hash function Ramanujan complexes Bruhat-Tits building higher dimensional expander post-quantum
+ - Ramanujan graphs in cryptography | https://arxiv.org/abs/1806.05709
+      Published: 2018-06-14T19:16:04.000Z ## Abstract In this paper we study the security of a proposal for Post-Quantum Cryptography from both a number theoretic and cryptographic perspective. Charles–Goren–Lauter in 2006 [CGL06] proposed two hash functions based o
+ - Hashing by Walking Over Expanders: A Recipe for Constructing Provably Secure Hash Functions | https://doi.org/10.1007/978-981-96-1218-5_19
+      Published: 2025-10-27T00:00:00.000Z Similarly to classical elliptic curves cryptography, it is natural to pursue research that generalizes the construction in one dimension to arbitrary dimensions. This not only whips up theoretical interest but also offers a 
+ - Ramanujan Graphs for Post-Quantum Cryptography | Springer Nature Link | https://link.springer.com/chapter/10.1007/978-981-15-5191-8_17
+      Published: 2020-10-23T00:00:00.000Z ## Abstract We introduce a cryptographic hash function based on expander graphs, suggested by Charles et al. ’09, as one prominent candidate in post-quantum cryptography. We propose a generalized version of explicit construc
+ - From Ramanujan graphs to Ramanujan complexes | Philosophical Transactions of the Royal Society A | The Royal S | https://royalsocietypublishing.org/rsta/article/378/2163/20180445/111533/From-Ramanujan-graphs-to-Ramanujan-complexesFrom
+      Published: 2019-12-09T10:15:50.000Z ## 4 Ramanujan complexes Combinatorial graphs are one-dimensional simplicial complexes, and it is natural to ask for analogues of expanders and Ramanujan graphs in higher dimension. Here even the definition is not straightfo
+ - Cryptographic Hash Functions from Expander Graphs | https://link.springer.com/article/10.1007/S00145-007-9002-X
+      Published: 2007-09-14T00:00:00.000Z ## Abstract We propose constructing provable collision resistant hash functions from expander graphs in which finding cycles is hard. As examples, we investigate two specific families of optimal expander graphs for provable 
+ - Ramanujan Complexesand High Dimensional Expanders | https://arxiv.org/html/1301.1028v2
+      Published: 2013-01-14T00:00:00.000Z This Chapter is devoted to the high-dimensional version of Ramanujan graphs, the so called Ramanujan complexes. These are $\left(d-1\right)$-dimensional simplicial complexes which are obtained as quotients of the Bruhat-Tits
+ - Post-quantum hash functions using SL_𝑛⁢(𝔽_𝑝) | https://arxiv.org/html/2207.03987v3
+      Published: 2024-08-22T00:00:00.000Z ###### Abstract We define new families of Tillich-Zémor hash functions, using higher dimensional special linear groups over finite fields as platforms. The Cayley graphs of these groups combine fast mixing properties and hig
+===== learning with errors nilmanifold OR "Heisenberg group" lattice bounded distance decoding nilpotent Lie group cryptography
+ - Effective recovery of Fourier spectra and spectral approximation by finite groups | https://doi.org/10.48550/arxiv.2308.07446
+      Published: 2023-08-14T00:00:00.000Z We prove a result on approximate recovery, with high probability, of subgroups of a finite nonabelian group Γ from their random perturbations. We use this for ad-hoc sequences of Γn while passing to the continuum limit, in o
+ - Nilmanifold | https://en.wikipedia.org/wiki/Nilmanifold
+      Published: 2026-02-24T22:48:48.000Z In mathematics, a nilmanifold is a differentiable manifold which has a transitive nilpotent group of diffeomorphisms acting on it. As such, a nilmanifold is an example of a homogeneous space and is diffeomorphic to the quoti
+ - Lattice deformations in the Heisenberg group | https://arxiv.org/html/1510.01433
+      Published: 2016-04-18T00:00:00.000Z The space of deformations of the integer Heisenberg group under the action of $\textrm{Aut}(\textrm{\bf{H}}(\mathbb{R}))$ is a homogeneous space for a non-reductive group. We analyze its structure as a measurable dynamical s
+ - Submitted in partial fulfillment of the requirements for the degree of Doctor of Philosophy in Mathematics in  | https://lukyanenko.net/papers/Lukyanenko-PhD.pdf
+      We discuss the Heisenberg group Φ n and its mappings from three perspectives. As a nilpotent Lie group, Φ n can be viewed as a generalization of the real numbers, leading to new notions of base-b expansions and continued fractions. ... 2.1 Lattices and base-b 
+ - [1006.2531] Heat kernel transform on nilmanifolds associated to H-type groups | https://ar5iv.labs.arxiv.org/html/1006.2531
+      We study the heat kernel transform on a nilmanifold $\Gamma\backslash N$ associated to a H-type group. Using a reduction technique we reduce the problem to the case of Heisenberg groups. The image of $L^{2}(\Gamma\backslash N)$ under the heat kernel transform 
+ - Learning with Errors: A Lattice-Based Keystone of Post-Quantum Cryptography | https://www.mdpi.com/2624-6120/5/2/12
+      Published: 2024-01-26T00:00:00.000Z Signals 2024, 5(2), 216-243; https://doi.org/10.3390/signals5020012 Submission received: 26 January 2024 / Revised: 20 March 2024 / Accepted: 9 April 2024 / Published: 13 April 2024 ## Abstract ... Thus, there are several ad
+ - On the Asymptotic Complexity of Solving LWE | https://elenakirshanova.github.io/Papers/on_the_asymptotic_complexity.pdf
+      #### On the Asymptotic Complexity of Solving LWE Gottfried Herold, Elena Kirshanova, and Alexander May Horst Gortz Institute for IT-Security ¨ Faculty of Mathematics Ruhr University Bochum, Germany elena.kirshanova@rub.de Abstract. We provide for the first tim
+===== continuous LWE on Riemannian manifold homogeneous space cryptographic hardness noise "symmetric space" encryption
+ - Gaussian Differential Privacy on Riemannian Manifolds | https://papers.nips.cc/paper_files/paper/2023/file/2f27964513a28d034530bfdd117ea31d-Paper-Conference.pdf
+      Homogeneous ... [Turaga et al., 2008]. It’s a more general class than Riemannian symmetric space, which is a common setting used in geometric statistics [Cornea et al., 2017, Asta, 2014, Said et al., 2018, Said, 2021, Chevallier et al., 2022]. 
+ - ECCC - TR22-011 | https://eccc.weizmann.ac.il/report/2022/011/
+      We propose four public-key encryption schemes based on the hardness of CLWE, with varying tradeoffs between decryption and security errors, and different discretization techniques. Some of our schemes are based on hCLWE, a homogeneous variant, which is no easi
+ - Public-Key Encryption from Homogeneous CLWE | https://eprint.iacr.org/2022/093.pdf
+      ### Public-Key Encryption from Homogeneous CLWE Andrej Bogdanov∗ Miguel Cueto Noval† Charlotte Hoffmann‡ Alon Rosen§ Abstract The homogeneous continuous LWE (hCLWE) problem is to distinguish samples of a specific high-dimensional Gaussian mixture from standard
+ - Continuous LWE is as Hard as LWE & Applications to Learning Gaussian Mixtures | https://arxiv.org/pdf/2204.02550
+      Published: 2022-04-06T03:03:39.000Z ## Abstract We show direct and conceptually simple reductions between the classical learning with errors (LWE) problem and its continuous analog, CLWE (Bruna, Regev, Song and Tang, STOC 2021). This allows us to bring to bear
+ - Continuous LWE - Lattice Assumption Zoo | https://latticeassumptionzoo.org/continuous-lwe/
+      ## Definition Let \(S^{n-1}\) be the \(n-1\) unit sphere, i.e. all unit vectors in \(\RR^n\), and let \(\mathcal{N}(0,\alpha)\) denote the continuous normal / Gaussian distribution centered around \(0\) with Gaussian parameter \(\alpha\). ### Continuous LWE\(_
+ - Gaussian distributions on Riemannian symmetric spaces : statistical learning with structured covariance matric | https://arxiv.org/html/1607.06929v2
+      Any Riemannian symmetric space is a Riemannian homogeneous space, although the converse is not true. In particular, Riemannian symmetric spaces share in two important properties of Riemannian homogeneous spaces, given in Facts 1 and 2 below : invariance of 
+ - Stationary Kernels and Gaussian Processes on Lie Groups and their Homogeneous Spaces II: non-compact symmetric | https://www.jmlr.org/papers/volume25/23-0115/23-0115.pdf
+      We now define symmetric spaces. Geometrically, a symmetric space is a Riemannian manifold whose isometry group contains an inversion symmetry about every point. This means that for every x ∈ X there is an isometry gx : X → X which inverts the direction of all 
+===== lattice reduction Riemannian gradient flow "space of lattices" optimization BKZ alternative manifold optimization
+ - Flows on homogeneous spaces and Diophantine approximation on manifolds | https://doi.org/10.48550/arxiv.math/9810036
+      Published: 1998-10-06T00:00:00.000Z ## Abstract We present a new approach to metric Diophantine approximation on manifolds based on the correspondence between approximation properties of numbers and orbit properties of certain flows on homogeneous spaces. This
+ - What can automorphic forms tell us about algorithmic problems? | https://www.antsxvii.org/slides/antsxvii-page-slides.pdf
+      ### The space of lattices Guiding principle Make a space of the objects you study, and study that space. Definition: The space Xn of lattices of rank n is Xn = GLn(Z)\ GLn(R)/ On(R)R>0. ### The space of lattices Guiding principle Make a space of the objects yo
+ - The behavior of random reduced bases | https://arxiv.org/pdf/1608.00767
+      Published: 2016-08-02T11:04:21.000Z ## Abstract. We prove that the number of Siegel-reduced bases for a randomly chosen $n$-dimensional lattice becomes, for $n\rightarrow\infty$, tightly concentrated around its mean. We also show that most reduced bases behave
+ - Application of automorphic forms to lattice problems | https://doi.org/10.1515/jmc-2021-0045
+      Published: 2022-01-01T00:00:00.000Z ## Abstract In this article, we propose a new approach to the study of lattice problems used in cryptography. We specifically focus on module lattices of a fixed rank over some number field. An essential question is the hard
+ - Structured lattices and their applications to security | https://arxiv.org/abs/2606.18920
+      Published: 2026-06-17T10:48:48.000Z The density of this ... This is a continuous function on the space of lattices ${\mathcal{L}}_{n}$ which is constant on any given similarity class, hence we can think of it as a continuous function of the space ${\mathcal{S}
+ - Adelic reduction of module lattices | https://eprint.iacr.org/2026/2228.pdf
+      #### Adelic reduction of module lattices Henry Bambury, Seungki Kim, Changmin Lee, Phong Q. Nguyen Abstract. We give a strict generalization of the LLL algorithm over number fields, based on the reduction theory of GL(n) over the adele ring of a number field. 
+ - Piecewise-linear embeddings of the space of 3D lattices into ℝ¹³ for high-throughput handling of lattice param | https://arxiv.org/html/2506.08934
+      We present two methods to continuously and piecewise-linearly parametrize rank-3 lattices by vectors of ${\mathbb{R}}^{13}$ , which provides an efficient way to judge if two sets of parameters provide nearly identical lattices within their margins of errors. S
+===== KEM security amplification "hardness amplification" weakly secure lattice KEM parallel repetition practical XOR many small instances
+ - Security Amplification for Interactive Cryptographic Primitives | https://www.ias.edu/sites/default/files/math/csdm/08-09/ydodis_security_amplification_for_interactive_cryptographic_primitives.pdf
+      Security amplification is an important problem in Cryptography: start ing with a “weakly secure” variant of some cryptographic primitive, the goal is to build a “strongly secure” variant of the same primitive. This question has been successfully studied for a 
+ - Direct Product Hardness Amplification | https://eprint.iacr.org/2021/1229
+      ##### Abstract ... Our focus is ... Furthermore, we demonstrate how our amplification theorem can be applied to obtain hardness amplification results for non-trivial interactive cryptographic games such as MAC forgery or signature forgery games. 
+ - Counterexamples to Hardness Amplification Beyond Negligible | https://cs.nyu.edu/~dodis/ps/hard-amp.pdf
+      Yevgeniy Dodis ∗ Abhishek Jain † Tal Moran ‡ Daniel Wichs § January 31, 2012 Abstract If we have a problem that is mildly hard, can we create a problem that is significantly harder? A natural approach to hardness amplification is the “direct product”; instead 
+ - { landavid,maurer} | https://crypto.ethz.ch/publications/files/LanMau21.pdf
+      Abstract. We revisit one of the most fundamental hardness amplifica tion constructions, originally proposed by Yao (FOCS 1982). We present a hardness amplification theorem for the direct product of certain games that is simpler, more general, and stronger than
+ - Hardness∗ | https://eprint.iacr.org/2008/102.pdf
+      We describe a rather generic setting where one can argue about amplification or degra dation of computational hardness via sequential repetition of interactive ... receiver’s advantage in guessing the encrypted bit is negligibly close to 1 − (1 − ε) n. 
+ - Foundation of Cryptography, Lecture 1 One-Way Functions | https://www.cs.haifa.ac.il/~ronen/courses/Crypto2018/OWF.pdf
+      Weak to strong OWFs Theorem 15 (weak to strong OWFs (Yao)) Assume there exist (1 − δ)-weak OWFs with δ(n) ≥ 1/q(n) for some q ∈ poly, then there exist (strong) one-way functions. I Idea: parallel repetition (i.e., direct product): Consider g(x1, . . . , xt) = 
+ - puzzles∗ | https://eprint.iacr.org/2004/329.pdf
+      IBM T.J. ... November 29, 2004 Abstract Is it harder to solve many puzzles than it is to solve just one? This question has different answers, depending on how you define puzzles. For the case of inverting one-way functions it was shown by Yao that solving many
+===== key encapsulation "secret sharing" across multiple assumptions threshold combiner "k-out-of-n" KEM combiner robust
+ - Threshold Schemes for Cryptographic Primitives: Challenges and Opportunities in Standardization and Validation | https://nvlpubs.nist.gov/nistpubs/ir/2019/NIST.IR.8214.pdf
+      ##### 2.2 Secret sharing Secret sharing is based on splitting the key into multiple shares. For example, to split key K into three shares K1, K2, and K3, we randomly select shares K1 and K2 from the same key space as K, and let the third share K3 = K1 ⊕ K2 ⊕ K
+ - Towards NIST Standards for Threshold Schemes for Cryptographic Primitives | https://doi.org/10.6028/nist.ir.8214a-draft
+      Published: 2019-11-08T00:00:00.000Z We typically consider ... It is important to identify the proportion of dishonest parties (e.g., dishonest minority, all-but-one dishonest) that is allowed for each security property of interest, and whether threshold values
+ - NIST roadmap toward criteria for threshold schemes for cryptographic primitives | https://doi.org/10.6028/nist.ir.8214a
+      Published: 2020-07-01T00:00:00.000Z In such case, f is called the threshold of compromise. This enables enhanced secrecy of cryptographic keys, integrity of computed values, and/or availability of operations. In a dual perspective, a threshold scheme requires 
+ - HYBRID KEY ENCAPSULATION MECHANISMS | https://prod-ms-be.lib.mcmaster.ca/server/api/core/bitstreams/a2321cbb-de30-4449-946a-f6efdffb4607/content
+      ##### 3.3 Robust Combiners We now define the main constructive tool used in this thesis, a (k, n)-robust combiner intro duced by Harnik et al. [15] as well as discuss some previous work done with them. Informally, a (k, n)-robust combiner is an algorithm that 
+ - Split-key PRFs and Extended Hybrid Security for KEM Combiners | https://cic.iacr.org/p/2/4/17/pdf
+      ## Split-key PRFs and Extended Hybrid Security for KEM Combiners Lise Millerjord1 , Douglas Stebila2 and Camryn Steckel2 1 NTNU – Norwegian University of Science and Technology, Trondheim, Norway 2 University of Waterloo, Waterloo, Canada Abstract. Key encapsu
+ - Non-interactive and Dynamic Secret Sharing Schemes for Threshold Cryptography | https://ousar.lib.okayama-u.ac.jp/files/public/7/70624/20260603175653278695/K0007496_fulltext.pdf
+      Under such an assumption, any set of more than ... When instantiating threshold secret sharing in this environment, the ... • Security: No coalition of at most v malicious parties can reconstruct the secret, since k > v. ... • Adaptive corruption. 
+ - Threshold Schemes for Cryptographic Primitives  - A step towards standardization? | https://csrc.nist.gov/CSRC/media/Presentations/Threshold-Schemes-for-Cryptographic-Primitives/images-media/threshold-slides-crypto-club-20180718-rev20180815.pdf
+      Presentation at the NIST-CSD-CTG “Crypto Reading Club” July 18, 2018 (Gaithersburg, MD, USA) ... I robust against malicious parties (i.e., incorrect signature-shares)? ... (e.g., [Sho00]) ... I robust against malicious parties (i.e., ... Yes! 
+===== post-quantum encryption "everlasting security" bounded storage model hybrid KEM practical protocol harvest now decrypt later
+ - Model‡ | https://www.wisdom.weizmann.ac.il/~naor/PAPERS/hybrid.pdf
+      Abstract The bounded storage model (BSM) bounds the storage space of an adversary rather than its running time. It utilizes the public transmission of a long random string R of length r, and relies on the assumption that an eavesdropper cannot possibly store a
+ - Hybrid Quantum Cryptography from Communication Complexity | https://quantum-journal.org/papers/q-2025-09-24-1862/pdf/
+      Tak ing advantage of the QCT assumptions, we build a key ... We establish that the security of HM-QCT against arbitrary i.i.d. attacks can be reduced to the difficulty of solving the underlying Hidden Matching problem with classical information. 
+ - PQRD: The Post-Quantum Ratchet, and its Security in a Bounded-Capture Adversary Model | https://qustream.co.uk/assets/pqr-xx-post-quantum-ratchet-v6.pdf
+      September 2026 Abstract. We analyse the security properties of PQRD (the Post-Quantum Ratchet, Transcript Derived), a software-only, packet-level protocol whose working keys evolve continuously as a function of the traffic itself. The analysis uses a bounded-c
+ - Key Management and Encryption under the Bounded Storage Model | https://www.osti.gov/servlets/purl/877141
+      If an ... It is assumed that the adversary gains unlimited storage capacity after s has been learned. This allows the possibility that an adversary tries to decrypt the message at some point in the future when more storage capacity is available. 
+ - Key Exchange in the Quantum Era: Evaluating a Hybrid System of Public-Key Cryptography and Physical-Layer Secu | https://arxiv.org/html/2412.13352
+      Published: 2024-12-17T00:00:00.000Z When Eve does not ... At this point, a key assumption comes into play: storing the JKE signal implies a loss of information on $XX$, laying the foundation for Alice and Bob to gain secrecy which they utilize to establish the
+ - Assessment of provably secure hybrid authenticated key exchange for dual-use applications | EPJ Quantum Techno | https://link.springer.com/article/10.1140/epjqt/s40507-026-00532-9
+      Published: 2026-06-11T00:00:00.000Z ### 4.2 Combined hybrid protocols Inspired by the definition of classical and post-quantum hybrid protocols such as [16], a natural design is to integrate QKD within an Authenticated Key Exchange (AKE) protocol by combining 
