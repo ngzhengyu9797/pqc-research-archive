@@ -71,7 +71,8 @@ Game P4 (exactly what `fs_pool_gen` and `enc_det` compute for four keys). The ch
 sigma_1..sigma_4 and coins, all uniform 32-byte strings. A = SHAKE128(rho, .). (s_j, e_j) = SHAKE256(sigma_j,
 nonces 0-5), t_j = A s_j + e_j. The adversary gets rho and t_1..t_4, outputs m_0, m_1, and receives
 u = Compress_10(A^T r + e1), v_j = Compress_4(t_j^T r + e2_j + Encode(m_b)), with (r, e1, e2_1..e2_4) =
-SHAKE256(coins, nonces 0-9). It may query SHAKE128 and SHAKE256 throughout; q is its number of SHAKE256 queries.
+SHAKE256(coins, nonces 0-9). It may query SHAKE128 and SHAKE256 throughout; Q counts its distinct SHAKE256
+prefixes (defined at H1).
 It never receives sigma_j or coins. Adv_P4 = |Pr[b' = b] - 1/2|.
 
 Three kinds of seed, and who holds them:
@@ -81,18 +82,21 @@ Three kinds of seed, and who holds them:
   adversary learns only by querying G(m*, h); that query is the event A0 at which the section 3 reduction stops.
 - The other N - 4 pool seeds: chosen by the section 2 reduction B, which is the P4 ADVERSARY. B derives those
   keys by querying SHAKE256 itself and can reveal the seeds at Corr; the oracle table is the same one, so the
-  revealed seeds reproduce the published keys. They cost P4 nothing except that B's queries count in q.
+  revealed seeds reproduce the published keys. They cost P4 nothing except that B's prefixes count in Q.
 
 Games. In each, the adversary sees rho, t_1..t_4, the oracle answers and the compressed challenge.
  H0. P4 as above.
- H1. (s_j, e_j) are sampled directly as centred binomials; sigma_j no longer exist. SHAKE256 output bits map
-     exactly to centred binomial samples, so H0 and H1 differ only if two sigma_j coincide or the adversary
-     queries SHAKE256 with prefix some sigma_j. Until such a query its view is independent of the sigma_j.
-     |Pr[H0] - Pr[H1]| <= (4 q + 6) / 2^256.
- H2. (r, e1, e2_1..e2_4) are sampled directly; coins no longer exist. Differs only if the adversary queries
-     SHAKE256 with prefix coins (the keys no longer use that oracle, so no other coincidence matters).
-     |Pr[H1] - Pr[H2]| <= q / 2^256.
-     From here on SHAKE256 is an ordinary lazily sampled oracle unrelated to the challenge.
+ H1. (s_j, e_j) and (r, e1, e2_1..e2_4) are all sampled directly as centred binomials; sigma_j and coins no
+     longer exist. (Corrected 2026-12-10 after Ng's check: keys and encryption use the same nonces 0-5, so
+     coins = sigma_j gives r = s_j and e1 = e_j in H0 with no adversary query. The five hidden prefixes are
+     therefore replaced together.) SHAKE256 output bits map exactly to centred binomial samples, so H0 and H1
+     differ only if (a) two of the five hidden strings sigma_1..sigma_4, coins coincide: at most 10 / 2^256
+     (10 pairs), or (b) a relevant SHAKE256 query has one of them as its 32-byte prefix: at most 5 Q / 2^256.
+     Until (b) the adversary's view is independent of the five strings.
+     Q = number of DISTINCT 32-byte prefixes among the 33-byte SHAKE256 queries of the P4 adversary, the pool
+     reduction's own work included. One pool seed is one prefix, however many nonces are expanded from it.
+     |Pr[H0] - Pr[H1]| <= (5 Q + 10) / 2^256.
+ H2. (Merged into H1.) From here on SHAKE256 is an ordinary lazily sampled oracle unrelated to the challenge.
  H3. t_1..t_4 uniform. Reduction to LWE_{3,3,4} (3 samples per secret, 4 secrets under one matrix): it receives
      (A, B), picks rho itself, programs SHAKE128(rho, i, j) so that rejection sampling yields A, gives rho and
      the columns of B as keys, and runs encryption honestly. Programming is perfect: rho is chosen before the
@@ -107,19 +111,19 @@ Games. In each, the adversary sees rho, t_1..t_4, the oracle answers and the com
      |Pr[H3] - Pr[H4]| <= Adv_LWE{7,3,1}.
      In H4 each v_j is uniform plus Encode(m_b), hence uniform: Pr[H4] = 1/2.
 Result:
-  Adv_P4 <= Adv_LWE{3,3,4} + Adv_LWE{7,3,1} + (5 q + 6) / 2^256.
-H3 and H4 are Games 2 and 3 of Lemma 5.1 with n = 3, m = m-bar = 1, N = 4; H1, H2, the oracle programming and
+  Adv_P4 <= Adv_LWE{3,3,4} + Adv_LWE{7,3,1} + (5 Q + 10) / 2^256.
+H3 and H4 are Games 2 and 3 of Lemma 5.1 with n = 3, m = m-bar = 1, N = 4 (checked by Ng); H1, the oracle programming and
 the compression step are mine. No step failed; every distribution is simulated exactly up to the stated events.
 
 Use inside the pool proof (sections 2 and 3). B also has to give the pool adversary the slot hash, which is
 SHAKE128 on 993-byte inputs. P4 uses SHAKE128 only on 34-byte inputs, so B answers 993-byte queries itself and
 can program Hs(u*, h) as in section 2 step c; all other queries are forwarded. B's own SHAKE256 prefixes are the
 N - 4 pool seeds and the coins of messages on the G-list (for the G2 decapsulation simulation), so
-  q <= q_P + q_G + N.
+  Q <= q_P + q_G + N  (conservative: q_P counts raw adversary queries, not distinct prefixes).
 Coincidences among pool seeds need no term: in the real game all N seeds are independent uniform strings, and
 in B's simulation the four hidden ones and B's N - 4 are too, so the joint distribution of the keys is identical.
 A coincidence between a challenge seed and anything B or the adversary queries is the H1 event, counted above.
-Not covered: quantum adversaries (H1, H2 and the query counts are classical); a hardness estimate for
+Not covered: quantum adversaries (H1 and the query counts are classical); a hardness estimate for
 LWE{7,3,1} and LWE{3,3,4} at eta = 2.
 
 ## 3. Step 2: chosen-ciphertext security (direct proof; Theorem 10 does not apply verbatim)
@@ -137,7 +141,8 @@ Hypotheses checked for this scheme:
 So I replace their Games 3 to 6 with one hop. Games:
  G0. The experiment of section 1.
  G1. Dec additionally rejects if the decoded m' was never queried to G by the adversary.
-     Differs only if an unqueried m' re-encrypts to C: at most q_D / 2^gamma.
+     Differs only if an unqueried m' re-encrypts to C: at most q_D / 2^gamma (proved in section 3c:
+     q_D [ 2^-543.37 + (q_P + q_G + N + 1) / 2^256 ]).
  FAIL: some m queried to G (or m*) has an honest ciphertext Enc(pk; G(m, h), m) for which one of its four
      slot keys, taken from sk_0, decodes to something other than m.
      Pr[FAIL] <= (q_G + 1) x N x delta, delta = one-key failure probability maximised over messages
@@ -154,16 +159,18 @@ Result:
   Adv_IND-CCA(A) <= 2 Adv_P4(B) + q_G / 2^256 + q_D / 2^gamma + (q_G + 1) N delta.
 (The constant 2 depends on the advantage convention; I did not optimise it.)
 
-## 3a. Statement after review and sections 2a, 3b (supersedes the result line above)
+## 3a. Statement after review and sections 2a, 3b, 3c (supersedes the result line above)
 Classical adversary, model M, independent-seed version, game of section 1:
   Adv_IND-CCA(A) <= 2 [ Adv_LWE{3,3,4} + Adv_LWE{7,3,1} ]
-                    + q_D / 2^gamma
+                    + q_D 2^-543.37
                     + (q_G + 1) N 2^-163.86
-                    + [ 2 q_G + 10 (q_P + q_G + N) + 12 + (q_G + 1)(q_P + q_G + N + 1) ] / 2^256.
-Changes against the first result line: the G3 constant on q_G / 2^256 is 2; Adv_P4 is expanded by section 2a;
-delta is Stehle's key-aware bound via section 3b; the oracle terms replace eps_PRF.
-At q_G = q_P = 2^64, q_D <= 2^64: decoding failure 2^-82.86, oracle terms about 2^-127, q_D / 2^gamma <= 2^-7
-with the crude gamma >= 71 (this term now dominates the statistical part and gamma needs a real bound).
+                    + [ 2 q_G + 10 (q_P + q_G + N) + 20
+                        + (q_G + 1 + q_D)(q_P + q_G + N + 1) ] / 2^256.
+Changes against the first result line: the G3 constant on q_G / 2^256 is 2; Adv_P4 is expanded by section 2a
+(constant 20 = 2 x 10 after the five-prefix correction); delta is Stehle's key-aware bound via section 3b; the
+oracle terms replace eps_PRF; q_D / 2^gamma is replaced by section 3c.
+At q_G = q_P = q_D = 2^64: decoding failure 2^-82.86 (largest statistical term), oracle terms about 2^-125.7
+(of which the section 3c part is 2^-126.42), re-encryption guess proper 2^-479.37.
 Every hop is mine and unreviewed except where a published statement is cited.
 
 ## 3b. Decoding-failure term: where Stehle's key-aware bound applies (added 2026-12-10)
@@ -223,13 +230,65 @@ q_P = 2^64). At q_G = 2^100: 2^-46.86.
 Missing step in sections 1 to 3 as written: they have no game in which SHAKE256 and SHAKE128 are oracles the
 adversary can query. Model M and step 3 above supply it for the FAIL term; section 2a supplies it for Adv_P4.
 
+## 3c. Re-encryption guess, G0 -> G1 (added 2026-12-10; mine, unreviewed)
+Claim, model M, exact seeded prototype:
+  |Pr[G0] - Pr[G1]| <= q_D [ 2^-543.37 + (q_P + q_G + N + 1) / 2^256 ],
+i.e. gamma >= 543.37 in expectation over the matrix, plus a priced exceptional event.
+
+What differs. G0 and G1 differ at a Dec query C = (u, v_1..v_4) != C* only if the decoded m' was not queried
+to G by the adversary and Enc(pk; G(m', h), m') = C. Call this BAD.
+1. Challenge message. If m' = m*, G(m*, h) is defined (by the challenger) and Enc(pk; G(m*, h), m*) = C* != C,
+   so both games reject. BAD needs m' != m*.
+2. Repeated Dec queries. G0 and G1 are identical until BAD, so Pr[BAD in G0] = Pr[BAD in G1]. In G1, Dec never
+   evaluates G(m', h) for an m' the adversary has not queried. So at Dec query i, the value G(m'_i, h) has
+   not been sampled, whatever earlier Dec queries decoded to m'_i (in G0 those earlier rejections would leak
+   that certain ciphertexts are wrong; in G1 they leak nothing). Sample it at query i for the analysis.
+3. What is fixed at query i: rho and A, the N pool keys, h, the erasure state and any revealed seeds, C*,
+   all oracle tables so far, the adversary's state, hence C_i, the slot and m'_i. What is random: the 64
+   bytes G(m'_i, h); its second half is coins, uniform and independent of everything fixed.
+4. Prior SHAKE256 queries. If coins is not the prefix of any earlier SHAKE256 query, the outputs at
+   (coins, nonces 0-9) are fresh, so (r, e1, e2_1..e2_4) are independent centred binomials, independent of
+   everything fixed. Earlier prefixes: the adversary's (<= q_P), re-encryptions for adversary-queried G
+   inputs (<= q_G), pool seeds (<= N), challenge coins (1). Exceptional event per query:
+   (q_P + q_G + N + 1) / 2^256. This is the whole transfer from independent noise to the 32-byte expansion.
+5. So Pr[BAD at i] <= p_A + (q_P + q_G + N + 1) / 2^256, with
+   p_A = max over u of Pr_{r, e1}[ Compress_10(A^T r + e1) = u ]  (the v_j are ignored: factor <= 1).
+   p_A depends only on A. A is uniform (model M, section 2a H3 remark) and fixed before the adversary runs;
+   the adversary knows A and picks u adaptively, which the maximum covers. Summing over queries:
+   Pr[BAD] <= q_D ( E_A[p_A] + (q_P + q_G + N + 1) / 2^256 ).
+
+Lemma G. E_A[p_A] <= 2^-543.37.
+ a. p_A^2 <= CP_A = Pr[ Compress(A^T r + e1) = Compress(A^T r' + e1') ] for independent (r, e1), (r', e1'),
+    and E[p_A] <= sqrt(E[CP_A]) (Jensen).
+ b. Compress_10 preimages are 3 or 4 consecutive residues mod q (enumerated: 767 of size 3, 257 of size 4),
+    so equal compressions force every coefficient of A^T d + (e1 - e1'), d = r - r', into [-3, 3] mod q:
+    A^T d lies in a fixed translate of the box [-3, 3]^768.
+ c. R_q splits into 128 slots, each a field of size q^2. Let Z = set of slots where all three components of d
+    vanish, z = |Z|. For uniform A the three components of A^T d are independent and uniform on the ideal I_Z
+    of elements vanishing on Z (Stehle 2026/3104, Lemma 5; elementary). I_Z is an F_q-subspace of dimension
+    2 (128 - z), so it has an information set of that many coordinates and at most 7^(2(128 - z)) points in
+    any translate of a side-7 box. Pr_A[b | d] <= (7/q)^(6 (128 - z)).
+ d. Fix r and a slot set Z. Reduction mod the slots in Z is a surjective F_q-linear map onto F_q^(2z); pick 2z
+    coordinates on which it is bijective. For any values of the other coordinates of r', exactly one value on
+    those 2z makes r' = r on Z, and independent coefficients each hit a given value with probability <= 3/8.
+    Over three components: Pr[d vanishes on Z] <= (3/8)^(6z).
+ e. E_A[CP_A] <= sum over Z of (3/8)^(6|Z|) (7/q)^(6 (128 - |Z|)) = ((3/8)^6 + (7/3329)^6)^128 = 2^-1086.75.
+    (The term Z = all slots is r = r'; the box condition on e1 - e1' is then dropped.) Square root: 2^-543.37.
+ The bound is dominated by r = r'; it is loose (3/8 instead of the collision probability 70/256) and I did not
+ tighten it. It is an expectation over A, which is what a sum over queries needs; it says nothing for a fixed
+ bad A.
+At q_D = q_G = q_P = 2^64: q_D 2^-543.37 = 2^-479.37; exceptional term 2^-126.42. Ng's target gamma >= 147 is
+met by the first term; the G0 -> G1 hop as a whole is 2^-126.42, limited by the 256-bit coins, not by gamma.
+Not used here and not claimed: whether this entropy of u lets the factor N on the decoding term drop to 4.
+The earlier gamma >= 71 was a worst-case count over e1 for fixed r and A; it is superseded.
+
 ## 4. Terms
 | Term | Value | Status |
 |---|---|---|
-| Adv_P4 | <= Adv_LWE{3,3,4} + Adv_LWE{7,3,1} + (5 q + 6) / 2^256 in model M, q <= q_P + q_G + N (section 2a) | Rank-3 module-LWE, eta = 2: keys 3 samples and 4 secrets under one matrix; ciphertext 7 samples and 1 secret. The two LWE hops are Katsumata et al. Lemma 5.1; the oracle and compression steps are mine, unreviewed. No hardness estimate yet (Kyber's own ciphertext step uses 4 samples) |
-| q_D / 2^gamma | gamma >= 71 by a crude worst-case count over e1 ((15/16)^768 = 2^-71.5, arithmetic rechecked by the reviewer) | My calculation, not a published figure |
+| Adv_P4 | <= Adv_LWE{3,3,4} + Adv_LWE{7,3,1} + (5 Q + 10) / 2^256 in model M, Q <= q_P + q_G + N distinct SHAKE256 prefixes (section 2a) | Rank-3 module-LWE, eta = 2: keys 3 samples and 4 secrets under one matrix; ciphertext 7 samples and 1 secret. The two LWE hops are Katsumata et al. Lemma 5.1 (checked by Ng, with the compression and matrix-seed steps); the five-prefix step is as corrected by Ng. No hardness estimate yet (Kyber's own ciphertext step uses 4 samples) |
+| q_D / 2^gamma | q_D [ 2^-543.37 + (q_P + q_G + N + 1) / 2^256 ] in model M (section 3c): 2^-126.42 at 2^64 queries each | Lemma G, mine, unreviewed; uses Stehle Lemma 5 for the law of A^T d. Expectation over the matrix |
 | (q_G + 1) N delta_HHK | delta_HHK <= 2^-163.86 in model M (section 3b): 2^-82.86 at q_G = 2^64, plus (q_G + 1)(q_P + q_G + N + 1) / 2^256 | Stehle 2026/3104 Theorem 2 (a December 2026 preprint; statement read, proof not checked by me) plus Lemma F (mine, unreviewed). Outside model M the term stays symbolic |
-| Factor N | kept | 4 suffices only with a proved min-entropy of u of about 165 + log2(queries) bits; gamma >= 71 is far short |
+| Factor N | kept | 4 would need a separate argument from the entropy of u; section 3c gives 543 bits in expectation over A, but I have not written that argument |
 | Carol's 2^-20 | does not appear | Delivery only; puncturing is checked exactly, so false positives cost Alice nothing |
 Pool-size dependence of Alice's bound: only the factor N = 2^17 on the decoding-failure term.
 Sourced after the review: the Stehle bound is ePrint 2026/3104, which the review did not find.
@@ -241,4 +300,5 @@ Sourced after the review: the Stehle bound is ePrint 2026/3104, which the review
 - Security of other senders' ciphertexts sent after Corr (none: the state is copied).
 - Delivery against an adversary who sees Carol's ciphertext first (section 5.3 of the companion note).
 - Independent review beyond the two terms audited in REVIEW_FOUR_SLOT.md.
-- Review of sections 2a and 3b; hardness estimates for LWE{7,3,1} and LWE{3,3,4}; a real bound on gamma.
+- Review of sections 2a and 3b; hardness estimates for LWE{7,3,1} and LWE{3,3,4}.
+- Review of section 3c (Lemma G).
