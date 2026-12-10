@@ -18,8 +18,11 @@ with the rigid SOTP it accepts exactly the honest ciphertexts c = h r + Encode(m
 rigid deterministic encryption of the pair (r, m), to which the NTRU-HRSS style key derivation applies.
 
 ## What protected work disappears, and what replaces it
-- Disappears entirely: the masked CBD1 sampler for r' (864 coefficients) and its NTT (linear).
-- Shrinks, does not disappear: the masked H call. A masked hash of the secret message is still needed for K.
+- Disappears: the masked CBD1 sampler for r' (864 coefficients). The forward NTT on r' also goes, BUT Algorithm 13
+  holds recovered r in NTT form and the ternary test is on ordinary coefficients, so a direct implementation adds an
+  inverse NTT on r. The transform saving is therefore not established; it needs a costed alternative.
+- Changes, does not disappear: the masked H call. It emits fewer bytes but now absorbs an encoding of r (about
+  1,296 bytes in the spec's encoding), so its net cost is open and may be higher.
 - Replaced, not removed: the masked equality test r = r' becomes a masked ternary range check on r. Because
   q = 3457 is prime, r^3 - r = 0 is an exact form of that check (archived cubic idea); unmeasured.
 - Remains: the mod-3 decode, the masked G over the 1,296-byte encoding of r (about 10 SHAKE-256 blocks absorbed),
@@ -33,16 +36,22 @@ rigid deterministic encryption of the pair (r, m), to which the NTRU-HRSS style 
 |---|---|---|
 | Sender work | 36k cycles AVX2 on the authors' machine (Table 7) | about the same (one H output shortened; my reading, unmeasured) |
 | Ciphertext | 1,296 bytes | 1,296 bytes |
-| Failure probability, honest sender | 2^-340 (spec); 2^-341.8 by my script | same |
-| Failure probability, sender chooses r without the key | n/a (r is a hash output) | about 2^-167.5 (my estimate, r = all ones) |
-| Failure, r chosen with knowledge of the key | n/a | failing r exist for a noticeable share of keys (rough calculation) |
+| Worst-case message, r random per the scheme's model, random key | 2^-340 (spec Table 7, published worst-case message correctness); 2^-341.8 by my script | same experiment, same figure |
+| One fixed r (all ones), M and key random | not an experiment the KEM permits | about 2^-167.5 (my estimate for this single r) |
+| r chosen using the secret key | not applicable | hand calculation only; it establishes no public ability to find a failure |
 Script: ntruplus/fail.py. It reproduces the specification's three failure figures to within 2 bits (-380.3/-341.8/
--260.9 against -379/-340/-260), then sets every coefficient of r to +1. "All ones" is my heuristic for the worst
-key-independent r, not a proved maximum. ML-KEM-768 for comparison: 2^-164.86 (Stehle 2026/3104).
+-260.9 against -379/-340/-260), then sets every coefficient of r to +1. "All ones" is one fixed r chosen by
+heuristic, not a proved maximum. Stehle's 2^-164.86 (ePrint 2026/3104) is a PROVED UPPER BOUND for an ML-KEM-768
+message chosen independently of the key pair. These three exponents come from different experiments (what is chosen,
+what is random, estimate versus proof) and cannot rank the two KEMs.
 
 ## Which part of the security argument needs a new proof
-- NTRU+ gets worst-case correctness from ACWC2 (Theorem 3.2): both r and M are hash outputs, so the sender
-  controls neither. Freeing r removes that for r. The CCA theorems (4.3, 4.4) take worst-case correctness as input.
+- CORRECTED (Ng/Astra, checked against Figure 5, Theorem 3.2 and Figure 14): two roles of randomness must be kept
+  apart. (a) The encryption-level theorem, ACWC2 Theorem 3.2, already has r sampled with fresh coins; its worst case
+  is over messages m and its probability averages over honestly sampled r. It still describes its own experiment
+  for the variant. (b) The KEM transform (Figure 14) derives r from the message and checks r = r'' in
+  decapsulation. The variant drops that check, so it loses the published KEM security argument (Theorems 4.3, 4.4),
+  not the encryption theorem. My earlier sentence attributing the loss to Theorem 3.2 was wrong.
 - The variant would need a bound on an adversary finding a failing (r, m) without the secret key. That is the
   "failing-plaintext, non-generic" kind of statement recorded under open question 2, which is a proof problem.
 - Rigidity and injectivity carry over (my reading; unproved for the variant). IND-CPA from OW-CPA via G is unchanged.
@@ -54,11 +63,17 @@ key-independent r, not a proved maximum. ML-KEM-768 for comparison: 2^-164.86 (S
 - ACWC (Duman et al.), which NTRU+ refines, exists precisely to avoid free sender-chosen noise at a small modulus.
 
 ## The dependency, and decision
-Regenerating r from m is what makes r a hash output; that is the worst-case-correctness mechanism, not only a
-validity check. Checking "r was derived from m" needs a hash and a sampler on the secret m. Dropping it makes r
+Regenerating r from m and checking it is the consistency check the published KEM proof depends on; it is what stops
+a sender from choosing r. Checking "r was derived from m" needs a hash and a sampler on the secret m. Dropping it makes r
 sender-chosen, which lands between NTRU+ and NTRU-HRSS: it keeps NTRU+'s masked G and SOTP decode, which
 NTRU-HRSS does not need, and gives up the correctness argument G and H were there to provide. For protected cost it
 is no better placed than masked NTRU-HPS, whose ceiling is already recorded (a free ternary check leaves 2,534k
 against 1,758k at order 2). I found no encoding change that removes a step without this trade.
 Not shown: that no other encoding works. This is one examined change plus the dependency, not an impossibility proof.
 CLOSED. Nothing built.
+
+## Closing record (Ng/Astra review)
+Freeing r removes a sampler, introduces a different protected check (with an inverse NTT and a larger hash input
+still to be costed), and leaves a new proof obligation for chosen-ciphertext security. Net saving unresolved.
+A future proposal earns another lap when it explains both how the receiver does less protected work and why its new
+acceptance rule preserves chosen-ciphertext security.
