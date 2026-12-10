@@ -1,0 +1,3 @@
+candidates enumerated: 1508598 ; with a second constant box: 20198
+histogram (number of constant boxes, distinct values): [((2, 1), 19520), ((4, 1), 64), ((17, 1), 610), ((34, 1), 4)]
+with >=2 distinct values: 0

@@ -33,6 +33,7 @@ failure probability 2^-165, public key 1,184 B, ciphertext 1,088 B.
 | Masking-friendly design | Can a new design afford a higher masking order? | Closed: Scabbard's advantage explained; the sampler idea is rejected for lack of a security argument; Topaz decoder parked as an open lead | `openq/MASKING.md` |
 | Exact-u variant of ML-KEM-768 | Do 192 extra ciphertext bytes remove a protected operation in decapsulation? | Closed at the paper stage: only a cheaper u-comparison, which Coron et al. (ePrint 2021/1615) already largely achieve without a wire-format change | `openq/EXACT_U.md` |
 | Recover the randomness instead of regenerating it | Can a construction cut both randomness regeneration and the consistency check under masking? | Closed: it returns to published NTRU; the cubic-identity check is unproved and cannot buy a masking order alone (free check leaves 2,534k vs 1,758k cycles at order 2 in ePrint 2022/1188) | `openq/RECOVERED_RANDOMNESS.md` |
+| Toy grid: geometry of protected decoding | On a 17 x 17 grid with 2 bits and noise of -1/0/+1, does joint decoding save secret multiplications? | Archived: packed one-axis decoder uses 5 against 6 (verified); it spends noise margin and uses one coordinate; lower bounds are conditional; two-coordinate layouts not searched | `geom/TOY_GRID.md` |
 
 Threshold for resuming: one proposed change to how a sender encapsulates or a receiver decapsulates, the security property it buys,
 and a cost calculation showing the gain survives across the whole KEM.
@@ -45,7 +46,7 @@ Figures are from one cloud VM (Intel Xeon Platinum 8259CL, gcc 11.4.0); see `LAB
 ## Contents
 
 - `LAB_NOTES.md`: the running notes, including later corrections.
-- `primitive/`, `recovery/`, `ntruprime/`, `openq/`: the later feasibility pages, profilers and estimator scripts.
+- `primitive/`, `recovery/`, `ntruprime/`, `openq/`, `geom/`: the later feasibility pages, profilers and estimator scripts.
 - `dualkem/`, `selfimprove/`: original source.
 - `ticket-study-origin/`: the original two-ticket specification, harness and first-run results.
 - `reviews/`: the two external reviews that redirected the work.

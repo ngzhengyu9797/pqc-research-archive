@@ -1,0 +1,10 @@
+Design 1 points: (4,4) (4,12) (12,4) (12,12) for messages 00 01 10 11
+  per axis: u=x*x; v=u*(u+11x); w=x*(15v+3u+1x+7); bit=w+15   (mod 17)
+  verified 36/36, multiplications = 6
+Design 2 points: (1,0) (4,0) (7,0) (10,0) for messages 00 01 10 11; y is ignored
+  a=x*x; b=a*a; c=b*b
+  m4=(1x+1a+10b+8c)*(10x+6a+7b+1c)
+  m5=(0x+1a+12b+14c+10m4)*(2x+0a+12b+1c+0m4)
+  bit1 = 16*x + 14*a + 7*m4 + 5*m5   (mod 17)
+  bit2 = 8*x + 14*a + 12*b + 10*m4 + 14*m5   (mod 17)
+  verified 36/36, multiplications = 5
