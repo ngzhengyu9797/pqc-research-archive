@@ -54,6 +54,19 @@ Adv_P4 <= Adv^MLWE_{3,3,4} + Adv^MLWE_{7,3,1}, and H(u) is the min-entropy of an
 re-encryption-guessing term. Failure rate affects reliability only.
 
 ## 5. Proof
+Correction (2026-12-10, from the fresh AI review of `ibe/IBE_BURN.md`; mine, unreviewed). Two statements below
+are too narrow, and one convention was missing.
+- Dec(C*) is accepted through the challenger's own entry G(m*, d_c*), which the adversary need not have
+  queried. So in G1 the unqueried-tag abort applies to Dec queries C != C* only (for those, d_c = d_c* forces
+  the challenge body with tag != tag*, so the challenger's entry cannot match), and in G3 a use of an S* key
+  exists when the query has a claimed message OR is C* itself. For C* the bit is "this slot decodes to m*";
+  the answer (first surviving slot with bit 1, or reject) is a function of the at most four guessed bits, and
+  erasure is unconditional. The count of four uses and the factor 16 are unchanged.
+- Convention: Adv = |Pr[A = 1 | real K] - Pr[A = 1 | random K]|, and Adv_P4 likewise for its two cases. Under
+  it each abort term in section 4 carries a factor 2 (it does not under |Pr[guess right] - 1/2|, where the
+  first term halves instead). The written-out derivation with these changes is `ibe/IBE_BURN.md` section 3.2;
+  it applies here with Adv_P4 and the seed term in place of the identity-based terms.
+
 G0: the real game.
 
 G1: abort if two distinct Hs inputs give the same d_u, two distinct Hb inputs the same d_c, two G queries with

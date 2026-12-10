@@ -1,0 +1,62 @@
+{
+ "mode": "falcon",
+ "leaf_sigma_max": 1.8205,
+ "rcdt_len": 18,
+ "N": 1024,
+ "q": 8380417,
+ "sigma": 4397.3107247249,
+ "sigmin": 1.298280334344292,
+ "batch": 512,
+ "keygen_s": null,
+ "tree_s": 0.18738341599998876,
+ "decrypt": {
+  "ternary du=22 dv=4": {
+   "trials": 64,
+   "bit_errors": 0,
+   "worst_noise_over_q4": 0.46525608451226236,
+   "noise_rms_over_q4": 0.11549523043958843
+  },
+  "binomial var 1 du=23 dv=4": {
+   "trials": 64,
+   "bit_errors": 0,
+   "worst_noise_over_q4": 0.5080720923553088,
+   "noise_rms_over_q4": 0.11909220128357671
+  }
+ },
+ "extract_s_mean": 0.06294501919335893,
+ "extract_s_median": 0.061685380000028545,
+ "extract_s_min": 0.05936964500000386,
+ "extract_s_max": 0.14121320099997092,
+ "extract_total_s": 32.22784982699977,
+ "norm_ratio_mean": 0.9999783383214973,
+ "norm_ratio_max": 1.051267837122948,
+ "s2_std": 4398.508332283415,
+ "s2_max_abs": 21538,
+ "s2_gaussian_entropy_bytes": 1811.1864595003246,
+ "s2_fixed_width_bytes": 2048.0,
+ "rice": {
+  "10": {
+   "mean": 1913.099609375,
+   "min": 1882,
+   "max": 1950
+  },
+  "11": {
+   "mean": 1823.783203125,
+   "min": 1809,
+   "max": 1842
+  },
+  "12": {
+   "mean": 1846.208984375,
+   "min": 1839,
+   "max": 1854
+  },
+  "13": {
+   "mean": 1928.474609375,
+   "min": 1925,
+   "max": 1931
+  }
+ },
+ "rice_best_k": 11,
+ "pool_131072_MiB_mean": 227.972900390625,
+ "pool_131072_extract_hours_one_core": 2.291758209919984
+}
