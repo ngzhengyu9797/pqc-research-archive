@@ -169,3 +169,7 @@ secrets, Alice's session key.
 The published construction does not give the same trade-off: it buys a proved guarantee with about twice the
 bytes and, if my estimate holds, more than twice the sender work. The open performance question is the
 per-slot cost without the doubling and without per-recipient key hashing; no published benchmark measures it.
+
+## 6. Third pass
+The classical random-oracle argument is in FOUR_SLOT_PROOF.md. It supersedes the sketch in 5.3 and drops the
+ciphertext hash from the key derivation in 5.1 (K is read from G(m, h)). Layout and sender estimate unchanged.
