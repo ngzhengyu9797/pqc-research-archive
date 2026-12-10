@@ -166,3 +166,7 @@ construction (pairings, CCA via Fujisaki-Okamoto), and lattice identity-based KE
 2026/1449), so only the combination with burn-on-attempt would be new. Open: a multi-identity shared-randomness
 CPA lemma for the lattice scheme, concrete parameters, key-extraction cost for 131,072 identities, and a
 different (NTRU-type) assumption than ML-KEM.
+
+Update: the lemma and a heuristic parameter scan are in `ibe/IBE_BURN.md` (design study, unreviewed). Outcome: public
+key about 2.9 kB, but about 240 MiB of receiver state, a 3.4 to 4.3 kB ciphertext and about 113 to 124 bits
+of classical core-SVP at N = 1024.
