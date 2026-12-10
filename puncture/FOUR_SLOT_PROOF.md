@@ -163,15 +163,18 @@ Result:
 Classical adversary, model M, independent-seed version, game of section 1:
   Adv_IND-CCA(A) <= 2 [ Adv_LWE{3,3,4} + Adv_LWE{7,3,1} ]
                     + q_D 2^-543.37
-                    + (q_G + 1) N 2^-163.86
+                    + (q_G + 1) 4 x 2^-163.86
                     + [ 2 q_G + 10 (q_P + q_G + N) + 20
                         + (q_G + 1 + q_D)(q_P + q_G + N + 1) ] / 2^256.
 Changes against the first result line: the G3 constant on q_G / 2^256 is 2; Adv_P4 is expanded by section 2a
-(constant 20 = 2 x 10 after the five-prefix correction); delta is Stehle's key-aware bound via section 3b; the
-oracle terms replace eps_PRF; q_D / 2^gamma is replaced by section 3c.
-At q_G = q_P = q_D = 2^64: decoding failure 2^-82.86 (largest statistical term), oracle terms 2^-126.0 in total
-(of which the section 3c part is 2^-126.42 and the section 3b part 2^-127), re-encryption guess proper 2^-479.37.
-Every hop is mine and unreviewed except where a published statement is cited.
+(constant 20 = 2 x 10 after the five-prefix correction); the decoding term is Lemma F4 of section 3b (factor 4,
+not N); the oracle terms replace eps_PRF; q_D / 2^gamma is replaced by section 3c.
+At q_G = q_P = q_D = 2^64: decoding failure 2^-97.86 (largest statistical term), oracle terms 2^-126.0 in total
+(sections 3b and 3c contribute 2^-127 each), fresh-noise re-encryption guess 2^-479.37.
+How FAIL is carried: G1 -> G2 needs only FAIL subset of FAIL4 (section 3b), bounded in G1 where Hs is an honest
+oracle. G3's reduction simulates G2 itself (programming Hs perfectly, section 2 step c), so FAIL is not
+re-evaluated under programming. G2 and G3 have had no second reader.
+Every hop is mine and unreviewed except where a published statement is cited or Ng's check is noted.
 
 ## 3b. Decoding-failure term: where Stehle's key-aware bound applies (added 2026-12-10)
 Source: Stehle, "ML-KEM's Failure Probability is Tiny, Provably", ePrint 2026/3104, Theorem 2 and section 2.2.
@@ -227,6 +230,33 @@ Steps, each with the game step it rests on:
 Numeric value in model M, decoding-failure contribution alone: at q_G = 2^64, 2^-82.86 (collision term 2^-127 at
 q_P = 2^64). At q_G = 2^100: 2^-46.86.
 
+Lemma F4 (factor 4 instead of N; argument by Ng 2026-12-10, checked by me, otherwise unreviewed).
+In model M, in the honest-pool game (Hs not programmed),
+  Pr[FAIL] <= (q_G + 1) x 4 x 2^-163.86 + (q_G + 1)(q_P + q_G + N + 1) / 2^256.
+ 1. Numbered tuples. Pre-sample q_G + 1 independent noise tuples T_t = (r, e1, e2_1..e2_4), independent of the
+    pool, Hs and everything else. The t-th fresh relevant G-query (the challenge included) gets coins; unless
+    coins is an already used SHAKE256 prefix (the last term, as in the Corollary), SHAKE256(coins, .) is set to
+    T_t. This is ordinary lazy sampling from a pre-sampled tape, so the execution is distributed as before.
+ 2. Witness events. For t, position j in 1..4 and b in {0,1}, let u_t = Compress(A^T r + e1), I = Hs(u_t, h)_j and
+    W_{t,j,b} = { Decode(v - s_I^T u_t) != b^256, v = Compress(t_I^T r + e2_j + Encode(b^256)) }.
+    W is a function of (pool, Hs, T_t) only. It is defined whether or not the adversary ever makes a t-th
+    query, and involves no message of the adversary's.
+ 3. FAIL is contained in the union of the W. Suppose the t-th query has message m and slot key j decodes bit k
+    wrongly. u_t, the slots and s_I^T u_t do not depend on m. Coefficient k of v is
+    Compress_4(coefficient k of (t_I^T r + e2_j) + m_k x 1665), and bit k of Decode depends only on coefficient
+    k of v - s_I^T u_t. So bit k also fails for the message b^256 with b = m_k and the same tuple: W_{t,j,m_k}.
+    Checked against the code: `enc_det` (poly_frommsg, poly_add, poly_compress) and `fs_dec` (poly_sub,
+    poly_tomsg) are coefficientwise, and `proto/test_witness.c` compares the ciphertexts of m, 0^256 and 1^256
+    under the same coins: 20,000 trials, 20,480,000 coefficients, 0 mismatches, u identical.
+ 4. Pr[W_{t,j,b}] <= 2^-164.86. Given (pool, T_t), the input (u_t, h) is fixed and Hs is independent of both, so
+    I is independent of (pool, T_t). Each pool key has the single-key KeyGen marginal with the shared uniform A
+    (steps 1 and 2 of the Corollary), so (A, s_I, e_I, r, e1, e2_j) has exactly the K-PKE distribution with the
+    fixed message b^256, and Stehle's Theorem 2, first claim ("for every message m"), applies. No conditioning
+    on the adversary's transcript, on which queries it reaches, or on its earlier Hs queries is used.
+ 5. Union over 2 witnesses, 4 positions, q_G + 1 tuples: (q_G + 1) x 8 x 2^-164.86.
+ Call the union FAIL4. At q_G = 2^64: 2^-97.86 (was 2^-82.86 with the factor N). The Corollary above remains
+ valid but is superseded. Scope: Hs must be an honest oracle where FAIL4 is bounded; see section 3a for G2, G3.
+
 Missing step in sections 1 to 3 as written: they have no game in which SHAKE256 and SHAKE128 are oracles the
 adversary can query. Model M and step 3 above supply it for the FAIL term; section 2a supplies it for Adv_P4.
 
@@ -277,20 +307,21 @@ Lemma G. E_A[p_A] <= 2^-543.37.
  The bound is dominated by r = r'; it is loose (3/8 instead of the collision probability 70/256) and I did not
  tighten it. It is an expectation over A, which is what a sum over queries needs; it says nothing for a fixed
  bad A.
-At q_D = q_G = q_P = 2^64: q_D 2^-543.37 = 2^-479.37; exceptional term 2^-126.42. Ng's target gamma >= 147 is
-met by the first term; the G0 -> G1 hop as a whole is 2^-126.42, limited by the 256-bit coins, not by gamma.
-Not used here and not claimed: whether this entropy of u lets the factor N on the decoding term drop to 4.
+At q_D = q_G = q_P = 2^64: q_D 2^-543.37 = 2^-479.37; exceptional term 2^64 (2^65 + 2^17 + 1) / 2^256 = 2^-127
+(corrected; I had miscounted the prefixes as 3 x 2^64). The 543.37 bits are a bound on the matrix-averaged
+maximum point probability under fresh independent noise; the seeded hop is the full two-term inequality, 2^-127.
+Section 3c was checked by Ng (exponents 1086.7488 and 543.3744 recomputed).
 The earlier gamma >= 71 was a worst-case count over e1 for fixed r and A; it is superseded.
 
 ## 4. Terms
 | Term | Value | Status |
 |---|---|---|
 | Adv_P4 | <= Adv_LWE{3,3,4} + Adv_LWE{7,3,1} + (5 Q + 10) / 2^256 in model M, Q <= q_P + q_G + N distinct SHAKE256 prefixes (section 2a) | Rank-3 module-LWE, eta = 2: keys 3 samples and 4 secrets under one matrix; ciphertext 7 samples and 1 secret. The two LWE hops are Katsumata et al. Lemma 5.1 (checked by Ng, with the compression and matrix-seed steps); the five-prefix step is as corrected by Ng. No hardness estimate yet (Kyber's own ciphertext step uses 4 samples) |
-| q_D / 2^gamma | q_D [ 2^-543.37 + (q_P + q_G + N + 1) / 2^256 ] in model M (section 3c): 2^-126.42 at 2^64 queries each | Lemma G, mine, unreviewed; uses Stehle Lemma 5 for the law of A^T d. Expectation over the matrix |
-| (q_G + 1) N delta_HHK | delta_HHK <= 2^-163.86 in model M (section 3b): 2^-82.86 at q_G = 2^64, plus (q_G + 1)(q_P + q_G + N + 1) / 2^256 | Stehle 2026/3104 Theorem 2 (a December 2026 preprint; statement read, proof not checked by me) plus Lemma F (mine, unreviewed). Outside model M the term stays symbolic |
-| Factor N | kept | 4 would need a separate argument from the entropy of u; section 3c gives 543 bits in expectation over A, but I have not written that argument |
+| q_D / 2^gamma | q_D [ 2^-543.37 + (q_P + q_G + N + 1) / 2^256 ] in model M (section 3c): 2^-127 at 2^64 queries each | Lemma G, mine, checked by Ng; uses Stehle Lemma 5 for the law of A^T d. Expectation over the matrix |
+| Decoding failure | (q_G + 1) x 4 x 2^-163.86 + (q_G + 1)(q_P + q_G + N + 1) / 2^256 in model M (section 3b, Lemma F4): 2^-97.86 at q_G = 2^64 | Stehle 2026/3104 Theorem 2, fixed-message claim (preprint; statement read, proof not checked by me) plus Ng's two-witness argument, checked by me against the code. Outside model M the term stays symbolic |
+| Factor N | replaced by 4 (Lemma F4) | The earlier N-factor Corollary remains valid and weaker |
 | Carol's 2^-20 | does not appear | Delivery only; puncturing is checked exactly, so false positives cost Alice nothing |
-Pool-size dependence of Alice's bound: only the factor N = 2^17 on the decoding-failure term.
+Pool-size dependence of Alice's bound: only N inside the 2^-256 oracle terms.
 Sourced after the review: the Stehle bound is ePrint 2026/3104, which the review did not find.
 
 ## 5. Not covered
