@@ -1,0 +1,10 @@
+Columns: attack & samples used & block size & classical core-SVP & quantum core-SVP & "plausible" lower bound
+LWE{3,3,1} (one key; Kyber768 keygen)
+Primal & 650 & 626 & 183 & 166 & 129
+Dual & 650 & 620 & 181 & 164 & 128
+Kyber768 ciphertext, 4 samples
+Primal & 650 & 626 & 183 & 166 & 129
+Dual & 650 & 620 & 181 & 164 & 128
+LWE{7,3,1}
+Primal & 650 & 626 & 183 & 166 & 129
+Dual & 650 & 620 & 181 & 164 & 128

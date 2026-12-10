@@ -49,6 +49,10 @@ Reduction B:
  b. Choose four distinct indices I* uniformly in [N]. Generate the other N - 4 keys honestly from own seeds
     under rho. Put t*_j at I*_j. Compute h.
  c. Define Hs(u*, h) := I*. No earlier query exists, because A has not run and h did not exist before step b.
+    In model M Hs is a raw SHAKE128 stream, so the order is (detail supplied by Ng 2026-12-10): draw a uniform
+    raw stream first, parse it with the `fs_slots` rule into the ordered four slots I*, plant t*_j at I*_j in
+    that order (step b), and once h is known bind that same stream to the input (0x53, h, u*). Later raw
+    queries on that input are then consistent at every output length.
  d. Start A on (pk, C* = (u*, v*)). Answer all other Hs and G queries by lazy sampling.
  e. Punc(C): compute Hs(u, h), mark those indices erased.
  f. Corr (only once C* is in L, so I* is erased): return every unerased seed. All of them are B's own.
@@ -123,8 +127,7 @@ N - 4 pool seeds and the coins of messages on the G-list (for the G2 decapsulati
 Coincidences among pool seeds need no term: in the real game all N seeds are independent uniform strings, and
 in B's simulation the four hidden ones and B's N - 4 are too, so the joint distribution of the keys is identical.
 A coincidence between a challenge seed and anything B or the adversary queries is the H1 event, counted above.
-Not covered: quantum adversaries (H1 and the query counts are classical); a hardness estimate for
-LWE{7,3,1} and LWE{3,3,4} at eta = 2.
+Not covered: quantum adversaries (H1 and the query counts are classical). Estimates: section 3e.
 
 ## 3. Step 2: chosen-ciphertext security (direct proof; Theorem 10 does not apply verbatim)
 Closest theorem: Cini et al., Theorem 10 (Derler et al.'s Theorem 3 with negligible errors allowed).
@@ -149,31 +152,47 @@ So I replace their Games 3 to 6 with one hop. Games:
      (union bound over all N keys; the adversary may know every surviving secret after Corr).
  G2. Dec uses no secret: reject if all four slots are erased; otherwise search the adversary's G-list for an m
      with Enc(pk; G(m, h), m) = C; return its K, or reject.
-     Equal to G1 unless FAIL: if G1 accepts, its m' is on the list and re-encrypts to C; if the list has such
-     an m, then without FAIL the first surviving slot decodes to that same m, so G1 accepts with the same K.
-     The inconsistent-slot ciphertexts above are rejected in both games: no single m re-encrypts to them.
- G3. Until the adversary queries G(m*, h), K_0 is independent of its view. Let that query event be A0.
-     An adversary for the section 2 game (with Dec simulated as in G2, m_0 and m_1 playing m*) detects A0:
-     Pr[A0] <= 2 Adv_P4(B) + q_G / 2^256.
+     Equal to G1 unless FAIL (argument checked and sharpened by Ng 2026-12-10). Both games first reject if
+     all four slots are erased. Otherwise fix the first surviving slot.
+     (i) If some listed m re-encrypts to C, then outside FAIL that slot decodes C to m. The decoder is
+         deterministic, so at most one listed m can re-encrypt to C (uniqueness): two would both have to be
+         its output. G1 therefore decodes m, finds it on the list, re-encrypts to C and accepts with G2's K.
+     (ii) If G1 accepts, its decoded m' is on the list and re-encrypts to C, which is the entry G2 finds.
+     This covers ciphertexts sharing u* with altered v_j, queries after Corr, and the inconsistent-slot
+     ciphertexts above (no single m re-encrypts to them; rejected in both games).
+     In the seeded game the inclusion used is FAIL subset of FAIL4 union {coins-prefix collision} (section 3b);
+     both are charged in section 3a.
+ G3. Let p = Pr[the G2 adversary queries G(m*, h)]. Until that first query both challenge-key cases give the
+     same transcript: K_b is uniform either way, and G2's Dec uses only pk, the erasures and the query list.
+     So Adv(G2) <= p (convention as in section 1; not optimised). One-candidate reduction B to P4 (Ng's,
+     checked by me):
+      1. Draw m_0, m_1 independently and uniformly, submit both to P4, plant the ciphertext as in section 2,
+         give the adversary a fresh uniform challenge key, run the G2 simulation with an ordinary lazy G table.
+      2. Output "P4 bit = 0" exactly when the adversary queries G(m_0, h). Only m_0 is monitored.
+      3. If P4 encrypted m_0 the simulation equals G2 up to that query (B stops there, so it never has to
+         answer G(m_0, h) with the unknown coins): hit probability p. If P4 encrypted m_1, the whole simulated
+         transcript is generated without using m_0, so the hit probability is at most q_G / 2^256; a query of
+         m_1 is answered from the ordinary table and changes nothing.
+     Pr[B right] = 1/2 + (p - hit_1)/2, hence
+       p <= 2 Adv_P4(B) + q_G / 2^256.
 Result:
-  Adv_IND-CCA(A) <= 2 Adv_P4(B) + q_G / 2^256 + q_D / 2^gamma + (q_G + 1) N delta.
-(The constant 2 depends on the advantage convention; I did not optimise it.)
+  Adv_IND-CCA(A) <= 2 Adv_P4(B) + q_G / 2^256 + q_D / 2^gamma + Pr[FAIL].
 
 ## 3a. Statement after review and sections 2a, 3b, 3c (supersedes the result line above)
 Classical adversary, model M, independent-seed version, game of section 1:
   Adv_IND-CCA(A) <= 2 [ Adv_LWE{3,3,4} + Adv_LWE{7,3,1} ]
                     + q_D 2^-543.37
                     + (q_G + 1) 4 x 2^-163.86
-                    + [ 2 q_G + 10 (q_P + q_G + N) + 20
+                    + [ q_G + 10 (q_P + q_G + N) + 20
                         + (q_G + 1 + q_D)(q_P + q_G + N + 1) ] / 2^256.
-Changes against the first result line: the G3 constant on q_G / 2^256 is 2; Adv_P4 is expanded by section 2a
+Changes against the first result line: Adv_P4 is expanded by section 2a
 (constant 20 = 2 x 10 after the five-prefix correction); the decoding term is Lemma F4 of section 3b (factor 4,
 not N); the oracle terms replace eps_PRF; q_D / 2^gamma is replaced by section 3c.
 At q_G = q_P = q_D = 2^64: decoding failure 2^-97.86 (largest statistical term), oracle terms 2^-126.0 in total
 (sections 3b and 3c contribute 2^-127 each), fresh-noise re-encryption guess 2^-479.37.
 How FAIL is carried: G1 -> G2 needs only FAIL subset of FAIL4 (section 3b), bounded in G1 where Hs is an honest
 oracle. G3's reduction simulates G2 itself (programming Hs perfectly, section 2 step c), so FAIL is not
-re-evaluated under programming. G2 and G3 have had no second reader.
+re-evaluated under programming. G2 and G3 were checked by Ng on 2026-12-10; no reader outside the two of us.
 Every hop is mine and unreviewed except where a published statement is cited or Ng's check is noted.
 
 ## 3b. Decoding-failure term: where Stehle's key-aware bound applies (added 2026-12-10)
@@ -313,10 +332,60 @@ maximum point probability under fresh independent noise; the seeded hop is the f
 Section 3c was checked by Ng (exponents 1086.7488 and 543.3744 recomputed).
 The earlier gamma >= 71 was a worst-case count over e1 for fixed r and A; it is superseded.
 
+## 3d. Cost of the simulator (added 2026-12-10)
+The two module-LWE distinguishers are: the CCA adversary A, plus the G3 reduction B (sections 2 and 3), plus the
+H3 or H4 wrapper of section 2a. Query counts: q_G, q_D, q_P as before, q_S = A's slot-hash queries, q_M = A's
+other SHAKE128 queries. Work beyond A's own, with cycle figures measured on the benchmark machine
+(FOUR_SLOT_BENCH.md) and therefore indicative only:
+| Step | Count | Unit cost | Memory |
+|---|---|---|---|
+| Generate N - 4 pool keys through the SHAKE256 table | once | 0.55 to 0.60 s (about 2^30.6 cycles) | 144 MiB pool, 4 MiB seeds |
+| Hash the pool | once | 0.82 s | - |
+| Program SHAKE128 for the matrix and the challenge slot stream | once | 9 polynomials, one stream | under 16 KiB |
+| G query: table lookup, and one encryption of the listed m so the list is indexed by ciphertext | q_G | one encapsulation, 25,000 to 31,000 cycles (about 2^15) | 1,568 bytes per entry (m, 64-byte output, ciphertext) |
+| Dec query: slot hash, erasure check, one lookup by ciphertext; no secret, no re-encryption | q_D | one 993-byte SHAKE128 call plus a lookup | none |
+| SHAKE256, SHAKE128, slot-hash queries: lazy tables | q_P + q_M + q_S | one lookup | one entry each (input plus the output prefix asked for) |
+| Punc, Corr | any | slot hash; copy of B's seeds | none |
+Totals: time T_A + about 2^15 q_G cycles + (q_D + q_P + q_M + q_S) lookups + 2^32 cycles; memory
+about 1,568 q_G bytes plus the oracle tables plus 148 MiB. At q_G = q_D = q_P = 2^64: about 2^79 cycles and
+about 2^75 bytes beyond A (lookups counted at unit cost; with a searched list instead of an index the Dec
+simulation would cost q_D q_G encryptions, so the index matters). The memory is an artefact of the classical
+list-based simulation, not something an attack needs.
+Uniqueness in G2 means the index holds at most one relevant m per ciphertext outside FAIL; with FAIL any match
+may be returned, which is already charged.
+
+## 3e. Estimates for the two module-LWE instances (added 2026-12-10; heuristic estimates, not proofs)
+Instances (R_q = Z_3329[X]/(X^256 + 1), secret and error centred binomial eta = 2):
+- LWE{7,3,1}: secret dimension 768, 1,792 scalar samples (ML-KEM-768's ciphertext step has 1,024).
+- LWE{3,3,4}: four secrets of dimension 768 under one matrix, 768 scalar samples each. Estimated as one
+  secret, LWE{3,3,1} (ML-KEM-768's key step), with Adv{3,3,4} <= 4 Adv{3,3,1}: 2 bits of advantage.
+Tools, both run locally: (a) pq-crystals/security-estimates at 75c2694, the Kyber team's core-SVP script;
+(b) malb/lattice-estimator at 67e4e7d under SageMath 10.10, `LWE.estimate` with default cost models.
+Inputs and raw outputs are in `estimates/`.
+| Instance | Samples available | (a) core-SVP classical: primal / dual | (a) samples used, block size | (b) best attack listed | (b) usvp / bdd / dual / coded-BKW |
+|---|---|---|---|---|---|
+| LWE{3,3,1} (per key of LWE{3,3,4}) | 768 | 183 / 181 | 650, 626 / 620 | dual hybrid, 2^196.4 | 2^204.9 / 2^201.0 / 2^214.3 / 2^238.3 |
+| ML-KEM-768 ciphertext (reference) | 1,024 | 183 / 181 | 650, 626 / 620 | dual hybrid, 2^196.4 | 2^204.9 / 2^201.0 / 2^214.3 / 2^238.1 |
+| LWE{7,3,1} | 1,792 | 183 / 181 | 650, 626 / 620 | dual hybrid, 2^196.4 | 2^204.9 / 2^201.0 / 2^214.3 / 2^238.0 |
+Reading:
+- The extra samples change nothing in either tool: every lattice attack is optimal with at most 768 scalar
+  samples (650 in (a), 724 to 768 in (b)), fewer than a single ML-KEM-768 key already gives. Only coded-BKW moves,
+  by 0.3 bits, and it assumes about 2^225 samples, which neither instance provides.
+- So by these estimators both instances cost the same as the ML-KEM-768 instances: 181 bits classical core-SVP,
+  2^196 operations for the cheapest listed attack. LWE{3,3,4} then carries the factor 4 on the advantage.
+- Against the simulator budget of section 3d: the reduction adds about 2^79 cycles to A's time at 2^64 queries of
+  each kind, far below the estimated 2^181 to 2^196, so the estimates apply to A's own running time almost
+  unchanged. Memory (2^75 bytes) is not priced by either estimator.
+Limits: these are heuristic cost models for known lattice and BKW attacks at constant success probability; they
+do not bound Adv_LWE as a function of time. Algebraic attacks (Arora-Ge) were not listed by (b) for these
+parameters and I did not estimate them separately. I did not search the literature for attacks specific to several
+secrets under one matrix beyond the factor-4 hybrid, nor for the dual-attack validity debate that affects the
+dual-hybrid figure. The quantum columns of (a) (166 / 164) are in the raw output but the proof is classical.
+
 ## 4. Terms
 | Term | Value | Status |
 |---|---|---|
-| Adv_P4 | <= Adv_LWE{3,3,4} + Adv_LWE{7,3,1} + (5 Q + 10) / 2^256 in model M, Q <= q_P + q_G + N distinct SHAKE256 prefixes (section 2a) | Rank-3 module-LWE, eta = 2: keys 3 samples and 4 secrets under one matrix; ciphertext 7 samples and 1 secret. The two LWE hops are Katsumata et al. Lemma 5.1 (checked by Ng, with the compression and matrix-seed steps); the five-prefix step is as corrected by Ng. No hardness estimate yet (Kyber's own ciphertext step uses 4 samples) |
+| Adv_P4 | <= Adv_LWE{3,3,4} + Adv_LWE{7,3,1} + (5 Q + 10) / 2^256 in model M, Q <= q_P + q_G + N distinct SHAKE256 prefixes (section 2a) | Rank-3 module-LWE, eta = 2: keys 3 samples and 4 secrets under one matrix; ciphertext 7 samples and 1 secret. The two LWE hops are Katsumata et al. Lemma 5.1 (checked by Ng, with the compression and matrix-seed steps); the five-prefix step is as corrected by Ng. Estimates in section 3e: both instances come out equal to ML-KEM-768's (181 bits classical core-SVP), heuristic |
 | q_D / 2^gamma | q_D [ 2^-543.37 + (q_P + q_G + N + 1) / 2^256 ] in model M (section 3c): 2^-127 at 2^64 queries each | Lemma G, mine, checked by Ng; uses Stehle Lemma 5 for the law of A^T d. Expectation over the matrix |
 | Decoding failure | (q_G + 1) x 4 x 2^-163.86 + (q_G + 1)(q_P + q_G + N + 1) / 2^256 in model M (section 3b, Lemma F4): 2^-97.86 at q_G = 2^64 | Stehle 2026/3104 Theorem 2, fixed-message claim (preprint; statement read, proof not checked by me) plus Ng's two-witness argument, checked by me against the code. Outside model M the term stays symbolic |
 | Factor N | replaced by 4 (Lemma F4) | The earlier N-factor Corollary remains valid and weaker |
@@ -327,9 +396,9 @@ Sourced after the review: the Stehle bound is ePrint 2026/3104, which the review
 ## 5. Not covered
 - Quantum random-oracle model (G1, G2 and the list search are classical arguments).
 - Tree-derived seeds (adds a punctured-PRF hop; not written).
-- A proved delta for adversarially chosen, key-dependent messages.
+- Stehle's Theorem 2 is a preprint whose proof I have not checked; the decoding term rests on it.
 - Security of other senders' ciphertexts sent after Corr (none: the state is copied).
 - Delivery against an adversary who sees Carol's ciphertext first (section 5.3 of the companion note).
 - Independent review beyond the two terms audited in REVIEW_FOUR_SLOT.md.
-- Review of sections 2a and 3b; hardness estimates for LWE{7,3,1} and LWE{3,3,4}.
+- Review by anyone other than Ng and me of sections 2a, 3, 3b; the estimates of section 3e are heuristic.
 - Review of section 3c (Lemma G).
