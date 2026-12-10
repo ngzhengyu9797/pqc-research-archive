@@ -116,9 +116,31 @@ def extract64(B0_fft, T_fft, point):
     v0 = ifft(add_fft(mul_fft(z[0], a), mul_fft(z[1], c))); v1 = ifft(add_fft(mul_fft(z[0], b), mul_fft(z[1], d)))
     return list(_rec), v0, v1
 
+def call_order(n):
+    """(component, coefficient index) of the integer returned by each samplerz call, in call order.
+    split_fft/merge_fft are the FFT images of even/odd coefficient split/merge, so the leaf integers ARE the
+    coefficients of z0, z1 in a fixed permutation; no arithmetic is needed to recover z."""
+    def rec(p0, p1):
+        if len(p0) == 1: return [p0[0], p1[0]]
+        return rec(p1[0::2], p1[1::2]) + rec(p0[0::2], p0[1::2])
+    return rec([(0, i) for i in range(n)], [(1, i) for i in range(n)])
+ORDER = call_order(N)
+def exmul(a, b):
+    """exact product in Z[x]/(x^N+1), Python integers"""
+    r = np.zeros(2 * N, dtype=object); a = np.array(a, dtype=object)
+    for i, bi in enumerate(b):
+        if bi: r[i:i+N] += a * bi
+    return [int(r[i] - r[i+N]) for i in range(N)]
+def exact_zB(zlist, key):
+    f, g, F, G = key[:4]; z = [[0] * N, [0] * N]
+    for (c, i), v in zip(ORDER, zlist): z[c][i] = v
+    v0 = [x + y for x, y in zip(exmul(z[0], g), exmul(z[1], G))]
+    v1 = [-x - y for x, y in zip(exmul(z[0], f), exmul(z[1], F))]
+    return v0 + v1
+
 def lg(x): return float(mp.log(x, 2)) if x > 0 else None
 
-def compare(rec, v0, v1, ref, point):
+def compare(rec, v0, v1, ref, point, key=None):
     log, r0, r1 = ref.run(point, [z for _, _, z in rec])
     ce = [abs(mp.mpf(rec[i][0]) - log[i][0]) for i in range(len(rec))]
     we = [abs(mp.mpf(rec[i][1]) - log[i][2]) / log[i][2] for i in range(len(rec))]
@@ -134,7 +156,12 @@ def compare(rec, v0, v1, ref, point):
            "prerounding_err_log2_max": lg(max(pre)), "prerounding_abs_max": float(max(abs(y) for y in r0 + r1)),
            "prerounding_ref_dist_to_integer_log2_max": lg(max(abs(y - n) for y, n in zip(r0 + r1, refint))),
            "prerounding_b64_margin_to_half_min": float(min(0.5 - abs(x - round(x)) for x in v0 + v1)),
-           "rounded_preimage_equals_exact": [int(round(x)) for x in v0 + v1] == refint, "calls": len(rec)}
+           "rounded_preimage_equals_rounded_reference": [int(round(x)) for x in v0 + v1] == refint, "calls": len(rec),
+           "centre_ref_at_worst_call": float(log[ic][0]), "centre_relerr_log2_at_worst_call": lg(ce[ic] / abs(log[ic][0]))}
+    if key is not None:
+        ex = exact_zB([z for _, _, z in rec], key)
+        out["rounded_preimage_equals_exact_integer_zB"] = [int(round(x)) for x in v0 + v1] == ex
+        out["prerounding_err_vs_exact_integer_log2_max"] = lg(max(abs(mp.mpf(x) - e) for x, e in zip(v0 + v1, ex)))
     return out, ce, we
 
 if __name__ == "__main__":
@@ -143,7 +170,7 @@ if __name__ == "__main__":
         key = getkey(tr["seed"]); ref = Ref(key, prec)
         rec = [(float.fromhex(m), float.fromhex(s), z) for m, s, z in tr["calls"]]
         v0 = [float.fromhex(x) for x in tr["v0"]]; v1 = [float.fromhex(x) for x in tr["v1"]]
-        out, ce, we = compare(rec, v0, v1, ref, hid(tr["identity"]))
+        out, ce, we = compare(rec, v0, v1, ref, hid(tr["identity"]), key)
         out.update({"prec": prec, "seed": tr["seed"], "identity": tr["identity"], "leaf_imag_log2": lg(ref.stats["leaf_imag"])})
         print(json.dumps(out, indent=1)); sys.exit()
     seed, nid = int(_argv[1]), int(_argv[2]); prec = int(_argv[3]) if len(_argv) > 3 else 200
@@ -160,7 +187,7 @@ if __name__ == "__main__":
         point = hid(i); rec, v0, v1 = extract64(B0_fft, T, point)
         s1 = [point[k] - int(round(v0[k])) for k in range(N)]; s2 = [-int(round(x)) for x in v1]
         ok = not ((np.array(s1, dtype=np.int64) + negmul(s2, h) - np.array(point)) % Q).any()
-        out, ce, we = compare(rec, v0, v1, ref, point); out["identity"] = i; out["preimage_relation_holds"] = bool(ok)
+        out, ce, we = compare(rec, v0, v1, ref, point, key); out["identity"] = i; out["preimage_relation_holds"] = bool(ok)
         res["ids"].append(out)
         if worst is None or out["centre_err_log2_max"] > worst[0]:
             worst = (out["centre_err_log2_max"], {"seed": seed, "identity": i, "calls": [(m.hex(), s.hex(), z) for m, s, z in rec],

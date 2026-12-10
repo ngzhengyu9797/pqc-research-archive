@@ -1,7 +1,7 @@
 # Identity-based burn pool: design study (follows BURN_POOL.md section 9)
 
 Status: DESIGN STUDY. Only key extraction has been prototyped (section 5a). Section 3 was rewritten three times
-on 2026-12-10 after AI reviews (commits f593e4a, 5f186ac, b0a289e); section 3.4 is new and has had no reader,
+on 2026-12-10 after AI reviews (commits f593e4a, 5f186ac, b0a289e); sections 3.4 and 3.5 are new and have had no reader,
 and nothing here has had human review. All numbers in section 4 come from `params.py` / `scan.py`, which use a
 Gaussian tail for failures and a hand-written core-SVP formula (primal uSVP only), not the lattice estimator and
 not an exact failure computation. I could not open the full text of ePrint 2020/1548, 2014/794 or 2026/1449
@@ -248,11 +248,18 @@ Largest observed values (12,288,000 samplerz calls, 6,000 extractions):
 | Smallest leaf width minus sigma_min = 1.29828 | 0.00248 (no leaf out of range) | 0.00323, 0.0114, 0.00248, 0.00955, 0.00973, 0.0195 |
 | sigma_max = 1.8205 minus largest leaf width | 0.0467 | 0.0477, 0.0588, 0.0467, 0.0563, 0.0565, 0.0696 |
 | Error of z B before the final rounding (values up to 2^23) | 2^-21.81 | distance to a rounding boundary at least 0.49999973 |
-| Rounded preimage equals exact integer z B; s1 + s2 h = Hid(i) | 6,000 of 6,000 | |
+| Rounded preimage equals rounded 200-bit z B; s1 + s2 h = Hid(i) (first run, `refcmp/`) | 6,000 of 6,000 | |
+| Rounded preimage equals z B computed in exact integers (second run, `refcmp2/`, same keys, fresh sampler randomness) | 6,000 of 6,000 | |
 
-Centres reach 44,608 in absolute value, so 2^-33.17 is a relative error near 2^-48.6: the centre error is
-2^6.8 times Falcon's reported 2^-40 because the targets are larger at this q, not because the arithmetic is
-worse.
+The second run (`refcmp2/`, 2026-12-11) repeats everything with new sampler randomness and replaces the rounded
+reference by z B in exact integers (the leaf integers are the coefficients of z in a fixed permutation). Its maxima:
+centre error 2^-33.11, relative width error 2^-43.67 (a property of the tree, unchanged), error before rounding
+2^-21.77, same leaf margins. Over both runs: 24,576,000 calls, largest centre error 2^-33.11.
+
+At the call with the largest absolute centre error (seed 105, identity 695) the centre is -6635.96, so that
+error is a relative error of about 2^-45.86. The largest centre magnitude in the same trace, about 44,608, is at
+a different call. The centre error exceeds Falcon's reported 2^-40 in absolute terms because the centres here
+are thousands of times larger than at q = 12289, not because the relative precision is worse.
 
 Bounds a theorem needs, and how each enters R_513(actual || forward) for one extraction. Write the actual
 sampler as 2,048 sequential calls z_k <- SamplerZ(c64_k(z_<k), s64_k), and the exact-arithmetic sampler as
@@ -315,6 +322,126 @@ as above; one is needed only if step 3 cannot be proved outright.
 Decision. Nothing observed argues against the 228 MiB Falcon-ratio design: no out-of-range leaf, errors
 inside both budgets. The claim R_513^pool <= e^(2^-8) (1 + 2^-34)^131068 = 1.0039 * 1.0000076 is what a rigorous
 error analysis of the pinned implementation (steps 1 to 3) plus step 4 would deliver; today it is unproved.
+
+### 3.5 Leaf range, one per-call Renyi bound, and the precision the proof needs (added 2026-12-11; no reader yet)
+Scripts and output: `extract/leaf_lemma_check.py`, `samplerz_exact.py`, `clamp_check.py`, `trace_exact.py`,
+`joint_budget.py` and their `.json` files. This section supersedes the per-call budget table of 3.4 (which
+multiplied separate order-513 divergences) and item 1 of its list. Computed statements are for the inputs
+listed, not for all inputs.
+
+**(a) Leaf lemma (Ng's arithmetic-harmonic argument), checked against the pinned code.**
+- Root. B = [[g, -f], [G, -F]], Gram = B B*. ldl_fft gives D00 = G00 = w_j = |f(z_j)|^2 + |g(z_j)|^2 and
+  D11 = det/D00 = q^2 / w_j, since fG - gF = q.
+- Node. For a real positive array d, pinned split_fft returns d0[i] = (d[2i] + d[2i+1])/2 and
+  d1[i] = (d[2i] - d[2i+1]) / (2 w[2i]) with |w[2i]| = 1. ffldl_fft forms [[d0, d1], [adj d1, d0]], whose LDL
+  pivots are d0 and d0 - |d1|^2/d0 = d[2i] d[2i+1] / d0[i]: the arithmetic and harmonic means of the pairs
+  (2i, 2i+1). Both arrays are real and positive again, so the induction runs. At n = 2 the two entries of each
+  array are equal and are returned as the leaves.
+- Hence each leaf is an iterated AM/HM over a block of its root array and lies in [HM, AM] of that array; the
+  all-arithmetic and all-harmonic paths attain AM and HM exactly.
+- gs_norm. sqnorm([f, g]) is an exact integer and equals AM(w) (Parseval). q^2 sqnorm([Ft, Gt]) = AM(q^2 / w),
+  computed in binary64.
+- Exact consequence. If AM(w) <= 1.17^2 q and AM(q^2/w) <= 1.17^2 q, then HM(w) = q^2 / AM(q^2/w) >= q/1.17^2
+  and likewise HM(q^2/w) >= q/1.17^2, so every exact squared leaf lies in [q/1.17^2, 1.17^2 q] and every exact
+  width in [sigmin, 1.77722]. I agree with the lemma.
+- Numerical check at 200 bits on the six keys: root pivots equal w and q^2/w to 2^-184; every node's child
+  pivots equal the pairwise AM and HM to 2^-194; pivots real; min leaf / HM = max leaf / AM = 1 for both root
+  arrays; 512 leaves under each.
+
+Two qualifications, both at the lower boundary:
+1. The implemented test compares a binary64 value of AM(q^2/w) with binary64 1.17^2 q. On the six keys the
+   binary64 value is within 2^-48.3 (relative) of the exact one; no uniform bound is proved. So the test
+   implies the exact inequality only up to that error.
+2. The lemma's lower limit is sigmin itself, with zero margin (sigma/(1.17 sqrt q) - sigmin = 6 * 10^-17 in
+   binary64), and binary64 leaves differ from exact ones by up to 2^-42.7 relative on the six keys. An accepted
+   basis at the boundary could therefore hand samplerz a width below sigmin (ccs > 1), outside its stated
+   input condition. Observed margins are 0.0025 to 0.0195, so this did not occur.
+   Repair: accept only if gs_norm <= 1.17^2 q (1 - 2^-30), or any margin above the proved rounding error.
+   This changes the key distribution negligibly and needs the same uniform rounding bound as (d) below.
+
+**(b) The pinned samplerz is not close to the ideal Gaussian at order 513.** One loop iteration is a function
+of 72 table bits, a sign bit and 64 comparison bits, so the output law P of the code is computable exactly for
+given binary64 (mu, sigma): P(z) is proportional to RCDT-probability(z0) * ((approxexp(r, ccs) - 1) >> s) / 2^65
+(`samplerz_exact.py` calls the pinned approxexp and repeats the code's own floating-point expressions).
+berexp sets s = min(s, 63). For outputs whose exponent has s >= 64 the acceptance probability is therefore
+2^-64 instead of about 2^-s, too LARGE by up to 2^20.
+
+| Input | Outputs with s >= 64 | Their total mass | Largest P/ideal there | ln R_513(P, ideal) | ln R_6 | ln R_4 |
+|---|---|---|---|---|---|---|
+| sigma = sigmin, mu integer | 4 | 2^-121.4 | 2^20.0 | 13.7 | 2.3 * 10^-12 | 3.6 * 10^-24 |
+| sigma = 1.315, mu integer | 4 | 2^-121.4 | 2^16.1 | 11.0 | 3.2 * 10^-18 | 2.7 * 10^-27 |
+| sigma = 1.35, mu integer | 2 | 2^-128.6 | 2^8.4 | 5.6 | 2.5 * 10^-27 | 1.6 * 10^-27 |
+| sigma >= 1.4 | 0 | 0 | | 2 * 10^-25 | 2 * 10^-27 | 2 * 10^-27 |
+| Worst trace (seed 105, id 695), all 2,048 calls summed | 335 calls affected | 2^-117.8 | 2^16.9 | 1,425 | 1.0 * 10^-16 | |
+
+R_a(P, ideal)^(a-1) = sum P (P/ideal)^(a-1), so a point of mass 2^-121 with ratio 2^20 contributes
+2^(20(a-1) - 121): harmless for a <= 6, ruinous for a >= 8. This is the direction the Q-event argument needs
+(actual in the first slot). Howe et al. note that s >= 64 "happen very rarely" and saturate "without loss in
+precision"; that is true for statistical distance, but their condition (1) is a relative-error condition for
+all x, and as I read it the saturated berexp does not meet it for x below -64 ln 2. So their Theorem 6 does
+not supply the order-513 bound for this code, and the Renyi form of 3.2 with a = 513 is NOT available for the
+pinned sampler. With the saturated outputs removed (reject when s >= 64) the same computation gives
+ln R_513 <= 3.2 * 10^-25 per call and P/ideal - 1 <= 1.5 * 10^-12 on every input tried (35 grid inputs, 318
+random and boundary inputs, the 2,048 calls of the worst trace).
+
+Three ways through, with the effect on an inner probability of 2^-128 (before the abort terms; the two
+computational advantages stay symbolic):
+
+| Route | Change to the code | Sampler cost | Contribution after the factor 16 |
+|---|---|---|---|
+| A. Order a <= 6 | none | exponent 5/6 | about 2^-102.7 |
+| B. Statistical-distance step to the rejecting variant, then order 513 | none | additive 16 * (pool sum of saturated mass): 2^-89.4 if every call were worst, 2^-96.8 at the worst-trace rate | that additive term dominates |
+| C. Reject when s >= 64, order 513 | one branch in berexp (must be made constant-time) | exponent 512/513 | about 2^-123.75 |
+
+Route B is valid because the pinned code and the rejecting variant agree unless a saturated output is
+accepted, so the pool's statistical distance is at most the summed mass. Route C is the one that keeps the
+target; it changes extraction only, so it is a change to setup, not to encapsulation or decapsulation.
+
+**(c) One per-call bound, no composition through an intermediate.** Fix a history. Let S = D_{Z, mu*, sigma*}
+be the ideal law at the exact-arithmetic centre and width, P the code's law at the binary64 inputs it actually
+receives, and eps(z) = P(z)/S(z) - 1 for every integer z (so eps = -1 outside the support of P). Then, as an
+identity, because sum_z S(z) eps(z) = 0,
+  R_a(P, S)^(a-1) = sum_z S(z) (1 + eps(z))^a = 1 + sum_z S(z) [ (1 + eps)^a - 1 - a eps ]
+and (1 + e)^a - 1 - a e <= (a(a-1)/2) e^2 max(1, (1+e)^(a-2)), so
+  ln R_a(P, S) <= (a/2) K ||eps||^2,  ||eps||^2 = sum_z S(z) eps(z)^2,  K = max(1, (1 + max eps)^(a-2)).
+eps is a pointwise product of three ratios minus 1: code law over ideal at the binary64 inputs (e_s), centre
+shift (first order (z - mu) dc / sigma^2, norm dc/sigma), width shift (first order ((z - mu)^2/sigma^2 - 1) ds,
+norm sqrt(2) ds). Ratios multiply pointwise, so this is a single order-a bound; the triangle inequality in
+the S-weighted 2-norm gives
+  ln R_a(per call) <= (a/2) K ( dc/sigma* + sqrt(2) ds + ||e_s|| )^2 ,  K <= 1.001 for dc, ds <= 2^-21, a = 513.
+What is proved and what is not: the identity and the inequality for (1+e)^a are elementary. The first-order
+norms dc/sigma and sqrt(2) ds are the continuous-Gaussian moments; for the discrete Gaussian at sigma >= 1.298
+and for the second-order terms I checked the displayed bound numerically, not by proof: `joint_budget.py`
+computes the exact ln R_513 of the code's law (rejecting variant) against the ideal at shifted centre and width
+for 189 combinations; the largest ratio to the formula with K = 1 is 1.00008, and for mixed errors it is 0.50
+(the two perturbations are orthogonal, so the triangle form is conservative by up to 2). ||e_s|| <= 2^-44.7
+on the inputs tried. Across calls and extractions the per-call suprema multiply at the same order (Renyi chain
+rule over histories), and exact-arithmetic Klein against the forward law enters as a pointwise ratio bound
+(R_a(P, S') <= R_a(P, S) sup(S/S')), also at the same order. The Holder fallback is therefore not needed.
+
+**(d) Admissible errors for the whole pool.** Calls: 131,068 * 2,048 = 268,427,264 = 2^28.0. Budget as in 3.4:
+ln R_a(pool) <= 2^-8, so 2^-36.0 per call.
+
+| | Route C (a = 513) | Route A (a = 6) | Largest observed (3.4, both runs) |
+|---|---|---|---|
+| Combined condition dc/sigmin + sqrt(2) ds + 2^-44.7 | <= 2^-22.00 | <= 2^-18.79 | 2^-33.49 |
+| Centre error if width error were 0 | 2^-21.63 | 2^-18.42 | 2^-33.11 (both runs) |
+| Width error (relative) if centre error were 0 | 2^-22.50 | 2^-19.29 | 2^-43.67 |
+| Equal split | dc <= 2^-22.63, ds <= 2^-23.50 | dc <= 2^-19.42, ds <= 2^-20.29 | |
+| Pool ln R if the observed maxima were bounds | 4.8 * 10^-10 | smaller | |
+
+**Specification for the binary64 error analysis** (route C; every accepted basis, every history in the support):
+1. gs_norm in binary64 within a proved relative error eta of exact, and acceptance threshold lowered by more
+   than eta plus the leaf error, so that sigmin < binary64 width < 1.8205 at every leaf.
+2. |mu - mu*| <= 2^-22.63 and |sigma/sigma* - 1| <= 2^-23.50 at every call, or any pair meeting the combined
+   condition. Against the observed maxima this leaves 10.5 bits for the centre and 20.2 bits for the width.
+3. Final inverse FFT error below 1/2 (observed 2^-21.8).
+4. ||e_s|| and max e_s bounded over ALL binary64 (mu, sigma) in range, not only the inputs computed here;
+   the law is piecewise explicit in r and sigma, so an interval computation should do it.
+5. Randomised fast Fourier recursion equals Klein's sampler in exact arithmetic (unchanged from 3.4).
+6. The discrete-Gaussian moment bounds behind (c).
+The first unsupported inference is now item 4 together with the saturation of (b): until the code rejects at
+s >= 64 (or route A or B is taken), no precision of the tree and centres gives an order-513 bound.
 
 What the inequalities are conditional on:
 1. A value for eps_samp (SD form) or rho_a (Renyi form) for the code actually run: see above.

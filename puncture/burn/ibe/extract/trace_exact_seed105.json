@@ -1,0 +1,16 @@
+{
+ "trace": "refcmp/refcmp_seed105_worsttrace.json",
+ "calls": 2048,
+ "calls_with_saturated_outputs": 335,
+ "sum_saturated_mass_log2": -117.83636177429749,
+ "max_saturated_ratio_log2": 16.895701172866687,
+ "sum_lnR_6_actual": 1.0237616171067605e-16,
+ "sum_lnR_513_actual": 1425.2191616009857,
+ "max_lnR_513_reject_variant": 3.1098311249604377e-25,
+ "sum_lnR_513_reject_variant": 2.7860807713858193e-22,
+ "max_ratio_minus_1_reject_variant": 1.4166109281455177e-12,
+ "sigma_range": [
+  1.308013574304733,
+  1.7639912633046728
+ ]
+}
