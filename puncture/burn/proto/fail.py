@@ -56,5 +56,5 @@ if __name__=="__main__":
         for du in (10,9,8):
             for dv in (4,3,2,1):
                 d=delta(k,eta1,eta2,du,dv)
-                ct=k*n*du//8+4*n*dv//8+16
-                print(f"k={k} eta1={eta1} eta2={eta2} du={du} dv={dv}  log2(delta_slot)={log2(d) if d>0 else -999:8.1f}  4-slot ct={ct} B  1-slot ct={k*n*du//8+n*dv//8+16}")
+                ct=k*n*du//8+4*n*dv//8+32
+                print(f"k={k} eta1={eta1} eta2={eta2} du={du} dv={dv}  log2(delta_slot)={log2(d) if d>0 else -999:8.1f}  4-slot ct={ct} B  1-slot ct={k*n*du//8+n*dv//8+32}")
