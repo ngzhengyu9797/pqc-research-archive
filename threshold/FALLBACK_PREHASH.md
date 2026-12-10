@@ -57,12 +57,13 @@ What has to be checked to make it a theorem:
 
 ## Concrete collision term, 512-bit digest
 Term: C (q + qdec + 1)^3 / 2^512, with C < 648 (Zhandry's constant as quoted in Maram-Xagawa Lemma 1).
-| Hash queries q | 512-bit digest | 256-bit digest (round-3 Kyber, Scheme B) |
+| Combined budget Q = q + qdec + 1 | 512-bit digest | 256-bit digest (round-3 Kyber, Scheme B) |
 |---|---|---|
 | 2^64 | 2^-310.7 | 2^-54.7 |
 | 2^100 | 2^-202.7 | vacuous |
 | 2^128 | 2^-118.7 | vacuous |
-| Vacuous at | q = 2^167.6 | q = 2^82.2 |
+| Vacuous at | Q = 2^167.6 | Q = 2^82.2 |
+Q counts hash queries q and decapsulation queries qdec together (equivalently, qdec negligible beside q).
 Classical random-oracle analogue: about q^2 / 2^513. These are bounds on a proof term, not attack costs; no attack
 exploiting ciphertext-hash collisions against the fallback key is known to me.
 
