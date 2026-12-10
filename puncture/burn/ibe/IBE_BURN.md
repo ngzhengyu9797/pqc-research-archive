@@ -1,7 +1,8 @@
 # Identity-based burn pool: design study (follows BURN_POOL.md section 9)
 
-Status: DESIGN STUDY. Only key extraction has been prototyped (section 5a). Section 3 was rewritten on
-2026-12-10 after a fresh AI review found three defects; the rewrite has had no second reader and no human review. All numbers in section 4 come from `params.py` / `scan.py`, which use a
+Status: DESIGN STUDY. Only key extraction has been prototyped (section 5a). Section 3 was rewritten twice on
+2026-12-10 after AI reviews (commits f593e4a and 5f186ac); the current text has had no second reader and no
+human review. All numbers in section 4 come from `params.py` / `scan.py`, which use a
 Gaussian tail for failures and a hand-written core-SVP formula (primal uSVP only), not the lattice estimator and
 not an exact failure computation. I could not open the full text of ePrint 2020/1548, 2014/794 or 2026/1449
 (human-verification page); statements about them rest on abstracts and on the figures already recorded in
@@ -57,41 +58,34 @@ Advantage convention, used for every term below: for a game with two cases, Adv(
 
 ### 3.0 The test the outer reduction performs
 In the burn-pool game let Q be the event "the adversary queries G(m*, x) for some x", m* the challenge message.
-The outer reduction B must (i) produce a challenge body without any S* user key, (ii) answer every oracle
-query, including Dec(C*), without those keys, and (iii) output 1 exactly when Q happens. For (iii) B must know
-m*. So the inner game has to let B choose the message. It does not need two messages: B draws one uniform m0,
-has it encrypted, and watches the G list for m0.
+After the bit guessing of 3.2 the task is to bound Pr[Q] in a game where no S* user key is used. Q is an event
+in a game the simulator runs with a message it drew itself, so every hop below is a bound on the probability of
+that one event. No standalone indistinguishability lemma for the four-identity ciphertext is claimed any more
+(revision 2, 2026-12-10: the previous IB4 lemma compared a hybrid with uniform h and forward-sampled keys to
+an "ideal" case that still had the real key and real extractions; the review of commit 5f186ac found this).
 
-### 3.1 Game IB4 (known message, real or ideal) and lemma
-Phase 1. The challenger draws four distinct slots S* = (S*_1..S*_4) uniformly, runs KeyGen, and gives the
-adversary h, S*, and s2_i for every i not in S*. Hid is a random oracle the adversary can query.
-Phase 2. The adversary submits one m in {0,1}^256 and receives (u, v_1..v_4), where
-- case 1 (real): r, e1, e2_j <- chi; u = Compress(r h + e1, du);
-  v_j = Compress(trunc(r Hid(S*_j) + e2_j) + Encode(m), dv);
-- case 0 (ideal): U_0..U_4 uniform in R_q; u = Compress(U_0, du); v_j = Compress(trunc(U_j) + Encode(m), dv).
-The ideal body is defined by the same trunc, Encode and Compress applied to uniform ring elements. It is not a
-uniform string (at du = 23 some 23-bit values encode no residue mod q). Since trunc(U_j) + Encode(m) is uniform
-for every m, the ideal body has the same distribution for every m; that is the only property used later.
-
-Lemma. For every IB4 adversary A there are D1, D2, each running A once plus KeyGen-free simulation, with
-
-    Adv_IB4(A) <= (N_slots - 4) * eps_samp + Adv_dNTRU(D1) + Adv_RLWE(D2)
-
-- eps_samp = E_h[ Delta( (t, Extract_B(t).s2) with t uniform ; (s1 + s2 h, s2) with (s1, s2) <- D_{Z^2N, sigma} ) ],
-  the statistical distance for ONE identity between the actual extraction algorithm and forward sampling,
-  averaged over KeyGen's h. It is a property of the implemented sampler and is not computed here.
-- dNTRU: distinguish KeyGen's h from uniform in R_q.
-- RLWE: five samples (a_k, r a_k + e_k), k = 0..4, a_k uniform, one secret r <- chi, errors <- chi, against five
-  uniform pairs. (Only 256 x rep coefficients of samples 1..4 are used; the full samples are given to D2.)
-
-Proof. H0 = case 1.
-H1: for i not in S*, draw (s1_i, s2_i) <- D_{Z^2N, sigma} and set Hid(i) = s1_i + s2_i h; Hid(S*_j) and all
-other Hid points stay uniform. The S* keys are never needed: IB4 has no decryption oracle. Given h the slots
-are independent, so a hybrid over the N_slots - 4 revealed slots gives |H0 - H1| <= (N_slots - 4) eps_samp.
-H2: h uniform. H1 uses no trapdoor, so D1 runs it on its input: |H1 - H2| <= Adv_dNTRU(D1).
-H3: D2 receives (a_k, b_k), sets h = a_0, Hid(S*_j) = a_j, builds the revealed keys from a_0 as in H1 (they do
-not depend on a_1..a_4), and on m returns (Compress(b_0, du), Compress(trunc(b_j) + Encode(m), dv)). With
-ring-LWE samples this is H2; with uniform b_k it is exactly case 0. Distinct slots give distinct a_j. QED.
+### 3.1 Definitions used by the bound
+- KeyGen outputs (h, B) with h = g/f, f and g both invertible, so h is a unit of R_q. q = 8380417 has
+  2N = 2048 dividing q - 1, so R_q is a product of 1,024 copies of F_q and a uniform element is a non-unit
+  with probability delta_unit = 1 - (1 - 1/q)^1024 = 2^-13.0.
+- Extract_B(t; rho): the extraction algorithm, with the fixed basis B, target t and fresh randomness rho
+  for every call. It keeps no state between calls (the tree is a deterministic function of B).
+- Fixed-basis sampler distance. For one (h, B):
+      Delta(h, B) = statistical distance between (t, Extract_B(t; rho).s2) with t uniform, rho fresh,
+                    and (s1 + s2 h, s2) with (s1, s2) <- D_{Z^2N, sigma}.
+  eps_samp = E_{(h,B) <- KeyGen}[Delta(h, B)]. The basis is fixed inside the distance and only the outer
+  average is over key generation, so correlations between identities through B are accounted for: given
+  (h, B) the N_slots - 4 revealed pairs are independent in both distributions, a hybrid gives
+  (N_slots - 4) Delta(h, B) for the joint distance, and the average over KeyGen gives (N_slots - 4) eps_samp.
+- dNTRU^x: distinguish KeyGen's h from a uniform UNIT of R_q. (Against uniform R_q, unit membership alone
+  would give advantage 2^-13.)
+- RLWE: five samples (a_k, r a_k + e_k), k = 0..4, a_k uniform in R_q, r and e_k <- chi, against (a_k, U_k)
+  with U_k uniform. RLWE^x is the same with a_0 conditioned on being a unit. For any D there is D' (run D if
+  a_0 is a unit, else output 0) with Adv_RLWE(D') = (1 - delta_unit) Adv_RLWE^x(D), so
+  Adv_RLWE^x(D) = Adv_RLWE(D') / (1 - delta_unit) <= 1.000123 Adv_RLWE(D').
+- Body(m; b_0..b_4) = (Compress(b_0, du), Compress(trunc(b_j) + Encode(m), dv) for j = 1..4): the exact
+  encoding applied to five ring elements. For uniform b_k its distribution does not depend on m, because
+  trunc(b_j) + Encode(m) is uniform. It is not a uniform bit string and is never treated as one.
 
 ### 3.2 Burn-pool theorem for IB-BP (conditional)
 Game: section 3 of BURN_POOL.md with user keys s2_i in place of seeds. Corr returns the surviving s2_i, only
@@ -130,33 +124,106 @@ inside Dec(C*), whose answer is fixed by the bits. So Adv in G2 <= Pr[Q in G2].
 G3[beta], beta in {0,1}^4: the k-th use is answered with beta_k. For fixed randomness G3[beta0] = G2 for the
 true (zero-padded) bits beta0, so Pr[Q in G2] <= sum over the 16 beta of Pr[Q in G3[beta]].
 
-B_beta against IB4: take h, S* and the keys outside S* from phase 1; run G3[beta] (all non-S* slots are
-computed with real keys; Dec(C*) and every other use are answered from beta); at the challenge draw m0
-uniform, submit it, embed the returned body, draw tag*, K* uniform; output 1 iff the adversary queries
-G(m0, x). Case 1: identical to G3[beta] until Q, so Pr[1] = Pr[Q in G3[beta]]. Case 0: the body, and hence the
-whole view, is independent of m0, so Pr[1] <= q_G / 2^256. Hence Pr[Q in G3[beta]] <= Adv_IB4(B_beta) + q_G/2^256,
-with no factor 2, because one known message is watched.
+Bound on Pr[Q in G3[beta]], beta fixed. In all games below the simulator draws m* itself, uses no S* key
+(uses are answered from beta), sets tag*, K* uniform (identical to G3[beta] until Q), and the output is 1 iff Q.
+E0 = G3[beta]: real (h, B); Hid(i) uniform and s2_i = Extract_B(Hid(i)) for i not in S*; body =
+     Body(m*; r h + e1, r Hid(S*_j) + e2_j).
+E1: for i not in S*, (s1_i, s2_i) <- D_{Z^2N, sigma} and Hid(i) = s1_i + s2_i h. The S* slots are untouched
+     (uniform Hid, key never computed). |Pr[Q in E0] - Pr[Q in E1]| <= (N_slots - 4) eps_samp, by 3.1.
+E2: h a uniform unit. E1 uses no trapdoor, so D1 runs it on its input:
+     |Pr[Q in E1] - Pr[Q in E2]| <= Adv_dNTRU^x(D1).
+E3: D2 gets an RLWE^x instance, sets h = a_0 (a uniform unit, as in E2), Hid(S*_j) = a_j, builds the revealed
+     keys from a_0 as in E1, and uses Body(m*; b_0..b_4). Ring-LWE samples give E2 exactly. Uniform b_k give
+     E3, so |Pr[Q in E2] - Pr[Q in E3]| <= Adv_RLWE^x(D2) = Adv_RLWE(D2') / (1 - delta_unit).
+In E3 the setup (uniform unit h, forward-sampled keys) and the body are independent of m*, and until Q so
+is every oracle answer, hence Pr[Q in E3] <= q_G / 2^256. The setup of E3 is not the real one, and it does
+not need to be: only this probability is used. Summing,
+
+    Pr[Q in G3[beta]] <= (N_slots - 4) eps_samp + Adv_dNTRU^x(D1) + Adv_RLWE(D2') / (1 - delta_unit) + q_G / 2^256.
 
 Each abort changes each case's output probability by at most Pr[abort], so the statistical terms carry a
-factor 2 under the stated convention. Result, for the B_beta that maximises the right side:
+factor 2 under the stated convention. Result, with D1, D2' taken for the beta that maximises the right side:
 
-    Adv_IB-BP <= 16 * [ (N_slots - 4) eps_samp + Adv_dNTRU(D1) + Adv_RLWE(D2) + q_G / 2^256 ]
+    Adv_IB-BP <= 16 * [ (N_slots - 4) eps_samp + Adv_dNTRU^x(D1) + Adv_RLWE(D2') / (1 - 2^-13.0) + q_G / 2^256 ]
                  + 2 (q_s + q_D + q_P) eps_u
                  + ( (q_c + q_D + 1)^2 + (q_G + 1)^2 ) / 2^256
-                 + 8 q_D / 2^256
+                 + 8 q_D / 2^256                                                                  (SD form)
 
-At N_slots = 131,072 and 2^64 queries of each kind the last three lines total about 2^-125.7; the first line is
-16 * 131,068 * eps_samp = 2^21 eps_samp plus the two computational terms.
+At N_slots = 131,072 the sampler multiplier is 16 * 131,068 = 2,097,088 (2^21.0), and at 2^64 queries of each
+kind the last three lines total 2^-125.7.
 
-What the inequality is conditional on, in the order a reader meets it:
-1. eps_samp has no value. If the extraction were the ideal sampler at the sigma of `params.py` (smoothing
-   epsilon 2^-64), the standard bound would be about 2 * 2^-64 per identity, so the term would be about 2^-42.
-   The floating-point fast Fourier sampler actually used has no such analysis here. This is the first step
-   without support, and the factor 2^21 in front of it is the price of the pool size and the bit guessing.
-2. dNTRU for this key distribution at q about 2^23, and ring-LWE with five samples and secret from chi, are
-   assumptions with symbolic advantages; section 4's figures are a cost model, not a bound.
+Renyi form. Q is an event, not a distinguishing bit, so the first hop can use probability preservation
+instead of statistical distance. Let rho_a = sup over KeyGen outputs (h, B) of R_a(real one-identity pair ||
+forward one-identity pair), R_a as in Prest 2017 (so that it multiplies over independent draws). Given
+(h, B) the N_slots - 4 pairs are independent, and averaging over the common (h, B) cannot exceed the
+supremum, so Pr[Q in E0] <= ( rho_a^(N_slots - 4) * Pr[Q in E1] )^((a-1)/a) for any a > 1, and
+
+    Adv_IB-BP <= 16 * [ rho_a^(N_slots - 4) * ( Adv_dNTRU^x(D1) + Adv_RLWE(D2') / (1 - 2^-13.0) + q_G / 2^256 ) ]^((a-1)/a)
+                 + the same last three lines                                                   (Renyi form)
+
+The two forms differ only in the first hop. Which one a concrete claim can use is decided in 3.3.
+
+### 3.3 Which sampler theorem covers the extraction
+Texts read: Prest 2017 (Renyi divergence), Falcon specification 1.2, Howe-Prest-Ricosset-Rossi 2020,
+Ducas-Prest 2016. The ePrint pages for GPV and DLP were not reachable; GPV is used through Prest's citation.
+
+Theorem that applies in exact arithmetic. Prest 2017, Lemma 6 (proof via GPV and Micciancio-Regev Lemma
+4.4): if every per-coordinate width sigma_j = sigma / ||b~_j|| is at least eta_eps(Z^n), Klein's sampler
+with exact real arithmetic and exact integer Gaussians outputs each lattice point with probability within a
+factor ((1 + eps/n) / (1 - eps/n))^n, about 1 +- 2 eps, of the ideal D_{Lambda + c, sigma}. Forward sampling
+against "uniform t then ideal preimage" adds a factor between (1 - eps)/(1 + eps) and its inverse, since
+sigma >= eta_eps of the lattice {(x, y): x + y h = 0}, which B generates. So in exact arithmetic the pair
+ratio is within about 1 +- 4 eps for every fixed (h, B) with ||B||_GS <= 1.17 sqrt(q), which KeyGen enforces:
+
+| | sigma of `params.py` | Falcon-1024 ratio |
+|---|---|---|
+| eps (from sigma = eta_eps(Z^2N) * 1.17 sqrt(q)) | 2^-64 | 2^-36 |
+| Delta(h, B) <= 2 eps; SD form sampler term 2,097,088 * Delta | 2^-42 | 2^-14 (useless) |
+| rho_513 <= 1 + 513 (4 eps)^2 / 2; rho_513^131068 | 1 + 2^-99 | 1 + 2^-43 |
+
+So if the exact-arithmetic theorem applied to the code, either width would do in the Renyi form, and the
+narrower one gives 228 MiB instead of 234 MiB and less decryption noise.
+
+Where the implementation departs from the theorem's hypotheses, in order of how much is missing:
+1. Floating point. The code computes the tree, the targets and every centre in 53-bit doubles. Prest's
+   Lemma 8 bounds the ratio to the exact sampler by e^(+-C), C growing like n times the errors of the
+   centres and widths. The Falcon specification (2.5.2) reports those errors as at most 2^-40 by experiment
+   at q = 12289 and gets a worst-case log-ratio of 20 n * 2^-40. That is a relative error near 2^-26 per
+   extraction, far too large for the SD form (times 2^21) at ANY sigma, and harmless in the Renyi form
+   (1 + 513 * 2^-52 / 2 per identity). Here q is 682 times larger. I measured only the top-level target
+   t = point * (G, -F) / q against exact integers on the benchmark key (`extract/precision_check.py`,
+   16,384 coefficients): absolute error at most 2^-34.1, mean 2^-37.2, so already 2^6 above Falcon's
+   figure. Errors of the centres inside the recursion and of the leaf widths were not measured (that needs
+   a high-precision run of the tree). Taking 2^-34 at face value in the specification's formula gives a
+   relative error about 2^-20 and rho_513^131068 about 1 + 2^-14, still fine in the Renyi form, but the
+   constants 154 and 1.312 in that formula were derived for Falcon's parameters and I did not re-derive them.
+2. Integer sampler. Howe et al. Theorem 6 covers SamplerZ for widths in [sigma_min, sigma_max] with a base
+   table satisfying R_513 <= 1 + 1/(4 Q_bs) and an exponential approximation of stated accuracy, for Falcon's
+   table at sigma_max = 1.8205. At the Falcon ratio the benchmark key's leaf widths are 1.315 to 1.755, inside
+   [1.298, 1.8205], with Falcon's own table: hypotheses met as far as I can check, for 2^28 leaf samples
+   against their 2^64 budget. At the `params.py` width the leaves are 1.655 to 2.208 and I regenerated the
+   table for 2.237 myself: outside the published analysis.
+3. Fast Fourier sampler versus Klein. Ducas-Prest prove that the fast Fourier nearest plane algorithm is the
+   nearest plane algorithm for a re-indexed basis; the Falcon specification applies Klein's analysis to the
+   randomised version on that basis. I did not find the randomised statement proved in the texts I could
+   open. The width hypothesis was checked for the tree's own ordering on the benchmark key (1,024 leaf
+   widths, smallest 1.655 against eta = 1.634 at the design width; 1.315 against 1.298 at the Falcon ratio),
+   but KeyGen only tests the two-row bound ||B||_GS <= 1.17 sqrt(q), not every leaf.
+4. Key generator. The prototype rounds continuous Gaussians for f and g. This changes which distribution
+   dNTRU^x is assumed for, not the sampler bound.
+
+Conclusion. The SD form cannot support a concrete claim for a double-precision sampler: the multiplier 2^21
+needs a per-identity distance near 2^-150, and floating point alone gives about 2^-26. The Renyi form can,
+at either width, provided items 1 to 3 are closed: a measured or proved bound on centre and width errors at
+this q, the Falcon-range integer sampler (so the Falcon-ratio width, 228 MiB), and the Klein equivalence.
+With rho_513^131068 <= 1 + 2^-14 the bracket loses a factor 1.00006 and the exponent 512/513 turns 2^-128
+into 2^-127.75. What then remains symbolic is dNTRU^x and five-sample ring-LWE, which section 4 only models.
+
+What the inequalities are conditional on:
+1. A value for eps_samp (SD form) or rho_a (Renyi form) for the code actually run: see above.
+2. dNTRU^x for the key distribution at q about 2^23, and ring-LWE with five samples, secret and errors chi.
 3. Classical random oracles; atomic durable erasure; single challenge; S* enters only through Hs programming.
-4. The argument has had no reader other than its author.
+4. The argument has had no reader other than its author and the AI review that prompted this revision.
 
 Decoding failures again do not enter the bound. That matters more here than for ML-KEM: published attacks use
 decryption failures of NTRU-type schemes to recover keys, and here each user key answers at most one query.

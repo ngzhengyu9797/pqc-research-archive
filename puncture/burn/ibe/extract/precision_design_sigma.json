@@ -1,0 +1,16 @@
+{
+ "mode": "design",
+ "sigma": 5533.161322017693,
+ "smoothing_bound_eta": 1.633633595810869,
+ "leaves": 1024,
+ "gs_max_over_1.17sqrtq": 0.9873011680523612,
+ "gs_min_over_sqrtq_div_1.17": 1.0128621664377233,
+ "leaf_sigma_min": 1.6546456630184292,
+ "leaf_sigma_max": 2.207882872326634,
+ "base_sampler_sigma_max": 2.237281029305498,
+ "leaf_sigma_min_ge_eta": true,
+ "leaf_sigma_max_le_base": true,
+ "target_abs_error_log2_max": -34.142683499482025,
+ "target_abs_error_log2_mean": -37.164252052277256,
+ "targets_checked": 16384
+}
