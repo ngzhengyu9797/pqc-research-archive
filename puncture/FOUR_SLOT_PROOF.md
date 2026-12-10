@@ -1,11 +1,16 @@
 # Four-slot pool KEM: classical random-oracle argument for Alice's secrecy
 
-Status: PROOF WRITTEN BY ME, UNREVIEWED. Classical random-oracle model only. Independent-seed version.
-Companion to OFFLINE_FIRST_MESSAGE.md section 5. Nothing implemented.
-Sources read for this note: Derler et al. (ePrint 2018/199) Definitions 2-9, Fig. 2-3, Theorem 3 and its proof;
+Status: PROOF WRITTEN BY ME. Classical random-oracle model only. Independent-seed version.
+Two assumptions audited by an independent reviewer on 2026-12-10: [REVIEW_FOUR_SLOT.md](REVIEW_FOUR_SLOT.md).
+Outcome: neither Adv_P4 nor delta is supported by a published theorem; both are SYMBOLIC in the bound below.
+Sections 0 to 3 are otherwise as first written; corrections from the review are in section 3a and section 4.
+The rest of the proof (experiment, hops G0 to G3, reading of Cini et al. and Derler et al.) has had no second reader.
+Implemented in proto/ (see FOUR_SLOT_BENCH.md).
+Sources read by me: Derler et al. (ePrint 2018/199) Definitions 2-9, Fig. 2-3, Theorem 3 and its proof;
 Cini et al. (ePrint 2020/1548) Definitions 13-18, Fig. 12, 14, 15, Theorem 10 and Appendix B.4;
-Alwen et al. (ePrint 2022/1046) Fig. 2, section 3 intro. NOT read: Katsumata et al. (ePrint 2020/1107), whose
-multi-recipient Kyber result the bound ends in; I rely on Alwen et al.'s description of it.
+Alwen et al. (ePrint 2022/1046) Fig. 2, section 3 intro. After the review I checked in the primary texts:
+Katsumata et al. (ePrint 2020/1107) Lemma 5.1, Fig. 5, section 6.2 and Remark 6.1; FIPS 203 section 3.2.
+Not checked by me: the reviewer's readings of Hofheinz et al. and Almeida et al.
 
 ## 0. Scheme as proved (one simplification against section 5.1)
 Parameters: ML-KEM-768 module arithmetic and compression; N = 131,072; G, Hs independent random oracles.
@@ -86,14 +91,23 @@ Result:
   Adv_IND-CCA(A) <= 2 Adv_P4(B) + q_G / 2^256 + q_D / 2^gamma + (q_G + 1) N delta.
 (The constant 2 depends on the advantage convention; I did not optimise it.)
 
+## 3a. Corrected statement after review (supersedes the result line above)
+  Adv_IND-CCA(A) <= 2 Adv_P4(B) + 2 q_G / 2^256 + q_D / 2^gamma + (q_G + 1) N delta_HHK + eps_PRF.
+Changes: the G3 constant on q_G / 2^256 is 2, not 1. eps_PRF is new: the scheme derives r, e1, e2_1..e2_4 from one
+32-byte coins string (SHAKE-256, nonces 0-9) and each (s_i, e_i) from a 32-byte seed; sections 0 to 3 treated them
+as true samples. Section 0 should have stated that derivation.
+
 ## 4. Terms
 | Term | Value | Status |
 |---|---|---|
-| Adv_P4 | Multi-recipient Kyber768, 4 recipients, no corruptions; reduces to module-LWE | Published (Katsumata et al.), not re-read by me |
-| q_D / 2^gamma | gamma >= 71 by a crude worst-case count over e1 (768 coefficients, each bucket holds mass <= 15/16); expected far larger on average over r | My calculation, not a published figure |
-| (q_G + 1) N delta | with delta = 2^-164.86: q_G x 2^-147.9. At q_G = 2^64: 2^-83.9. At 2^100: 2^-47.9 | delta as a maximum over key-dependent messages is the ML-KEM design estimate; Stehle's proved bound is for key-independent messages. A factor 4 instead of N looks plausible but I could not prove it |
+| Adv_P4 | SYMBOLIC. IND-CPA advantage (Katsumata et al. Def. 3.4, N = 4) against the encryption as implemented | Not published. Katsumata et al. Lemma 5.1 covers the uncompressed scheme of their Fig. 5 with independently sampled noise; they state no theorem for compressed Kyber. Reviewer's unpublished bridge: compression is public post-processing (no loss); derived noise costs a PRF term; the target is rank-3 module-LWE with 7 samples (ciphertext) and 4 secrets under one matrix (keys), not Kyber's 4 samples. No hardness estimate was run for 7 samples |
+| q_D / 2^gamma | gamma >= 71 by a crude worst-case count over e1 ((15/16)^768 = 2^-71.5, arithmetic rechecked by the reviewer) | My calculation, not a published figure |
+| (q_G + 1) N delta_HHK | SYMBOLIC. delta_HHK = E_keys[max_m Pr_coins[decoding failure]] for the single-key scheme | The union-bound shape is valid for this delta. No proved numeric value exists: FIPS 203's 2^-164.8 is defined for a uniformly random message under a random-function heuristic, and the script behind it models compression errors as rounding of uniform values. HEURISTIC only, if 2^-164.8 is substituted: q_G x 2^-147.8; 2^-83.8 at q_G = 2^64 |
+| Factor N | needed | 4 suffices only with a proved min-entropy of u of about 165 + log2(queries) bits; gamma >= 71 is far short |
+| eps_PRF | SHAKE-256 expansion of coins and seeds | Standard, not quantified |
 | Carol's 2^-20 | does not appear | Delivery only; puncturing is checked exactly, so false positives cost Alice nothing |
 Pool-size dependence of Alice's bound: only the factor N = 2^17 on the decoding-failure term.
+Withdrawn: the earlier remark attributing a proved key-independent bound to Stehle had no source.
 
 ## 5. Not covered
 - Quantum random-oracle model (G1, G2 and the list search are classical arguments).
@@ -101,4 +115,6 @@ Pool-size dependence of Alice's bound: only the factor N = 2^17 on the decoding-
 - A proved delta for adversarially chosen, key-dependent messages.
 - Security of other senders' ciphertexts sent after Corr (none: the state is copied).
 - Delivery against an adversary who sees Carol's ciphertext first (section 5.3 of the companion note).
-- Independent review. I checked each hop once; no second reader.
+- Independent review beyond the two terms audited in REVIEW_FOUR_SLOT.md.
+- A proved delta_HHK (for example a rigorous evaluation of Almeida et al.'s worst-case-c_v experiment) and a
+  hardness estimate for the 7-sample module-LWE instance.
