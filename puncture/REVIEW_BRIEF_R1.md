@@ -52,3 +52,11 @@ numerical example. Possible outcomes: retain the claim, narrow it, or revise the
 - Earlier partial review (before sections 2a, 3b, 3c existed): `puncture/REVIEW_FOUR_SLOT.md`.
 - Benchmark that accompanies the claim: `puncture/FOUR_SLOT_BENCH.md` (sender 0.74 to 0.92 times a standard
   ML-KEM-768 encapsulation and 3.0 to 3.7 times the equally cached single-key cost; the two ratios belong together).
+
+## Result of the fresh AI second reading (2026-12-10)
+`REVIEW_SECTION_3A_R1.md`: a fresh session with only this brief, the tagged commit and the two cited papers.
+Recorded result: fresh AI second reading found no gap in the derivation of the section 3a inequality. It asked
+for the statement to be narrowed (name the two LWE distinguishers and their resources; state the dependence on
+Stehle's Theorem 2 next to the formula) and listed four presentation defects. Devin checked each point against
+the proof; all are applied in tag `four-slot-review-r2`, with no change to any figure. Human review is still open.
+A human reviewer should use `four-slot-review-r2`.

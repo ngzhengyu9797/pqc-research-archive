@@ -180,11 +180,22 @@ Result:
 
 ## 3a. Statement after review and sections 2a, 3b, 3c (supersedes the result line above)
 Classical adversary, model M, independent-seed version, game of section 1:
-  Adv_IND-CCA(A) <= 2 [ Adv_LWE{3,3,4} + Adv_LWE{7,3,1} ]
+  Adv_IND-CCA(A) <= 2 [ Adv_LWE{3,3,4}(B1) + Adv_LWE{7,3,1}(B2) ]
                     + q_D 2^-543.37
                     + (q_G + 1) 4 x 2^-163.86
                     + [ q_G + 10 (q_P + q_G + N) + 20
                         + (q_G + 1 + q_D)(q_P + q_G + N + 1) ] / 2^256.
+Quantifiers and conditions (added in revision r2 after the fresh second reading, `REVIEW_SECTION_3A_R1.md`):
+- For every classical A making q_G, q_D, q_P queries there exist distinguishers B1 and B2, each being A plus the
+  G3 reduction plus the H3 (for B1) or H4 (for B2) wrapper of section 2a. Their resources are A's plus
+  generating and hashing N - 4 pool keys, q_G four-slot encryptions and tables for all oracle queries
+  (section 3d, subtotals only). The two advantages stay symbolic; no number is claimed for them.
+- The decoding term is conditional on Stehle 2026/3104, Theorem 2, first claim, whose proof neither of us nor the
+  second reader checked. With eps the fixed-message failure probability of K-PKE-768 the term is
+  8 (q_G + 1) eps; the printed form is eps = 2^-164.86.
+- So the figures below are the statistical terms only, not a numerical bound on the advantage.
+- Not optimised: with Adv = |Pr[b' = b] - 1/2|, G3 gives Adv(G2) <= p/2, not p, which would halve the LWE bracket
+  and the terms q_G + 10 (q_P + q_G + N) + 20. Left as is; no printed figure changes.
 Changes against the first result line: Adv_P4 is expanded by section 2a
 (constant 20 = 2 x 10 after the five-prefix correction); the decoding term is Lemma F4 of section 3b (factor 4,
 not N); the oracle terms replace eps_PRF; q_D / 2^gamma is replaced by section 3c.
@@ -204,7 +215,8 @@ its Lean formalisation.
 What the theorem states: K-PKE with the ML-KEM-768 parameters (k = 3, eta1 = eta2 = 2, d_u = 10, d_v = 4), with A
 uniform and s, e, r, e1, e2 independent centred binomial samples, is delta-correct in the sense of Hofheinz et al.,
   E_{(A,s,e)} [ max_m Pr_{(r,e1,e2)} [ Dec(s, Enc((A,t), m; r, e1, e2)) != m ] ] <= delta_S = 2^-163.86,
-and 2^-164.86 for a message fixed before the key pair. The first is the quantity called delta_HHK in section 3a.
+and 2^-164.86 for a message fixed before the key pair. Lemma F4 below uses only the second (fixed-message) figure, eight times per tuple; the 2^-163.86 in section 3a
+is 2 x 2^-164.86 from the two witnesses, not the delta-correctness figure.
 
 Model M (needed for everything in this section). SHA3-512, SHAKE128 and SHAKE256 are three independent random
 oracles, all queryable by the adversary (q_G, q_X, q_P queries). The scheme's uses are on disjoint inputs:
@@ -256,7 +268,8 @@ In model M, in the honest-pool game (Hs not programmed),
  1. Numbered tuples. Pre-sample q_G + 1 independent noise tuples T_t = (r, e1, e2_1..e2_4), independent of the
     pool, Hs and everything else. The t-th fresh relevant G-query (the challenge included) gets coins; unless
     coins is an already used SHAKE256 prefix (the last term, as in the Corollary), SHAKE256(coins, .) is set to
-    T_t. This is ordinary lazy sampling from a pre-sampled tape, so the execution is distributed as before.
+    T_t (precisely: pre-sample the uniform SHAKE256 output streams at nonces 0-9 and let T_t be their exact
+    centred-binomial parse). This is ordinary lazy sampling from a pre-sampled tape, so the execution is distributed as before.
  2. Witness events. For t, position j in 1..4 and b in {0,1}, let u_t = Compress(A^T r + e1), I = Hs(u_t, h)_j and
     W_{t,j,b} = { Decode(v - s_I^T u_t) != b^256, v = Compress(t_I^T r + e2_j + Encode(b^256)) }.
     W is a function of (pool, Hs, T_t) only. It is defined whether or not the adversary ever makes a t-th
@@ -399,8 +412,11 @@ bounded by 8 Adv{3,3,1} + 2 Adv{7,3,1}, each evaluated at its own reduction's re
 plus the items listed there as not included). The estimator outputs are modelled costs of known attacks at
 constant success probability. They are not advantage functions, so they do not turn that expression into a
 number, and comparing the 2^79-cycle encryption subtotal with a core-SVP exponent does not establish how the
-adversary's success scales with its running time. What can be said: by these tools the two instances are no
-easier than the corresponding ML-KEM-768 instances, to which the same caveat applies.
+adversary's success scales with its running time. What can be said (narrowed in r2, Ng's
+wording): for each available budget (768, 1,024 and 1,792 scalar samples) the cheapest TESTED dual-hybrid choice
+is 672 samples at 2^195.0 modelled operations, and a larger instance can use that same choice by discarding
+samples. Reproduction: the archived script runs ten sample counts; the output file also records a second pass
+over 656, 672, 688, 720, 736, 752 (same script, list of counts changed), which contains the minimum.
 Further limits: Arora-Ge was not listed by (b) for these parameters and I did not estimate it separately. I
 did not search the literature for attacks specific to several secrets under one matrix beyond the factor-4
 hybrid, nor for the dual-attack validity debate that affects the dual-hybrid figures. The quantum columns of (a)
