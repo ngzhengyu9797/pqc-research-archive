@@ -169,8 +169,8 @@ Classical adversary, model M, independent-seed version, game of section 1:
 Changes against the first result line: the G3 constant on q_G / 2^256 is 2; Adv_P4 is expanded by section 2a
 (constant 20 = 2 x 10 after the five-prefix correction); delta is Stehle's key-aware bound via section 3b; the
 oracle terms replace eps_PRF; q_D / 2^gamma is replaced by section 3c.
-At q_G = q_P = q_D = 2^64: decoding failure 2^-82.86 (largest statistical term), oracle terms about 2^-125.7
-(of which the section 3c part is 2^-126.42), re-encryption guess proper 2^-479.37.
+At q_G = q_P = q_D = 2^64: decoding failure 2^-82.86 (largest statistical term), oracle terms 2^-126.0 in total
+(of which the section 3c part is 2^-126.42 and the section 3b part 2^-127), re-encryption guess proper 2^-479.37.
 Every hop is mine and unreviewed except where a published statement is cited.
 
 ## 3b. Decoding-failure term: where Stehle's key-aware bound applies (added 2026-12-10)
