@@ -1,0 +1,16 @@
+ML-KEM-768                             fail 2^ -165.2  pk 1184 ct 1088  matrix coeffs 2304
+     Primal attacks uses block-size 626 and 650 samples; dim d=1419 | Primal & 650 & 626 & 183 & 166 & 129 | Dual attacks uses block-size 620 and 650 samples; dim d=1418 | Dual & 650 & 620 & 181 & 164 & 128
+n=128 l=6, 2 bits/coef, q=3329 dv=5    fail 2^  -42.5  pk 1184 ct 1040  matrix coeffs 4608
+     Primal attacks uses block-size 626 and 650 samples; dim d=1419 | Primal & 650 & 626 & 183 & 166 & 129 | Dual attacks uses block-size 620 and 650 samples; dim d=1418 | Dual & 650 & 620 & 181 & 164 & 128
+n=128 l=6, 2 bits/coef, q=3329 dv=6    fail 2^  -47.9  pk 1184 ct 1056  matrix coeffs 4608
+     Primal attacks uses block-size 626 and 650 samples; dim d=1419 | Primal & 650 & 626 & 183 & 166 & 129 | Dual attacks uses block-size 620 and 650 samples; dim d=1418 | Dual & 650 & 620 & 181 & 164 & 128
+n=128 l=6, 2 bits/coef, q=7681         fail 2^ -218.1  pk 1280 ct 1152  matrix coeffs 4608
+     Primal attacks uses block-size 561 and 677 samples; dim d=1446 | Primal & 677 & 561 & 164 & 148 & 116 | Dual attacks uses block-size 557 and 661 samples; dim d=1429 | Dual & 661 & 557 & 162 & 147 & 115
+n=128 l=7, 2 bits/coef, q=7681         fail 2^ -189.7  pk 1488 ct 1328  matrix coeffs 6272
+     Primal attacks uses block-size 676 and 769 samples; dim d=1666 | Primal & 769 & 676 & 197 & 179 & 140 | Dual attacks uses block-size 670 and 765 samples; dim d=1661 | Dual & 765 & 670 & 195 & 177 & 139
+n=128 l=6, two v polys, 1 bit/coef     fail 2^ -165.2  pk 2336 ct 1088  matrix coeffs 4608
+     Primal attacks uses block-size 626 and 650 samples; dim d=1419 | Primal & 650 & 626 & 183 & 166 & 129 | Dual attacks uses block-size 620 and 650 samples; dim d=1418 | Dual & 650 & 620 & 181 & 164 & 128
+n=64 l=12, four v polys, 1 bit/coef    fail 2^ -165.2  pk 4640 ct 1088  matrix coeffs 9216
+     Primal attacks uses block-size 626 and 650 samples; dim d=1419 | Primal & 650 & 626 & 183 & 166 & 129 | Dual attacks uses block-size 620 and 650 samples; dim d=1418 | Dual & 650 & 620 & 181 & 164 & 128
+n=64 l=12, 4 bits/coef, q=3329         fail 2^    0.9  pk 1184 ct 1016  matrix coeffs 9216
+     Primal attacks uses block-size 626 and 650 samples; dim d=1419 | Primal & 650 & 626 & 183 & 166 & 129 | Dual attacks uses block-size 620 and 650 samples; dim d=1418 | Dual & 650 & 620 & 181 & 164 & 128

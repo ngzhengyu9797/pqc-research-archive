@@ -20,11 +20,30 @@ failure probability 2^-165, public key 1,184 B, ciphertext 1,088 B.
 | Pre-release policy checker (idea only, no code) | Catch unsafe policy changes before release, including mixed-version fleets | Reasoning only: any list the checker approves can be expressed in a signed allowlist, so runtime guarantees are equal | Not built; cannot force an out-of-date machine | Useful as an operator-error check, not as research; close prior work exists (ePrint 2026/819) |
 | Ticket-study first run, `ticket-study-origin/` | Test whether safe TLS tickets can be kept after a policy change | First 1,000-connection matrix and the Go two-ticket check | Superseded: the first-run result files predate the fail-closed history rule and the independent cross-check; the harness source here is the later, corrected version | Completed and moved to the study repository linked above |
 
+## Feasibility laps after the archive (reports only; no new KEM was built)
+
+| Lap | Question | Result | Page |
+|---|---|---|---|
+| Recovery after state exposure | Can periodic HQC-3 refreshes restore protection cheaply? | Closed: the one gap found is covered by one-way ratcheted key exchange (ePrint 2018/296) | `recovery/FEASIBILITY.md` |
+| HQC-style primitive | Does HQC's security need its most expensive operation? | Closed: HQC-3 measured 9.5x / 18x ML-KEM-768 (encaps / decaps); routes examined are published or engineering | `primitive/hqc_profile.c`, `LAB_NOTES.md` |
+| Smaller-ring Module-LWE | Does a degree-128 ring give a security advantage near ML-KEM speed? | Closed: no measurable separation; published design space (Rudraksh, Espada) | `primitive/SMALL_RING.md` |
+| NTRU Prime | Can a non-cyclotomic ring be fast at all three operations? | Closed: sntrup857 38x / 2.7x / 2.3x, ntrulpr857 2.7x / 3.1x / 3.1x (LPRime figures provisional, no known-answer tests) | `ntruprime/NTRU_PRIME.md` |
+| Open questions | Which KEM questions do researchers state as open? | Two with solid evidence, one thin; the correctness gap was later closed by ePrint 2026/3104 | `openq/OPEN_QUESTIONS.md` |
+| Validity rule without re-encryption | Is there a new exact ciphertext-validity check? | Closed for this candidate: the provable rule is NTRU's/POLKA's; the distance rule is not shown equivalent | `openq/VALIDITY_RULE.md` |
+| Masking-friendly design | Can a new design afford a higher masking order? | Closed: Scabbard's advantage explained; the sampler idea is rejected for lack of a security argument; Topaz decoder parked as an open lead | `openq/MASKING.md` |
+
+Threshold for resuming: one proposed change to how a sender encapsulates or a receiver decapsulates, the security property it buys,
+and a cost calculation showing the gain survives across the whole KEM.
+
+These laps additionally used libntruprime-20260717, libcpucycles-20260901 and librandombytes-20240318 (not included), and the
+papers cited in each page (not included).
+
 Figures are from one cloud VM (Intel Xeon Platinum 8259CL, gcc 11.4.0); see `LAB_NOTES.md` for the full record, including corrections made along the way.
 
 ## Contents
 
-- `LAB_NOTES.md`: the original running notes, unedited.
+- `LAB_NOTES.md`: the running notes, including later corrections.
+- `primitive/`, `recovery/`, `ntruprime/`, `openq/`: the later feasibility pages, profilers and estimator scripts.
 - `dualkem/`, `selfimprove/`: original source.
 - `ticket-study-origin/`: the original two-ticket specification, harness and first-run results.
 - `reviews/`: the two external reviews that redirected the work.

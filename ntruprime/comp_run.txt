@@ -1,0 +1,15 @@
+mult Rq (R/5167 x small)               27748
+mult R3                                19702
+inv R3 (1/g mod 3)                    153020
+inv Rq (1/(3f) mod q)                 943588
+sort uint32 x857                        6654
+randombytes 3428 B                     24768
+AES-256-CTR 3428 B                      2634
+sha512 1323 B (pk)                      6200
+sha512 1185 B (ct)                      5658
+sha512 216 B                            1294
+sha512 65 B                              732
+encode Rq 857x5167                       570
+decode Rq 857x5167                      1100
+round+encode 857x1723                    888
+decode rounded 857x1723                 1150

@@ -1,0 +1,12 @@
+mlkem768 keygen              med     32972  q1     31946  q3     33186
+mlkem768 encaps              med     34298  q1     33206  q3     34576
+mlkem768 decaps              med     44018  q1     43864  q3     44462
+sntrup857 keygen             med   1257366  q1   1221784  q3   1309288
+sntrup857 encaps             med     91738  q1     88794  q3     92118
+sntrup857 decaps             med    102066  q1     99962  q3    103782
+sntrup761 keygen             med   1007900  q1    990976  q3   1065100
+sntrup761 encaps             med     76454  q1     75788  q3     93246
+sntrup761 decaps             med     81582  q1     80184  q3     81980
+ntrulpr857 keygen            med     88206  q1     87910  q3     88782
+ntrulpr857 encaps            med    107590  q1    105354  q3    108658
+ntrulpr857 decaps            med    135388  q1    132580  q3    136830

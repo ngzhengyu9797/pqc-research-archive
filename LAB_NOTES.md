@@ -108,3 +108,56 @@ Limits: loopback, one run, noisy p95, no concurrency; the two papers not read in
 
 ## Two-ticket lap saved (2026-12-10)
 Case study with corrected harness (fail-closed history, client cert verification, independent check.py, 0-RTT sent/accepted split) lives in repo ngzhengyu9797/tls-ticket-provenance-study. Counts unchanged from the first run; check.py: 0 mismatches over 27 runs. Papers 2026/1703 and 2026/819 read via opencryptology.org copies (tickets/oc*.txt): Roy 6.12 is direct precedent; Ajith et al. is topology-level Tamarin with no ticket handling.
+
+## Recovery lap (2026-12-10): calculation only
+recovery/FEASIBILITY.md. Full HQC-3 exchange = 2,002k cycles + 13,492 B = 27.2 ML-KEM-768 messages of CPU; <=10% CPU needs N>=272. Limits: exposed receiver must send before recovery; exposed sender can recover with zero replies if it holds an unexposed receiver key. Gap vs periodic-complete-exchange baseline: one-way to unreachable receiver, sender exposed. Fix = URKE (ePrint 2018/296), also Zerion PCS_DESIGN (snippet only). Verdict: close; open lead = receiver-only key update for never-replying receiver (unchecked).
+
+## Primitive-design lap (2026-12-10): HQC-3 profile, before any build
+Recovery branch closed per Astra review 3 (its cites 2003/083, 2020/1548 exist with matching titles/abstracts; not read in full; PQXDH 4.6 not re-read).
+CORRECTION: earlier HQC-3 figures (253k/489k/1.26M) were speed_kem MEANS on an unpinned noisy VM (stdev > mean). Pinned-core medians, same liboqs build (primitive/hqc_profile.c, mlkem_ref.c):
+HQC-3 keygen 171k / encaps 329k / decaps 807k; ML-KEM-768 33k / 34.7k / 44.2k. Ratio encaps 9.5x, decaps 18x. (Recovery FEASIBILITY.md used the old means; with medians a full exchange = 1,307k cycles = 16.6 ML-KEM messages, 10% CPU at N>=166. Verdict unchanged.)
+Per-operation medians (cycles): dense GF(2) poly mult (n=35851) 72.8k; write sparse support to dense vector (constant-time scan) 29.6k; expand h from seed (SHAKE256 4.5 KB) 28.6k; H(ek) 29.5k; hash J over ct 57.8k; sample support 7.2k; encode 3.9k; RM+RS decode 143k; hash G 2.2k.
+Encaps 329k = 2 mult 146k (44%) + 3 writes 89k (27%) + hashing/expansion/sampling 82k (25%) + encode 4k.
+Decaps 807k = re-keygen from seed 169k (21%) + re-encrypt 294k (36%) + decode 143k (18%) + mult 73k + write y 26k + H(ek) 29k + J 58k.
+Not required by security: decaps regenerating key pair + H(ek) (storage choice, ~224k), re-expanding h and H(ek) per encaps for a cached peer key (~58k). Published best engineering: AVX-512 work claims gap to ML-KEM 5.6x (doi 10.1145/3803627.3805815, abstract only).
+Why n is large: ISD security depends on weights (w=101, wr=we=114), ~independent of n. n is set by correctness: noise x*r2 - y*r1 + e has bit error rate p ~ 0.363 at n=35851 (binomial approx), BSC capacity 0.055; code rate used 192/35840 = 0.0054 (~10% of capacity).
+Shannon ceiling for key-agnostic decoding: n*C(p(n)) = 192 at n ~ 21,300 (zero failure margin) => at most 1.7x shorter; real codes with 2^-192 failure far less. "Better code" direction killed.
+Larger field F_q: per-symbol capacity rises a lot, but ring length n (in symbols) is still ~ w*wr and w does not drop => more bits. Killed by arithmetic (not checked against literature).
+Key-aware decoding (receiver knows x,y => MDPC-style): prior art Ouroboros (2017), "HQC Beyond the BSC" (ePrint 2025/648: shorter codes exist non-constructively; failure-rate model open), BIKE, SLEEK (ePrint 2026/2512, QC-MDPC with closed-form DFR; abstract only). BIKE-3 r=24,659 => only ~1.45x shorter than HQC-3.
+Kaiburr (ePrint 2026/2730, abstract only): ML-KEM scaled to higher MLWE hardness; proposes FrodoKEM+Kaiburr hybrid.
+Conclusion so far: Hamming-metric quasi-cyclic family floor ~3-5x ML-KEM encaps by any route found.
+
+## Amendment (Astra review 4): the "3-5x floor" above is NOT a floor
+It is my estimate for the routes examined only. Arithmetic: HQC-3 encaps 329k - 2 mult (146k) = 183k = 5.3x ML-KEM-768 encaps even with free multiplication. Cabral, Faz-Hernandez, Lopez (APKC 2026, doi 10.1145/3803627.3805815, abstract only): AVX2 gap 9.5x -> 5.6x with AVX-512; an implementation measurement, not a bound.
+
+## Lap B (2026-12-10): smaller-ring Module-LWE feasibility, calculation only
+Sources read: CIRG statement 1 (full, incl. footnotes 1-3); Rudraksh arXiv 2501.13799v1 sections 3-4 + Table 1; Scabbard arXiv 2409.09481 (Espada design 3.2, Table 3 params, Table 4 timings). Local text copies in primitive/*.txt.
+CIRG: attack time n^(poly(k) log n), quantum, degree n rank k; > 2^1000 quantum ops even for ML-KEM-512; speedup is asymptotic in n; ML-KEM scales k at fixed n=256. No classical improvement, none on unstructured lattices.
+Rudraksh Table 1 (Category 1 only): poly32 l=21 q=31873 B=4 fail 2^-113; poly64 l=9 q=7681 B=2 2^-128; poly128 l=4 q=3329 B=1 2^-179; Kyber512 2^-139. Not explored below n=32 (failure). Hardware/ASCON target.
+Espada medium (their NIST-3 label, PQ >= 2^128): MLWR n=64 l=12 q=2^15 p=2^13 eta=3 B=4, fail 2^-167, pk 1280 B. AVX2 on i7-6600 (kilo-cycles, their Table 4) Espada 203/215/210 vs Kyber 41/53/40 => ~4-5x Kyber (Toom/Karatsuba, not NTT).
+ML-KEM-768 profile (primitive/mlkem_profile.c, pinned core, median cycles): encaps 34.8k, decaps 44.5k, PKE enc 23.0k, PKE dec 2.1k; gen matrix A (2304 coeffs, SHAKE128 x4 + rejection) 12.2k; 4 noise polys 1.7k; NTT of 3 polys 0.75k; one row inner product 0.24k; inverse NTT 0.26k; SHA3-256(pk) 7.8k; SHAKE256 1120 B 7.7k.
+=> all ring arithmetic in encaps is < 3k cycles; matrix expansion is 35%, hashing pk/ct ~45%. Smaller ring cost = PRG output: matrix has N^2/n coefficients (N=768): 2304 / 4608 / 9216 / 18432 for n=256/128/64/32.
+PRG (primitive/prg.c): AES-256-CTR (AES-NI, no VAES on this CPU) 4.7k/9.4k/15.5k/27.7k cycles for those sizes, keystream only; SHAKE128 single stream 33k/67k/135k/269k.
+Estimates (primitive/smallring_est.py, pq-crystals script): n=128 l=6 q=3329 B=2: fail 2^-42.5 (dv=5), 2^-47.9 (dv=6); q=7681 l=6: fail 2^-218 but core-SVP 164/148; q=7681 l=7: 197/179, fail 2^-190, pk 1488, ct 1328. n=128 l=6 q=3329 with 2 v-polys (2-column secret, Frodo layout): fail 2^-165.2 = ML-KEM-768, core-SVP 183/166, pk 2336, ct 1088.
+Reduction (own derivation, matches Peikert-Pepin 2019 abstract/slides): even half of a degree-256 rank-3 sample is a degree-128 rank-6 sample => small-ring problem no easier than ML-KEM-768's (with 6 samples). One-way only.
+Cost estimate n=128: encaps ~56k (1.6x: +12.2k matrix, +7.6k H(pk), +1k arithmetic), decaps ~58k (1.3x). n=64: ~96k / ~83k. AES matrix: ~45k / ~47k but helps ML-KEM equally (Kyber-90s).
+VERDICT lap B: STOP by Astra's rule. No attack separates designs; no construction idea beyond degree/rank/Frodo columns/faster PRG. One page: primitive/SMALL_RING.md.
+Keep: ML-KEM-768 ring arithmetic ~3k of 35k cycles; Keccak 58% encaps / 65% decaps. Speed budget is hashing + seed expansion, not algebra.
+
+## NTRU Prime lap (closed, STOP) — see ntruprime/NTRU_PRIME.md
+- Same core 6 rdtsc medians: ML-KEM-768 33.0k/34.3k/44.0k; sntrup857 1,257k/91.7k/102.1k; ntrulpr857 (hand-built) 88.2k/107.6k/135.4k.
+- p=857 components: mult Rq 27.7k, mult R3 19.7k, inv R3 153k, inv Rq 944k, randombytes 3428B 24.8k.
+- Gap = multiplication count x non-NTT multiplication cost. The ring choice explains the cost but sets no cycle floor (Astra correction). No new construction.
+- ntrulpr857 figures provisional (no KAT). Batch keygen 156,317 is sntrup761, amortized, authors' machine; not a same-machine ratio; irrelevant to LPRime.
+- sntrup857 keygen with both inversions free: 160,758 cycles = 4.9x ML-KEM-768.
+- Rejected idea: shared-denominator ephemeral quotient keys (no forward secrecy beyond key reuse).
+- Gotcha: never pkill -f with a pattern that appears in the shell's own command line. Benchmarks are ~1.6x off while SUPERCOP runs on another core.
+
+## Open-question search (see openq/OPEN_QUESTIONS.md)
+- Q1 validity check without re-encryption / few secret-dependent checks (2025/299 Prop. 1; In Mid-Stream CiC 2026). Recommended obstacle.
+- Q2 provable decryption-failure security at Kyber's modulus (2025/1562 fn 4; 2025/1997). Perfect-correctness estimate: rank 4 CBD1 q=12289 -> 202/200 bits, pk 1824, ct 1888.
+- eprint.iacr.org PDFs return HTML from this VM; opencryptology.org/<year>/<num>.pdf works.
+- Q1 validity rule (openq/VALIDITY_RULE.md): only provable two-direction rule = recover (r,e), check membership = NTRU/POLKA. Distance-to-lattice rule gives direction 1 only. Stopped before parameters.
+- Q1 closed for this candidate only (corrections applied: distance test not shown equivalent, not shown wrong; ideal accept bit is a function of pk,c; tiling/trapdoor-permutation remarks are conjectures). Reopen only with a cheaper predicate + reduction from finding a disagreement to a stated hard problem.
+- Q2 update: Stehle 2026/3104 proves delta = 2^-163.86 for ML-KEM-768 K-PKE; correctness gap closed. Masking lap (openq/MASKING.md): Scabbard advantage = LWR + power-of-2 moduli + small CBD; no further sound change found; Topaz (2026/459) is prior art for sum-of-uniforms + public validity check. Stop.
+- Masking lap closed. Sampler rejected for lack of a security argument (security unclaimed). Sable decoder is 4.3% of order-3 decaps: decoder-only gains cannot buy an order. Topaz decoder parked as open lead. Devin laps paused; resume only with: one change to encaps/decaps + the security property it buys + whole-KEM cost calculation.

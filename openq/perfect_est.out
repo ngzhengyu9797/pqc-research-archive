@@ -1,0 +1,8 @@
+ML-KEM-768: worst-case noise n/a vs q/4 = 832
+    Primal attacks uses block-size 626 and 650 samples; dim d=1419 | Primal & 650 & 626 & 183 & 166 & 129 | Dual attacks uses block-size 620 and 650 samples; dim d=1418 | Dual & 650 & 620 & 181 & 164 & 128
+rank 3, CBD1, q=7681: worst-case noise 1537 vs q/4 = 1920
+    Primal attacks uses block-size 515 and 633 samples; dim d=1402 | Primal & 633 & 515 & 150 & 136 & 106 | Dual attacks uses block-size 509 and 633 samples; dim d=1401 | Dual & 633 & 509 & 148 & 135 & 105
+rank 4, CBD1, q=12289: worst-case noise 2049 vs q/4 = 3072
+    Primal attacks uses block-size 694 and 816 samples; dim d=1841 | Primal & 816 & 694 & 202 & 184 & 144 | Dual attacks uses block-size 684 and 861 samples; dim d=1885 | Dual & 861 & 684 & 200 & 181 & 142
+rank 4, CBD1, q=7681 (NOT perfect: worst case 2049 > q/4): worst-case noise 2049 vs q/4 = 1920
+    Primal attacks uses block-size 731 and 824 samples; dim d=1849 | Primal & 824 & 731 & 213 & 193 & 151 | Dual attacks uses block-size 720 and 849 samples; dim d=1873 | Dual & 849 & 720 & 210 & 191 & 149
