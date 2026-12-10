@@ -1,0 +1,3 @@
+n=768: honest r log2(delta) ~ -380.3 (spec Table 7: -379);  sender-chosen r (all +1) ~ -190.2
+n=864: honest r log2(delta) ~ -341.8 (spec Table 7: -340);  sender-chosen r (all +1) ~ -167.5
+n=1152: honest r log2(delta) ~ -260.9 (spec Table 7: -260);  sender-chosen r (all +1) ~ -122.9
