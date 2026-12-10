@@ -31,6 +31,7 @@ failure probability 2^-165, public key 1,184 B, ciphertext 1,088 B.
 | Open questions | Which KEM questions do researchers state as open? | Two with solid evidence, one thin; the correctness gap was later closed by ePrint 2026/3104 | `openq/OPEN_QUESTIONS.md` |
 | Validity rule without re-encryption | Is there a new exact ciphertext-validity check? | Closed for this candidate: the provable rule is NTRU's/POLKA's; the distance rule is not shown equivalent | `openq/VALIDITY_RULE.md` |
 | Masking-friendly design | Can a new design afford a higher masking order? | Closed: Scabbard's advantage explained; the sampler idea is rejected for lack of a security argument; Topaz decoder parked as an open lead | `openq/MASKING.md` |
+| Exact-u variant of ML-KEM-768 | Do 192 extra ciphertext bytes remove a protected operation in decapsulation? | Closed at the paper stage: only a cheaper u-comparison, which Coron et al. (ePrint 2021/1615) already largely achieve without a wire-format change | `openq/EXACT_U.md` |
 
 Threshold for resuming: one proposed change to how a sender encapsulates or a receiver decapsulates, the security property it buys,
 and a cost calculation showing the gain survives across the whole KEM.
