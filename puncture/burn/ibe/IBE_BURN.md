@@ -1,8 +1,8 @@
 # Identity-based burn pool: design study (follows BURN_POOL.md section 9)
 
-Status: DESIGN STUDY. Only key extraction has been prototyped (section 5a). Section 3 was rewritten twice on
-2026-12-10 after AI reviews (commits f593e4a and 5f186ac); the current text has had no second reader and no
-human review. All numbers in section 4 come from `params.py` / `scan.py`, which use a
+Status: DESIGN STUDY. Only key extraction has been prototyped (section 5a). Section 3 was rewritten three times
+on 2026-12-10 after AI reviews (commits f593e4a, 5f186ac, b0a289e); section 3.4 is new and has had no reader,
+and nothing here has had human review. All numbers in section 4 come from `params.py` / `scan.py`, which use a
 Gaussian tail for failures and a hand-written core-SVP formula (primal uSVP only), not the lattice estimator and
 not an exact failure computation. I could not open the full text of ePrint 2020/1548, 2014/794 or 2026/1449
 (human-verification page); statements about them rest on abstracts and on the figures already recorded in
@@ -144,12 +144,13 @@ not need to be: only this probability is used. Summing,
 Each abort changes each case's output probability by at most Pr[abort], so the statistical terms carry a
 factor 2 under the stated convention. Result, with D1, D2' taken for the beta that maximises the right side:
 
-    Adv_IB-BP <= 16 * [ (N_slots - 4) eps_samp + Adv_dNTRU^x(D1) + Adv_RLWE(D2') / (1 - 2^-13.0) + q_G / 2^256 ]
+    Adv_IB-BP <= 16 * [ (N_slots - 4) eps_samp + Adv_dNTRU^x(D1) + (1 - 1/q)^-1024 Adv_RLWE(D2') + q_G / 2^256 ]
                  + 2 (q_s + q_D + q_P) eps_u
                  + ( (q_c + q_D + 1)^2 + (q_G + 1)^2 ) / 2^256
                  + 8 q_D / 2^256                                                                  (SD form)
 
-At N_slots = 131,072 the sampler multiplier is 16 * 131,068 = 2,097,088 (2^21.0), and at 2^64 queries of each
+The unit-conditioning multiplier is the exact (1 - 1/q)^-1024 = 1.000122197...; the rounded 2^-13.0 for
+delta_unit is not substituted into it. At N_slots = 131,072 the sampler multiplier is 16 * 131,068 = 2,097,088 (2^21.0), and at 2^64 queries of each
 kind the last three lines total 2^-125.7.
 
 Renyi form. Q is an event, not a distinguishing bit, so the first hop can use probability preservation
@@ -158,7 +159,7 @@ forward one-identity pair), R_a as in Prest 2017 (so that it multiplies over ind
 (h, B) the N_slots - 4 pairs are independent, and averaging over the common (h, B) cannot exceed the
 supremum, so Pr[Q in E0] <= ( rho_a^(N_slots - 4) * Pr[Q in E1] )^((a-1)/a) for any a > 1, and
 
-    Adv_IB-BP <= 16 * [ rho_a^(N_slots - 4) * ( Adv_dNTRU^x(D1) + Adv_RLWE(D2') / (1 - 2^-13.0) + q_G / 2^256 ) ]^((a-1)/a)
+    Adv_IB-BP <= 16 * [ rho_a^(N_slots - 4) * ( Adv_dNTRU^x(D1) + (1 - 1/q)^-1024 Adv_RLWE(D2') + q_G / 2^256 ) ]^((a-1)/a)
                  + the same last three lines                                                   (Renyi form)
 
 The two forms differ only in the first hop. Which one a concrete claim can use is decided in 3.3.
@@ -212,12 +213,108 @@ Where the implementation departs from the theorem's hypotheses, in order of how 
 4. Key generator. The prototype rounds continuous Gaussians for f and g. This changes which distribution
    dNTRU^x is assumed for, not the sampler bound.
 
-Conclusion. The SD form cannot support a concrete claim for a double-precision sampler: the multiplier 2^21
-needs a per-identity distance near 2^-150, and floating point alone gives about 2^-26. The Renyi form can,
-at either width, provided items 1 to 3 are closed: a measured or proved bound on centre and width errors at
-this q, the Falcon-range integer sampler (so the Falcon-ratio width, 228 MiB), and the Klein equivalence.
-With rho_513^131068 <= 1 + 2^-14 the bracket loses a factor 1.00006 and the exponent 512/513 turns 2^-128
-into 2^-127.75. What then remains symbolic is dNTRU^x and five-sample ring-LWE, which section 4 only models.
+Conclusion (narrowed 2026-12-10 after review of commit b0a289e).
+- SD form. No available estimate certifies it. The exact-arithmetic term at the Falcon ratio is already
+  2^-14, and at the `params.py` width the only floating-point estimate available (the Falcon formula) is an
+  UPPER estimate of a log-ratio, about 2^-20 to 2^-26, which is far above what the multiplier 2^21 tolerates.
+  That is a failure to certify, not a lower bound: nothing here shows the actual statistical distance of any
+  double-precision sampler is large, and the measured quantities are errors of centres on tested runs, not a
+  distance between distributions of extracted pairs.
+- Renyi form. Pr[Q in E0] <= ( R * Pr[Q in E1] )^(512/513) holds for any valid bound R on
+  R_513(actual || forward) for the whole pool. What R has to be made of is in 3.4. The exponent alone turns an
+  INNER probability of 2^-128 into 2^-127.75; the factor 16 then gives 2^-123.75 for that contribution, before
+  the abort terms are added, and with dNTRU^x and five-sample ring-LWE still symbolic (section 4 only models
+  them). "0.25 bits" is the cost of the exponent on the inner bracket, not the loss of the theorem.
+
+### 3.4 Binary64 sampler against a 200-bit reference at the Falcon-ratio width (added 2026-12-10; no reader yet)
+Scripts and raw output: `extract/ref_compare.py`, `extract/refcmp/`, `extract/renyi_budget.py`. This is evidence
+about tested executions. It is not a bound.
+
+Method. Six master keys from the prototype generator, seeds 101 to 106 (accepted after 23, 2, 11, 14, 3, 13
+attempts), 1,000 identities each. For every extraction the pinned binary64 code (ffsampling_fft and samplerz
+of falcon.py 5145a81, unmodified; only the call into samplerz is wrapped) records the centre and width passed
+to each of its 2,048 samplerz calls and the integer returned. The reference recomputes the FFT roots, the
+basis FFT, the Gram matrix, the LDL tree and the target point * (G, -F) / q at 200 bits from the exact integer
+basis and target, and runs the same recursion with the recorded integers replayed, so each reference centre
+is conditioned on the same earlier choices. sigma is the binary64 constant taken exactly. The worst trace
+(seed 105, identity 695) was re-evaluated at 400 bits: every reported figure agrees to all printed digits.
+
+Largest observed values (12,288,000 samplerz calls, 6,000 extractions):
+
+| Quantity | Largest observed | Per key (seeds 101..106) |
+|---|---|---|
+| Centre error, absolute (delta_c) | 2^-33.17 | 2^-33.62, -33.71, -33.46, -33.62, -33.17, -34.02; means 2^-36.4 to 2^-37.4 |
+| Width error, relative (delta_sigma) | 2^-43.67 | 2^-44.73, -45.05, -44.42, -44.29, -43.67, -44.84 |
+| Smallest leaf width minus sigma_min = 1.29828 | 0.00248 (no leaf out of range) | 0.00323, 0.0114, 0.00248, 0.00955, 0.00973, 0.0195 |
+| sigma_max = 1.8205 minus largest leaf width | 0.0467 | 0.0477, 0.0588, 0.0467, 0.0563, 0.0565, 0.0696 |
+| Error of z B before the final rounding (values up to 2^23) | 2^-21.81 | distance to a rounding boundary at least 0.49999973 |
+| Rounded preimage equals exact integer z B; s1 + s2 h = Hid(i) | 6,000 of 6,000 | |
+
+Centres reach 44,608 in absolute value, so 2^-33.17 is a relative error near 2^-48.6: the centre error is
+2^6.8 times Falcon's reported 2^-40 because the targets are larger at this q, not because the arithmetic is
+worse.
+
+Bounds a theorem needs, and how each enters R_513(actual || forward) for one extraction. Write the actual
+sampler as 2,048 sequential calls z_k <- SamplerZ(c64_k(z_<k), s64_k), and the exact-arithmetic sampler as
+z_k <- D_{Z, c_k(z_<k), s_k}. The extracted pair is an injective function of (t, z) when the final rounding is
+right. R_a is multiplicative along the sequence with a supremum over the histories z_<k in the support of the
+actual sampler (the base sampler has support {0..18}, so that support is bounded at every call).
+
+| # | Required bound (uniform over generated bases and over histories in the actual support) | Entry into ln R_513, one call | One extraction (2,048 calls) | Observed, if it were a bound |
+|---|---|---|---|---|
+| a | s_min <= s_k, s64_k <= s_max = 1.8205 | hypothesis of (b) and of Prest Lemma 6 (s_k >= eta) | hypothesis | margin 0.0025 below, 0.047 above |
+| b | SamplerZ(c, s) against D_{Z,c,s} for binary64 inputs in range | Howe et al. Theorem 6, Cond. (2): table R_513 <= 1 + 1/(4 Q_bs), Q_bs = 2^76, plus the exponential's Cond. (1) | order 2^-65 (about 2 iterations per call; my reading of their proof, constants not re-derived) | not measured (published) |
+| c | \|c64_k - c_k\| <= delta_c | 513 delta_c^2 / (2 s^2), at most 152.2 delta_c^2 | 2^18.25 delta_c^2 | 2^-48.1 |
+| d | \|s64_k / s_k - 1\| <= delta_sigma | 513 delta_sigma^2 | 2^20.0 delta_sigma^2 | 2^-67.3 |
+| e | final rounding error below 1/2 | none if it holds; otherwise the output is not the pair of z | exceptional event | 2^-21.8 against 0.5 |
+| f | exact-arithmetic recursion = Klein's sampler for a re-indexed basis | R_infinity factor of Prest Lemma 6, 1 + 2 eps | with forward sampling 1 + 4 eps = 1 + 2^-34 | not tested |
+
+Rows c and d: the per-call forms are the continuous-Gaussian values a d^2 / (2 s^2) and a delta^2; I checked
+them against the discrete Gaussians directly (`extract/renyi_budget.py`, s in {1.29828, 1.5, 1.8205}, 16 centres,
+errors 2^-22 to 2^-40, agreement to 3 decimal places of the exponent). That is a numerical check on a grid; a
+proof would get the same form from the smoothing bound on the two normalisers. The actual and reference
+calls are joined by R_a(P || R) <= R_a(P || Q) * R_infinity(Q || R) only where R_infinity is finite, which is
+why the support has to be the bounded actual one.
+
+Budget. For the pool (131,068 extractions, 2^28.0 calls) to cost at most ln R = 2^-8, a factor 1.0039 on the
+bracket:
+- sequential form (rows c, d summed over calls): delta_c <= 2^-22.2 and delta_sigma <= 2^-23. Observed
+  maxima are 11.0 and 20.7 bits inside. With the observed maxima used as if they were bounds, the pool costs
+  ln R = 2^-31.1 from c and d.
+- Falcon specification form (2.7), log-ratio at most 20 n (delta_c + delta_sigma) per extraction, then
+  R_513 <= 1 + 513 delta^2 / 2: delta_c + delta_sigma <= 2^-30.8. Observed 2^-33.17 is 2.3 bits inside; used as
+  a bound it gives ln R = 2^-12.7 for the pool. This form adds errors linearly, the sequential form adds
+  their squares, hence the difference. Its constants were derived for Falcon's parameters and I did not
+  re-derive them.
+So the tested executions stay within either budget, with no leaf out of range and no rounding near a boundary.
+
+First step that still needs something, in the order the proof uses them:
+1. Row a needs a proof for every accepted basis that all 1,024 tree leaves satisfy q/1.17^2 <= ||b~||^2 <=
+   1.17^2 q. KeyGen tests two norms. Howe et al. state both inequalities for Falcon (their (18), (19)); I
+   did not find or check a proof that the two tested norms dominate the leaves in the tree's ordering. The
+   smallest observed margin (0.0025 on a width of 1.3) leaves no room for doubt to be absorbed numerically:
+   the width error is far smaller, but an accepted basis that violated the claim by 0.2% would leave the range.
+2. Rows c and d need a UNIFORM NUMERICAL BOUND: an a-priori rounding-error analysis of the pinned FFT, tree
+   and recursion at q = 8380417, valid for every accepted basis and every history in the actual support.
+   This is the first step with no published support at all. The Falcon specification's own figure is
+   experimental too (two precisions compared), so nothing can be imported. The observed 2^-33.17 is a
+   maximum over 1.2 * 10^7 calls on six keys; the pool makes 2^28 calls on one key, and the theorem
+   quantifies over all keys. The slack against the sequential budget (11 bits) is what such an analysis
+   would have to fit in.
+3. Row e needs the same kind of analysis for the last FFT (a bound below 1/2 on values up to about 2^23;
+   observed 2^-21.8), or an explicit exceptional-event term.
+4. Row f needs a proof that the randomised fast Fourier recursion in exact arithmetic is Klein's sampler on
+   the re-indexed basis whose Gram-Schmidt norms are the leaves. Ducas-Prest prove the deterministic
+   version; the Falcon specification asserts the randomised one.
+5. Row b is published, but its hypotheses name the table and the exponential approximation only. The
+   exponent passed to it is computed in binary64 inside SamplerZ; I did not check whether the proof covers
+   that rounding.
+No exceptional-event allowance is needed for tails if the supremum is taken over the actual (bounded) support,
+as above; one is needed only if step 3 cannot be proved outright.
+
+Decision. Nothing observed argues against the 228 MiB Falcon-ratio design: no out-of-range leaf, errors
+inside both budgets. The claim R_513^pool <= e^(2^-8) (1 + 2^-34)^131068 = 1.0039 * 1.0000076 is what a rigorous
+error analysis of the pinned implementation (steps 1 to 3) plus step 4 would deliver; today it is unproved.
 
 What the inequalities are conditional on:
 1. A value for eps_samp (SD form) or rho_a (Renyi form) for the code actually run: see above.

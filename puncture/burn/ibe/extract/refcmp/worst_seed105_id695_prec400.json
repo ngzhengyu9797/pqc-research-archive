@@ -1,0 +1,21 @@
+{
+ "centre_err_log2_max": -33.168630348934414,
+ "centre_err_log2_mean": -36.29665498449608,
+ "centre_err_argmax_call": 1449,
+ "centre_abs_max": 44607.95918045611,
+ "centre_ref_imag_log2_max": null,
+ "width_relerr_log2_max": -43.66516150339609,
+ "width_relerr_log2_mean": -45.743180521323886,
+ "margin_sigma_minus_sigmin": 0.00973323996044095,
+ "margin_maxsigma_minus_sigma": 0.0565087366952068,
+ "prerounding_err_log2_max": -22.192645077942394,
+ "prerounding_abs_max": 8380127.0,
+ "prerounding_ref_dist_to_integer_log2_max": -371.04580368961314,
+ "prerounding_b64_margin_to_half_min": 0.4999997913837433,
+ "rounded_preimage_equals_exact": true,
+ "calls": 2048,
+ "prec": 400,
+ "seed": 105,
+ "identity": 695,
+ "leaf_imag_log2": null
+}
