@@ -190,7 +190,8 @@ Changes against the first result line: Adv_P4 is expanded by section 2a
 not N); the oracle terms replace eps_PRF; q_D / 2^gamma is replaced by section 3c.
 At q_G = q_P = q_D = 2^64: decoding failure 2^-97.86 (largest statistical term), oracle terms 2^-126.0 in total
 (sections 3b and 3c contribute 2^-127 each), fresh-noise re-encryption guess 2^-479.37.
-How FAIL is carried: G1 -> G2 needs only FAIL subset of FAIL4 (section 3b), bounded in G1 where Hs is an honest
+How FAIL is carried: G1 -> G2 needs only FAIL subset of FAIL4 union {coins-prefix collision} (section 3b; both
+are in the formula above), bounded in G1 where Hs is an honest
 oracle. G3's reduction simulates G2 itself (programming Hs perfectly, section 2 step c), so FAIL is not
 re-evaluated under programming. G2 and G3 were checked by Ng on 2026-12-10; no reader outside the two of us.
 Every hop is mine and unreviewed except where a published statement is cited or Ng's check is noted.
@@ -346,11 +347,12 @@ other SHAKE128 queries. Work beyond A's own, with cycle figures measured on the 
 | Dec query: slot hash, erasure check, one lookup by ciphertext; no secret, no re-encryption | q_D | one 993-byte SHAKE128 call plus a lookup | none |
 | SHAKE256, SHAKE128, slot-hash queries: lazy tables | q_P + q_M + q_S | one lookup | one entry each (input plus the output prefix asked for) |
 | Punc, Corr | any | slot hash; copy of B's seeds | none |
-Totals: time T_A + about 2^15 q_G cycles + (q_D + q_P + q_M + q_S) lookups + 2^32 cycles; memory
-about 1,568 q_G bytes plus the oracle tables plus 148 MiB. At q_G = q_D = q_P = 2^64: about 2^79 cycles and
-about 2^75 bytes beyond A (lookups counted at unit cost; with a searched list instead of an index the Dec
-simulation would cost q_D q_G encryptions, so the index matters). The memory is an artefact of the classical
-list-based simulation, not something an attack needs.
+Subtotals only (corrected 2026-12-10 after Ng's check). At q_G = 2^64 the extra encryptions cost about 2^79
+cycles on the benchmark machine and the index payload is 1,568 x 2^64 = 2^74.61 bytes. NOT included, so this is
+not a total resource budget: index overhead and lookup cost; storage for the SHAKE256, SHAKE128 and slot-hash
+tables, which depends on the output lengths the adversary asks for; the cost of the Punc and Corr responses,
+which depends on how many the adversary makes; and the H3/H4 wrapper's own table. With a searched list instead
+of an index the Dec simulation would cost q_D q_G encryptions, so the index matters.
 Uniqueness in G2 means the index holds at most one relevant m per ciphertext outside FAIL; with FAIL any match
 may be returned, which is already charged.
 
@@ -367,25 +369,47 @@ Inputs and raw outputs are in `estimates/`.
 | LWE{3,3,1} (per key of LWE{3,3,4}) | 768 | 183 / 181 | 650, 626 / 620 | dual hybrid, 2^196.4 | 2^204.9 / 2^201.0 / 2^214.3 / 2^238.3 |
 | ML-KEM-768 ciphertext (reference) | 1,024 | 183 / 181 | 650, 626 / 620 | dual hybrid, 2^196.4 | 2^204.9 / 2^201.0 / 2^214.3 / 2^238.1 |
 | LWE{7,3,1} | 1,792 | 183 / 181 | 650, 626 / 620 | dual hybrid, 2^196.4 | 2^204.9 / 2^201.0 / 2^214.3 / 2^238.0 |
-Reading:
-- The extra samples change nothing in either tool: every lattice attack is optimal with at most 768 scalar
-  samples (650 in (a), 724 to 768 in (b)), fewer than a single ML-KEM-768 key already gives. Only coded-BKW moves,
-  by 0.3 bits, and it assumes about 2^225 samples, which neither instance provides.
-- So by these estimators both instances cost the same as the ML-KEM-768 instances: 181 bits classical core-SVP,
-  2^196 operations for the cheapest listed attack. LWE{3,3,4} then carries the factor 4 on the advantage.
-- Against the simulator budget of section 3d: the reduction adds about 2^79 cycles to A's time at 2^64 queries of
-  each kind, far below the estimated 2^181 to 2^196, so the estimates apply to A's own running time almost
-  unchanged. Memory (2^75 bytes) is not priced by either estimator.
-Limits: these are heuristic cost models for known lattice and BKW attacks at constant success probability; they
-do not bound Adv_LWE as a function of time. Algebraic attacks (Arora-Ge) were not listed by (b) for these
-parameters and I did not estimate them separately. I did not search the literature for attacks specific to several
-secrets under one matrix beyond the factor-4 hybrid, nor for the dual-attack validity debate that affects the
-dual-hybrid figure. The quantum columns of (a) (166 / 164) are in the raw output but the proof is classical.
+Reading (corrected 2026-12-10 after Ng's check of the pinned source):
+- What the default runs establish: the three parameter sets return the same minima in both pinned tools.
+- Which routines search the sample count. (a) scans m downwards from the number available (optimum 650). In
+  (b), usvp, bdd and dual optimise m up to the number available (they settle at 658, 651 and 724 by their
+  reported dimensions). The dual hybrid, the cheapest listed method, does NOT: its cost routine sets m = n = 768
+  when the optimiser omits m, and the default optimiser omits it. So the default dual-hybrid figure is the same
+  fixed-m computation in all three rows and says nothing about samples 769 to 1,792.
+- Coded-BKW: with too few samples the pinned routine applies sample amplification and changes the modelled noise;
+  the printed m of about 2^225 is the post-amplification count. That is why its figure moves with the supplied
+  sample budget (2^238.3, 2^238.1, 2^238.0).
+
+Sensitivity check, separately labelled: dual hybrid with the sample count varied. Same pinned routine and
+optimiser loop, with m injected into the cost function (`estimates/dual_hybrid_sensitivity.sage`); the
+parameter object allows 1,792 samples throughout.
+| m | 512 | 640 | 656 | 672 | 688 | 704 | 720 | 736 | 752 | 768 | 832 | 896 | 1,024 | 1,280 | 1,536 | 1,792 |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| log2 rop | 198.0 | 196.1 | 195.3 | 195.0 | 195.3 | 195.3 | 195.3 | 195.6 | 196.1 | 196.4 | 197.7 | 199.5 | 203.9 | 215.3 | 229.0 | 245.0 |
+- In this model the cost rises with every tested m above 768 and the minimum on the grid is 2^195.0 at m = 672,
+  which a single ML-KEM-768 key already provides. So the extra samples of LWE{7,3,1} do not lower the modelled
+  dual-hybrid cost, and the default figure 2^196.4 is 1.4 bits above the grid minimum for all three instances
+  alike.
+- Scope of this check: one routine, one cost model, a 16-point grid, and an optimiser that searches its other
+  parameters in coarse steps with early abort (the curve is not smooth: 195.3, 195.0, 195.3). It does not
+  cover attacks that use the samples differently from this routine.
+
+What the estimates do and do not give. After the four-key hybrid the computational term of section 3a is
+bounded by 8 Adv{3,3,1} + 2 Adv{7,3,1}, each evaluated at its own reduction's resources (section 3d subtotals
+plus the items listed there as not included). The estimator outputs are modelled costs of known attacks at
+constant success probability. They are not advantage functions, so they do not turn that expression into a
+number, and comparing the 2^79-cycle encryption subtotal with a core-SVP exponent does not establish how the
+adversary's success scales with its running time. What can be said: by these tools the two instances are no
+easier than the corresponding ML-KEM-768 instances, to which the same caveat applies.
+Further limits: Arora-Ge was not listed by (b) for these parameters and I did not estimate it separately. I
+did not search the literature for attacks specific to several secrets under one matrix beyond the factor-4
+hybrid, nor for the dual-attack validity debate that affects the dual-hybrid figures. The quantum columns of (a)
+(166 / 164) are in the raw output but the proof is classical.
 
 ## 4. Terms
 | Term | Value | Status |
 |---|---|---|
-| Adv_P4 | <= Adv_LWE{3,3,4} + Adv_LWE{7,3,1} + (5 Q + 10) / 2^256 in model M, Q <= q_P + q_G + N distinct SHAKE256 prefixes (section 2a) | Rank-3 module-LWE, eta = 2: keys 3 samples and 4 secrets under one matrix; ciphertext 7 samples and 1 secret. The two LWE hops are Katsumata et al. Lemma 5.1 (checked by Ng, with the compression and matrix-seed steps); the five-prefix step is as corrected by Ng. Estimates in section 3e: both instances come out equal to ML-KEM-768's (181 bits classical core-SVP), heuristic |
+| Adv_P4 | <= Adv_LWE{3,3,4} + Adv_LWE{7,3,1} + (5 Q + 10) / 2^256 in model M, Q <= q_P + q_G + N distinct SHAKE256 prefixes (section 2a) | Rank-3 module-LWE, eta = 2: keys 3 samples and 4 secrets under one matrix; ciphertext 7 samples and 1 secret. The two LWE hops are Katsumata et al. Lemma 5.1 (checked by Ng, with the compression and matrix-seed steps); the five-prefix step is as corrected by Ng. Estimates in section 3e: same reported minima as ML-KEM-768's instances in the pinned tools (181 bits classical core-SVP; dual hybrid 2^195.0 to 2^196.4); modelled attack costs, not advantage bounds |
 | q_D / 2^gamma | q_D [ 2^-543.37 + (q_P + q_G + N + 1) / 2^256 ] in model M (section 3c): 2^-127 at 2^64 queries each | Lemma G, mine, checked by Ng; uses Stehle Lemma 5 for the law of A^T d. Expectation over the matrix |
 | Decoding failure | (q_G + 1) x 4 x 2^-163.86 + (q_G + 1)(q_P + q_G + N + 1) / 2^256 in model M (section 3b, Lemma F4): 2^-97.86 at q_G = 2^64 | Stehle 2026/3104 Theorem 2, fixed-message claim (preprint; statement read, proof not checked by me) plus Ng's two-witness argument, checked by me against the code. Outside model M the term stays symbolic |
 | Factor N | replaced by 4 (Lemma F4) | The earlier N-factor Corollary remains valid and weaker |
