@@ -1,0 +1,27 @@
+101 A {'bodies': 7, 'slot decodes': 28, 'bits': 7168, 'algebra mismatches': 0, 'bit errors': 0, 'pack mismatches': 0, 'largest |X|': 778261}
+101 B {'bodies': 7, 'slot decodes': 28, 'bits': 7168, 'algebra mismatches': 0, 'bit errors': 0, 'pack mismatches': 0, 'largest |X|': 733060}
+101 B-low {'bodies': 7, 'slot decodes': 28, 'bits': 7168, 'algebra mismatches': 0, 'bit errors': 0, 'pack mismatches': 0, 'largest |X|': 712276}
+101 D-nearest {'bodies': 7, 'slot decodes': 28, 'bits': 7168, 'algebra mismatches': 0, 'bit errors': 0, 'pack mismatches': 0, 'largest |X|': 939983}
+101 D {'bodies': 7, 'slot decodes': 28, 'bits': 7168, 'algebra mismatches': 0, 'bit errors': 0, 'pack mismatches': 0, 'largest |X|': 787594}
+101 E {'bodies': 7, 'slot decodes': 28, 'bits': 7168, 'algebra mismatches': 0, 'bit errors': 0, 'pack mismatches': 0, 'largest |X|': 729301}
+101 F {'bodies': 7, 'slot decodes': 28, 'bits': 7168, 'algebra mismatches': 0, 'bit errors': 0, 'pack mismatches': 0, 'largest |X|': 690762}
+101 C {'bodies': 7, 'slot decodes': 28, 'bits': 7168, 'algebra mismatches': 0, 'bit errors': 0, 'pack mismatches': 0, 'largest |X|': 1390294}
+102 A {'bodies': 7, 'slot decodes': 28, 'bits': 7168, 'algebra mismatches': 0, 'bit errors': 0, 'pack mismatches': 0, 'largest |X|': 765483}
+102 B {'bodies': 7, 'slot decodes': 28, 'bits': 7168, 'algebra mismatches': 0, 'bit errors': 0, 'pack mismatches': 0, 'largest |X|': 716019}
+102 B-low {'bodies': 7, 'slot decodes': 28, 'bits': 7168, 'algebra mismatches': 0, 'bit errors': 0, 'pack mismatches': 0, 'largest |X|': 925111}
+102 D-nearest {'bodies': 7, 'slot decodes': 28, 'bits': 7168, 'algebra mismatches': 0, 'bit errors': 0, 'pack mismatches': 0, 'largest |X|': 850865}
+102 D {'bodies': 7, 'slot decodes': 28, 'bits': 7168, 'algebra mismatches': 0, 'bit errors': 0, 'pack mismatches': 0, 'largest |X|': 842275}
+102 E {'bodies': 7, 'slot decodes': 28, 'bits': 7168, 'algebra mismatches': 0, 'bit errors': 0, 'pack mismatches': 0, 'largest |X|': 744377}
+102 F {'bodies': 7, 'slot decodes': 28, 'bits': 7168, 'algebra mismatches': 0, 'bit errors': 0, 'pack mismatches': 0, 'largest |X|': 768162}
+102 C {'bodies': 7, 'slot decodes': 28, 'bits': 7168, 'algebra mismatches': 0, 'bit errors': 0, 'pack mismatches': 0, 'largest |X|': 1402536}
+{
+ "Compress(Decompress(Compress(y))) = Compress(y) for all y, du=23, nearest": true,
+ "Compress(Decompress(Compress(y))) = Compress(y) for all y, du=23, low": true,
+ "Compress(Decompress(Compress(y))) = Compress(y) for all y, du=22, nearest": true,
+ "Compress(Decompress(Compress(y))) = Compress(y) for all y, du=22, low": true,
+ "Compress(Decompress(Compress(y))) = Compress(y) for all y, du=21, nearest": true,
+ "Compress(Decompress(Compress(y))) = Compress(y) for all y, du=21, low": true,
+ "Compress(Decompress(Compress(y))) = Compress(y) for all y, dv=4": true,
+ "Compress(Decompress(Compress(y))) = Compress(y) for all y, dv=3": true
+}
+{'bodies': 112, 'slot decodes': 448, 'bits': 114688, 'algebra mismatches': 0, 'bit errors': 0, 'pack mismatches': 0}

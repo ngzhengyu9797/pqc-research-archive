@@ -90,10 +90,12 @@ def rep4(tag, name, du, dv, rule):
 
 if __name__ == "__main__":
     res = {"sigma used": SIG, "jensen factor ln": JEN}
-    import sys, os
-    if len(sys.argv) > 1 and os.path.exists("fail_mills.json"): res = json.load(open("fail_mills.json")); rows1 = ()
-    else: rows1 = (("A", "cbd2", 23, 4, "nearest"), ("B", "tern", 22, 4, "nearest"), ("B-low", "tern", 22, 4, "low"), ("D-nearest", "cbd2", 22, 4, "nearest"), ("D", "cbd2", 22, 4, "low"))
+    import os
+    if os.path.exists("fail_mills.json"): res.update(json.load(open("fail_mills.json")))          # rows already computed are kept
+    rows1 = (("A", "cbd2", 23, 4, "nearest"), ("B", "tern", 22, 4, "nearest"), ("B-low", "tern", 22, 4, "low"), ("D-nearest", "cbd2", 22, 4, "nearest"), ("D", "cbd2", 22, 4, "low"),
+             ("E", "cbd2", 23, 3, "nearest"), ("F", "tern", 22, 3, "low"), ("F-nearest", "tern", 22, 3, "nearest"), ("G", "cbd2", 22, 3, "low"))
     for args in rows1:
+        if args[0] in res: continue
         res[args[0]] = rep1(*args); print(json.dumps(res[args[0]], indent=1), flush=True); json.dump(res, open("fail_mills.json", "w"), indent=1)
     for args in (("C", "cbd4", 21, 3, "nearest"), ("C-low", "cbd4", 21, 3, "low")):
         if args[0] in res: continue

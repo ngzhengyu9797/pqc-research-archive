@@ -1,0 +1,179 @@
+{
+ "falcon.py": "5145a81",
+ "boundaries": {
+  "Compress(Decompress(Compress(y))) = Compress(y) for all y, du=23, nearest": true,
+  "Compress(Decompress(Compress(y))) = Compress(y) for all y, du=23, low": true,
+  "Compress(Decompress(Compress(y))) = Compress(y) for all y, du=22, nearest": true,
+  "Compress(Decompress(Compress(y))) = Compress(y) for all y, du=22, low": true,
+  "Compress(Decompress(Compress(y))) = Compress(y) for all y, du=21, nearest": true,
+  "Compress(Decompress(Compress(y))) = Compress(y) for all y, du=21, low": true,
+  "Compress(Decompress(Compress(y))) = Compress(y) for all y, dv=4": true,
+  "Compress(Decompress(Compress(y))) = Compress(y) for all y, dv=3": true
+ },
+ "keys": {
+  "101": {
+   "setup returned (C0-C3)": true,
+   "identities extracted": 223,
+   "rows": {
+    "A": {
+     "bodies": 7,
+     "slot decodes": 28,
+     "bits": 7168,
+     "algebra mismatches": 0,
+     "bit errors": 0,
+     "pack mismatches": 0,
+     "largest |X|": 778261
+    },
+    "B": {
+     "bodies": 7,
+     "slot decodes": 28,
+     "bits": 7168,
+     "algebra mismatches": 0,
+     "bit errors": 0,
+     "pack mismatches": 0,
+     "largest |X|": 733060
+    },
+    "B-low": {
+     "bodies": 7,
+     "slot decodes": 28,
+     "bits": 7168,
+     "algebra mismatches": 0,
+     "bit errors": 0,
+     "pack mismatches": 0,
+     "largest |X|": 712276
+    },
+    "D-nearest": {
+     "bodies": 7,
+     "slot decodes": 28,
+     "bits": 7168,
+     "algebra mismatches": 0,
+     "bit errors": 0,
+     "pack mismatches": 0,
+     "largest |X|": 939983
+    },
+    "D": {
+     "bodies": 7,
+     "slot decodes": 28,
+     "bits": 7168,
+     "algebra mismatches": 0,
+     "bit errors": 0,
+     "pack mismatches": 0,
+     "largest |X|": 787594
+    },
+    "E": {
+     "bodies": 7,
+     "slot decodes": 28,
+     "bits": 7168,
+     "algebra mismatches": 0,
+     "bit errors": 0,
+     "pack mismatches": 0,
+     "largest |X|": 729301
+    },
+    "F": {
+     "bodies": 7,
+     "slot decodes": 28,
+     "bits": 7168,
+     "algebra mismatches": 0,
+     "bit errors": 0,
+     "pack mismatches": 0,
+     "largest |X|": 690762
+    },
+    "C": {
+     "bodies": 7,
+     "slot decodes": 28,
+     "bits": 7168,
+     "algebra mismatches": 0,
+     "bit errors": 0,
+     "pack mismatches": 0,
+     "largest |X|": 1390294
+    }
+   }
+  },
+  "102": {
+   "setup returned (C0-C3)": true,
+   "identities extracted": 224,
+   "rows": {
+    "A": {
+     "bodies": 7,
+     "slot decodes": 28,
+     "bits": 7168,
+     "algebra mismatches": 0,
+     "bit errors": 0,
+     "pack mismatches": 0,
+     "largest |X|": 765483
+    },
+    "B": {
+     "bodies": 7,
+     "slot decodes": 28,
+     "bits": 7168,
+     "algebra mismatches": 0,
+     "bit errors": 0,
+     "pack mismatches": 0,
+     "largest |X|": 716019
+    },
+    "B-low": {
+     "bodies": 7,
+     "slot decodes": 28,
+     "bits": 7168,
+     "algebra mismatches": 0,
+     "bit errors": 0,
+     "pack mismatches": 0,
+     "largest |X|": 925111
+    },
+    "D-nearest": {
+     "bodies": 7,
+     "slot decodes": 28,
+     "bits": 7168,
+     "algebra mismatches": 0,
+     "bit errors": 0,
+     "pack mismatches": 0,
+     "largest |X|": 850865
+    },
+    "D": {
+     "bodies": 7,
+     "slot decodes": 28,
+     "bits": 7168,
+     "algebra mismatches": 0,
+     "bit errors": 0,
+     "pack mismatches": 0,
+     "largest |X|": 842275
+    },
+    "E": {
+     "bodies": 7,
+     "slot decodes": 28,
+     "bits": 7168,
+     "algebra mismatches": 0,
+     "bit errors": 0,
+     "pack mismatches": 0,
+     "largest |X|": 744377
+    },
+    "F": {
+     "bodies": 7,
+     "slot decodes": 28,
+     "bits": 7168,
+     "algebra mismatches": 0,
+     "bit errors": 0,
+     "pack mismatches": 0,
+     "largest |X|": 768162
+    },
+    "C": {
+     "bodies": 7,
+     "slot decodes": 28,
+     "bits": 7168,
+     "algebra mismatches": 0,
+     "bit errors": 0,
+     "pack mismatches": 0,
+     "largest |X|": 1402536
+    }
+   }
+  }
+ },
+ "total": {
+  "bodies": 112,
+  "slot decodes": 448,
+  "bits": 114688,
+  "algebra mismatches": 0,
+  "bit errors": 0,
+  "pack mismatches": 0
+ }
+}

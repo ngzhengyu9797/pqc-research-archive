@@ -1369,8 +1369,12 @@ all, 0 bit errors, rms of a coefficient of X 197,959 / 189,654 / 331,195 for row
 - rep = 4 (row C). The repetition decoder was never specified; I specify it here: bit b is carried by
   coefficients b + 256 t, t = 0..3; with y_t = min(w_t, q - w_t), output 1 iff y_0 + y_1 + y_2 + y_3 >= q - 1.
   For m = 0, y_t <= |n_t|; for m = 1, y_t >= (q-1)/2 - |n_t|. A wrong bit implies sum_t |n_t| >= q - 1, hence
-  sum_t |X_t| >= T4 = q - 1 - 4 (4 + 523,776) = 6,285,296. This is the maximum-likelihood rule for Gaussian
-  noise. It is implemented only in `fail_check.py`.
+  sum_t |X_t| >= T4 = q - 1 - 4 (4 + 523,776) = 6,285,296. This rule is not a maximum-likelihood decoder (an
+  earlier version of this line said so; corrected 2026-12-12 after the review recorded in 4c(d)): four received
+  residues 2,095,104 decode to 1 although each is nearer to Encode(0) (distance 2,095,104 against 2,095,105).
+  The minimum-summed-distance rule would use the threshold q + 1, and neither is maximum likelihood for Gaussian
+  noise. Only the implication "wrong bit => sum_t |X_t| >= T4" is used. Implemented in `fail_check.py` and
+  `fail_regress.py`.
 
 **(c) Forward-law bound for one slot.** Under the forward law of 3.11 the 2,048 coefficients of (s1, s2) are
 independent centred discrete Gaussians of width sigma, independent of (h, r, e1), hence of delta_u.
@@ -1392,6 +1396,10 @@ independent centred discrete Gaussians of width sigma, independent of (h, r, e1)
   bound for one slot is C exp(-lambda T) exp(a V) with V a function of (r, e1, h) only. So
   P(k given slots all fail) <= C^k exp(-k lambda T) E exp(k a V): the same formula with a replaced by k a.
   This is how the shared coins r, e1 are accounted for; the result is not the k-th power of the one-slot bound.
+  For rep = 4 the one-slot conditional bound is 256 exp(-lambda T4) sum_eps f_eps with f_eps = exp(a V_eps), and V_eps
+  differs between the 16 sign patterns. The step used (stated here after the review in 4c(d); the code already
+  computed this) is the power-mean inequality ((1/16) sum_eps f_eps)^k <= (1/16) sum_eps f_eps^k, which gives
+  (256 * 16)^k exp(-k lambda T4) max_eps E exp(k a V_eps).
 - lambda is optimised numerically; any lambda gives a valid bound.
 
 **(d) Transfer to E-1/C-1 keys, and the hashed slot.**
@@ -1401,11 +1409,17 @@ independent centred discrete Gaussians of width sigma, independent of (h, r, e1)
   identities: R^k, the extractions being independent given (h, B) in both laws.
 - Slot chosen by Hs(u, H(h)): for fixed coins and fixed oracle Hs the four slots are fixed and distinct, and
   the keys do not depend on Hs or the coins; the bound for fixed slots holds for each value, hence on average.
-- Live slots. Earlier ciphertexts (possibly adversarial) only erase keys. For any fixed j, {slot S_j is live
-  and fails} is inside {slot S_j fails}. So: if all four slots are live, P(message lost) <= p_4; in general,
-  if at least one slot is live, P(message lost) <= 4 p_1 (union over which slot is the first live one).
-- Scope: probabilities are over the extraction coins of the slot's key and the sender's coins; not conditional on
-  a realised pool or on earlier failures (see 4c(a)).
+- Live slots (wording narrowed 2026-12-12, 4c(d)). Earlier ciphertexts only erase keys. For any fixed j,
+  {slot S_j is live and fails} is inside {slot S_j fails}. What follows is a bound on joint events, not on
+  conditional probabilities:
+      P(all four slots are live and all four fail) <= p_4,
+      P(at least one slot is live and every live slot fails) <= 4 p_1.
+  Neither is a bound conditional on a survival event; given a survival event of probability P_live the
+  conditional probability is at most 4 p_1 / P_live, and nothing here bounds P_live from below when an
+  adversary chooses the history.
+- Scope: probabilities are over the uniform targets Hid(i), the extraction coins of the slot's key and the
+  sender's coins (the forward law of 3.11 is a law of the pair (c, s)). Not conditional on a realised pool, on
+  earlier failures or on an adversarial survival history (see 4c(a)).
 - Conditional on what 3.11 is conditional on (certificates of 3.7 to 3.10, arithmetic assumptions), and on chi
   being sampled exactly.
 
@@ -1480,17 +1494,67 @@ string as before; only the receiver's reconstruction differs.
 - The review's figures are reproduced: 5/2 -> 27/16; below 2^-35.9 (Chernoff); below 2^-31.29 for row B (mine
   -31.61 with the tail of (b)); (10/16)^1024 = 2^-694.4 for eps_u, which is the existing formula of 3.2 evaluated
   at variance 1, du = 22 (Compress is unchanged, so the formula is too).
-- Not in the review: the same rule on the ternary row gives 2^-47.2 at 3,360 bytes, better than variance 1
+- Not in the review: the same rule on the ternary row gives a bound below 2^-47.18 at 3,360 bytes, better than variance 1
   at that size; and it is harmful at du = 21 (bins of 4: the nearest rule is the right one there).
-- Why it works at du = 22: bins have 2 elements (1 for 0.098% of symbols). With the nearest rule the error is
+- Why it works at du = 22: bins have 2 elements, except 8,191 singleton bins (0.1953% of the
+  2^22 symbols, holding 0.09774% of the residues; an earlier version gave the second figure for the first). With the nearest rule the error is
   +-1 on some residues and can add to e1; with the low rule delta_u is in {-1, 0} and the worst alignment is milder.
 - Security argument, my reading only: Decompress enters 3.0 to 3.2 solely through the deterministic slot
-  decryption Decode(v_j - trunc(u s2_i)); the ring-LWE samples, the re-encryption check and Hs are functions of
-  the transmitted symbols. I see no step that depends on which representative Decompress returns. Not reviewed.
+  decryption Decode(v_j - trunc(u s2_i)); the ring-LWE samples, Hs, Hc and the tag are functions of the
+  transmitted symbols. (An earlier version listed a "re-encryption check" here. IB-BP has none; that was my error.)
+  Step by step in 3.2: G1 needs slot decoding to be deterministic and compares tags; G2 and eps_u use the
+  transmitted u; the uses and G3 concern the bits "decoded message equals the reference message", whatever
+  Decode is; E0 to E3 build Body with Compress only. No term depends on Decompress or on dv. The review in
+  4c(d) reached the same conclusion; both are AI readings.
 - Lattice-estimator rows of 4a are unaffected (same chi, same n, q).
 
-Status: the reference row stays row A (3,488 B). The two 3,360-byte low-endpoint rows are candidates. Not done:
-the low rule is implemented only inside `fail_mills.py` (no encode/decrypt test with it yet); float64 final sums.
+**(d) Review of 699beb7 (Astra 6.3, archived as `REVIEW_IBE_R4_reliability_astra63_699beb7.md`).** It reports
+reproducing all seven rows of (c) with its own upward-rounded checker; its files were again sandbox links, so I
+have not seen that checker and cannot confirm what it does. Its findings, each checked by me against the text:
+- Repetition decoder called maximum likelihood: wrong, counterexample confirmed. Corrected in 4b(b).
+- Shared coins for rep = 4: power-mean step missing from the text. Added to 4b(c); the code and numbers are unchanged
+  (four-slot Chernoff exponent -145.917 as before).
+- Live-slot statement read as conditional: narrowed in 4b(d); Hid targets added to the scope.
+- "Re-encryption check": IB-BP has none. Corrected in (c).
+- 2^-47.2 should be the strict "below 2^-47.18"; singleton bins are 0.1953% of symbols, 0.09774% of residues.
+  Both corrected in (c).
+- Two further rep = 1 configurations, which I computed with `fail_mills.py` before comparing (T = 1,571,325 and
+  1,571,326, from |delta_v| <= 523,776 at dv = 3):
+
+| chi, du, dv, Decompress(u) | Ciphertext | One slot, E-1/C-1, Chernoff | One slot, E-1/C-1, Gaussian tail | Four slots, Gaussian tail | Review | eps_u per coordinate |
+|---|---|---|---|---|---|---|
+| variance 1, 23, 3, exact | 3,360 B | -35.410 | -39.576 | -152.92 | below -39.57 | 6/16 |
+| ternary, 22, 3, low | 3,232 B | -29.213 | -33.314 | -130.11 | below -33.31 | 2/3 |
+| ternary, 22, 3, nearest | 3,232 B | -17.868 | -21.740 | -85.98 | not given | 2/3 |
+| variance 1, 22, 3, low | 3,232 B | -24.135 | -28.099 | -109.10 | not given | 10/16 |
+
+  Sizes: u is 1024 du bits, each of the four v_j is 256 dv bits, tag 32 bytes; dv = 4 -> 3 saves 4 * 32 = 128 bytes.
+  The variance-1, du = 23, dv = 3 row keeps exact u, the reference chi, and eps_u = (6/16)^1024 unchanged; its bound
+  is 0.55 bits weaker than variance 1 with du = 22 and the low rule. dv enters no term of 3.2.
+
+**(e) Decoder regression on E-1/C-1 keys (`fail/fail_regress.py`, `fail_regress.json`; mine, written without the
+review's implementation).** Keys 101 and 102 (`setup` returns on both), falcon.py 5145a81. For eight rows (A, B,
+ternary low, variance 1 du 22 nearest and low, variance 1 dv 3, ternary du 22 dv 3 low, C): sender coins, four
+distinct slots from a hash of the packed u, shared r and e1, bit-packed body, unpack, Decompress by the row's rule,
+slot decryption with the extracted s2, Decode.
+
+| Check | Result |
+|---|---|
+| Bodies / slot decodes / bits | 112 / 448 / 114,688 |
+| Packed length + 32 = table size; unpack(pack) = identity | all |
+| Compress(Decompress(Compress(y))) = Compress(y), all residues, du 23/22/21 both rules, dv 4/3 | all |
+| w = Encode(m) + X + e2 + delta_v, X over the integers | 0 mismatches |
+| Bit errors | 0 |
+
+The review reports the same outcome on its own test (2 keys, 112 bodies, 768 slot decodes, 0 errors). This is a
+regression on honest ciphertexts. It is not the authenticated KEM (no Hc, G, tag or erasure), and with largest
+|X| about 1.0e6 against T of 1.57e6 to 1.83e6 it says nothing about the tail.
+
+Status: the reference row stays row A (3,488 B); no parameter is adopted. Candidates at 3,360 B: variance 1 with
+dv = 3 (the review's preference: nothing but dv changes), variance 1 or ternary with du = 22 and the low rule.
+At 3,232 B: ternary, du = 22, dv = 3, low rule. Ternary has the smaller estimator figures in 4a (108.6 against
+113.0 classical). Not done: float64 final sums; no fresh reader for 4b and 4c other than the two Astra readings,
+whose checkers I have not seen; no human review.
 
 ## 5. Costs carried over, and new ones
 - Everything in BURN_POOL.md section 7 still applies: one-packet kill of a ciphertext in transit, pool
