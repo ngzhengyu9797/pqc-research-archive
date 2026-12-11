@@ -84,8 +84,9 @@ def tree_(d00, g10, d11root, R, leaves, first=True):
         leaves.extend([d00[0], D11[0]])
     return D11
 
-def run(seed, shift=0):
-    t0 = time.time(); key = rc.getkey(seed); f, g, F, G = [list(map(int, p)) for p in key[:4]]
+def run(seed, shift=0, key=None, T=None, out=None):
+    """T: the binary64 tree (before normalize_tree) to certify; default: rebuilt from the key.  out: dict receiving the binary64 widths."""
+    t0 = time.time(); key = key or rc.getkey(seed); f, g, F, G = [list(map(int, p)) for p in key[:4]]
     if shift: F = [a + shift * b for a, b in zip(F, f)]; G = [a + shift * b for a, b in zip(G, g)]
     res = {"seed": seed, "shift_c": shift, "prec_bits": PREC}
     # exact integer check of the NTRU equation f G - g F = q
@@ -116,7 +117,7 @@ def run(seed, shift=0):
     res["leaf enclosure rel width max log2"] = float(mp.log(max((HI(x) - LO(x)) / LO(x) for x in leaves) + mp.mpf(2) ** -400, 2))
     # binary64 tree, pinned code
     B = [[g, [-x for x in f]], [G, [-x for x in F]]]
-    T = ffldl_fft([[fft(e) for e in row] for row in gram(B)]); l64 = []
+    T = T or ffldl_fft([[fft(e) for e in row] for row in gram(B)]); l64 = []
     def walk(t):
         if len(t) == 3: walk(t[1]); walk(t[2])
         else: l64.append(t[0].real)
@@ -130,6 +131,7 @@ def run(seed, shift=0):
     res["binary64 width relerr max log2"] = float(mp.log(worst, 2)) if worst and worst != mp.inf else None
     res["min width - SIGMIN"] = min(s64) - SIGMIN; res["STOP - max width"] = STOP - max(s64)
     c2 = bool(worst <= TOL and all(SIGMIN <= x <= STOP for x in s64)); res["C2_tree_test"] = c2
+    if out is not None: out["s64"] = s64
     res["certified"] = c1 and c2 and res["fG-gF=q_exact"]; res["seconds"] = time.time() - t0
     return res
 

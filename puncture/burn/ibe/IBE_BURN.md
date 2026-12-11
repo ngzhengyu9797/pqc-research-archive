@@ -930,11 +930,95 @@ none passes it under the pinned target; the rejection rate on fresh proposals is
 C-1: every centre passed to SamplerZ is within 2^-23 of the exact centre on the same integers and below 2^52
 in magnitude, for every c in [0, q)^N and every reachable history, given the rounding model in (a), the
 interval tree (mpmath, not formally verified) and my derivation in (b) and (c), which nobody has checked.
-Together with C2 this puts every SamplerZ input in the box of 3.7(a). Not covered: underflow, a platform that
+Together with C2 this puts every SamplerZ input in the box of 3.7(a). Underflow and the outward rounding of the bound itself are handled in 3.10(b). Not covered: a platform that
 contracts products into fused operations in a way the model does not bound, an implementation that rebuilds
 rather than reuses the checked tree, the final rounding, randomised FFT-Klein equivalence, the hardness
 terms. No extraction has been benchmarked with C-1, E-1 or certified keys; 228 MiB remains the original
 baseline and 2^-123.75 stays conditional.
+
+### 3.10 Reference extractor E-1/C-1, final rounding, and C3's numerics (added 2026-12-11; mine, no reader yet)
+
+Adopted by Ng as the research specification: reduced target E-1 with sampler C-1.
+
+**(a) Translation lemma and the exact output.** Write v = (-c F, c f) (ring products over Z), u = v mods q
+coefficientwise, m = (v - u) / q, an integer vector. B = [[g, -f], [G, -F]], so
+v B = (-cFg + cfG, cFf - cfF) = (q c, 0): the pinned target is v/q and (v/q) B = (c, 0).
+Lemma. In the exact recursion with leaf sampler D_{Z, mu, sigma}, for every integer vector m and every z,
+Pr[ffSampling(t + m) = z + m] = Pr[ffSampling(t) = z], and each centre in the run (t + m, z + m) equals the
+corresponding centre in the run (t, z) plus the matching coefficient of m.
+Proof, by induction on the node size. At the two leaf calls the centres are the inputs themselves and
+D_{Z, mu + k, sigma}(z + k) = D_{Z, mu, sigma}(z). At a node, split is linear and maps the FFT form of an
+integer polynomial to those of its even and odd coefficient halves, so the second child receives
+split(t1) + (integer vector) and by induction returns z1 + m1 with the probability of z1. The first child's
+input is t0 + m0 + (t1 + m1 - z1 - m1) L10 = t0b + m0: the residual t1 - z1 is unchanged, and induction
+applies again. Merge is linear.
+Consequence. Coupling the reduced-target history z with the pinned-target history z + m gives the same pair
+  s = (c, 0) - (z + m) B = (v - q (z + m)) B / q = (u - q z) B / q,
+and (u - q z) B = q [(c, 0) - (z + m) B] is divisible by q coefficientwise. The lemma is about the exact
+recursion; the binary64 runs of the two targets are different computations.
+Final rounding: in E-1 the output is this integer formula applied to the returned integers. No
+floating-point value is rounded to produce s, so the obligation "the rounded z B equals the exact z B" does
+not exist for this revision. What remains between the code and the ideal law is the per-call bound of 3.7
+on inputs certified by C2 and C3, and FFT-Klein equivalence.
+
+**(b) C3's numerics (`centre_cert.py`, revision 2).**
+- Outward rounding. The constants eps_w, c(n), rho(n), every quantity of the bound recursion of 3.9(c), the
+  maxima taken from the interval tree and the comparison with 2^-23 are now evaluated in mpmath interval
+  arithmetic; the reported bound is an upper endpoint. abs() of a stored binary64 multiplier is a rounded
+  hypot and is multiplied by 1 + 2^-40.
+- Underflow. I do not exclude it (a difference can be arbitrarily small); it is bounded. Binary64 sums and
+  differences are exact when the result is subnormal. A real product or quotient with result below 2^-1022
+  has an additional absolute error of at most 2^-1075. A complex product has four real products, so its
+  result moves by at most 2^-1073 in modulus beyond the sqrt(5) u bound; the products by 0.5 and the
+  divisions by q are covered by the same figure. Each error term of 3.9(c) collects at most a few dozen such
+  operations (the merge cascade has nine levels), amplified by max|L10'| + 1 < 2^5 and a gain below 2^7,
+  so its underflow part is below 2^-1055. The checker adds 2^-1000 to every term (split of t1, merged z1,
+  product, omega, split of t0b, and the target errors). The stored tree and basis FFT are compared with
+  the exact values directly, so underflow in building them is already inside the measured differences.
+
+| Key | Bound on \|mu' - mu\|, E-1 (upper endpoint) | Fraction of 2^-23 | Margin |
+|---|---|---|---|
+| 101 | 2^-27.307 | 0.0505 | 4.31 bits |
+| 102 | 2^-27.520 | 0.0436 | 4.52 bits |
+| 103 | 2^-27.229 | 0.0533 | 4.23 bits |
+| 104 | 2^-27.297 | 0.0509 | 4.30 bits |
+| 105 | 2^-28.148 | 0.0282 | 5.15 bits |
+| 106 | 2^-27.028 | 0.0613 | 4.03 bits |
+
+The figures agree with 3.9(e) to the digits shown: the directed rounding and the underflow term change
+nothing visible. |mu'| is at most 2^15.4. Still assumed: binary64 round to nearest with CPython's
+complex-product formula and no fused contraction, correctness of mpmath's interval arithmetic, and my
+derivation in 3.9(b), (c).
+
+**(c) Reference extractor (`extract/extract_e1.py`).** setup(key) builds the binary64 tree once with the
+pinned code, runs C0, C1, C2 (`tree_cert.py`) and C3 (`centre_cert.py`) on that object, normalises it with
+the pinned normalize_tree, checks the normalised leaves are bit for bit the widths C2 examined, and refuses
+the key otherwise. extract(state, c): u in exact int64 arithmetic with a magnitude check, t = fft(u)/q, the
+recursion (the pinned ffsampling_fft operations in the same order, SamplerZ C-1), the 2,048 integers stored
+directly as the coefficients of z0, z1 in the fixed call-order permutation, then s by the formula in (a)
+with the divisibility asserted. Key 101, 256 identities, same machine and run as the comparison:
+
+| | E-1/C-1 | Original extractor |
+|---|---|---|
+| Time per extraction (Python, one core) | 60.8 ms | 61.9 ms |
+| of which: exact target, FFT, sampling, exact output | 1.7, 7.2, 48.3, 3.6 ms | |
+| Preimage relation s1 + s2 h = c | 256 of 256 | |
+| Second formula (c, 0) - (z + m) B, Python integers | identical on the 8 checked | |
+| Mean, max of the norm over sigma sqrt(2N) | 0.9985, 1.036 | 1.0000, 1.051 (512 identities, earlier run) |
+| Stored half, Rice k = 11 | 1,823.1 bytes; pool 227.9 MiB | 1,823.8 bytes; pool 228.0 MiB |
+| Largest \|z\| coefficient | 96 | |
+| Setup including the certificate | 8.0 s | |
+
+The sheared key (F + 2^16 f, G + 2^16 g) is refused by setup. These are Python timings of one key and 256
+identities; they show the revision costs about the same as the original here, not what a C implementation
+would cost. The pool figure for E-1/C-1 is 227.9 MiB on this sample; the 228.0 MiB benchmark of 5a is still
+the original extractor's.
+
+**(d) Status.** For the E-1/C-1 extractor and a key passing C0 to C3: the SamplerZ inputs are in the box of
+3.7(a) for every c and every reachable history (3.8d, 3.9, (b)), and the output is exact given the
+integers. Open: randomised FFT-Klein equivalence (next), dNTRU^x for the key law conditioned on C0 to C3
+(symbolic; rejection rate on fresh proposals unknown), RLWE, the arithmetic assumptions of 3.7 and (b), and
+all implementation questions (constant time, C port). 2^-123.75 stays conditional.
 
 What the inequalities are conditional on:
 1. A value for eps_samp (SD form) or rho_a (Renyi form) for the code actually run: see above.

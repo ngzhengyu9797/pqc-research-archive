@@ -36,7 +36,8 @@
     -28.9686505355168
    ],
    "centre error bound log2": -20.672110911094347,
-   "bound / 2^-23": 5.020701970211748,
+   "bound / 2^-23": 5.020701970211753,
+   "bound (upper endpoint, hex of binary64 rounded up)": "0x1.41532e5b416c3p-21",
    "|mu'| bound log2": 22.127509035072187,
    "largest intermediate norm log2": 22.12753070378608,
    "largest single terms (node size, operation, log2)": [
@@ -83,7 +84,8 @@
     -42.73076822813349
    ],
    "centre error bound log2": -27.307276563976114,
-   "bound / 2^-23": 0.05051037055737745,
+   "bound / 2^-23": 0.05051037055737749,
+   "bound (upper endpoint, hex of binary64 rounded up)": "0x1.9dc7ecb4e38d9p-28",
    "|mu'| bound log2": 15.361018046398176,
    "largest intermediate norm log2": 15.363375256586789,
    "largest single terms (node size, operation, log2)": [
@@ -120,7 +122,7 @@
    ],
    "C3": true
   },
-  "seconds": 4.406318426132202
+  "seconds": 5.092825651168823
  },
  {
   "seed": 102,
@@ -159,7 +161,8 @@
     -28.96822914370341
    ],
    "centre error bound log2": -21.044891445057303,
-   "bound / 2^-23": 3.877451013830219,
+   "bound / 2^-23": 3.8774510138302225,
+   "bound (upper endpoint, hex of binary64 rounded up)": "0x1.f05050981f154p-22",
    "|mu'| bound log2": 21.36437009251532,
    "largest intermediate norm log2": 21.364414878796477,
    "largest single terms (node size, operation, log2)": [
@@ -206,7 +209,8 @@
     -42.73076822813349
    ],
    "centre error bound log2": -27.519733513621812,
-   "bound / 2^-23": 0.04359379122563245,
+   "bound / 2^-23": 0.04359379122563249,
+   "bound (upper endpoint, hex of binary64 rounded up)": "0x1.651ece73ed831p-28",
    "|mu'| bound log2": 15.34494564524178,
    "largest intermediate norm log2": 15.347847944213816,
    "largest single terms (node size, operation, log2)": [
@@ -243,7 +247,7 @@
    ],
    "C3": true
   },
-  "seconds": 4.3441321849823
+  "seconds": 4.926091432571411
  },
  {
   "seed": 103,
@@ -282,7 +286,8 @@
     -28.858952293141172
    ],
    "centre error bound log2": -21.06974361837354,
-   "bound / 2^-23": 3.811229226312135,
+   "bound / 2^-23": 3.8112292263121383,
+   "bound (upper endpoint, hex of binary64 rounded up)": "0x1.e7d65bfa48f5ep-22",
    "|mu'| bound log2": 21.1566166624936,
    "largest intermediate norm log2": 21.156655514239578,
    "largest single terms (node size, operation, log2)": [
@@ -329,7 +334,8 @@
     -42.73076822813349
    ],
    "centre error bound log2": -27.22921513891236,
-   "bound / 2^-23": 0.05331867950139451,
+   "bound / 2^-23": 0.05331867950139456,
+   "bound (upper endpoint, hex of binary64 rounded up)": "0x1.b4c960172e3e8p-28",
    "|mu'| bound log2": 15.257144727589777,
    "largest intermediate norm log2": 15.259462045213917,
    "largest single terms (node size, operation, log2)": [
@@ -366,7 +372,7 @@
    ],
    "C3": true
   },
-  "seconds": 4.452297687530518
+  "seconds": 4.923345327377319
  },
  {
   "seed": 104,
@@ -405,7 +411,8 @@
     -28.81323585187989
    ],
    "centre error bound log2": -20.92827463415017,
-   "bound / 2^-23": 4.203891299496435,
+   "bound / 2^-23": 4.203891299496439,
+   "bound (upper endpoint, hex of binary64 rounded up)": "0x1.0d0c8e17d1ac3p-21",
    "|mu'| bound log2": 21.6464803460842,
    "largest intermediate norm log2": 21.646516451134925,
    "largest single terms (node size, operation, log2)": [
@@ -452,7 +459,8 @@
     -42.73076822813349
    ],
    "centre error bound log2": -27.296543770559254,
-   "bound / 2^-23": 0.050887538900327926,
+   "bound / 2^-23": 0.050887538900327975,
+   "bound (upper endpoint, hex of binary64 rounded up)": "0x1.a0dee76b3a0d0p-28",
    "|mu'| bound log2": 15.153852523032738,
    "largest intermediate norm log2": 15.157100105740238,
    "largest single terms (node size, operation, log2)": [
@@ -489,7 +497,7 @@
    ],
    "C3": true
   },
-  "seconds": 4.565983533859253
+  "seconds": 4.9352827072143555
  },
  {
   "seed": 105,
@@ -528,7 +536,8 @@
     -28.861871907561206
    ],
    "centre error bound log2": -21.269786881814284,
-   "bound / 2^-23": 3.317768255316131,
+   "bound / 2^-23": 3.317768255316134,
+   "bound (upper endpoint, hex of binary64 rounded up)": "0x1.a8aca1542516fp-22",
    "|mu'| bound log2": 21.384864661563974,
    "largest intermediate norm log2": 21.38490865295202,
    "largest single terms (node size, operation, log2)": [
@@ -575,7 +584,8 @@
     -42.73076822813349
    ],
    "centre error bound log2": -28.147982608094193,
-   "bound / 2^-23": 0.028203487728440096,
+   "bound / 2^-23": 0.02820348772844012,
+   "bound (upper endpoint, hex of binary64 rounded up)": "0x1.ce16005b507ccp-29",
    "|mu'| bound log2": 14.872417291440447,
    "largest intermediate norm log2": 14.876427920466906,
    "largest single terms (node size, operation, log2)": [
@@ -612,7 +622,7 @@
    ],
    "C3": true
   },
-  "seconds": 4.629666328430176
+  "seconds": 4.948444604873657
  },
  {
   "seed": 106,
@@ -651,7 +661,8 @@
     -28.829496454041003
    ],
    "centre error bound log2": -21.24438555181039,
-   "bound / 2^-23": 3.376701025506863,
+   "bound / 2^-23": 3.376701025506866,
+   "bound (upper endpoint, hex of binary64 rounded up)": "0x1.b037bd3c75f85p-22",
    "|mu'| bound log2": 21.05438204919958,
    "largest intermediate norm log2": 21.05442775494564,
    "largest single terms (node size, operation, log2)": [
@@ -698,7 +709,8 @@
     -42.73076822813349
    ],
    "centre error bound log2": -27.02823082439674,
-   "bound / 2^-23": 0.061288881033121474,
+   "bound / 2^-23": 0.06128888103312153,
+   "bound (upper endpoint, hex of binary64 rounded up)": "0x1.f6141974a9812p-28",
    "|mu'| bound log2": 15.068639026378525,
    "largest intermediate norm log2": 15.071532571677325,
    "largest single terms (node size, operation, log2)": [
@@ -735,6 +747,6 @@
    ],
    "C3": true
   },
-  "seconds": 4.795738935470581
+  "seconds": 4.987789630889893
  }
 ]
