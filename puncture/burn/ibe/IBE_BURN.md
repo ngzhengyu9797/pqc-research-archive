@@ -1001,7 +1001,8 @@ derivation in 3.9(b), (c).
 **(c) Reference extractor (`extract/extract_e1.py`).** setup(key) builds the binary64 tree once with the
 pinned code, runs C0, C1, C2 (`tree_cert.py`) and C3 (`centre_cert.py`) on that object, normalises it with
 the pinned normalize_tree, checks the normalised leaves are bit for bit the widths C2 examined, and refuses
-the key otherwise. extract(state, c): u in exact int64 arithmetic with a magnitude check, t = fft(u)/q, the
+the key otherwise. extract(state, c): u in exact Python-integer arithmetic (revision 1, timed in the table below, used int64
+with a magnitude check; see the paragraph after the table), t = fft(u)/q, the
 recursion (the pinned ffsampling_fft operations in the same order, SamplerZ C-1), the 2,048 integers stored
 directly as the coefficients of z0, z1 in the fixed call-order permutation, then s by the formula in (a)
 with the divisibility asserted. Key 101, 256 identities, same machine and run as the comparison:
@@ -1104,11 +1105,12 @@ a key passing C0 to C3, c uniform.
 1. Given c, the code's integers are 2,048 sequential SamplerZ calls whose inputs lie in the box of 3.7(a)
    relative to (mu_i, tau_i) on the same preceding integers, for every history the code can reach (C2, C3).
    The Renyi chain rule with the supremum over those histories gives
-   R_513(P_C(z | c) || exact(z | c)) <= exp(2048 * 4.758 * 10^-12); averaging over the common uniform c does not
+   R_513(P_C(z | c) || exact(z | c)) <= exp(2048 * 4.757092411243042 * 10^-12) (the full endpoint of 3.7; the
+   short literal 4.758 * 10^-12 would give a pool total of 1.279085 * 10^-3, not the figure below); averaging over the common uniform c does not
    exceed the supremum.
 2. s is the same function of (c, z) in the code (exact integer formula) and in the exact recursion on the
    reduced target, so by data processing the bound holds for the laws of (c, s).
-3. Multiply by the pointwise bound of (d): ln R_513(P_C || forward) <= 2048 * 4.758 * 10^-12 + 1.4552 * 10^-11
+3. Multiply by the pointwise bound of (d): ln R_513(P_C || forward) <= 2048 * 4.757092411243042 * 10^-12 + 1.455198 * 10^-11
    per extraction.
 4. The reduction reveals (Hid(i), s2_i) = (c, s2). Projection is a function applied to both laws, so the
    same bound holds for the revealed pair (s1 is not a function of (c, s2) over the integers, only modulo
@@ -1127,16 +1129,30 @@ So the factor on the inner bracket of the Renyi form (3.2) is at most 1.00128 (1
 **(f) Checks (`extract/exact_ratio.py`, key 101, three identities, 300-bit replay of the exact recursion on the
 integers of an E-1/C-1 run).** Identity (a): relative difference below 2^-290. Identity (b): sum ln d_i equals
 2N ln q to 2^-282. Changing the integer of call j (five values of j) leaves every centre of calls up to j
-unchanged. Path log ratios: 2.3 * 10^-15, -4.1 * 10^-15, -1.8 * 10^-14, inside +-1.4552 * 10^-11. These check the
+unchanged. Path log ratios: 2.3 * 10^-15, -4.1 * 10^-15, -1.8 * 10^-14, inside +-1.4552 * 10^-11 (the bound of (d),
+1.455197 * 10^-11; not the per-call target 1.455236 * 10^-11 of 3.7(e), a different quantity). The values are
+from the one archived run; a fresh run draws different integers. These check the
 conventions on three paths; the statement rests on the proof in (a) to (c).
 
 **(g) What this settles and what it rests on.** For the E-1/C-1 extractor and keys passing C0 to C3, the
 sampler factor of the Renyi form is bounded with every step either proved here or certified by a checker:
 no step is left as "equivalence to Klein". It rests on: the per-call certificate of 3.7 (finite grid, own
-interval code, IEEE-correct binary64, one-ulp pow); the per-key checkers C1 to C3 (mpmath intervals, the
-rounding model of 3.9a, my derivation of 3.9b,c); and the proofs of 3.10(a) and of this section, which have
+interval code, IEEE-correct binary64, one-ulp pow); the per-key checks C0, C2 and C3 (mpmath intervals, the
+rounding model of 3.9a, my derivation of 3.9b,c; C1 is not used by the pool bound and only shapes the key
+law); and the proofs of 3.10(a) and of this section, which have
 had no reader other than Ng's statement of the identities and numerical check of one path. Still symbolic:
-dNTRU^x for the key law conditioned on C0 to C3, and five-sample RLWE. 2^-123.75 remains the value for an
+dNTRU^x for the key law conditioned on C0 to C3, and five-sample RLWE. No code samples K_3: the only
+generator is `extract_bench.keygen` (binary64 norm test) followed by refusal in `extract_e1.setup`, which is
+the proposal law conditioned on the binary64 test and C0 to C3, a sub-law of K_3. "Admitted" in the pool
+bound means setup returns on the key, on a platform satisfying the rounding model.
+
+**(h) Fresh-reader review (2026-12-11).** A separate AI session with no prior context reviewed tag
+`ibe-burn-review-r1` against `REVIEW_BRIEF_IBE_R1.md`. Verdict: the claim holds after a stated narrowing
+(conditional on the stated assumptions; "admits" as above; the total needs the full per-call endpoint).
+No error in the reasoning and no code/analysis mismatch found. Least-checked link: the constants of the C3
+derivation (3.9b,c), read for structure only; margin a factor of 16 or more on the six keys. Report:
+`REVIEW_IBE_R1_fresh_reader.md`. The corrections above (endpoint in (e), C0/C2/C3 in (g), stale int64
+sentence in 3.10(c), generator wording) were made after the tag. This is an AI review, not a human one. 2^-123.75 remains the value for an
 illustrative inner probability of 2^-128; with the factor 1.00128 included that contribution is 2^-123.74865, before the additive abort terms.
 
 What the inequalities are conditional on:
