@@ -1,0 +1,85 @@
+===== uniform {-1,0,1} | m = 1024 | stddev 0.816496580927726
+bkw                  :: rop: ≈2^239.5, m: ≈2^224.0, mem: ≈2^212.3, b: 9, t1: 3, t2: 37, ℓ: 8, #cod: 902, #top: 2, #test: 93, tag: coded-bkw
+usvp                 :: rop: ≈2^139.9, red: ≈2^139.9, δ: 1.004074, β: 387, d: 1952, tag: usvp
+bdd                  :: rop: ≈2^137.9, red: ≈2^137.4, svp: ≈2^136.2, β: 378, η: 411, d: 1953, tag: bdd
+dual                 :: rop: ≈2^143.5, mem: ≈2^92.5, m: 996, β: 396, d: 2020, ↻: 1, tag: dual
+dual_hybrid          :: rop: ≈2^137.0, red: ≈2^136.9, guess: ≈2^133.8, β: 372, p: 3, ζ: 10, t: 60, β': 382, N: ≈2^77.9, m: 1024
+  summary arora-gb log2 rop inf 
+  summary bkw log2 rop 239.5 
+  summary usvp log2 rop 139.9 beta 387 core-SVP classical 113.0 quantum 102.6
+  summary bdd log2 rop 137.9 beta 378 core-SVP classical 110.4 quantum 100.2
+  summary bdd_hybrid log2 rop 138.0 beta 378 core-SVP classical 110.4 quantum 100.2
+  summary bdd_mitm_hybrid log2 rop 200.5 beta 387 core-SVP classical 113.0 quantum 102.6
+  summary dual log2 rop 143.5 beta 396 core-SVP classical 115.6 quantum 104.9
+  summary dual_hybrid log2 rop 137.0 beta 372 core-SVP classical 108.6 quantum 98.6
+===== uniform {-1,0,1} | m = 5120 | stddev 0.816496580927726
+arora-gb             :: rop: ≈2^inf, dreg: 124, mem: ≈2^inf, t: 1, m: ≈2^83.6, tag: arora-gb, ↻: ≈2^71.3, ζ: 45
+bkw                  :: rop: ≈2^234.4, m: ≈2^219.0, mem: ≈2^212.3, b: 9, t1: 3, t2: 37, ℓ: 8, #cod: 902, #top: 2, #test: 93, tag: coded-bkw
+usvp                 :: rop: ≈2^139.9, red: ≈2^139.9, δ: 1.004074, β: 387, d: 1952, tag: usvp
+bdd                  :: rop: ≈2^137.9, red: ≈2^137.4, svp: ≈2^136.2, β: 378, η: 411, d: 1953, tag: bdd
+dual                 :: rop: ≈2^143.5, mem: ≈2^92.5, m: 996, β: 396, d: 2020, ↻: 1, tag: dual
+dual_hybrid          :: rop: ≈2^137.0, red: ≈2^136.9, guess: ≈2^133.8, β: 372, p: 3, ζ: 10, t: 60, β': 382, N: ≈2^77.9, m: 1024
+  summary arora-gb log2 rop inf 
+  summary bkw log2 rop 234.4 
+  summary usvp log2 rop 139.9 beta 387 core-SVP classical 113.0 quantum 102.6
+  summary bdd log2 rop 137.9 beta 378 core-SVP classical 110.4 quantum 100.2
+  summary bdd_hybrid log2 rop 138.0 beta 378 core-SVP classical 110.4 quantum 100.2
+  summary bdd_mitm_hybrid log2 rop 200.5 beta 387 core-SVP classical 113.0 quantum 102.6
+  summary dual log2 rop 143.5 beta 396 core-SVP classical 115.6 quantum 104.9
+  summary dual_hybrid log2 rop 137.0 beta 372 core-SVP classical 108.6 quantum 98.6
+===== centred binomial, variance 1 (eta = 2) | m = 1024 | stddev 1.0
+bkw                  :: rop: ≈2^248.1, m: ≈2^234.1, mem: ≈2^235.1, b: 10, t1: 0, t2: 34, ℓ: 9, #cod: 930, #top: 1, #test: 93, tag: coded-bkw
+usvp                 :: rop: ≈2^143.5, red: ≈2^143.5, δ: 1.003982, β: 400, d: 1982, tag: usvp
+bdd                  :: rop: ≈2^141.6, red: ≈2^141.0, svp: ≈2^139.8, β: 391, η: 424, d: 1972, tag: bdd
+dual                 :: rop: ≈2^147.0, mem: ≈2^95.0, m: 1019, β: 409, d: 2043, ↻: 1, tag: dual
+dual_hybrid          :: rop: ≈2^141.0, red: ≈2^141.0, guess: ≈2^135.1, β: 387, p: 5, ζ: 10, t: 40, β': 396, N: ≈2^81.4, m: 1024
+  summary arora-gb log2 rop inf 
+  summary bkw log2 rop 248.1 
+  summary usvp log2 rop 143.5 beta 400 core-SVP classical 116.8 quantum 106.0
+  summary bdd log2 rop 141.6 beta 391 core-SVP classical 114.2 quantum 103.6
+  summary bdd_hybrid log2 rop 141.6 beta 391 core-SVP classical 114.2 quantum 103.6
+  summary bdd_mitm_hybrid log2 rop 239.0 beta 401 core-SVP classical 117.1 quantum 106.3
+  summary dual log2 rop 147.0 beta 409 core-SVP classical 119.4 quantum 108.4
+  summary dual_hybrid log2 rop 141.0 beta 387 core-SVP classical 113.0 quantum 102.6
+===== centred binomial, variance 1 (eta = 2) | m = 5120 | stddev 1.0
+bkw                  :: rop: ≈2^248.0, m: ≈2^234.1, mem: ≈2^235.1, b: 10, t1: 0, t2: 34, ℓ: 9, #cod: 930, #top: 1, #test: 93, tag: coded-bkw
+usvp                 :: rop: ≈2^143.5, red: ≈2^143.5, δ: 1.003982, β: 400, d: 1982, tag: usvp
+bdd                  :: rop: ≈2^141.6, red: ≈2^141.0, svp: ≈2^139.8, β: 391, η: 424, d: 1972, tag: bdd
+dual                 :: rop: ≈2^147.0, mem: ≈2^95.0, m: 1019, β: 409, d: 2043, ↻: 1, tag: dual
+dual_hybrid          :: rop: ≈2^141.0, red: ≈2^141.0, guess: ≈2^135.1, β: 387, p: 5, ζ: 10, t: 40, β': 396, N: ≈2^81.4, m: 1024
+  summary arora-gb log2 rop inf 
+  summary bkw log2 rop 248.0 
+  summary usvp log2 rop 143.5 beta 400 core-SVP classical 116.8 quantum 106.0
+  summary bdd log2 rop 141.6 beta 391 core-SVP classical 114.2 quantum 103.6
+  summary bdd_hybrid log2 rop 141.6 beta 391 core-SVP classical 114.2 quantum 103.6
+  summary bdd_mitm_hybrid log2 rop 239.0 beta 401 core-SVP classical 117.1 quantum 106.3
+  summary dual log2 rop 147.0 beta 409 core-SVP classical 119.4 quantum 108.4
+  summary dual_hybrid log2 rop 141.0 beta 387 core-SVP classical 113.0 quantum 102.6
+===== centred binomial, variance 2 (eta = 4) | m = 1024 | stddev 1.4142135623730951
+bkw                  :: rop: ≈2^270.9, m: ≈2^257.0, mem: ≈2^258.0, b: 11, t1: 0, t2: 33, ℓ: 10, #cod: 938, #top: 0, #test: 86, tag: coded-bkw
+usvp                 :: rop: ≈2^150.2, red: ≈2^150.2, δ: 1.003824, β: 424, d: 2002, tag: usvp
+bdd                  :: rop: ≈2^148.0, red: ≈2^147.7, svp: ≈2^145.7, β: 415, η: 445, d: 2045, tag: bdd
+dual                 :: rop: ≈2^154.1, mem: ≈2^100.1, m: 1024, β: 434, d: 2048, ↻: 1, tag: dual
+dual_hybrid          :: rop: ≈2^148.5, red: ≈2^148.5, guess: ≈2^138.3, β: 414, p: 8, ζ: 10, t: 30, β': 421, N: ≈2^86.3, m: 1024
+  summary arora-gb log2 rop inf 
+  summary bkw log2 rop 270.9 
+  summary usvp log2 rop 150.2 beta 424 core-SVP classical 123.8 quantum 112.4
+  summary bdd log2 rop 148.0 beta 415 core-SVP classical 121.2 quantum 110.0
+  summary bdd_hybrid log2 rop 148.0 beta 415 core-SVP classical 121.2 quantum 110.0
+  summary bdd_mitm_hybrid log2 rop 293.4 beta 425 core-SVP classical 124.1 quantum 112.6
+  summary dual log2 rop 154.1 beta 434 core-SVP classical 126.7 quantum 115.0
+  summary dual_hybrid log2 rop 148.5 beta 414 core-SVP classical 120.9 quantum 109.7
+===== centred binomial, variance 2 (eta = 4) | m = 5120 | stddev 1.4142135623730951
+bkw                  :: rop: ≈2^270.9, m: ≈2^257.0, mem: ≈2^258.0, b: 11, t1: 0, t2: 33, ℓ: 10, #cod: 938, #top: 0, #test: 86, tag: coded-bkw
+usvp                 :: rop: ≈2^150.2, red: ≈2^150.2, δ: 1.003824, β: 424, d: 2002, tag: usvp
+bdd                  :: rop: ≈2^148.0, red: ≈2^147.7, svp: ≈2^145.7, β: 415, η: 445, d: 2045, tag: bdd
+dual                 :: rop: ≈2^154.1, mem: ≈2^100.1, m: 1062, β: 434, d: 2086, ↻: 1, tag: dual
+dual_hybrid          :: rop: ≈2^148.5, red: ≈2^148.5, guess: ≈2^138.3, β: 414, p: 8, ζ: 10, t: 30, β': 421, N: ≈2^86.3, m: 1024
+  summary arora-gb log2 rop inf 
+  summary bkw log2 rop 270.9 
+  summary usvp log2 rop 150.2 beta 424 core-SVP classical 123.8 quantum 112.4
+  summary bdd log2 rop 148.0 beta 415 core-SVP classical 121.2 quantum 110.0
+  summary bdd_hybrid log2 rop 148.0 beta 415 core-SVP classical 121.2 quantum 110.0
+  summary bdd_mitm_hybrid log2 rop 293.3 beta 425 core-SVP classical 124.1 quantum 112.6
+  summary dual log2 rop 154.1 beta 434 core-SVP classical 126.7 quantum 115.0
+  summary dual_hybrid log2 rop 148.5 beta 414 core-SVP classical 120.9 quantum 109.7

@@ -1175,6 +1175,31 @@ Findings:
 - Reaching ML-KEM-768-level security would need N = 2048 or a module variant; not explored.
 - q = 2^20 with rep = 4 reaches 135 bits but only with failure 2^-30.6 at a 4.6 kB ciphertext.
 
+## 4a. Standard-estimator comparison of the three ring-LWE rows (2026-12-11)
+Tool: malb/lattice-estimator at commit 67e4e7d, `LWE.estimate` with its default cost models, run in the
+`sagemath/sagemath:latest` container. Script `rlwe_estimate.sage`, raw output `rlwe_estimate_67e4e7d.txt`.
+Model: plain LWE with n = 1024, q = 8,380,417, secret and error both from chi; the ring structure is ignored.
+Sample counts m = 1024 and m = 5120 (five ring samples) were both run. Only the BKW cost (above 2^234) and the
+dual attack's chosen m for the third row changed; every lattice figure below is identical for both m.
+
+"Block size" is the estimator's beta; core-SVP bits are 0.292 beta and 0.265 beta computed from it; "rop" is
+the estimator's own operation count (log2), which includes its sieving-cost model and is not core-SVP.
+
+| chi | section 4 (simplified primal) | usvp beta, rop | bdd beta, rop | dual-hybrid beta, rop | smallest beta: classical / quantum core-SVP |
+|---|---|---|---|---|---|
+| uniform {-1,0,1} | 388, 113 / 103 | 387, 139.9 | 378, 137.9 | 372, 137.0 | 372: 108.6 / 98.6 |
+| centred binomial, variance 1 | 400, 117 / 106 | 400, 143.5 | 391, 141.6 | 387, 141.0 | 387: 113.0 / 102.6 |
+| centred binomial, variance 2 | 424, 124 / 112 | 424, 150.2 | 415, 148.0 | 414, 148.5 | 414: 120.9 / 109.7 |
+
+Reading:
+- The simplified primal formula of `params.py` agrees with the estimator's usvp block size to within 1.
+- It is not the cheapest attack the estimator reports. bdd lowers the block size by 9, and dual-hybrid by 10
+  to 16, so the core-SVP figures of section 4 are 3 to 4.4 bits optimistic against this estimator.
+- The dual-hybrid cost model is contested in the literature; the bdd figures (110.4, 114.2, 121.2 classical)
+  do not depend on it.
+- These are heuristic estimator outputs for plain LWE. They are not a proof, they do not cover attacks that
+  use the ring, and the five-sample ring-LWE assumption of section 3 stays symbolic.
+
 ## 5. Costs carried over, and new ones
 - Everything in BURN_POOL.md section 7 still applies: one-packet kill of a ciphertext in transit, pool
   exhaustion by random packets, and key reuse on rollback, crash before erase, or concurrent decapsulation.
