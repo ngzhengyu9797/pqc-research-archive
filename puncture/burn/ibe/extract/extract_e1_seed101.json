@@ -2,7 +2,7 @@
  "revision": "E-1/C-1 (2026-12-11): reduced target, checked tree, exact output; sampler C-1 (2026-12-11): reject current proposal when raw_shift >= 64",
  "seed": 101,
  "ids": 256,
- "setup_with_certificate_s": 7.996662697999909,
+ "setup_with_certificate_s": 8.037774571000227,
  "cert": {
   "C0": true,
   "C1": true,
@@ -12,28 +12,33 @@
   "centre_bound_log2": -27.307276563976114
  },
  "sheared_key_refused": true,
+ "python_integer_path_agrees (2 identities, same randomness)": true,
+ "products by path in the timed run": {
+  "int64": 1536,
+  "python": 0
+ },
  "preimage_relation_all": true,
  "both_formulas_agree_first_8": true,
- "max_abs_z": 96,
- "extract_s_mean": 0.060840516648436704,
- "extract_s_median": 0.0605366725001204,
- "extract_s_max": 0.10210532899964164,
+ "max_abs_z": 83,
+ "extract_s_mean": 0.06361394412109789,
+ "extract_s_median": 0.06325317949995224,
+ "extract_s_max": 0.10295135400065192,
  "parts_s_mean (exact target, fft, sampling, exact output)": [
-  0.0017030472304835342,
-  0.007200939437479903,
-  0.04831074031250715,
-  0.0036257896679661172
+  0.002777613203118534,
+  0.006986044132805347,
+  0.04836724489451427,
+  0.0054830418906597345
  ],
- "norm_ratio_mean": 0.9984718701764823,
- "norm_ratio_max": 1.035980452833777,
+ "norm_ratio_mean": 1.0010852198725506,
+ "norm_ratio_max": 1.0364504628577,
  "rice": {
-  "10": 1911.8671875,
-  "11": 1823.078125,
-  "12": 1845.87890625,
-  "13": 1928.41796875
+  "10": 1914.01171875,
+  "11": 1824.28515625,
+  "12": 1846.3828125,
+  "13": 1928.546875
  },
- "pool_131072_MiB_mean": 227.884765625,
- "pool_131072_extract_hours_one_core": 2.2151356105955267,
- "original_extract_s_mean_same_run": 0.06185681366404161,
- "ratio_E1_over_original": 0.9835701686620225
+ "pool_131072_MiB_mean": 228.03564453125,
+ "pool_131072_extract_hours_one_core": 2.3161130232890397,
+ "original_extract_s_mean_same_run": 0.06282799114064375,
+ "ratio_E1_over_original": 1.0125095990845028
 }

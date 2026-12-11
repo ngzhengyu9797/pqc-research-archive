@@ -15,6 +15,9 @@ REVISION E-1/C-1:
   Then s1 + s2 h = c mod q.  No floating-point value is rounded to produce s.
 The recursion below performs the same binary64 operations in the same order as the pinned ffsampling_fft
 (ffsampling.py, 5145a81); only the SamplerZ call and the recording of its outputs differ.
+Revision 2 (2026-12-11, after Ng): all integers of the target and output steps are Python integers; each ring
+product picks int64 convolution or Python-integer schoolbook from the operand magnitudes before any narrowing
+or multiplication, so the exact formula is available on every history and no extraction is refused.
 usage: FALCON_PY=... SIGMA_MODE=falcon python3 extract_e1.py seed n_ids   (benchmark against the original extractor)"""
 import sys, os, json, time, math
 _a = sys.argv; sys.argv = sys.argv[:1]
@@ -28,13 +31,21 @@ REVISION = "E-1/C-1 (2026-12-11): reduced target, checked tree, exact output; sa
 SIGMIN = eb.SIGMIN
 ORDER = rc.ORDER                                  # (component, coefficient index) of the integer returned by each call
 
+FORCE_BIG = False                                 # test switch: take the Python-integer path everywhere
+PATHS = {"int64": 0, "python": 0}
 def rmul(a, b):
-    """exact product in Z[x]/(x^N+1) on int64; the magnitude check makes overflow impossible"""
-    a = np.asarray(a, dtype=np.int64); b = np.asarray(b, dtype=np.int64)
-    assert int(np.abs(a).max()) * int(np.abs(b).max()) * N < 2 ** 62
-    c = np.convolve(a, b); r = c[:N].copy(); r[:N-1] -= c[N:]; return r
+    """Exact product in Z[x]/(x^N+1).  a, b: lists of Python integers; returns a list of Python integers.
+    Revision 2: the path is chosen from the Python-integer magnitudes BEFORE anything is narrowed or multiplied.
+    int64 convolution only if N * max|a| * max|b| < 2^62 (then no partial sum can overflow); otherwise
+    schoolbook multiplication on Python integers.  Never refuses."""
+    ma = max(map(abs, a)); mb = max(map(abs, b))
+    if not FORCE_BIG and N * ma * mb < 2 ** 62:
+        PATHS["int64"] += 1
+        c = np.convolve(np.array(a, dtype=np.int64), np.array(b, dtype=np.int64)); r = c[:N].copy(); r[:N-1] -= c[N:]
+        return [int(x) for x in r]
+    PATHS["python"] += 1; return rc.exmul(a, b)
 def mods(x):
-    x = np.asarray(x, dtype=np.int64) % Q; return np.where(x > Q // 2, x - Q, x)
+    return [((v + Q // 2) % Q) - Q // 2 for v in x]          # Python integers, result in [-(q-1)/2, (q-1)/2]
 
 def setup(key, seed=-1):
     f, g, F, G = [list(map(int, p)) for p in key[:4]]
@@ -49,8 +60,7 @@ def setup(key, seed=-1):
         if len(t) == 3: walk(t[1]); walk(t[2])
         else: leaves.append(t[0])
     walk(T); assert leaves == o["s64"], "normalised leaves differ from the certified widths"
-    return {"f": np.array(f, dtype=np.int64), "g": np.array(g, dtype=np.int64), "F": np.array(F, dtype=np.int64), "G": np.array(G, dtype=np.int64),
-            "T": T, "cert": cert}
+    return {"f": f, "g": g, "F": F, "G": G, "T": T, "cert": cert}
 
 def _ffs(t, T, zs, rb):
     n = len(t[0])
@@ -66,18 +76,18 @@ def _ffs(t, T, zs, rb):
 
 def extract(st, c, rb=os.urandom, timing=None, want_z=False):
     f, g, F, G = st["f"], st["g"], st["F"], st["G"]; tm = time.perf_counter
-    t0_ = tm(); c = np.asarray(c, dtype=np.int64); assert c.min() >= 0 and c.max() < Q
-    u0 = mods(-rmul(c, F)); u1 = mods(rmul(c, f)); t1_ = tm()
-    t = [[x / Q for x in fft([int(x) for x in u0])], [x / Q for x in fft([int(x) for x in u1])]]; t2_ = tm()
+    t0_ = tm(); c = [int(x) for x in c]; assert min(c) >= 0 and max(c) < Q
+    u0 = mods([-x for x in rmul(c, F)]); u1 = mods(rmul(c, f)); t1_ = tm()
+    t = [[x / Q for x in fft(u0)], [x / Q for x in fft(u1)]]; t2_ = tm()
     zs = []; _ffs(t, st["T"], zs, rb); t3_ = tm()
-    z = np.zeros((2, N), dtype=np.int64)
-    for (k, i), v in zip(ORDER, zs): z[k, i] = v
-    a0 = u0 - Q * z[0]; a1 = u1 - Q * z[1]
-    w0 = rmul(a0, g) + rmul(a1, G); w1 = -rmul(a0, f) - rmul(a1, F)
-    assert not (w0 % Q).any() and not (w1 % Q).any(), "(u - q z) B not divisible by q"
-    s1 = w0 // Q; s2 = w1 // Q; t4_ = tm()
+    z = [[0] * N, [0] * N]                         # Python integers throughout: no narrowing of z or of q z
+    for (k, i), v in zip(ORDER, zs): z[k][i] = int(v)
+    a0 = [u - Q * v for u, v in zip(u0, z[0])]; a1 = [u - Q * v for u, v in zip(u1, z[1])]
+    w0 = [x + y for x, y in zip(rmul(a0, g), rmul(a1, G))]; w1 = [-x - y for x, y in zip(rmul(a0, f), rmul(a1, F))]
+    assert not any(x % Q for x in w0) and not any(x % Q for x in w1), "(u - q z) B not divisible by q"   # cannot fail (3.10a); kept as a self-check
+    s1 = [x // Q for x in w0]; s2 = [x // Q for x in w1]; t4_ = tm()
     if timing is not None: timing.append((t1_ - t0_, t2_ - t1_, t3_ - t2_, t4_ - t3_))
-    return ([int(x) for x in s1], [int(x) for x in s2]) + ((z, u0, u1) if want_z else ())
+    return (s1, s2) + ((z, u0, u1) if want_z else ())
 
 if __name__ == "__main__":
     seed, nid = int(_a[1]), int(_a[2]); key = rc.getkey(seed); h = key[4]
@@ -92,7 +102,7 @@ if __name__ == "__main__":
     for i in range(nid):
         c = hid(i); s1, s2, z, u0, u1 = extract(st, c, timing=tim, want_z=True)
         ok &= not ((np.array(s1, dtype=np.int64) + negmul(s2, h) - np.array(c)) % Q).any()
-        sq.append(sum(x * x for x in s1) + sum(x * x for x in s2)); zmax = max(zmax, int(np.abs(z).max()))
+        sq.append(sum(x * x for x in s1) + sum(x * x for x in s2)); zmax = max(zmax, max(abs(x) for r in z for x in r))
         for k in sizes: sizes[k].append(len(eb.rice_encode(s2, k)))
         if i < 8:                                   # second formula, Python integers: s = (c, 0) - (z + m) B, m = (v - u) / q
             v0 = [-x for x in rc.exmul(c, FI)]; v1 = rc.exmul(c, fI)
@@ -101,6 +111,19 @@ if __name__ == "__main__":
             r1 = [c[j] - a - b for j, (a, b) in enumerate(zip(rc.exmul(y0, gI), rc.exmul(y1, GI)))]
             r2 = [a + b for a, b in zip(rc.exmul(y0, fI), rc.exmul(y1, FI))]
             coupled &= (r1 == s1 and r2 == s2)
+    paths = dict(PATHS)
+    # fallback test: same randomness through both integer paths must give the same s
+    import random, hashlib
+    def stream(seed):
+        st_ = {"k": 0}
+        def rb(n):
+            out = hashlib.shake_256(seed + st_["k"].to_bytes(8, "little")).digest(n); st_["k"] += 1; return out
+        return rb
+    same = True
+    for i in range(2):
+        a = extract(st, hid(i), rb=stream(b"fb%d" % i)); globals()["FORCE_BIG"] = True
+        b = extract(st, hid(i), rb=stream(b"fb%d" % i)); globals()["FORCE_BIG"] = False; same &= (a == b)
+    res["python_integer_path_agrees (2 identities, same randomness)"] = bool(same); res["products by path in the timed run"] = paths
     tim = np.array(tim); tot = tim.sum(1)
     res.update({"preimage_relation_all": bool(ok), "both_formulas_agree_first_8": bool(coupled), "max_abs_z": zmax,
                 "extract_s_mean": float(tot.mean()), "extract_s_median": float(np.median(tot)), "extract_s_max": float(tot.max()),

@@ -966,15 +966,20 @@ on inputs certified by C2 and C3, and FFT-Klein equivalence.
   maxima taken from the interval tree and the comparison with 2^-23 are now evaluated in mpmath interval
   arithmetic; the reported bound is an upper endpoint. abs() of a stored binary64 multiplier is a rounded
   hypot and is multiplied by 1 + 2^-40.
-- Underflow. I do not exclude it (a difference can be arbitrarily small); it is bounded. Binary64 sums and
-  differences are exact when the result is subnormal. A real product or quotient with result below 2^-1022
-  has an additional absolute error of at most 2^-1075. A complex product has four real products, so its
-  result moves by at most 2^-1073 in modulus beyond the sqrt(5) u bound; the products by 0.5 and the
-  divisions by q are covered by the same figure. Each error term of 3.9(c) collects at most a few dozen such
-  operations (the merge cascade has nine levels), amplified by max|L10'| + 1 < 2^5 and a gain below 2^7,
-  so its underflow part is below 2^-1055. The checker adds 2^-1000 to every term (split of t1, merged z1,
-  product, omega, split of t0b, and the target errors). The stored tree and basis FFT are compared with
-  the exact values directly, so underflow in building them is already inside the measured differences.
+- Underflow (rewritten 2026-12-11 after Ng: the earlier text used multiplier and gain ceilings that the
+  acceptance predicate does not check; none is needed). I do not exclude underflow; it is bounded. Binary64
+  sums and differences are exact when the result is subnormal. A real product or quotient with result below
+  2^-1022 has an additional absolute error of at most 2^-1075, so a complex product (four real products)
+  moves by at most 2^-1073 in modulus beyond the sqrt(5) u bound, in every slot and hence in the norm. The
+  allowance 2^-1000 is added where each error is CREATED, before any key-dependent factor is applied:
+  split of t1 (one product by 0.5 and one by a root: at most 2^-1072); the merged z1 (nine merge levels, one
+  root product each, each level passing earlier errors on with factor at most 1 + c(n) < 1 + 2^-49: at most
+  2^-1069); the product by L10' (2^-1073); the sum forming t0b (exact when subnormal); split of t0b
+  (2^-1072); the E-1 target (ten FFT levels and a division by q: at most 2^-1069). These counts depend only
+  on N. Everything key-dependent (max|L10'|, the gains) multiplies the allowance inside the same interval
+  recurrence that multiplies the rounding terms, so the final comparison with 2^-23 already includes it for
+  whatever multipliers the key has. The stored tree is compared with the exact one directly, so underflow
+  while building it is inside the measured differences.
 
 | Key | Bound on \|mu' - mu\|, E-1 (upper endpoint) | Fraction of 2^-23 | Margin |
 |---|---|---|---|
@@ -1004,12 +1009,19 @@ with the divisibility asserted. Key 101, 256 identities, same machine and run as
 | of which: exact target, FFT, sampling, exact output | 1.7, 7.2, 48.3, 3.6 ms | |
 | Preimage relation s1 + s2 h = c | 256 of 256 | |
 | Second formula (c, 0) - (z + m) B, Python integers | identical on the 8 checked | |
+| Python-integer path, same randomness (revision 2) | identical on the 2 checked | |
 | Mean, max of the norm over sigma sqrt(2N) | 0.9985, 1.036 | 1.0000, 1.051 (512 identities, earlier run) |
 | Stored half, Rice k = 11 | 1,823.1 bytes; pool 227.9 MiB | 1,823.8 bytes; pool 228.0 MiB |
 | Largest \|z\| coefficient | 96 | |
 | Setup including the certificate | 8.0 s | |
 
-The sheared key (F + 2^16 f, G + 2^16 g) is refused by setup. These are Python timings of one key and 256
+Revision 2 of the extractor (2026-12-11, after Ng): revision 1 formed q z in int64 before any magnitude check
+and could refuse an extraction at the convolution guard. Now u, z, q z and the outputs are Python integers,
+and each ring product chooses int64 convolution (only if N max|a| max|b| < 2^62) or Python-integer schoolbook
+multiplication from the operand magnitudes before anything is narrowed or multiplied. No extraction is
+refused, so the key law stays the one conditioned on C0 to C3. In the rerun all 1,536 products took the
+int64 path; time per extraction 63.6 ms against 62.8 ms for the original in the same run; the table above
+is the revision 1 run. The sheared key (F + 2^16 f, G + 2^16 g) is refused by setup. These are Python timings of one key and 256
 identities; they show the revision costs about the same as the original here, not what a C implementation
 would cost. The pool figure for E-1/C-1 is 227.9 MiB on this sample; the 228.0 MiB benchmark of 5a is still
 the original extractor's.
@@ -1019,6 +1031,106 @@ the original extractor's.
 integers. Open: randomised FFT-Klein equivalence (next), dNTRU^x for the key law conditioned on C0 to C3
 (symbolic; rejection rate on fresh proposals unknown), RLWE, the arithmetic assumptions of 3.7 and (b), and
 all implementation questions (constant time, C port). 2^-123.75 stays conditional.
+
+### 3.11 Exact recursion against the forward law: a pointwise ratio (added 2026-12-11; proposed by Ng, proof written and checked by me, no other reader)
+
+This replaces row f of 3.4 and item 3 of 3.3. No statement about Klein's sampler on a re-indexed basis and no
+smoothing parameter of the NTRU lattice is used.
+
+Notation. Calls i = 1..2N in the pinned order (N = 1024). d_i: the exact leaf pivot serving call i (each
+of the 1,024 leaves serves two calls). mu_i: the exact centre, a function of the target and of the integers
+returned by calls before i. tau_i = sigma / sqrt(d_i). For a node with Gram matrix G (2 x 2, entries of FFT
+length n) and a pair x: E_G(x) = (1/n) sum_j x_j G_j x_j^*.
+
+**(a) Energy identity:** sum_i d_i (z_i - mu_i)^2 = ||(t - z) B||^2, for all real t and z.
+1. Pointwise LDL. G = [[d00, d00 conj(l)], [l d00, |l|^2 d00 + d11]], so
+   x G x^* = d00 |x0 + x1 l|^2 + d11 |x1|^2. With x = t - z: x0 + x1 l = t0 + (t1 - z1) l - z0 = t0b - z0.
+   So E_G(t - z) = (1/n) sum d00 |t0b - z0|^2 + (1/n) sum d11 |t1 - z1|^2.
+2. Split. For a real vector X of length n and y with split (y0, y1): put a = X_2i, b = X_2i+1, w the root,
+   y_2i = y0 + w y1, y_2i+1 = y0 - w y1. Then a |y_2i|^2 + b |y_2i+1|^2
+   = (a + b)(|y0|^2 + |y1|^2) + 2 (a - b) Re(y0 conj(w y1)) = 2 (y0, y1) [[X0, X1], [conj X1, X0]] (y0, y1)^*,
+   with (X0, X1) = split(X) = ((a + b)/2, (a - b) conj(w) / 2). So (1/n) sum X |y|^2 = E_{G_X}(split y) with
+   G_X the child Gram matrix the pinned ffldl_fft builds from X.
+3. Bottom. At size 2, X has two equal real entries d, so G_X = diag(d, d): the two calls below have
+   centres equal to the two (real) inputs, and E = d ((y0 - z)^2 + (y1 - z')^2).
+4. Induction over the tree, applying 1 then 2 to each of the two terms (the first child is entered with
+   t0b, which already contains z1, exactly as the centres mu_i of its calls do). At the root G = B B^* and
+   Parseval gives E_G(t - z) = ||(t - z) B||^2.
+With t = v/q (3.10a): (t - z) B = (c, 0) - z B = s. So sum_i d_i (z_i - mu_i)^2 = ||s||^2.
+
+**(b) Product of pivots:** prod_i d_i = q^(2N), i.e. prod_i sqrt(d_i) = q^N.
+Each mu_i is affine in (t, z_1..z_{i-1}), so with t = 0 the residual vector r = (z_i - mu_i)_i is r = z U
+with U unit triangular in call order (the coefficient order of z differs from call order by a fixed
+permutation, of determinant +-1). By (a) with t = 0, z B B^T z^T = r D r^T for all real z, D = diag(d_i).
+Taking determinants, det(B)^2 = prod d_i. det B = q^N since B is a basis of
+Lambda = {(x, y) in Z^2N : x + y h = 0 mod q}: its rows (g, -f), (G, -F) lie in Lambda (g = f h, and
+G - F h = q / f = 0 mod q); the four blocks of B are commuting negacyclic matrices, so det B is the
+norm of fG - gF = q, that is q^N, which is the index of Lambda in Z^2N.
+
+**(c) The two laws.** Fix a certified key. For fixed c the map z -> s = (c, 0) - z B is a bijection from Z^2N
+onto C_c = {s in Z^2N : s1 + s2 h = c}. Both laws are supported on exactly {(c, s) : s in C_c}: the ideal leaf
+sampler has full support Z, and D_{Z^2N, sigma} has full support. Put
+theta(mu, tau) = sum_{k in Z} exp(-(k - mu)^2 / (2 tau^2)) / (sqrt(2 pi) tau).
+- Exact: c uniform on Z_q^N, z_i <- D_{Z, mu_i, tau_i} in order, s as above.
+  P_exact(c, s) = q^-N prod_i exp(-(z_i - mu_i)^2 / (2 tau_i^2)) / (sqrt(2 pi) tau_i theta(mu_i, tau_i)).
+  By (a) the exponentials multiply to exp(-||s||^2 / (2 sigma^2)); by (b) prod 1/tau_i = q^N / sigma^(2N). So
+  P_exact(c, s) = exp(-||s||^2 / (2 sigma^2)) / ( (2 pi sigma^2)^N prod_i theta(mu_i, tau_i) ).
+- Forward (E1 of 3.2): s <- D_{Z^2N, sigma}, c = s1 + s2 h.
+  P_forward(c, s) = exp(-||s||^2 / (2 sigma^2)) / ( (2 pi sigma^2)^N theta(0, sigma)^(2N) ).
+- Ratio, on the common support, with mu_i evaluated on the history z determined by (c, s):
+      P_exact(c, s) / P_forward(c, s) = theta(0, sigma)^(2N) / prod_i theta(mu_i, tau_i).
+  Both are probability laws (the first by construction, the second because c is a function of s), so no
+  separate normalisation is involved. Direction: this is exact over forward, the one the reduction needs,
+  R_a(P || forward) <= R_a(P || exact) * sup(exact / forward).
+By the translation lemma (3.10a) the exact recursion run on the reduced target gives the same law of (c, s).
+
+**(d) Bound.** Poisson summation: theta(mu, tau) = 1 + 2 sum_{k >= 1} exp(-2 pi^2 tau^2 k^2) cos(2 pi k mu), so
+|theta - 1| <= eps(tau) := 2 x / (1 - x^3), x = exp(-2 pi^2 tau^2), decreasing in tau. C2 gives a binary64
+width >= SIGMIN within 2^-24 relative of tau_i, so tau_i >= SIGMIN / (1 + 2^-24) = 1.29828026 and
+eps <= 7.1055 * 10^-15 (Ng: 7.106 * 10^-15; a direct sum over the integers at 65 centres gives the same
+maximum). theta(0, sigma) - 1 <= 2 exp(-2 pi^2 sigma^2), below 10^-(10^8).
+      -1.4552 * 10^-11 <= ln( P_exact / P_forward ) <= -2N ln(1 - eps) + 2N ln theta(0, sigma) <= 1.4552 * 10^-11
+per extraction, for every (c, s). Pool of 131,068: at most 1.9073 * 10^-6 = 2^-19.0. Ng's 3.815 * 10^-6 is twice
+this (it allows eps for theta(0, sigma) as well) and is also a valid bound.
+
+**(e) Projection and composition with 3.7.** Let P_C be the law of (c, s) output by the E-1/C-1 extractor on
+a key passing C0 to C3, c uniform.
+1. Given c, the code's integers are 2,048 sequential SamplerZ calls whose inputs lie in the box of 3.7(a)
+   relative to (mu_i, tau_i) on the same preceding integers, for every history the code can reach (C2, C3).
+   The Renyi chain rule with the supremum over those histories gives
+   R_513(P_C(z | c) || exact(z | c)) <= exp(2048 * 4.758 * 10^-12); averaging over the common uniform c does not
+   exceed the supremum.
+2. s is the same function of (c, z) in the code (exact integer formula) and in the exact recursion on the
+   reduced target, so by data processing the bound holds for the laws of (c, s).
+3. Multiply by the pointwise bound of (d): ln R_513(P_C || forward) <= 2048 * 4.758 * 10^-12 + 1.4552 * 10^-11
+   per extraction.
+4. The reduction reveals (Hid(i), s2_i) = (c, s2). Projection is a function applied to both laws, so the
+   same bound holds for the revealed pair (s1 is not a function of (c, s2) over the integers, only modulo
+   q; data processing does not need it to be).
+5. Pool. Given (h, B) the N_slots - 4 extractions are independent in both laws, so the bounds multiply:
+
+| Term | Pool ln R_513 | Share of 2^-8 |
+|---|---|---|
+| C-1 sampler on certified inputs (3.7, archived value) | 1.27693 * 10^-3 | 32.69% |
+| Exact recursion against the forward law (this section) | 1.9073 * 10^-6 | 0.05% |
+| Total, rho_513^(N_slots - 4) <= exp(1.27884 * 10^-3) | 1.27884 * 10^-3 = 2^-9.61 | 32.74% |
+
+So the factor on the inner bracket of the Renyi form (3.2) is at most 1.00128.
+
+**(f) Checks (`extract/exact_ratio.py`, key 101, three identities, 300-bit replay of the exact recursion on the
+integers of an E-1/C-1 run).** Identity (a): relative difference below 2^-290. Identity (b): sum ln d_i equals
+2N ln q to 2^-282. Changing the integer of call j (five values of j) leaves every centre of calls up to j
+unchanged. Path log ratios: 2.3 * 10^-15, -4.1 * 10^-15, -1.8 * 10^-14, inside +-1.4552 * 10^-11. These check the
+conventions on three paths; the statement rests on the proof in (a) to (c).
+
+**(g) What this settles and what it rests on.** For the E-1/C-1 extractor and keys passing C0 to C3, the
+sampler factor of the Renyi form is bounded with every step either proved here or certified by a checker:
+no step is left as "equivalence to Klein". It rests on: the per-call certificate of 3.7 (finite grid, own
+interval code, IEEE-correct binary64, one-ulp pow); the per-key checkers C1 to C3 (mpmath intervals, the
+rounding model of 3.9a, my derivation of 3.9b,c); and the proofs of 3.10(a) and of this section, which have
+had no reader other than Ng's statement of the identities and numerical check of one path. Still symbolic:
+dNTRU^x for the key law conditioned on C0 to C3, and five-sample RLWE. 2^-123.75 remains the value for an
+illustrative inner probability of 2^-128; with the factor 1.00128 included it is 2^-123.748.
 
 What the inequalities are conditional on:
 1. A value for eps_samp (SD form) or rho_a (Renyi form) for the code actually run: see above.
