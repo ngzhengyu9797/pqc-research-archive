@@ -841,8 +841,14 @@ the pair norm sqrt(||x0||^2 + ||x1||^2). Rounding model: binary64, round to near
 |fl(xy) - xy| <= sqrt(5) u |xy| for the complex product (Brent, Percival, Zimmermann), CPython's formula
 without fused multiply-add. Multiplications by 0.5, i and -i are exact. The root tables are 15-digit
 constants: eps_w(n) = max |w' - w|, up to 6.54 u, enters every split and merge of size n >= 4. Per-level
-constant c(n) = eps_w(n) + (1 + sqrt 5) u (9.32 u at n = 1024), c(2) = u. A cascade of merges up to size n
+constant c(n) = eps_w(n) + (1 + sqrt 5) u (9.32 u at n = 1024), c(2) = u. Precisely (clarified after the
+second reader, 3.11i): c(n) bounds the pair norm of the output error of a split relative to the norm of its
+COMPUTED input, and the error of a merge relative to the pair norm of its COMPUTED children; the exact
+constant is (1 + u)(1 + eps_w)(1 + sqrt 5 u) - 1, which exceeds the first-order value by a relative 2.7e-16,
+and the checker multiplies c(n) by 1 + 2^-40 to cover that. A cascade of merges up to size n
 has relative error rho(n), rho(2) = 0, rho(n) = (1 + rho(n/2))(1 + c(n)) - 1; rho(1024) = 76.1 u.
+rho(2) = 0 holds because both uses (the FFT of an integer vector, the merge of sampled integers) have
+integer inputs and the size-2 root is exactly i; a size-2 merge of general complex inputs would have error u.
 
 **(b) Two exact facts used.** Both follow from G = L D L* at a node and from the split identity
 (1/n) sum_j X_j |x_j|^2 = (1/(n/2)) sum_i (x0, x1)_i G_child,i (x0, x1)_i^*.
@@ -853,6 +859,9 @@ has relative error rho(n), rho(2) = 0, rho(n) = (1 + rho(n/2))(1 + c(n)) - 1; rh
 2. Gain. The exact centres are affine in the node input for fixed integers. An error e in the input pair
    changes the centre at a leaf l below by at most ||e|| sqrt(lambda_max(G_node) / d_l). For a child built from
    a pivot vector X, the eigenvalues of its Gram matrix at slot i are X_2i and X_2i+1, so lambda_max = max X.
+   At the root the checker uses the trace G00 + G11 as an upper bound of lambda_max. The errors e are arbitrary
+   complex vectors, not FFTs of real polynomials; the bound still applies because the split identity holds
+   slot by slot for any complex x and the centre is a real part, |Re x| <= |x| (3.11i).
 
 **(c) Error terms at one node** (computed inputs t0', t1' with errors e0, e1; stored multiplier l', exact l;
 R1 the residual bound of (b)1; T0, T1 bounds on the exact input norms):
@@ -916,7 +925,11 @@ same law. This equivalence is for the exact recursion only; the binary64 executi
 | 105 | 2^-28.15 | 0.028 | 2^14.9 | same, 2^-28.9 | yes |
 | 106 | 2^-27.03 | 0.061 | 2^15.1 | same, 2^-27.3 | yes |
 
-Test C3 for a key: the E-1 bound is at most 2^-23 (and at most 2^-20, and all magnitudes below 2^52).
+Test C3 for a key: the E-1 bound is at most 2^-23 (and at most 2^-20, and
+the |mu'| bound and every intermediate NORM below 2^52; corrected after the second reader, 3.11i: the
+checker's `maxabs` bounds norms, so single entries are bounded by sqrt(N) times it, below 2^57, which
+excludes overflow; the archived values are 2^14.9 to 2^15.4, entries below 2^20.4. The theorem's
+|mu'| < 2^52 is tested on the scalar bound and is unaffected; |z| < 2^53 follows from it).
 Observed with E-1 on key 101, the same 25 points: largest centre error 2^-38.2, centres up to 72, the
 preimage relation s1 + s2 h = c holds in all 25, and ||s|| is 193,393 to 206,196 as for the pinned target.
 Cost: two exact ring products per extraction (q = 1 mod 2N, so a number-theoretic transform applies); not
@@ -1005,8 +1018,17 @@ on inputs certified by C2 and C3, and FFT-Klein equivalence.
 - Underflow (rewritten 2026-12-11 after Ng: the earlier text used multiplier and gain ceilings that the
   acceptance predicate does not check; none is needed). I do not exclude underflow; it is bounded. Binary64
   sums and differences are exact when the result is subnormal. A real product or quotient with result below
-  2^-1022 has an additional absolute error of at most 2^-1075, so a complex product (four real products)
-  moves by at most 2^-1073 in modulus beyond the sqrt(5) u bound, in every slot and hence in the norm. The
+  2^-1022 has an additional absolute error of at most 2^-1075. CORRECTED 2026-12-11 after the second reader
+  (3.11i): I had written that a complex product therefore moves by at most 2^-1073 beyond the sqrt(5) u
+  bound. That does not follow: the sqrt(5) u theorem is proved for the whole product assuming no underflow
+  and is not a sum of per-operation errors. What is proved instead: compare with the same computation in an
+  unbounded exponent range. An underflowing real product differs by at most 1.5 * 2^-1075. If the other
+  product of that component is at least 2^-960, the change is far below a quarter ulp of it and both
+  computations return the same sum; otherwise both products are below 2^-960, the sum is below 2^-959 and
+  the results differ by at most one ulp, 2^-1012, plus the change. So a complex product moves by at most
+  2^-1011 in modulus beyond the sqrt(5) u bound. READ EVERY "2^-1073" AND "2^-1072" BELOW AS 2^-1011 AND
+  "2^-1066" AS 2^-1004: the cascade total is 75 * 2^-1011 < 2^-1004. All terms remain below the allowance
+  2^-1000, so the checker and its results are unchanged, with about 4 bits of room instead of 66. The
   allowance 2^-1000 is added where each error is CREATED, before any key-dependent factor is applied:
   split of t1 (one product by 0.5 and one by a root: at most 2^-1072); the merged z1 and the E-1 target
   FFT, which are merge cascades. In a merge both children carry an absolute error; if each is at most E in
@@ -1031,8 +1053,10 @@ on inputs certified by C2 and C3, and FFT-Klein equivalence.
 
 The figures agree with 3.9(e) to the digits shown: the directed rounding and the underflow term change
 nothing visible. |mu'| is at most 2^15.4. Still assumed: binary64 round to nearest with CPython's
-complex-product formula and no fused contraction, correctness of mpmath's interval arithmetic, and my
-derivation in 3.9(b), (c).
+complex-product formula, the cited sqrt(5) u product bound, correctness of mpmath's interval arithmetic, and
+the derivation in 3.9(b), (c), which has now been re-derived by one fresh AI reader (3.11i). That reader
+argues the constants also hold under fused contraction (each component then has error at most 2u); neither
+of us ran a contracting build, so I keep the exclusion.
 
 **(c) Reference extractor (`extract/extract_e1.py`).** setup(key) builds the binary64 tree once with the
 pinned code, runs C0, C1, C2 (`tree_cert.py`) and C3 (`centre_cert.py`) on that object, normalises it with
@@ -1199,6 +1223,25 @@ What the inequalities are conditional on:
 
 Decoding failures again do not enter the bound. That matters more here than for ML-KEM: published attacks use
 decryption failures of NTRU-type schemes to recover keys, and here each user key answers at most one query.
+
+**(i) Second fresh-reader review: the constants behind C3 (2026-12-11).** A separate AI session with no prior
+context reviewed tag `ibe-burn-review-r2` against `REVIEW_BRIEF_IBE_R2.md`; report
+`REVIEW_IBE_R2_C3_fresh_reader.md`, its checker `extract/review_r2_indep.py`. This is an AI review, not a
+human one. Verdict: C3 == True implies |mu' - mu| <= 2^-23 and |mu'| < 2^52 at every call, under the stated
+rounding model. The reader derived the split, merge, cascade and node-step bounds from the pinned source
+before reading 3.9(c), found the same terms as `centre_cert.bound` with no missing first-order term and no
+larger constant, and reproduced the six archived bounds to 11 digits with an implementation of its own.
+Findings, each checked by me against the source and accepted:
+- Error: the underflow sentence of 3.10(b) (2^-1073 "beyond the sqrt(5) u bound") was unsupported. Corrected
+  there to 2^-1011 per product; the 2^-1000 allowance still covers it, no number changes.
+- Error: "all magnitudes below 2^52" in 3.9(e); `maxabs` is a norm. Text corrected; the predicate is
+  unchanged, so the key law and the 104-candidate measurement are unchanged.
+- Presentation: what c(n) is relative to, the role of the 1 + 2^-40 factor, why rho(2) = 0, gains for
+  complex error vectors, trace bound at the root. Added to 3.9(a), (b).
+- Not derived by the reader: the sqrt(5) u product bound, taken from the literature. With (1 + sqrt 2) u,
+  which the reader proves, all six keys still pass and the bounds move by at most 0.017 bits.
+- Not checked by the reader: 3.9(d), mpmath intervals, libm hypot, C0 to C2 beyond a point comparison, the
+  104 fresh candidates, any other platform.
 
 ## 4. Parameters (heuristic; reproduce with `python3 params.py` and `python3 scan.py`)
 Sampler width as in Falcon, sigma = 1.17 sqrt(q) * eta; my formula gives 210 for Falcon-512 against the
