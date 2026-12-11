@@ -1016,28 +1016,37 @@ on inputs certified by C2 and C3, and FFT-Klein equivalence.
   arithmetic; the reported bound is an upper endpoint. abs() of a stored binary64 multiplier is a rounded
   hypot and is multiplied by 1 + 2^-40.
 - Underflow (rewritten 2026-12-11 after Ng: the earlier text used multiplier and gain ceilings that the
-  acceptance predicate does not check; none is needed). I do not exclude underflow; it is bounded. Binary64
-  sums and differences are exact when the result is subnormal. A real product or quotient with result below
-  2^-1022 has an additional absolute error of at most 2^-1075. CORRECTED 2026-12-11 after the second reader
-  (3.11i): I had written that a complex product therefore moves by at most 2^-1073 beyond the sqrt(5) u
-  bound. That does not follow: the sqrt(5) u theorem is proved for the whole product assuming no underflow
-  and is not a sum of per-operation errors. What is proved instead: compare with the same computation in an
-  unbounded exponent range. An underflowing real product differs by at most 1.5 * 2^-1075. If the other
-  product of that component is at least 2^-960, the change is far below a quarter ulp of it and both
-  computations return the same sum; otherwise both products are below 2^-960, the sum is below 2^-959 and
-  the results differ by at most one ulp, 2^-1012, plus the change. So a complex product moves by at most
-  2^-1011 in modulus beyond the sqrt(5) u bound. READ EVERY "2^-1073" AND "2^-1072" BELOW AS 2^-1011 AND
-  "2^-1066" AS 2^-1004: the cascade total is 75 * 2^-1011 < 2^-1004. All terms remain below the allowance
-  2^-1000, so the checker and its results are unchanged, with about 4 bits of room instead of 66. The
-  allowance 2^-1000 is added where each error is CREATED, before any key-dependent factor is applied:
-  split of t1 (one product by 0.5 and one by a root: at most 2^-1072); the merged z1 and the E-1 target
-  FFT, which are merge cascades. In a merge both children carry an absolute error; if each is at most E in
-  norm the pair has sqrt(2) E, the merge is an isometry up to the factor 1 + c(n) < 1 + 2^-49, and one root
-  product adds 2^-1073. So A_0 = 0, A_k <= sqrt(2) (1 + 2^-49) A_(k-1) + 2^-1073, and after at most ten levels
-  A <= 2^-1073 sum_{j=0..9} sqrt(2)^j (1 + 2^-49)^j < 75 * 2^-1073 < 2^-1066 (corrected 2026-12-11 after Ng:
-  the earlier count took one error per level and omitted the second child). The division by q adds
-  2^-1074; the product by L10' 2^-1073; the sum forming t0b is exact when subnormal; split of t0b 2^-1072.
-  Every term is below 2^-1066 against the allowance 2^-1000, and the counts depend only on N. Everything key-dependent (max|L10'|, the gains) multiplies the allowance inside the same interval
+  acceptance predicate does not check; none is needed. Exponents corrected the same day after the second
+  reader, 3.11i: an earlier version claimed 2^-1073 per complex product, which does not follow because the
+  sqrt(5) u theorem is proved for the whole product without underflow and is not a sum of per-operation
+  errors). I do not exclude underflow; it is bounded.
+  - Real operations. Binary64 sums and differences are exact when the result is subnormal. A real product
+    or quotient with result below 2^-1022 has an additional absolute error of at most 2^-1075.
+  - Complex product. Compare with the same computation in an unbounded exponent range. An underflowing real
+    product differs between the two by at most 1.5 * 2^-1075. If the other product of that component is at
+    least 2^-960, the change is far below a quarter ulp of it and both computations return the same sum.
+    Otherwise both products are below 2^-960, the sum is below 2^-959 and the two results differ by at most
+    one ulp, 2^-1012, plus the change. So a complex product moves by at most p = 2^-1011 in modulus beyond the
+    sqrt(5) u bound, in every slot and hence in the norm.
+  - Where the allowance enters. 2^-1000 is added where each error is CREATED, before any key-dependent factor
+    is applied. The creation points and their underflow contributions:
+
+    | Creation point | Operations that can underflow | Contribution |
+    |---|---|---|
+    | split of t1 | one product by 0.5 (2^-1074), one by a root (p) | < 2^-1010 |
+    | merged z1; E-1 target FFT | merge cascade, at most ten levels | < 75 p < 2^-1004 |
+    | division of the target FFT by q | one quotient per component | 2^-1074 |
+    | product by L10' | one complex product | p = 2^-1011 |
+    | sum forming t0b | none (exact when subnormal) | 0 |
+    | split of t0b | as split of t1 | < 2^-1010 |
+
+  - Cascade. In a merge both children carry an absolute error; if each is at most E in norm the pair has
+    sqrt(2) E, the merge is an isometry up to the factor 1 + c(n) < 1 + 2^-49, and one root product adds p.
+    So A_0 = 0, A_k <= sqrt(2) (1 + 2^-49) A_(k-1) + p, and after at most ten levels
+    A <= p sum_{j=0..9} sqrt(2)^j (1 + 2^-49)^j < 75 p = 75 * 2^-1011 < 2^-1004 (both children counted; an
+    earlier count took one error per level).
+  - Conclusion. Every contribution is below 2^-1004 against the allowance 2^-1000 (about 4 bits of room), and
+    the counts depend only on N. Everything key-dependent (max|L10'|, the gains) multiplies the allowance inside the same interval
   recurrence that multiplies the rounding terms, so the final comparison with 2^-23 already includes it for
   whatever multipliers the key has. The stored tree is compared with the exact one directly, so underflow
   while building it is inside the measured differences.
@@ -1250,6 +1259,7 @@ ML-KEM-768 block size 624 (published about 625); Falcon-512 forgery 384 (specifi
 (specification 458). Treat every figure as plus or minus 10%.
 
 N = 1024, q about 2^23, smallest ciphertext with per-slot failure below 2^-30:
+(The failure column below is the original Gaussian approximation at the wider design width; section 4b replaces it with bounds at the adopted width: 2^-27.5, 2^-51.2, 2^-39.6 proved for the three rows.)
 
 | chi | rep | du, dv | per-slot failure | ring-LWE block size | classical / quantum core-SVP bits | ciphertext | user key | 131,072 keys |
 |---|---|---|---|---|---|---|---|---|
@@ -1303,6 +1313,96 @@ Reading:
   do not depend on it.
 - These are heuristic estimator outputs for plain LWE. They are not a proof, they do not cover attacks that
   use the ring, and the five-sample ring-LWE assumption of section 3 stays symbolic.
+
+## 4b. Honest decoding failure, as bounds (2026-12-11; row A proposed by Ng, checked and extended by me; no other reader)
+
+Scripts: `fail/fail_bound.py` (bounds, `fail_bound.json`), `fail/fail_check.py` (algebra on key 101,
+`fail_check_seed101.json`). Sampler width as adopted: sigma = SIGMIN * 1.17 sqrt(q) = 4397.3 (the "per-slot
+failure" column of section 4 used the wider design value and a Gaussian approximation; it is superseded by
+this section). "Honest" means: r, e1, e2, m are fresh coins of a sender following Enc, independent of the
+keys and oracles. Nothing here covers maliciously formed ciphertexts.
+
+**(a) What the decoder sees.** With y = r h + e1, u' = Decompress(Compress(y, du)) = y + delta_u, and the same
+for v with delta_v: for a slot with user key (s1, s2), s1 + s2 h = Hid(i) mod q,
+
+    v' - trunc(s2 u') = Encode(m) + trunc(X) + e2 + delta_v  (mod q),   X = r s1 - (e1 + delta_u) s2 over the integers.
+
+Checked exactly on 48 encryptions per row with E-1/C-1 keys of seed 101 (12 identities): identity holds in
+all, 0 bit errors, rms of a coefficient of X 197,959 / 189,654 / 331,195 for rows A / B / C.
+
+**(b) Thresholds (exhaustive over all 8,380,417 residues, exact integers).**
+- Compress/Decompress as in `extract_bench.py`. du = 23: the round trip is the identity. du = 22: |delta_u| <= 1.
+  du = 21: |delta_u| <= 2. dv = 4: |delta_v| <= 261,888. dv = 3: |delta_v| <= 523,776 (circular).
+- rep = 1, the benchmark decoder ((w + floor(q/4)) mod q) div ((q+1)/2): returns m for both m whenever the
+  noise n satisfies |n| <= 2,095,103. With |e2| <= 2 (row A): a wrong bit implies |X_k| > T = 1,833,213.
+  Ng's T = 1,833,212 is the same up to the strictness of the inequality (confirmed). Row B (|e2| <= 1): 1,833,214.
+- rep = 4 (row C). The repetition decoder was never specified; I specify it here: bit b is carried by
+  coefficients b + 256 t, t = 0..3; with y_t = min(w_t, q - w_t), output 1 iff y_0 + y_1 + y_2 + y_3 >= q - 1.
+  For m = 0, y_t <= |n_t|; for m = 1, y_t >= (q-1)/2 - |n_t|. A wrong bit implies sum_t |n_t| >= q - 1, hence
+  sum_t |X_t| >= T4 = q - 1 - 4 (4 + 523,776) = 6,285,296. This is the maximum-likelihood rule for Gaussian
+  noise. It is implemented only in `fail_check.py`.
+
+**(c) Forward-law bound for one slot.** Under the forward law of 3.11 the 2,048 coefficients of (s1, s2) are
+independent centred discrete Gaussians of width sigma, independent of (h, r, e1), hence of delta_u.
+- For centred D_{Z,sigma}: E exp(t s) = exp(t^2 sigma^2 / 2) rho(Z - t sigma^2) / rho(Z) <= exp(t^2 sigma^2 / 2).
+- Row A, one coefficient: X_k = sum_j +- r_j s1_(k-j) - sum_j +- e1_j s2_(k-j); the 2,048 products use
+  2,048 distinct coefficients of s and 2,048 distinct coefficients of (r, e1), so they are independent.
+  With a = sigma^2 lambda^2 / 2 and chi^2 in {0, 1, 4} with probabilities 6/16, 8/16, 2/16,
+  P(some of 256 bits wrong) <= 512 exp(-lambda T) ((6 + 8 e^a + 2 e^(4a)) / 16)^2048. Ng's formula; confirmed.
+- Compressed u (rows B, C). Given r (and h), t_j = (r h)_j is fixed and the coordinates e1_j + delta_u(t_j + e1_j)
+  are independent, with a law that depends on t_j. Without an assumption on r h, I take the maximum over
+  t in Z_q of E_e exp(a (e + delta_u(t + e))^2), computed over all residues.
+- rep = 4. sum_t |X_t| >= T4 implies sum_t eps_t X_t >= T4 for one of 16 sign patterns. sum_t eps_t X_(b+256t)
+  is the coefficient b of (E r) s1 - (E (e1 + delta_u)) s2 with E = sum_t eps_t y^-t, y = x^256. Writing
+  r = sum_(c<256) x^c rho_c(y), ||E r||^2 = sum_c ||E rho_c||^2 in Z[y]/(y^4+1), and the 256 blocks rho_c are
+  independent. So the bound is 256 * 16 * exp(-lambda T4) * max_eps (M_r(eps) M_e(eps))^256, with
+  M_r = E exp(a ||E rho||^2) over rho in chi^4 (exact enumeration) and M_e the maximum of the same expectation
+  over all 4-tuples of the 21 laws that e + delta_u(t + e) takes as t ranges over Z_q (194,481 tuples, exact).
+- k slots at once. Given (r, e1, h) the keys of distinct slots are independent in the forward law, and the
+  bound for one slot is C exp(-lambda T) exp(a V) with V a function of (r, e1, h) only. So
+  P(k given slots all fail) <= C^k exp(-k lambda T) E exp(k a V): the same formula with a replaced by k a.
+  This is how the shared coins r, e1 are accounted for; the result is not the k-th power of the one-slot bound.
+- lambda is optimised numerically; any lambda gives a valid bound.
+
+**(d) Transfer to E-1/C-1 keys, and the hashed slot.**
+- One fixed slot, fixed coins: the failure event is a function of (c, s) of that identity. By 3.11(e) steps 2, 3,
+  for every admitted key, P_real(E) <= (P_forward(E) R)^(512/513), ln R <= 2048 * 4.757092411243042e-12 +
+  1.455198e-11 = 9.7571e-9. Averaging over the coins keeps the bound (x -> x^(512/513) is concave). k distinct
+  identities: R^k, the extractions being independent given (h, B) in both laws.
+- Slot chosen by Hs(u, H(h)): for fixed coins and fixed oracle Hs the four slots are fixed and distinct, and
+  the keys do not depend on Hs or the coins; the bound for fixed slots holds for each value, hence on average.
+- Live slots. Earlier ciphertexts (possibly adversarial) only erase keys. For any fixed j, {slot S_j is live
+  and fails} is inside {slot S_j fails}. So: if all four slots are live, P(message lost) <= p_4; in general,
+  if at least one slot is live, P(message lost) <= 4 p_1 (union over which slot is the first live one).
+- Conditional on what 3.11 is conditional on (certificates of 3.7 to 3.10, arithmetic assumptions), and on chi
+  being sampled exactly.
+
+**(e) Results (log2 of the upper bound on the probability that at least one of the 256 bits is wrong).**
+
+| Row | chi, rep, du, dv | Ciphertext | One slot, forward | One slot, E-1/C-1 | All four slots, E-1/C-1 | One slot if r h is treated as uniform (heuristic) |
+|---|---|---|---|---|---|---|
+| A | binomial variance 1, 1, 23, 4 | 3,488 B | -51.308 | -51.207 | -195.59 | same as bound (no compression of u) |
+| B | uniform {-1,0,1}, 1, 22, 4 | 3,360 B | -27.577 | -27.523 | -108.40 | -56.9 |
+| C | binomial variance 2, 4, 21, 3 | 4,256 B | -39.669 | -39.591 | -145.91 | -51.4 |
+
+- Row A. Ng's lambda = 1/22000 gives -51.3000 forward and -51.2000 after transfer (his -51.29997 and "below
+  -51.19" confirmed; the difference is T + 1). Optimal lambda (1/22247): the table. Conditioning on (r, e1)
+  and using the exact law of V = ||r||^2 + ||e1||^2 (convolution) gives -51.350 forward, -51.249 after transfer.
+  Two and three slots: -100.75 and -148.83.
+- Row B is the finding. The proved bound is only 2^-27.5 for one slot, above the 2^-30 target of section 4.
+  Cause: at du = 22 the step is 1.998, and for 0.098% of residues t the rounding error is aligned with e1
+  (e + delta_u in {-2, 0, 2}, second moment 8/3 against 1 to 4/3 for the other residues). The bound must
+  assume every coordinate is of that kind, because nothing proved says r h avoids those residues. If the
+  coordinates of r h are treated as independent uniform residues the figure is 2^-56.9, but that is a
+  pseudo-randomness heuristic about r h, not a bound. Row C has the same gap (12 bits).
+- So with what is proved, row A has a smaller failure bound than the smaller row B, and row C's repetition
+  code does not buy a better proved bound than row A.
+- A possible repair, not adopted: the sender knows delta_u and could redraw (r, e1) when ||e1 + delta_u||^2
+  exceeds a published cap. That changes Enc and the ring-LWE distribution and would need its own analysis.
+
+Not done: no simulation of the tail (it is out of reach); no bound for malicious ciphertexts; chi sampling
+and Compress in an implementation other than the benchmark's formulas; float64 evaluation of the final sums
+(positive terms, no cancellation; not interval-checked).
 
 ## 5. Costs carried over, and new ones
 - Everything in BURN_POOL.md section 7 still applies: one-packet kill of a ciphertext in transit, pool
