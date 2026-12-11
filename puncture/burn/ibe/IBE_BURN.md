@@ -1,17 +1,47 @@
 # Identity-based burn pool: design study (follows BURN_POOL.md section 9)
 
-Status: DESIGN STUDY. Only key extraction has been prototyped (section 5a). Section 3 was rewritten three times
-on 2026-12-10 after AI reviews (commits f593e4a, 5f186ac, b0a289e); sections 3.4 and 3.5 are new and have had no reader,
-and nothing here has had human review. All numbers in section 4 come from `params.py` / `scan.py`, which use a
-Gaussian tail for failures and a hand-written core-SVP formula (primal uSVP only), not the lattice estimator and
-not an exact failure computation. I could not open the full text of ePrint 2020/1548, 2014/794 or 2026/1449
+Status (updated 2026-12-11): DESIGN STUDY. Key extraction is prototyped in Python (section 5a); Enc and Dec are
+not implemented or timed. Section 3 was rewritten three times on 2026-12-10 after AI reviews (commits f593e4a,
+5f186ac, b0a289e). Two fresh AI readers have since reported: `REVIEW_IBE_R1_fresh_reader.md` (the sampler bound of
+3.7 to 3.11 holds after a stated narrowing, conditional on the stated arithmetic assumptions and on unverified
+checker code) and `REVIEW_IBE_R2_C3_fresh_reader.md` (the constants of the centre-error bound C3 hold under the
+stated rounding model). The outer theorem of 3.2 in its current form, and sections 4a, 4b and 5a, have had no
+independent reader. Nothing here has had human review. Section 4 uses `params.py` / `scan.py` (Gaussian tail,
+hand-written primal core-SVP formula); it is superseded for security by the pinned lattice-estimator run in 4a and
+for honest failures by the bounds in 4b. I could not open the full text of ePrint 2020/1548, 2014/794 or 2026/1449
 (human-verification page); statements about them rest on abstracts and on the figures already recorded in
 `../../OFFLINE_FIRST_MESSAGE.md`.
+
+## 0. Goal and baseline (stated by Ng, 2026-12-11)
+Broader goal: a practical, original improvement in post-quantum security. This project: add forward secrecy for
+offline first messages, that is (R1) keep one reusable public key, (R2) erase the ability to decrypt a processed
+ciphertext, (R3) continue receiving messages through surviving slots. Baseline: plain ML-KEM with a reusable key.
+
+| | ML-KEM-768, reusable key (baseline, FIPS 203) | Burn pool (BURN_POOL.md) | IB-BP (this note) |
+|---|---|---|---|
+| Public key | 1,184 B | 144 MiB | about 2.9 kB |
+| Receiver secret state | 2,400 B | 4 MiB of seeds | 228 to 234 MiB (5a) |
+| Ciphertext | 1,088 B | 1,504 B | 3,360 to 4,256 B (4b rows) |
+| Classical core-SVP proxy | about 181 bits | about 181 bits | 108.6 to 120.9 bits (4a, smallest beta) |
+| Processed ciphertext after later state copy | decryptable | not decryptable (theorem, one AI review) | not decryptable (3.2, conditional, see status) |
+| Implemented | yes | prototype | key extraction only |
+
+Against the requirements:
+- R1: met by IB-BP. The burn pool has one public object but it is 144 MiB.
+- R2: met on paper only, and only if erasure is atomic, durable and never rolled back (BURN_POOL_REVIEW.md).
+- R3: met but finite. A fresh ciphertext finds all four slots spent with probability at most (|S|/N)^4, which is
+  2^-20 after 1,024 processed ciphertexts (4,096 spent slots of 131,072; OFFLINE_FIRST_MESSAGE.md section 5).
+  Anyone who can inject a packet can spend a ciphertext's slots.
+- Cost against the baseline: about 3 to 4 times the ciphertext, about 230 MiB of receiver state, and about 60 to
+  72 bits less in the core-SVP proxy. "Practical" and "original" are not established: nothing end-to-end is
+  implemented, and the novelty assessment (section 6) is unchanged.
 
 ## 1. Result in short
 Replacing the 131,072 independent ML-KEM-type public keys with one NTRU-lattice identity-based master key
 (Ducas-Lyubashevsky-Prest type, slot number = identity) works on paper, and the burn-on-attempt theorem carries
-over with a short lemma. It is a trade, not a win over the pool on every axis:
+over with a short lemma. It is a trade, not a win over the pool on every axis. The table below is the first
+estimate of 2026-12-10; section 0 has the current figures (state 228 to 234 MiB measured, 108.6 to 120.9 bits from
+the lattice estimator, extraction timed in 5a).
 
 | | Burn pool (BURN_POOL.md) | Identity-based burn pool (estimate) |
 |---|---|---|
@@ -1454,8 +1484,13 @@ the burn-on-attempt transform applied to them, with (i) no correctness assumptio
 scheme and (ii) a ciphertext of 3.4 to 4.3 kB instead of 17 to 40 kB. My search was two queries, and the two
 2026 papers flagged in BURN_POOL.md remain unread in full. A cryptographer may again call this a corollary.
 
-## 7. If this is taken further
-1. Second reader for section 3, especially step 1's sampler term and the transfer in 3.2.
-2. Replace `params.py` with the lattice estimator and an exact failure convolution; add dual/hybrid attacks.
-3. Prototype with the ML-DSA modulus at N = 1024 and time KeyGen, Enc and Dec.
-4. Read the full text of Cini et al., Goeth et al. and ePrint 2026/1449 for overlap.
+## 7. If this is taken further (status updated 2026-12-11)
+1. Second reader for section 3. Partly done: 3.7 to 3.11 and the C3 constants have fresh-reader reports; the
+   outer theorem of 3.2 in its current form has not been read independently.
+2. Replace `params.py` with the lattice estimator and an exact failure computation. Done for the three rows:
+   4a (estimator, includes bdd and dual-hybrid) and 4b (proved honest-failure bounds). Neither has had a reader;
+   no bound for malicious ciphertexts.
+3. Prototype with the ML-DSA modulus at N = 1024 and time KeyGen, Enc and Dec. Extraction only (5a, Python);
+   Enc and Dec open.
+4. Read the full text of Cini et al., Goeth et al. and ePrint 2026/1449 for overlap. Open.
+5. Human cryptographic review. Open.
