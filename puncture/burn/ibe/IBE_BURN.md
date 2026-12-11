@@ -1404,6 +1404,8 @@ independent centred discrete Gaussians of width sigma, independent of (h, r, e1)
 - Live slots. Earlier ciphertexts (possibly adversarial) only erase keys. For any fixed j, {slot S_j is live
   and fails} is inside {slot S_j fails}. So: if all four slots are live, P(message lost) <= p_4; in general,
   if at least one slot is live, P(message lost) <= 4 p_1 (union over which slot is the first live one).
+- Scope: probabilities are over the extraction coins of the slot's key and the sender's coins; not conditional on
+  a realised pool or on earlier failures (see 4c(a)).
 - Conditional on what 3.11 is conditional on (certificates of 3.7 to 3.10, arithmetic assumptions), and on chi
   being sampled exactly.
 
@@ -1433,6 +1435,62 @@ independent centred discrete Gaussians of width sigma, independent of (h, r, e1)
 Not done: no simulation of the tail (it is out of reach); no bound for malicious ciphertexts; chi sampling
 and Compress in an implementation other than the benchmark's formulas; float64 evaluation of the final sums
 (positive terms, no cancellation; not interval-checked).
+
+## 4c. Second reading of the reliability bounds, a sharper tail, and a lower-endpoint Decompress (2026-12-12)
+
+An AI review (Astra 6.3, of commit ca69407, written without seeing 4b) is archived as
+`REVIEW_IBE_R3_reliability_astra63.md`. Its three files (reliability.md, .py, .txt) were sandbox links and were
+not available to me, so what follows is my own derivation of each of its claims (`fail/fail_mills.py`,
+`fail_mills.json`), not a check of its proofs. Neither it nor this section is a human review.
+
+**(a) Agreement.** Independence in one coefficient; honest slot hash; row A (-51.2998 forward, -51.1998 after
+transfer at lambda = 1/22000 with T = 1,833,212 and sigma rounded up; mine -51.3000 / -51.2000 with T + 1);
+conditioning on r to make the coordinates of e1 + delta_u independent, with the worst residue per coordinate;
+the 16 sign patterns for rep = 4 (its -39.5, mine -39.59); no fourth power for the four slots (4b(c) uses
+a -> k a). Scope, which the review states and 4b(d) left implicit: every figure is a probability over the
+extraction coins of the slot's key as well as the sender's coins. It is not a bound conditional on a realised
+pool, on earlier decoding failures, or on an adversarial survival history.
+
+**(b) Sharper tail (the review's "Gaussian comparison with a Mills bound"; my derivation).** s ~ D_{Z,sigma}^n,
+a in Z^n, C = [-1/2, 1/2]^n.
+- Jensen on the cube: int_C rho(k + u) du >= rho(k) exp(-n / (24 sigma^2)), since E u = 0, E |u|^2 = n/12.
+- Poisson: rho(Z) >= sigma sqrt(2 pi).
+- So P(a.s > T) <= exp(n / (24 sigma^2)) P(a.Y > T'), Y ~ N(0, sigma^2 I), T' = T - |a|_1 / 2, and with
+  Q(x) <= phi(x) / x:  P(a.s > T) <= e^(n/(24 sigma^2)) (sigma |a|_2 / (T' sqrt(2 pi))) exp(-T'^2 / (2 sigma^2 |a|_2^2)).
+- Then exp(-T'^2 / (2 sigma^2 V)) <= exp(-lambda T' + lambda^2 sigma^2 V / 2), and sqrt(V) e^(aV) <= e^((a+b)V) / sqrt(2 e b)
+  for any b > 0; the expectation over (r, e1) is bounded as in 4b(c). |a|_1 is replaced by its maximum
+  (N (max|r| + max|e1 + delta_u|), times 4 for rep = 4). n = 2048: the Jensen factor is e^(4.4e-6).
+This gains 4.0 to 4.4 bits over Chernoff on every row.
+
+**(c) Lower-endpoint Decompress (proposed by the review for variance 1; I also ran it on the other rows).**
+Compress is unchanged. D_low(j) = ceil((2j - 1) q / 2^(du+1)) mod q. Checked over all residues for du = 22, 21:
+it is the (circularly) least element of bin j, so delta_u in {-1, 0} at du = 22. The ciphertext is the same
+string as before; only the receiver's reconstruction differs.
+
+| chi, rep, du, dv, Decompress(u) | Ciphertext | Worst / mean second moment of e1 + delta_u | One slot, E-1/C-1, Chernoff | One slot, E-1/C-1, Gaussian tail | eps_u per coordinate (3.2, G2) |
+|---|---|---|---|---|---|
+| variance 1, 1, 23, 4 (row A) | 3,488 B | 1 / 1 | -51.208 | -55.573 | 6/16 |
+| ternary, 1, 22, 4, nearest (row B) | 3,360 B | 8/3 / 1.166 | -27.524 | -31.608 | 2/3 |
+| ternary, 1, 22, 4, low | 3,360 B | 5/3 / 1.166 | -42.873 | -47.181 | 2/3 |
+| variance 1, 1, 22, 4, nearest | 3,360 B | 5/2 / 1.500 | -25.756 | -29.767 | 10/16 |
+| variance 1, 1, 22, 4, low | 3,360 B | 27/16 / 1.500 | -35.957 | -40.122 | 10/16 |
+| variance 2, 4, 21, 3, nearest (row C) | 4,256 B | - | -39.592 | -43.620 | 210/256 |
+| variance 2, 4, 21, 3, low | 4,256 B | - | -25.306 | -29.189 | 210/256 |
+
+- The review's figures are reproduced: 5/2 -> 27/16; below 2^-35.9 (Chernoff); below 2^-31.29 for row B (mine
+  -31.61 with the tail of (b)); (10/16)^1024 = 2^-694.4 for eps_u, which is the existing formula of 3.2 evaluated
+  at variance 1, du = 22 (Compress is unchanged, so the formula is too).
+- Not in the review: the same rule on the ternary row gives 2^-47.2 at 3,360 bytes, better than variance 1
+  at that size; and it is harmful at du = 21 (bins of 4: the nearest rule is the right one there).
+- Why it works at du = 22: bins have 2 elements (1 for 0.098% of symbols). With the nearest rule the error is
+  +-1 on some residues and can add to e1; with the low rule delta_u is in {-1, 0} and the worst alignment is milder.
+- Security argument, my reading only: Decompress enters 3.0 to 3.2 solely through the deterministic slot
+  decryption Decode(v_j - trunc(u s2_i)); the ring-LWE samples, the re-encryption check and Hs are functions of
+  the transmitted symbols. I see no step that depends on which representative Decompress returns. Not reviewed.
+- Lattice-estimator rows of 4a are unaffected (same chi, same n, q).
+
+Status: the reference row stays row A (3,488 B). The two 3,360-byte low-endpoint rows are candidates. Not done:
+the low rule is implemented only inside `fail_mills.py` (no encode/decrypt test with it yet); float64 final sums.
 
 ## 5. Costs carried over, and new ones
 - Everything in BURN_POOL.md section 7 still applies: one-packet kill of a ciphertext in transit, pool

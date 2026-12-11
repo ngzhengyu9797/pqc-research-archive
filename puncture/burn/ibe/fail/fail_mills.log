@@ -1,0 +1,273 @@
+{
+ "row": "A",
+ "chi": "cbd2",
+ "du": 23,
+ "dv": 4,
+ "Decompress(u)": "nearest",
+ "T": 1833213,
+ "collision term per coordinate": 0.375,
+ "patterns": 1,
+ "max |e + delta_u|": 2,
+ "second moment of e + delta_u: worst / mean over residues": [
+  1.0,
+  1.0
+ ],
+ "k=1 (log2 forward, log2 E-1/C-1)": {
+  "Chernoff (4b)": [
+   -51.30800455076242,
+   -51.20798893330058
+  ],
+  "Gaussian tail: sqrt(Vmax) / exp trick": [
+   -54.70293191404706,
+   -55.68161149511792
+  ],
+  "Gaussian tail": [
+   -55.68161149511792,
+   -55.57307032805695
+  ]
+ },
+ "k=4 (log2 forward, log2 E-1/C-1)": {
+  "Chernoff (4b)": [
+   -195.97640766372783,
+   -195.5943873196881
+  ],
+  "Gaussian tail: sqrt(Vmax) / exp trick": [
+   -209.59362161244078,
+   -213.28957390888337
+  ],
+  "Gaussian tail": [
+   -213.28957390888337,
+   -212.87380470276733
+  ]
+ }
+}
+{
+ "row": "B",
+ "chi": "tern",
+ "du": 22,
+ "dv": 4,
+ "Decompress(u)": "nearest",
+ "T": 1833214,
+ "collision term per coordinate": 0.6666666666666666,
+ "patterns": 7,
+ "max |e + delta_u|": 2,
+ "second moment of e + delta_u: worst / mean over residues": [
+  2.6666666666666665,
+  1.1661779678346154
+ ],
+ "k=1 (log2 forward, log2 E-1/C-1)": {
+  "Chernoff (4b)": [
+   -27.577529849381015,
+   -27.523772467204516
+  ],
+  "Gaussian tail: sqrt(Vmax) / exp trick": [
+   -31.383616869501875,
+   -31.670001589085622
+  ],
+  "Gaussian tail": [
+   -31.670001589085622,
+   -31.608266679151416
+  ]
+ },
+ "k=4 (log2 forward, log2 E-1/C-1)": {
+  "Chernoff (4b)": [
+   -108.61471285455481,
+   -108.4029882118975
+  ],
+  "Gaussian tail: sqrt(Vmax) / exp trick": [
+   -123.84448494410871,
+   -124.92002644445374
+  ],
+  "Gaussian tail": [
+   -124.92002644445374,
+   -124.67651756477908
+  ]
+ }
+}
+{
+ "row": "B-low",
+ "chi": "tern",
+ "du": 22,
+ "dv": 4,
+ "Decompress(u)": "low",
+ "T": 1833214,
+ "collision term per coordinate": 0.6666666666666666,
+ "patterns": 4,
+ "max |e + delta_u|": 2,
+ "second moment of e + delta_u: worst / mean over residues": [
+  1.6666666666666665,
+  1.1661779678346156
+ ],
+ "k=1 (log2 forward, log2 E-1/C-1)": {
+  "Chernoff (4b)": [
+   -42.95706319570506,
+   -42.873326216362244
+  ],
+  "Gaussian tail: sqrt(Vmax) / exp trick": [
+   -46.737969386375205,
+   -47.27354449610162
+  ],
+  "Gaussian tail": [
+   -47.27354449610162,
+   -47.181393323190775
+  ]
+ },
+ "k=4 (log2 forward, log2 E-1/C-1)": {
+  "Chernoff (4b)": [
+   -166.4004320501456,
+   -166.0760646800115
+  ],
+  "Gaussian tail: sqrt(Vmax) / exp trick": [
+   -181.54089322440836,
+   -183.53418705342122
+  ],
+  "Gaussian tail": [
+   -183.53418705342122,
+   -183.17642055072713
+  ]
+ }
+}
+{
+ "row": "D-nearest",
+ "chi": "cbd2",
+ "du": 22,
+ "dv": 4,
+ "Decompress(u)": "nearest",
+ "T": 1833213,
+ "collision term per coordinate": 0.625,
+ "patterns": 11,
+ "max |e + delta_u|": 3,
+ "second moment of e + delta_u: worst / mean over residues": [
+  2.5,
+  1.499511301167949
+ ],
+ "k=1 (log2 forward, log2 E-1/C-1)": {
+  "Chernoff (4b)": [
+   -25.80672969470232,
+   -25.756424164679192
+  ],
+  "Gaussian tail: sqrt(Vmax) / exp trick": [
+   -28.887103006326093,
+   -29.82477945258217
+  ],
+  "Gaussian tail": [
+   -29.82477945258217,
+   -29.76664146689066
+  ]
+ },
+ "k=4 (log2 forward, log2 E-1/C-1)": {
+  "Chernoff (4b)": [
+   -101.29230589694862,
+   -101.09485495206441
+  ],
+  "Gaussian tail: sqrt(Vmax) / exp trick": [
+   -113.62409978811209,
+   -117.30036766253264
+  ],
+  "Gaussian tail": [
+   -117.30036766253264,
+   -117.07171191888511
+  ]
+ }
+}
+{
+ "row": "D",
+ "chi": "cbd2",
+ "du": 22,
+ "dv": 4,
+ "Decompress(u)": "low",
+ "T": 1833213,
+ "collision term per coordinate": 0.625,
+ "patterns": 6,
+ "max |e + delta_u|": 3,
+ "second moment of e + delta_u: worst / mean over residues": [
+  1.6875,
+  1.499511301167949
+ ],
+ "k=1 (log2 forward, log2 E-1/C-1)": {
+  "Chernoff (4b)": [
+   -36.027661514714524,
+   -35.95743214098767
+  ],
+  "Gaussian tail: sqrt(Vmax) / exp trick": [
+   -39.08046468724155,
+   -40.200500440694086
+  ],
+  "Gaussian tail": [
+   -40.200500440694086,
+   -40.1221368780277
+  ]
+ },
+ "k=4 (log2 forward, log2 E-1/C-1)": {
+  "Chernoff (4b)": [
+   -138.40590610357864,
+   -138.13610895946124
+  ],
+  "Gaussian tail: sqrt(Vmax) / exp trick": [
+   -150.64692699852912,
+   -154.94419965174745
+  ],
+  "Gaussian tail": [
+   -154.94419965174745,
+   -154.6421641186473
+  ]
+ }
+}
+{
+ "row": "C",
+ "chi": "cbd4",
+ "du": 21,
+ "dv": 3,
+ "Decompress(u)": "nearest",
+ "T4": 6285296,
+ "patterns": 21,
+ "max |e + delta_u|": 6,
+ "collision term per coordinate": 0.8203125,
+ "k=1 (log2 forward, log2 E-1/C-1)": {
+  "Chernoff (4b)": [
+   -39.66926930811383,
+   -39.59194128371759
+  ],
+  "Gaussian tail: sqrt(Vmax) / exp trick": [
+   -41.292659374141664,
+   -43.705380170743965
+  ],
+  "Gaussian tail": [
+   -43.705380170743965,
+   -43.62018448384747
+  ]
+ }
+}
+Traceback (most recent call last):
+  File "/home/ubuntu/repos/pqc-research-archive/puncture/burn/ibe/fail/fail_mills.py", line 96, in <module>
+    res[args[0]] = rep4(*args); print(json.dumps(res[args[0]], indent=1), flush=True); json.dump(res, open("fail_mills.json", "w"), indent=1)
+  File "/home/ubuntu/repos/pqc-research-archive/puncture/burn/ibe/fail/fail_mills.py", line 60, in rep4
+    c = chi(name); emax = max(c); Dv = int(np.abs(fb.cdelta(dv)).max()); T = Q - 1 - 4 * (emax + Dv); dl, cm = delta(du, rule); vals, pats, cnt = patterns(c, dl)
+  File "/home/ubuntu/repos/pqc-research-archive/puncture/burn/ibe/fail/fail_mills.py", line 23, in delta
+    first = np.full(1 << d, Q, dtype=np.int64); np.minimum.at(first, c, y_all); assert (first[c] == u).all() and (np.diff(c) >= 0).all()
+AssertionError
+{
+ "row": "C-low",
+ "chi": "cbd4",
+ "du": 21,
+ "dv": 3,
+ "Decompress(u)": "low",
+ "T4": 6285296,
+ "patterns": 12,
+ "max |e + delta_u|": 7,
+ "collision term per coordinate": 0.8203125,
+ "k=1 (log2 forward, log2 E-1/C-1)": {
+  "Chernoff (4b)": [
+   -25.355412655967218,
+   -25.305986886253514
+  ],
+  "Gaussian tail: sqrt(Vmax) / exp trick": [
+   -26.881875387303065,
+   -29.245838009642632
+  ],
+  "Gaussian tail": [
+   -29.245838009642632,
+   -29.188828564775566
+  ]
+ }
+}
