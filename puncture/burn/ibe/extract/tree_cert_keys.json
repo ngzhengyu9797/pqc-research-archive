@@ -1,0 +1,218 @@
+[
+ {
+  "seed": 101,
+  "shift_c": 0,
+  "prec_bits": 320,
+  "fG-gF=q_exact": true,
+  "||(f,g)||^2 / T": [
+   0.9920452597824433,
+   0.9920452597824433
+  ],
+  "q^2 mean(1/w) / T": [
+   0.9950408833175972,
+   0.9950408833175972
+  ],
+  "mean(w) vs integer norm, abs enclosure width": 4.390693195362287e-87,
+  "C1_exact_norm_test": true,
+  "gs_norm_binary64/T": 0.9950408833176,
+  "pinned_test_passes": true,
+  "gs_norm_binary64_relerr_log2": -48.34350362932956,
+  "w/q min, max": [
+   0.05663336137001044,
+   6.3726693744785505
+  ],
+  "w max/min log2": 6.814101841955929,
+  "Babai k: max |coefficient|": 0.49970622463321085,
+  "Babai k: max |k(z_j)|": 26.65029555198756,
+  "kappa max log2": 13.853216394553746,
+  "root D11 vs q^2/w: max rel enclosure": 4.933585186979663e-90,
+  "leaf enclosure rel width max log2": -297.091409670616,
+  "binary64 leaf (squared norm) relerr max log2": -43.7308414210181,
+  "binary64 width relerr max log2": -44.72942665215206,
+  "min width - SIGMIN": 0.0032314949821143912,
+  "STOP - max width": 0.004496660554533793,
+  "C2_tree_test": true,
+  "certified": true,
+  "seconds": 3.2217156887054443
+ },
+ {
+  "seed": 102,
+  "shift_c": 0,
+  "prec_bits": 320,
+  "fG-gF=q_exact": true,
+  "||(f,g)||^2 / T": [
+   0.9815206299005133,
+   0.9815206299005133
+  ],
+  "q^2 mean(1/w) / T": [
+   0.9826680324975121,
+   0.9826680324975121
+  ],
+  "mean(w) vs integer norm, abs enclosure width": 4.429965943084668e-87,
+  "C1_exact_norm_test": true,
+  "gs_norm_binary64/T": 0.9826680324975137,
+  "pinned_test_passes": true,
+  "gs_norm_binary64_relerr_log2": -49.17487604807957,
+  "w/q min, max": [
+   0.0687838593171718,
+   6.4240387278915465
+  ],
+  "w max/min log2": 6.54526671536268,
+  "Babai k: max |coefficient|": 0.49968158174522515,
+  "Babai k: max |k(z_j)|": 26.255354223593706,
+  "kappa max log2": 12.344253544617702,
+  "root D11 vs q^2/w: max rel enclosure": 2.5888761996235046e-90,
+  "leaf enclosure rel width max log2": -297.4731105588903,
+  "binary64 leaf (squared norm) relerr max log2": -44.05034267867565,
+  "binary64 width relerr max log2": -45.05318287871723,
+  "min width - SIGMIN": 0.011399583274493752,
+  "STOP - max width": 0.015553113361697068,
+  "C2_tree_test": true,
+  "certified": true,
+  "seconds": 3.2313296794891357
+ },
+ {
+  "seed": 103,
+  "shift_c": 0,
+  "prec_bits": 320,
+  "fG-gF=q_exact": true,
+  "||(f,g)||^2 / T": [
+   0.9878355996018204,
+   0.9878355996018204
+  ],
+  "q^2 mean(1/w) / T": [
+   0.996191864609467,
+   0.996191864609467
+  ],
+  "mean(w) vs integer norm, abs enclosure width": 4.359274997184381e-87,
+  "C1_exact_norm_test": true,
+  "gs_norm_binary64/T": 0.9961918646094651,
+  "pinned_test_passes": true,
+  "gs_norm_binary64_relerr_log2": -48.87906315011429,
+  "w/q min, max": [
+   0.06921727713393802,
+   6.12030278227834
+  ],
+  "w max/min log2": 6.466327027202674,
+  "Babai k: max |coefficient|": 0.49894075298705226,
+  "Babai k: max |k(z_j)|": 25.12327528116271,
+  "kappa max log2": 12.593247430888969,
+  "root D11 vs q^2/w: max rel enclosure": 2.3001590915001787e-90,
+  "leaf enclosure rel width max log2": -297.4198425440156,
+  "binary64 leaf (squared norm) relerr max log2": -43.42545340428676,
+  "binary64 width relerr max log2": -44.424054172896376,
+  "min width - SIGMIN": 0.0024794065717834712,
+  "STOP - max width": 0.0034716404809445045,
+  "C2_tree_test": true,
+  "certified": true,
+  "seconds": 3.2488279342651367
+ },
+ {
+  "seed": 104,
+  "shift_c": 0,
+  "prec_bits": 320,
+  "fG-gF=q_exact": true,
+  "||(f,g)||^2 / T": [
+   0.985450128405106,
+   0.985450128405106
+  ],
+  "q^2 mean(1/w) / T": [
+   0.9670169311602823,
+   0.9670169311602823
+  ],
+  "mean(w) vs integer norm, abs enclosure width": 4.398547744906763e-87,
+  "C1_exact_norm_test": true,
+  "gs_norm_binary64/T": 0.985450128405106,
+  "pinned_test_passes": true,
+  "gs_norm_binary64_relerr_log2": -300.0,
+  "w/q min, max": [
+   0.03630598796100529,
+   6.353631209337965
+  ],
+  "w max/min log2": 7.451230030242596,
+  "Babai k: max |coefficient|": 0.49936464218844806,
+  "Babai k: max |k(z_j)|": 22.789072308023794,
+  "kappa max log2": 12.296095256236734,
+  "root D11 vs q^2/w: max rel enclosure": 2.86052110675181e-90,
+  "leaf enclosure rel width max log2": -297.7075411124423,
+  "binary64 leaf (squared norm) relerr max log2": -43.293586160873694,
+  "binary64 width relerr max log2": -44.29393562349243,
+  "min width - SIGMIN": 0.009549550311167554,
+  "STOP - max width": 0.01306097745651913,
+  "C2_tree_test": true,
+  "certified": true,
+  "seconds": 3.237593650817871
+ },
+ {
+  "seed": 105,
+  "shift_c": 0,
+  "prec_bits": 320,
+  "fG-gF=q_exact": true,
+  "||(f,g)||^2 / T": [
+   0.9851733663262648,
+   0.9851733663262648
+  ],
+  "q^2 mean(1/w) / T": [
+   0.9599127792061602,
+   0.9599127792061602
+  ],
+  "mean(w) vs integer norm, abs enclosure width": 4.484947789896003e-87,
+  "C1_exact_norm_test": true,
+  "gs_norm_binary64/T": 0.9851733663262648,
+  "pinned_test_passes": true,
+  "gs_norm_binary64_relerr_log2": -300.0,
+  "w/q min, max": [
+   0.08644785698337223,
+   5.74398266778444
+  ],
+  "w max/min log2": 6.054077385342845,
+  "Babai k: max |coefficient|": 0.49965847753431675,
+  "Babai k: max |k(z_j)|": 19.838424045253415,
+  "kappa max log2": 12.023138100384259,
+  "root D11 vs q^2/w: max rel enclosure": 1.9049769177300683e-90,
+  "leaf enclosure rel width max log2": -297.57380343034623,
+  "binary64 leaf (squared norm) relerr max log2": -42.664946406574636,
+  "binary64 width relerr max log2": -43.66516150339609,
+  "min width - SIGMIN": 0.009733239960441065,
+  "STOP - max width": 0.013308736695327283,
+  "C2_tree_test": true,
+  "certified": true,
+  "seconds": 3.2538564205169678
+ },
+ {
+  "seed": 106,
+  "shift_c": 0,
+  "prec_bits": 320,
+  "fG-gF=q_exact": true,
+  "||(f,g)||^2 / T": [
+   0.9628955444398258,
+   0.9628955444398258
+  ],
+  "q^2 mean(1/w) / T": [
+   0.9705779146393327,
+   0.9705779146393327
+  ],
+  "mean(w) vs integer norm, abs enclosure width": 4.406402294451239e-87,
+  "C1_exact_norm_test": true,
+  "gs_norm_binary64/T": 0.9705779146393329,
+  "pinned_test_passes": true,
+  "gs_norm_binary64_relerr_log2": -52.38997289884896,
+  "w/q min, max": [
+   0.026653216147538007,
+   6.639483999975968
+  ],
+  "w max/min log2": 7.960617685637219,
+  "Babai k: max |coefficient|": 0.4987468402386049,
+  "Babai k: max |k(z_j)|": 20.630681183656083,
+  "kappa max log2": 11.691437682045837,
+  "root D11 vs q^2/w: max rel enclosure": 1.968079828812058e-90,
+  "leaf enclosure rel width max log2": -297.69591362742835,
+  "binary64 leaf (squared norm) relerr max log2": -43.84175387377998,
+  "binary64 width relerr max log2": -44.83673144508661,
+  "min width - SIGMIN": 0.019531428732397993,
+  "STOP - max width": 0.026424357510137275,
+  "C2_tree_test": true,
+  "certified": true,
+  "seconds": 3.350358247756958
+ }
+]

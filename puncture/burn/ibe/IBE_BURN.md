@@ -626,7 +626,7 @@ output `cert_c1_128_128_16.json`; soundness test `cert_c1_check.py`.
 SIGMIN = 1.298280334344292 <= sigma' <= STOP = 1.7773 (both the binary64 values), and let mu, sigma be reals
 with |mu' - mu| <= 2^-23 and |sigma'/sigma - 1| <= 2^-24. Let P_C be the output law of
 `samplerz_c.samplerz(mu', sigma', SIGMIN)` on uniform bytes. Then
-  ln R_513(P_C || D_{Z, mu, sigma}) <= 4.757092411243042 * 10^-12.
+  ln R_513(P_C || D_{Z, mu, sigma}) <= 4.757092411243042 * 10^-12   (as a short literal bound: <= 4.758 * 10^-12).
 The same box is written in the checker (constants SIGMIN, STOP, DC, DS; the grids are asserted to end exactly
 on them). STOP covers every width the specification allows: exact widths are at most 1.7772159497 by the
 leaf lemma, so binary64 widths are at most 1.7772159497 (1 + 2^-24) < 1.77722011 < 1.7773.
@@ -672,7 +672,8 @@ m^2/(2 sigma'^2) - z0^2 c0 with m = z - r_f and c0 the binary64 constant INV_2SI
 
 Result (Lemma A): for raw shift <= 63,
   alpha_k - 1 in [-8.906 * 10^-12 - 2^-62 exp(x')/ccs_min, 8.906 * 10^-12],   ccs_min = 0.73047,
-and alpha_k = 0 exactly when the raw shift is >= 64. The checker uses the first enclosure only in cells where
+and a raw shift >= 64 forces alpha_k = 0 (not conversely: at width 1.35, centre 0.095, z0 = 17, b = 1 the raw
+shift is 63 and the threshold is already 0; the lower enclosure permits 0 there). The checker uses the first enclosure only in cells where
 x' < 63 ln 2 - 10^-6 for certain (which forces raw shift <= 63, asserted with E_X), and alpha_k in
 [0, 1 + 8.906 * 10^-12] otherwise. The scaling constant int(ccs 2^63) is the same for all 38 outputs of a call
 and cancels. The one library fact assumed and not proved here is that C `pow(y, 2.0)`, which Python calls for
@@ -705,6 +706,119 @@ not add (3.5).
 **(g) Not covered.** That the binary64 FFT, tree and recursion deliver inputs inside the box of (a) for every
 accepted basis (only observed); the gs_norm error; final rounding; FFT-Klein equivalence; the pow assumption
 in (d); any constant-time property. The 2^-123.75 figure stays conditional as before.
+
+### 3.8 The basis-dependent part: gs_norm and the leaf widths (added 2026-12-11; mine, no reader yet)
+
+Question (Ng): for the tightened generator, derive |gs_norm64/gs_norm - 1| <= 2^-22 and, for every leaf,
+|sigma'/sigma - 1| <= 2^-24 with SIGMIN <= sigma' <= STOP; say what follows from the acceptance test and what
+needs the solver. Answer: neither bound follows from the acceptance test, and the solver's reduction gives a
+bound that is about 4 bits short in the worst case. I give the two inequalities I cannot justify and a
+per-key certificate that replaces them (`extract/tree_cert.py`). Nothing here samples an identity.
+
+Notation: z_j the N roots, w_j = |f(z_j)|^2 + |g(z_j)|^2, u = 2^-53, T the norm threshold.
+
+**(a) What is exact or follows from exact inequalities.**
+1. ||(f, g)||^2 in `gs_norm` is computed on Python integers: exact.
+2. IF the exact inequalities mean(w) <= T and q^2 mean(1/w) <= T hold with T = 1.17^2 q (1 - 2^-21), then by
+   the leaf lemma (3.5a) every exact leaf width lies in [sigmin (1 + 2^-22), 1.77722), and since each term of
+   a mean of N positive numbers is at most N times the mean, q / (1.3689 N) <= w_j <= 1.3689 N q for every j.
+   So max w / min w <= (1.3689 N)^2 = 2^20.9. On the six keys it is 2^6.1 to 2^8.0.
+3. The exact root pivots are w_j and q^2 / w_j for ANY (F, G) with fG - gF = q. The exact tree does not depend
+   on which solution (F, G) is used. The binary64 tree does.
+
+**(b) First inequality I cannot justify: the binary64 norm test implies the exact one.** The second quantity
+is computed as q^2 times the squared norm of the coefficients of adj(g)/(f f* + g g*) and adj(f)/(f f* + g g*),
+with f f* + g g* formed in coefficient form through five binary64 FFT round trips and then transformed
+again. The absolute error of the computed w_j is of order u * (constant) * log N * sum_i w_i, about 10^-5
+here, the same at every root. A relative error bound at root j therefore needs a lower bound on w_j. Item
+(a)2 supplies one, but only from the exact inequality, which is the conclusion wanted: the argument is
+circular. Stated as the missing inequality:
+  binary64 test passes  =>  min_j w_j >= w_floor,   with w_floor far above the absolute FFT error.
+Without it, an (f, g) with some w_j below the error level makes the exact quantity large while the computed
+term w_j / fl(w_j)^2 can stay small. I have no example of such an (f, g) and expect them to be extremely rare
+(w_j is a sum of four squares of scale q), but the acceptance test does not exclude them, so "e_gs <= 2^-22
+for every accepted key" is not proved. Given the exact inequalities instead, the bound from (a)2 is
+u * const * log N * (1.3689 N)^2 = const * 2^-28.8 per transform; with five transforms and unevaluated
+constants this is borderline against 2^-22, so even the conditional statement is not established by a
+worked constant. Observed: 2^-48.3 to 2^-52.4 on four keys (on the other two the integer norm is the larger
+quantity and the test is exact).
+
+**(c) Second inequality I cannot justify: the leaves under q^2/w.** The root step computes
+  D11_j = G11_j - |G10_j|^2 / G00_j,   G11_j = |F(z_j)|^2 + |G(z_j)|^2,   G10_j / G00_j = k(z_j),
+  k = (F f* + G g*) / (f f* + g g*)   (the Babai coefficient of (F, G) relative to (f, g)),
+and exactly G11_j = q^2/w_j + |k(z_j)|^2 w_j. The subtraction cancels by the factor
+  kappa_j = G11_j / D11_j = 1 + |k(z_j)|^2 w_j^2 / q^2,
+so the relative error of the computed D11_j, and of every leaf below it, is of order u * kappa_j. As Ng says,
+fG - gF = q and the norm test put no bound on k: (F + c f, G + c g) passes both for every integer c.
+Measured on key 101 with exactly that substitution (`tree_cert_shift.json`); the exact tree is identical in
+every row:
+
+| c | max kappa | largest binary64 width error | within 2^-24 |
+|---|---|---|---|
+| 0 (solver output) | 2^13.9 | 2^-44.7 | yes |
+| 2^6 | 2^17.6 | 2^-40.6 | yes |
+| 2^10 | 2^25.4 | 2^-30.7 | yes |
+| 2^13 | 2^31.3 | 2^-26.9 | yes |
+| 2^16 | 2^37.3 | 2^-20.2 | no |
+| 2^20 | 2^45.3 | 2^-10.2 | no |
+
+So the width bound needs roughly kappa_j <= 2^31 at every root, with a margin still to be fixed by a real
+error analysis of the FFTs, the 15-digit root constants and the nine tree levels below.
+
+What the pinned solver gives. `reduce` leaves its loop only when the computed k rounds to 0 (the other exit,
+Size < size, cannot occur at the top level because f and g fit in 53 bits, so f_adjust = f, and at the last
+pass F_adjust = F). So every coefficient of the computed k is at most 1/2 in absolute value. The true
+coefficients are then at most 1/2 + eta, where eta is the error of that binary64 computation, whose bound
+again needs min_j w_j (it divides by w_j). Taking eta as small, |k(z_j)| <= N/2 (sum of N coefficients), and
+with (a)2,
+  kappa_j <= 1 + (N/2)^2 (1.3689 N)^2 = 2^38.9.
+That is the bound available from the acceptance test plus the solver's exit condition, and it is not enough:
+the table shows the tolerance failing between 2^31 and 2^37. The missing inequality is
+  |k(z_j)| w_j / q <= about 2^15   for every root j of every accepted key,
+against a provable 2^19.4. Typical values are far inside: |k(z_j)| is at most 19.8 to 26.7 on the six keys
+(coefficients up to 0.4997, as the exit condition predicts), w_j/q at most 6.4, kappa at most 2^13.9.
+The leaves under w do not involve (F, G) at all; their error is governed by max w / min w within paired
+entries (the harmonic mean is formed by the same kind of subtraction), bounded by 2^20.9 under (a)2, which
+looks sufficient but I did not carry the constants through.
+
+**(d) Repair: certify each key instead.** `tree_cert.py` takes the integer (f, g, F, G) and the binary64 tree
+the pinned code built, and decides with interval arithmetic (mpmath interval context, 320 bits, complex
+numbers as pairs of intervals, the pinned fft / split / LDL recursion mirrored operation by operation):
+- C0: fG - gF = q, in exact integer arithmetic.
+- C1: ||(f, g)||^2 <= T (integers) and the upper end of the enclosure of q^2 mean(1/w) is <= T,
+  T = fl(1.17^2 q)(1 - 2^-21). This replaces the binary64 norm test, so (b) is not needed.
+- C2: for each of the 1,024 leaves, SIGMIN <= sigma' <= STOP = 1.7773 on the binary64 values, and
+  |sigma'/sigma - 1| <= 2^-24 for every sigma in the enclosure of the exact width. This replaces (c).
+A key is accepted only if all hold. The certificate is about the tree actually stored, including the
+15-digit root constants and whatever (F, G) the solver returned. It relies on mpmath's interval arithmetic
+being correct; it is not formally verified. 3.3 s per key in Python.
+
+| Key | C1: q^2 mean(1/w) / T | gs_norm64 error | max w / min w | max kappa | Largest width error | sigma' - SIGMIN, min | STOP - sigma', min | Certified |
+|---|---|---|---|---|---|---|---|---|
+| 101 | 0.99504 | 2^-48.3 | 2^6.8 | 2^13.9 | 2^-44.7 | 0.0032 | 0.0045 | yes |
+| 102 | 0.98267 | 2^-49.2 | 2^6.5 | 2^12.3 | 2^-45.1 | 0.0114 | 0.0156 | yes |
+| 103 | 0.99619 | 2^-48.9 | 2^6.5 | 2^12.6 | 2^-44.4 | 0.0025 | 0.0035 | yes |
+| 104 | 0.96702 | exact (integer norm larger) | 2^7.5 | 2^12.3 | 2^-44.3 | 0.0095 | 0.0131 | yes |
+| 105 | 0.95991 | exact (integer norm larger) | 2^6.1 | 2^12.0 | 2^-43.7 | 0.0097 | 0.0133 | yes |
+| 106 | 0.97058 | 2^-52.4 | 2^8.0 | 2^11.7 | 2^-44.8 | 0.0195 | 0.0264 | yes |
+
+These are six keys generated under the original test; they show the certificate passes with about 20 bits to
+spare on them, not how often it would reject.
+
+**(e) Key distribution with the certificate.** The solver is deterministic, so C0, C1, C2 are a
+deterministic predicate A(f, g) on the proposal. The certified generator (propose (f, g); require C1, f and g
+invertible, solver succeeds, C2; else resample) outputs K_2 = the proposal law conditioned on A. From here on
+dNTRU^x in 3.1 and 3.2 is the assumption for K_2, a uniform unit against h = g/f with (f, g) from K_2. It is
+its own symbolic assumption. K_2 is not K_1 conditioned on an event of known probability: C1 and the binary64
+test can disagree within about 2^-48 of the threshold and on any (f, g) of the kind described in (b), and the
+rejection rate of C2 is unknown (0 of 6). C2 depends on the secret (F, G), so only the key generator can run
+it; the proof conditions on an honest generator, as it already does. The extraction benchmark of 5a was not
+rerun: it still uses the original generator and sampler, and 228 MiB remains that baseline.
+
+**(f) Status.** With the certified generator, the box of 3.7(a) holds for the tree of every accepted key,
+by a per-key computation instead of a uniform proof. What a uniform proof would need is in (b) and (c). Not
+touched here: the centre error over every reachable integer history (next), final rounding, randomised
+FFT-Klein equivalence, and the hardness terms; 2^-123.75 stays conditional.
 
 What the inequalities are conditional on:
 1. A value for eps_samp (SD form) or rho_a (Renyi form) for the code actually run: see above.
