@@ -723,8 +723,11 @@ Notation: z_j the N roots, w_j = |f(z_j)|^2 + |g(z_j)|^2, u = 2^-53, T the norm 
    the leaf lemma (3.5a) every exact leaf width lies in [sigmin (1 + 2^-22), 1.77722), and since each term of
    a mean of N positive numbers is at most N times the mean, q / (1.3689 N) <= w_j <= 1.3689 N q for every j.
    So max w / min w <= (1.3689 N)^2 = 2^20.9. On the six keys it is 2^6.1 to 2^8.0.
-3. The exact root pivots are w_j and q^2 / w_j for ANY (F, G) with fG - gF = q. The exact tree does not depend
-   on which solution (F, G) is used. The binary64 tree does.
+3. The exact root pivots are w_j and q^2 / w_j for ANY (F, G) with fG - gF = q. The exact pivots and leaf widths
+   do not depend on which solution (F, G) is used. The rest of the exact tree does: the root multiplier
+   L10 = G10 / w becomes L10 + c under (F + c f, G + c g), and the sampler uses it in t0 + (t1 - z1) L10
+   (corrected 2026-12-11 after Ng; the earlier text said the whole exact tree is invariant). The binary64
+   pivots depend on (F, G) as well. The centre analysis in 3.9 uses the (F, G) the solver returned.
 
 **(b) First inequality I cannot justify: the binary64 norm test implies the exact one.** The second quantity
 is computed as q^2 times the squared norm of the coefficients of adj(g)/(f f* + g g*) and adj(f)/(f f* + g g*),
@@ -750,8 +753,8 @@ and exactly G11_j = q^2/w_j + |k(z_j)|^2 w_j. The subtraction cancels by the fac
   kappa_j = G11_j / D11_j = 1 + |k(z_j)|^2 w_j^2 / q^2,
 so the relative error of the computed D11_j, and of every leaf below it, is of order u * kappa_j. As Ng says,
 fG - gF = q and the norm test put no bound on k: (F + c f, G + c g) passes both for every integer c.
-Measured on key 101 with exactly that substitution (`tree_cert_shift.json`); the exact tree is identical in
-every row:
+Measured on key 101 with exactly that substitution (`tree_cert_shift.json`); the exact pivots and widths are identical
+in every row:
 
 | c | max kappa | largest binary64 width error | within 2^-24 |
 |---|---|---|---|
@@ -819,6 +822,119 @@ rerun: it still uses the original generator and sampler, and 228 MiB remains tha
 by a per-key computation instead of a uniform proof. What a uniform proof would need is in (b) and (c). Not
 touched here: the centre error over every reachable integer history (next), final rounding, randomised
 FFT-Klein equivalence, and the hardness terms; 2^-123.75 stays conditional.
+
+### 3.9 Centre error over all targets and histories (added 2026-12-11; mine, no reader yet)
+
+Question (Ng): for every certified key, every identity-hash output and every integer history reachable under
+C-1, show |mu' - mu| <= 2^-23 and |mu'| < 2^52 at all 2,048 calls, mu being the exact centre on the same
+preceding integers. Result: a per-key checker (`extract/centre_cert.py`), not a uniform proof.
+- For the pinned target computation the enclosure is 2^-20.7 to 2^-21.3 on the six keys, 3.3 to 5.0 times
+  the tolerance. This is inconclusive, not a reachable violation: the largest error I could produce is
+  2^-32.3.
+- With the target reduced modulo the integers in exact arithmetic before the FFT (extraction revision E-1,
+  defined in (e)), the enclosure is 2^-27.0 to 2^-28.2 on the six keys, 16 to 36 times inside the tolerance.
+
+**(a) Setting.** u = 2^-53. Norm of a vector x of n FFT values: ||x|| = sqrt(sum |x_j|^2 / n), which is the
+Euclidean norm of the coefficient vector; split and merge with exact roots are isometries between ||x|| and
+the pair norm sqrt(||x0||^2 + ||x1||^2). Rounding model: binary64, round to nearest, no underflow, and
+|fl(xy) - xy| <= sqrt(5) u |xy| for the complex product (Brent, Percival, Zimmermann), CPython's formula
+without fused multiply-add. Multiplications by 0.5, i and -i are exact. The root tables are 15-digit
+constants: eps_w(n) = max |w' - w|, up to 6.54 u, enters every split and merge of size n >= 4. Per-level
+constant c(n) = eps_w(n) + (1 + sqrt 5) u (9.32 u at n = 1024), c(2) = u. A cascade of merges up to size n
+has relative error rho(n), rho(2) = 0, rho(n) = (1 + rho(n/2))(1 + c(n)) - 1; rho(1024) = 76.1 u.
+
+**(b) Two exact facts used.** Both follow from G = L D L* at a node and from the split identity
+(1/n) sum_j X_j |x_j|^2 = (1/(n/2)) sum_i (x0, x1)_i G_child,i (x0, x1)_i^*.
+1. Residual. For exact inputs t and returned integers z at a node, with rho_l = (exact centre) - z at each
+   call below it: (1/n) sum_j (t - z)_j G_j (t - z)_j^* = sum over the leaves below of d_l (rho_l,a^2 +
+   rho_l,b^2). Hence ||t1 - z1|| <= rho_max sqrt(2 sum_{leaves under D11} d_l / min_j D11_j), with
+   rho_max = 19 + (centre error), since C-1 returns z with |z - mu'| <= 19.
+2. Gain. The exact centres are affine in the node input for fixed integers. An error e in the input pair
+   changes the centre at a leaf l below by at most ||e|| sqrt(lambda_max(G_node) / d_l). For a child built from
+   a pivot vector X, the eigenvalues of its Gram matrix at slot i are X_2i and X_2i+1, so lambda_max = max X.
+
+**(c) Error terms at one node** (computed inputs t0', t1' with errors e0, e1; stored multiplier l', exact l;
+R1 the residual bound of (b)1; T0, T1 bounds on the exact input norms):
+- split of t1': c(n) ||t1'||, an input error of the second child;
+- z1' assembled by the merges: ||z1' - z1|| <= rho(n) (T1 + R1);
+- t0b' = fl(t0' + fl(fl(t1' - z1') l')) against the exact step applied to the same erroneous input,
+  t0 + e0 + (t1 + e1 - z1) l: the difference omega satisfies
+  ||omega|| <= max|l' - l| (R1 + ||e1||) + max|l'| rho(n)(T1 + R1) + (1 + sqrt 5) u max|l'| ||t1' - z1'||
+              + u ||t0b'||;
+- split of t0b': c(n) ||t0b'||; omega and this are input errors of the first child, whose exact input has
+  norm at most T0 + max|l| R1.
+The centre error at a leaf is at most the sum, over the nodes on its path, of (gain of the child entered) x
+(input error created at that node), plus the target error carried from the root. The checker also runs the
+plain recursion ||e0b|| <= ||e0|| + max|l'| (||e1|| + ...) to bound the computed magnitudes, and uses whichever
+of the two bounds is smaller at each child. max|l'|, max|l' - l|, the pivots and leaves come from the stored
+binary64 tree and the interval tree of the same key (as in 3.8d). The induction is over the call order: the
+bound at a call uses rho_max only for integers already returned; the checker requires the final bound to be
+at most 2^-20, the allowance built into rho_max.
+
+**(d) Pinned target.** t = (fft(c) fft(-F) / q, -fft(c) fft(-f) / q), c any vector in [0, q)^N, so
+||c|| <= (q - 1) sqrt N and ||t0|| <= max|F(z_j)| sqrt N, ||t1|| <= max|f(z_j)| sqrt N: up to 2^22.1 and 2^17.6.
+
+| Key | max \|L10\| root | max \|L10' - L10\|, all nodes | Bound on \|mu' - mu\| | Bound / 2^-23 | Bound on \|mu'\| | Result |
+|---|---|---|---|---|---|---|
+| 101 | 26.65 | 2^-39.1 | 2^-20.67 | 5.02 | 2^22.1 | inconclusive |
+| 102 | 26.26 | 2^-39.1 | 2^-21.04 | 3.88 | 2^21.4 | inconclusive |
+| 103 | 25.12 | 2^-39.1 | 2^-21.07 | 3.81 | 2^21.2 | inconclusive |
+| 104 | 22.79 | 2^-39.8 | 2^-20.93 | 4.20 | 2^21.7 | inconclusive |
+| 105 | 19.84 | 2^-38.8 | 2^-21.27 | 3.32 | 2^21.4 | inconclusive |
+| 106 | 20.63 | 2^-39.1 | 2^-21.24 | 3.38 | 2^21.1 | inconclusive |
+
+|mu'| < 2^52 holds with 30 bits to spare. First operation whose bound alone exceeds the tolerance: at the
+root, the product of L10 with the merged z1, i.e. the error of the nine merge levels that assemble z1,
+multiplied by the root multiplier:
+  (gain of the first child) x max|L10'| (19.8 to 26.7) x rho(1024) (76.1 u) x (||t1|| + R1)  =  2^-22.85 to 2^-23.28,
+above 2^-23 by itself on four of the six keys (101 to 104). On key 101 the same term at sizes 512, 256, 128
+adds 2^-24.0, 2^-24.6, 2^-25.2: there the input norm is that of t0, about 2^22, and max|L10| is below 1.
+Why this is inconclusive and not a violation: the bound takes ||c|| at its maximum together with the largest
+|f(z_j)| and |L10| over the slots and assumes every rounding error aligned. Observed on key 101
+(`centre_test_seed101.json`, 200-bit replay on the same integers): 2^-34.1 on 20 hashed identities, 2^-33.8 for
+c = (q-1, ..., q-1), and 2^-32.3 for c aligned with the slot of largest |F(z_j)| (centres up to 107,835).
+I have no target or history that comes within 9 bits of the tolerance, and no proof that none exists.
+Tightening the enclosure (per-slot instead of maximum norms; exact root constants would remove 6.5 u of the
+9.3 u) might recover the factor 3.3 to 5; I did not pursue it because (e) removes the large quantity itself.
+
+**(e) Extraction revision E-1: reduce the target before the FFT.** Replace the target by
+  u0 = (-c F) mods q,  u1 = (c f) mods q   (ring products in exact integer arithmetic, coefficients reduced
+  to [-q/2, q/2]),   t = (fft(u0) / q, fft(u1) / q),
+run the same recursion, and output s = (u0 g + u1 G, -u0 f - u1 F) / q - z B (the division is exact).
+In exact arithmetic t differs from the pinned target by an integer vector m, every centre shifts by the
+corresponding integer, and D_{Z, mu + k} = k + D_{Z, mu}; so z + m has the law of the pinned z and s has the
+same law. This equivalence is for the exact recursion only; the binary64 executions differ. Now
+||t0||, ||t1|| <= sqrt(N) / 2 = 16 whatever c is, and the intermediate norms are set by the residual bound.
+
+| Key | Bound on \|mu' - mu\| | Bound / 2^-23 | Bound on \|mu'\| | Largest term | C3 |
+|---|---|---|---|---|---|
+| 101 | 2^-27.31 | 0.051 | 2^15.4 | stored L10 error x residual, size 512: 2^-27.8 | yes |
+| 102 | 2^-27.52 | 0.044 | 2^15.3 | same, 2^-28.2 | yes |
+| 103 | 2^-27.23 | 0.053 | 2^15.3 | same, 2^-27.8 | yes |
+| 104 | 2^-27.30 | 0.051 | 2^15.2 | same at size 1024, 2^-28.1 | yes |
+| 105 | 2^-28.15 | 0.028 | 2^14.9 | same, 2^-28.9 | yes |
+| 106 | 2^-27.03 | 0.061 | 2^15.1 | same, 2^-27.3 | yes |
+
+Test C3 for a key: the E-1 bound is at most 2^-23 (and at most 2^-20, and all magnitudes below 2^52).
+Observed with E-1 on key 101, the same 25 points: largest centre error 2^-38.2, centres up to 72, the
+preimage relation s1 + s2 h = c holds in all 25, and ||s|| is 193,393 to 206,196 as for the pinned target.
+Cost: two exact ring products per extraction (q = 1 mod 2N, so a number-theoretic transform applies); not
+benchmarked. The same change removes the large cancellation in the final step z B, which is not analysed here.
+
+**(f) Key distribution.** C3 is again a deterministic predicate on (f, g) through the solver's (F, G) and the
+stored tree. If adopted, the generator outputs K_3 = the proposal law conditioned on C0, C1, C2, C3, and
+dNTRU^x is assumed for K_3 as its own symbolic assumption, replacing K_2. All six keys pass C3 under E-1 and
+none passes it under the pinned target; the rejection rate on fresh proposals is unknown.
+
+**(g) What this does and does not establish.** For a key passing C0 to C3 and extraction E-1 with sampler
+C-1: every centre passed to SamplerZ is within 2^-23 of the exact centre on the same integers and below 2^52
+in magnitude, for every c in [0, q)^N and every reachable history, given the rounding model in (a), the
+interval tree (mpmath, not formally verified) and my derivation in (b) and (c), which nobody has checked.
+Together with C2 this puts every SamplerZ input in the box of 3.7(a). Not covered: underflow, a platform that
+contracts products into fused operations in a way the model does not bound, an implementation that rebuilds
+rather than reuses the checked tree, the final rounding, randomised FFT-Klein equivalence, the hardness
+terms. No extraction has been benchmarked with C-1, E-1 or certified keys; 228 MiB remains the original
+baseline and 2^-123.75 stays conditional.
 
 What the inequalities are conditional on:
 1. A value for eps_samp (SD form) or rho_a (Renyi form) for the code actually run: see above.
