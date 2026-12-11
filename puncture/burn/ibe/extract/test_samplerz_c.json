@@ -1,0 +1,43 @@
+{
+ "revision": "C-1 (2026-12-11): reject current proposal when raw_shift >= 64",
+ "cases": 7991,
+ "raw63": 760,
+ "raw64plus": 5737,
+ "raw_le_62": 1494,
+ "failures": [],
+ "pinned_accepts_saturated_with_U0": 5572,
+ "C_rejects_saturated_with_U0": 5572,
+ "saturated_with_zc_pinned_ge_1": 5572,
+ "raw_shift_values_seen_near_boundary": {
+  "60": 8,
+  "61": 15,
+  "62": 8,
+  "63": 760,
+  "64": 730,
+  "65": 626,
+  "66": 560,
+  "67": 524,
+  "68": 506,
+  "69": 444,
+  "70": 419,
+  "71": 365,
+  "72": 324,
+  "73": 249,
+  "74": 191,
+  "75": 174,
+  "76": 140,
+  "77": 110,
+  "78": 112,
+  "79": 112,
+  "80": 60,
+  "81": 49,
+  "82": 21,
+  "83": 21
+ },
+ "max_raw_shift_seen": 83,
+ "random_stream_agreement": [
+  20000,
+  20000
+ ],
+ "failures_count": 0
+}

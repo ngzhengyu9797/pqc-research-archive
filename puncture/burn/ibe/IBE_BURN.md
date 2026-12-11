@@ -397,6 +397,10 @@ Route B is valid because the pinned code and the rejecting variant agree unless 
 accepted, so the pool's statistical distance is at most the summed mass. Route C is the one that keeps the
 target; it changes extraction only, so it is a change to setup, not to encapsulation or decapsulation.
 
+> Correction (2026-12-11): (c) and (d) below are superseded by 3.6. The claim K <= 1.001 is false, the
+> quoted ||e_s|| omits the ideal mass outside the proposal outputs, and the thresholds of (d) and items 2, 4
+> and 6 of the specification are not certified. They are kept for the record only.
+
 **(c) One per-call bound, no composition through an intermediate.** Fix a history. Let S = D_{Z, mu*, sigma*}
 be the ideal law at the exact-arithmetic centre and width, P the code's law at the binary64 inputs it actually
 receives, and eps(z) = P(z)/S(z) - 1 for every integer z (so eps = -1 outside the support of P). Then, as an
@@ -442,6 +446,168 @@ ln R_a(pool) <= 2^-8, so 2^-36.0 per call.
 6. The discrete-Gaussian moment bounds behind (c).
 The first unsupported inference is now item 4 together with the saturation of (b): until the code rejects at
 s >= 64 (or route A or B is taken), no precision of the tree and centres gives an order-513 bound.
+
+### 3.6 SamplerZ revision C and a direct per-call bound (added 2026-12-11; mine, no reader yet)
+
+This section supersedes 3.5(c) and 3.5(d). Two errors in them were found by the reviewer of commit 037b102:
+the envelope K <= 1.001 is false under 3.5's own definition (at dc = 2^-23, ds = 2^-24 one archived row has
+max eps = 7.7 * 10^-6, so (1 + max eps)^511 = 1.004), and `joint_budget.py` summed ||eps||^2 over the
+proposal outputs only, omitting eps = -1 on the ideal mass outside them. The tolerances of 3.5(d) were
+therefore not certified. Nothing below uses K or an L^2 norm.
+
+**(a) Revision C, pinned.** `extract/samplerz_c.py`, revision string "C-1". The only change from the pinned
+`samplerz.py` (falcon.py 5145a81) is in berexp: with raw_shift = int(x * ILN2) computed as in the pinned code,
+  raw_shift >= 64  =>  the current proposal is rejected and the sampling loop continues.
+It is implemented as zc_C = ((approxexp(r, ccs) - 1) >> min(raw_shift, 63)) AND mask, mask = all-ones if
+raw_shift < 64, else 0; the lazy 8-byte comparison "U < zc" is left untouched, and no U is below 0. Input
+condition (binary64): SIGMIN <= sigma < 1.8205, as for the pinned code. This is a change to extraction
+(setup) only; encapsulation and decapsulation are unchanged. The original pinned sampler is not altered and
+every statement of 3.4 about it stands.
+
+Boundary test (`test_samplerz_c.py`, crafted byte streams so that the 2^-64 events are hit deterministically;
+13 fixed widths x 10 centres plus 4,000 random inputs, every proposal (z0, b)):
+
+| Raw shift | Proposals tested | Enumerated law | Pinned code | Revision C |
+|---|---|---|---|---|
+| <= 62 (1% sample) | 1,494 | accept iff U < zc | as enumerated | as enumerated |
+| 63 | 760 | accept iff U < zc, zc = (approxexp - 1) >> 63, 0 or 1 | as enumerated | as enumerated (same as pinned) |
+| 64 to 83 | 5,737 | pinned: accept iff U < (approxexp - 1) >> 63; C: never | accepts at U = 0 in 5,572 cases | rejects, reads exactly one further proposal, in all 5,737 |
+
+For each proposal U ranges over 0, 1, 2^64 - 1 and zc - 1, zc, zc + 1. No mismatch with the enumerated law;
+on a rejection both codes consume the same number of bytes; on 20,000 random streams the two codes return
+the same integer (they differ with probability below 2^-122 per iteration, see (b)).
+
+**(b) Masked decision and the retry path.** What was assessed (`retry_c.py`), and what was not:
+- Decision. The mask replaces a data-dependent branch. In a constant-time port it is computed without a
+  branch from the shift count (sign bit of raw_shift - 64) and applied before the comparison, so a masked
+  proposal executes the same instructions as any rejected proposal. raw_shift must be computed from x
+  without a saturating or trapping float-to-int conversion (x < 2^7 here, see (c)).
+- Comparison bytes. Each byte is uniform and the loop continues iff it equals the corresponding byte of zc,
+  probability exactly 1/256 whatever zc is, zc = 0 included. So the number of bytes read per iteration has
+  the same law for every input and every proposal: Pr[at least i + 1 bytes] = 256^-i, mean 1.00392. An
+  implementation that reads all 8 bytes unconditionally removes even that.
+- Iterations. The number of iterations is geometric with the per-iteration acceptance probability
+  p(mu, sigma), exact for given inputs. Over 60,196 grid inputs (201 widths x 298 centres):
+  p in [0.58495791749514, 0.58495791749516], max/min - 1 = 2^-45.4, mean 1.7095 iterations; revision C lowers
+  p by at most 2^-122.2 relative to pinned, and a proposal is masked with probability at most 2^-58.2. So
+  the retry count is not constant, but its law is the same for all inputs up to 2^-45.4 on the grid tried.
+  That is the isochrony notion of Howe et al., not a fixed iteration count; the 2^-45.4 is a grid maximum,
+  not a bound, and I did not turn it into a leakage statement over 2^28 calls.
+- Empirical. 200,000 calls with identical streams: outputs, iteration counts and byte counts identical to the
+  pinned code; 1.7089 iterations and 18.80 bytes per call, 11.0039 bytes per iteration, at most 16 iterations.
+- Not assessed: wall-clock timing. The prototype is Python and is not constant time anywhere (big-integer
+  arithmetic, table loop over Python ints, floats). No C implementation of revision C exists, so no timing
+  measurement of the retry path exists either. A fixed-iteration variant (always k proposals, select the
+  first accepted with masks) fails with probability 0.415^k, i.e. k = 101 for 2^-128, about 59 times the mean
+  work; I did not adopt it.
+
+**(c) Direct bound on ln R_513(P_C, S_exact).** Sampler inputs: binary64 mu' and sigma'. Ideal law
+S_exact = D_{Z, mu, sigma} with mu = mu' - c, sigma = sigma'/(1 + t), |c| <= dc, |t| <= ds. Let s = floor(mu'),
+r' = mu' - s (exact in binary64 for |mu'| < 2^52), k = z - s in {-18, ..., 19} the 38 outputs revision C can
+produce, m = k - r'. One loop iteration proposes k with probability RCDT-prob(z0(k))/2 and accepts with
+probability zc/2^64, so with c0 the binary64 constant INV_2SIGMA2 as a real number,
+  P_C(k) is proportional to tau_k alpha_k exp(-m^2 / (2 sigma'^2)),
+  tau_k = RCDT-prob(z0) exp(z0^2 c0),   alpha_k = (zc / 2^64) / (ccs_eff exp(-x')),
+x' = m^2/(2 sigma'^2) - z0^2 c0 the exact real exponent, ccs_eff = 2 int(ccs 2^63)/2^64 (one constant per
+call, so its rounding cancels in the normalisation). Then exactly, with w the restriction of S_exact to the
+38 points renormalised and out the ratio of S_exact-mass off those points to the mass on them,
+  1 + eps_k = P_C(k)/S_exact(k) = q_k (1 + out) / (1 + sum_j w_j (q_j - 1)),   q_k = tau_k alpha_k exp(d_k),
+  d_k = ((m + c)^2 (1 + t)^2 - m^2) / (2 sigma'^2),
+which includes the normalisation of P_C after all rejections. With phi(e) = (1 + e)^a - 1 - a e (convex,
+phi(0) = 0) and eps = -1 off the support,
+  R_a^(a-1) = 1 + sum_{k in Z} S(k) phi(eps_k)
+  ln R_a <= [ sum_{38 points} S_hi(k) max(phi(eps_lo(k)), phi(eps_hi(k))) + (a - 1) out_hi ] / (a - 1).
+The ideal normaliser is enclosed: it enters only through w (a ratio on the support) and out, and out is
+bounded by two geometric tails starting at distance 18 - dc.
+
+Enclosures used (`certify_c.py`):
+- tau_k: 19 exact rationals times exp, by mpmath interval arithmetic. tau_k/tau_0 - 1 lies in
+  [-0.00327, 0], reaching -3.5 * 10^-4 and -3.3 * 10^-3 only at z0 = 17, 18; never positive.
+- alpha_k <= 1 + E, alpha_k >= 1 - E - 2^-64 exp(x')/ccs if x' < 63 ln 2 - 10^-6, else alpha_k >= 0 (this
+  covers raw shift 63 with zc = 0 and every masked proposal). E = 9.13 * 10^-12 is the sum of:
+  polynomial against exp(-r) on [-2^-30, ln 2 + 2^-30], 5.35 * 10^-12 relative (interval evaluation of the
+  coefficient differences from the Taylor series on 4,096 subintervals, plus the Lagrange remainder);
+  the constants LN2 and ILN2, which are 12-digit decimals, 3.55 * 10^-12 (64 |LN2 - ln 2| plus rounding);
+  rounding of x in binary64, 2^-42; integer truncations in approxexp, below 2^-59. The floor and the "- 1"
+  only lower alpha.
+  The rounding bounds for x and r (five and three floating-point operations) are hand counts under IEEE
+  round-to-nearest, not machine-checked.
+- d_k, w_j, out: interval arithmetic over cells of (r', sigma', c, t). The sum over j uses
+  sum_j w_j = 1, so only the small quantities q_j - 1 are multiplied by enclosed weights.
+- phi(e) <= (a(a-1)/2) e^2 max(1, (1 + e)^(a-2)) is applied pointwise to the enclosed eps_k (Lagrange
+  remainder), not to a global maximum.
+The box: r' in [0, 1), sigma' in [SIGMIN, 1.77722 (1 + ds)], 128 x 128 cells, and (c, t) in 32 x 32 cells.
+Status of the computation: the interval arithmetic over cells runs in binary64 numpy with every enclosure
+padded outward by 10^-12 relative. It is a computer-assisted bound with explicit padding, not a formally
+verified interval computation. Soundness test: the exact law of the code (integer arithmetic, 300-bit ideal)
+at 3,000 points of the box including its corners gives at most 3.985 * 10^-12 against the bound
+4.458 * 10^-12 (ratio 0.894); the continuous first-order value (a/2)(dc^2/sigma^2 + 2 ds^2) there is
+3.98 * 10^-12.
+
+**(d) Results.** Target per call: 2^-8 / (131,068 * 2,048) = 1.4552 * 10^-11.
+
+| Tolerances (dc absolute, ds relative) | Bound on sup ln R_513 per call | Fraction of target | Certified |
+|---|---|---|---|
+| dc = 0, ds = 0 (revision C alone, all inputs in the box) | 1.3 * 10^-19 | 9 * 10^-9 | yes |
+| observed maxima as tolerances: 2^-33.1, 2^-43.66 | 2.9 * 10^-18 | 2 * 10^-7 | yes |
+| 2^-24, 2^-25 | 1.115 * 10^-12 | 0.077 | yes |
+| **2^-23, 2^-24** | **4.458 * 10^-12** | **0.306** | **yes** |
+| 2^-22.75, 2^-23.75 | 6.304 * 10^-12 | 0.433 | yes |
+| 2^-23, 2^-23.5 | 6.518 * 10^-12 | 0.448 | yes |
+| 2^-22.63, 2^-23.50 (the 3.5(d) equal split) | 8.164 * 10^-12 | 0.561 | yes |
+| Frontier, centre only: 2^-21.69, 0 | 1.451 * 10^-11 | 0.997 | yes |
+| Frontier, width only: 0, 2^-22.57 | 1.451 * 10^-11 | 0.997 | yes |
+| Frontier, dc/sigmin = sqrt(2) ds: 2^-22.22, 2^-23.10 | 1.421 * 10^-11 | 0.977 | yes |
+| 2^-22.20, 2^-23.075 | 1.472 * 10^-11 | 1.011 | no |
+
+The frontier rows are the largest tolerances, to 0.01 bit, for which the computed bound stays below the
+target; the true frontier is slightly further out because the bound is about 12% above the exact value.
+Against the uncertified 3.5(d) figures: its single-error limits 2^-21.63 (centre) and 2^-22.50 (width) were
+0.06 and 0.07 bits too generous; its equal split 2^-22.63 with 2^-23.50 does certify, because 3.5 added the
+two errors linearly and they are in fact close to orthogonal.
+
+**(e) Specification taken from this calculation** (replaces items 1, 2, 4 and 6 of 3.5's list; items 3 and 5
+stand):
+1. Sampler: revision C-1.
+2. At every call, for every accepted basis and every history: |mu' - mu| <= 2^-23 and
+   |sigma'/sigma - 1| <= 2^-24, with SIGMIN <= sigma' in binary64 and sigma <= 1.77722. Then
+   ln R_513 <= 4.458 * 10^-12 per call, 1.20 * 10^-3 = 2^-9.7 for the pool, 0.306 of the 2^-8 budget. Against
+   the observed maxima (2^-33.11 and 2^-43.67) this leaves 10.1 bits for the centre and 19.7 bits for the
+   width. The unused 0.69 of the budget is where the exact-recursion-against-forward-law ratio
+   (about 2^-34 per extraction, 2^-17 for the pool, if item 5 of 3.5 is proved) has to fit.
+3. Key-generation margin. Accept (f, g) only if the computed gs_norm <= 1.17^2 q (1 - 2^-21). If the
+   binary64 gs_norm is within relative e_gs <= 2^-22 of exact (observed 2^-48.3; no uniform bound), then by
+   the leaf lemma every exact leaf width is at least about sigmin (1 + 2^-22 - e_gs/2) >= sigmin (1 + 2^-23),
+   so every binary64 width within 2^-24 (relative) of it is >= SIGMIN, and every exact width is <= 1.77722.
+   That is the box of (c).
+4. The first step still without support is unchanged in kind and now has numbers: a uniform rounding-error
+   analysis of the pinned FFT, tree and recursion showing 2^-23 / 2^-24 at every call and e_gs <= 2^-22, for
+   every accepted basis. Final rounding (3.5 item 3) and randomised FFT-Klein equivalence (item 5) follow it.
+
+**(f) Key distribution after the margin.** Let K_0 be the law of (h, B) from the benchmark generator as
+measured (threshold 1.17^2 q) and T the event that the computed gs_norm is <= 1.17^2 q (1 - 2^-21). The
+generator rejects and resamples on the norm test, and the later tests (f and g invertible, NTRU equation
+solvable) do not depend on the threshold, so the tightened generator outputs exactly K_1 = K_0 conditioned
+on T. From here on dNTRU^x in 3.1 and 3.2 is the assumption for K_1: h drawn from K_1 against a uniform
+unit. Relation to the earlier statement: the statistical distance between K_0 and K_1 is
+p_gap = Pr_{K_0}[not T], so Adv_dNTRU^x(K_1) <= Adv_dNTRU^x(K_0) + p_gap for the same distinguisher.
+p_gap is not small: among 3,000 proposals of the benchmark generator (`gsnorm_margin.py`) 195 pass the norm
+test (6.5%), all within 5% of the threshold and 116 within 1%, which extrapolates to p_gap of about
+2^-15 for the 2^-21 margin (an estimate from a density, not a measurement of the sliver). So the K_1
+assumption cannot usefully be derived from the K_0 one at a 2^-128 scale; it is made directly. K_1 is the
+same generator with the constant 1.17^2 replaced by 1.17^2 (1 - 2^-21), so I see no reason for it to be a
+weaker or stronger assumption than K_0, but that is a judgement, not an argument. The six benchmark keys of
+3.4 were generated under K_0; their gs_norm ratios to the threshold are 0.9706 to 0.9962
+(`leaf_lemma_check.json`), so all six also pass the tightened test and lie in the support of K_1.
+The assumption remains symbolic either way; no estimate of dNTRU^x at q = 8,380,417 is offered here.
+
+**(g) What this does and does not establish.** Established, subject to the status note in (c): for
+revision C and any inputs meeting item 2 of (e), one direct order-513 bound per call, with normalisation
+after rejection and the full ideal support. Not established: that the code meets item 2 (only observed, on
+six keys); the gs_norm error; the final rounding; randomised FFT-Klein equivalence; constant-time behaviour
+of any implementation. The 2^-123.75 figure of 3.3 stays conditional on the illustrative inner probability
+2^-128 and on all of these. The 228 MiB measurement of 5a is unaffected by revision C (the two codes return
+identical outputs on identical streams except with probability below 2^-122 per iteration).
 
 What the inequalities are conditional on:
 1. A value for eps_samp (SD form) or rho_a (Renyi form) for the code actually run: see above.

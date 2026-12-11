@@ -1,0 +1,47 @@
+{
+ "grid_inputs": 60196,
+ "accept_prob_C_min": 0.5849579174951428,
+ "at_min": [
+  0.41796875,
+  1.7748212716072032
+ ],
+ "accept_prob_C_max": 0.5849579174951552,
+ "at_max": [
+  0.09375,
+  1.2982803343454727
+ ],
+ "max/min - 1": 2.139800254105048e-14,
+ "log2(max/min - 1)": -45.409517198087215,
+ "expected_iterations_min_max": [
+  1.709524685608315,
+  1.7095246856083515
+ ],
+ "largest_accept_prob_change_pinned_minus_C_log2": -122.17514067683298,
+ "largest_prob_a_proposal_is_masked_log2": -58.17514067683298,
+ "comparison_bytes_expected": 1.003921568627451,
+ "empirical": {
+  "calls": 200000,
+  "outputs_iterations_bytes_identical_to_pinned": true,
+  "mean_iterations": 1.708925,
+  "mean_bytes": 18.80491,
+  "bytes_per_iteration": 11.003941074067031,
+  "max_iterations": 16,
+  "iteration_histogram": {
+   "1": 117084,
+   "2": 48509,
+   "3": 20049,
+   "4": 8456,
+   "5": 3470,
+   "6": 1402,
+   "7": 610,
+   "8": 236,
+   "9": 106,
+   "10": 46,
+   "11": 15,
+   "12": 12,
+   "13": 3,
+   "14": 1,
+   "16": 1
+  }
+ }
+}

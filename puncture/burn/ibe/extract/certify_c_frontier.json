@@ -1,0 +1,199 @@
+{
+ "note": "bisection log of certify_c.py frontier (centre only, width only; stopped during the balanced direction) and of the balanced direction dc = SIGMIN*e, ds = e/sqrt(2) rerun separately with the same bound() and grid nr=128,nsig=128,nsub=32",
+ "target_per_call": 1.4552359331129643e-11,
+ "largest_certified": {
+  "centre_only_log2_dc": -21.6875,
+  "width_only_log2_ds": -22.56640625,
+  "balanced": {
+   "log2_dc": -22.223398065583876,
+   "log2_ds": -23.1,
+   "lnR_bound": 1.4213967963071476e-11,
+   "bound/target": 0.9767466319131979,
+   "certified": true
+  }
+ },
+ "runs": [
+  {
+   "log2_dc": -23.0,
+   "log2_ds": null,
+   "lnR_bound": 2.3523442808669167e-12,
+   "bound/target": 0.16164693486058343,
+   "certified": true
+  },
+  {
+   "log2_dc": -21.5,
+   "log2_ds": null,
+   "lnR_bound": 1.8815336389456522e-11,
+   "bound/target": 1.2929406126749319,
+   "certified": false
+  },
+  {
+   "log2_dc": -22.25,
+   "log2_ds": null,
+   "lnR_bound": 6.652559213053536e-12,
+   "bound/target": 0.4571464366484362,
+   "certified": true
+  },
+  {
+   "log2_dc": -21.875,
+   "log2_ds": null,
+   "lnR_bound": 1.1187847043517103e-11,
+   "bound/target": 0.7687995320170969,
+   "certified": true
+  },
+  {
+   "log2_dc": -21.6875,
+   "log2_ds": null,
+   "lnR_bound": 1.4508694405188013e-11,
+   "bound/target": 0.9969994607095618,
+   "certified": true
+  },
+  {
+   "log2_dc": -21.59375,
+   "log2_ds": null,
+   "lnR_bound": 1.6522278319811006e-11,
+   "bound/target": 1.1353676708949467,
+   "certified": false
+  },
+  {
+   "log2_dc": -21.640625,
+   "log2_ds": null,
+   "lnR_bound": 1.5482784764857813e-11,
+   "bound/target": 1.0639363977041065,
+   "certified": false
+  },
+  {
+   "log2_dc": -21.6640625,
+   "log2_ds": null,
+   "lnR_bound": 1.4987827657654997e-11,
+   "bound/target": 1.029924242290652,
+   "certified": false
+  },
+  {
+   "log2_dc": -21.67578125,
+   "log2_ds": null,
+   "lnR_bound": 1.4746315054759828e-11,
+   "bound/target": 1.0133281290831848,
+   "certified": false
+  },
+  {
+   "log2_dc": -21.681640625,
+   "log2_ds": null,
+   "lnR_bound": 1.4627022179809842e-11,
+   "bound/target": 1.00513063531358,
+   "certified": false
+  },
+  {
+   "log2_dc": null,
+   "log2_ds": -23.0,
+   "lnR_bound": 7.953083069336576e-12,
+   "bound/target": 0.5465150281386854,
+   "certified": true
+  },
+  {
+   "log2_dc": null,
+   "log2_ds": -21.5,
+   "lnR_bound": 6.364689289998481e-11,
+   "bound/target": 4.3736476987504505,
+   "certified": false
+  },
+  {
+   "log2_dc": null,
+   "log2_ds": -22.25,
+   "lnR_bound": 2.249697687214733e-11,
+   "bound/target": 1.545933299215817,
+   "certified": false
+  },
+  {
+   "log2_dc": null,
+   "log2_ds": -22.625,
+   "lnR_bound": 1.3375896603357382e-11,
+   "bound/target": 0.9191565641692455,
+   "certified": true
+  },
+  {
+   "log2_dc": null,
+   "log2_ds": -22.4375,
+   "lnR_bound": 1.734689297994811e-11,
+   "bound/target": 1.1920330295061192,
+   "certified": false
+  },
+  {
+   "log2_dc": null,
+   "log2_ds": -22.53125,
+   "lnR_bound": 1.5232523522360784e-11,
+   "bound/target": 1.0467391009082747,
+   "certified": false
+  },
+  {
+   "log2_dc": null,
+   "log2_ds": -22.578125,
+   "lnR_bound": 1.4274051881216676e-11,
+   "bound/target": 0.9808754413232756,
+   "certified": true
+  },
+  {
+   "log2_dc": null,
+   "log2_ds": -22.5546875,
+   "lnR_bound": 1.474550112713215e-11,
+   "bound/target": 1.0132721981094397,
+   "certified": false
+  },
+  {
+   "log2_dc": null,
+   "log2_ds": -22.56640625,
+   "lnR_bound": 1.4507861367551191e-11,
+   "bound/target": 0.9969422165460645,
+   "certified": true
+  },
+  {
+   "log2_dc": null,
+   "log2_ds": -22.560546875,
+   "lnR_bound": 1.462619856478394e-11,
+   "bound/target": 1.0050740386472141,
+   "certified": false
+  },
+  {
+   "log2_dc": -22.623398065583874,
+   "log2_ds": -23.5,
+   "lnR_bound": 8.163570732918588e-12,
+   "bound/target": 0.5609791888147997,
+   "certified": true
+  },
+  {
+   "log2_dc": -22.023398065583873,
+   "log2_ds": -22.9,
+   "lnR_bound": 1.8755918780646944e-11,
+   "bound/target": 1.2888575902963906,
+   "certified": false
+  },
+  {
+   "log2_dc": -22.223398065583876,
+   "log2_ds": -23.1,
+   "lnR_bound": 1.4213967963071476e-11,
+   "bound/target": 0.9767466319131979,
+   "certified": true
+  },
+  {
+   "log2_dc": -22.123398065583874,
+   "log2_ds": -23.0,
+   "lnR_bound": 1.6327750983379558e-11,
+   "bound/target": 1.1220002620779224,
+   "certified": false
+  },
+  {
+   "log2_dc": -22.173398065583875,
+   "log2_ds": -23.05,
+   "lnR_bound": 1.523423794133308e-11,
+   "bound/target": 1.04685691128756,
+   "certified": false
+  },
+  {
+   "log2_dc": -22.198398065583877,
+   "log2_ds": -23.075000000000003,
+   "lnR_bound": 1.4715262191506578e-11,
+   "bound/target": 1.0111942576918411,
+   "certified": false
+  }
+ ]
+}

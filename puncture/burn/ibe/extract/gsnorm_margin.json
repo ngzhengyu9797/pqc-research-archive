@@ -1,0 +1,19 @@
+{
+ "proposals": 3000,
+ "accepted_by_norm_test": 195,
+ "accept_rate": 0.065,
+ "ratio_quantiles_all": {
+  "0.01": 0.9821058089065055,
+  "0.1": 1.0071436308392432,
+  "0.5": 1.05535777824181,
+  "0.9": 1.1735318704250406,
+  "0.99": 1.4187352592160598
+ },
+ "accepted_within_0.05_of_threshold": 195,
+ "est_removed_fraction_at_eta_2^-21_from_window_0.05": 9.5367431640625e-06,
+ "accepted_within_0.02_of_threshold": 172,
+ "est_removed_fraction_at_eta_2^-21_from_window_0.02": 2.102974133613782e-05,
+ "accepted_within_0.01_of_threshold": 116,
+ "est_removed_fraction_at_eta_2^-21_from_window_0.01": 2.8365697616185898e-05,
+ "closest_accepted_ratio": 0.999920167794144
+}
