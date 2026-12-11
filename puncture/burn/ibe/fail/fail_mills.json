@@ -216,56 +216,6 @@
    ]
   }
  },
- "C": {
-  "row": "C",
-  "chi": "cbd4",
-  "du": 21,
-  "dv": 3,
-  "Decompress(u)": "nearest",
-  "T4": 6285296,
-  "patterns": 21,
-  "max |e + delta_u|": 6,
-  "collision term per coordinate": 0.8203125,
-  "k=1 (log2 forward, log2 E-1/C-1)": {
-   "Chernoff (4b)": [
-    -39.66926930811383,
-    -39.59194128371759
-   ],
-   "Gaussian tail: sqrt(Vmax) / exp trick": [
-    -41.292659374141664,
-    -43.705380170743965
-   ],
-   "Gaussian tail": [
-    -43.705380170743965,
-    -43.62018448384747
-   ]
-  }
- },
- "C-low": {
-  "row": "C-low",
-  "chi": "cbd4",
-  "du": 21,
-  "dv": 3,
-  "Decompress(u)": "low",
-  "T4": 6285296,
-  "patterns": 12,
-  "max |e + delta_u|": 7,
-  "collision term per coordinate": 0.8203125,
-  "k=1 (log2 forward, log2 E-1/C-1)": {
-   "Chernoff (4b)": [
-    -25.355412655967218,
-    -25.305986886253514
-   ],
-   "Gaussian tail: sqrt(Vmax) / exp trick": [
-    -26.881875387303065,
-    -29.245838009642632
-   ],
-   "Gaussian tail": [
-    -29.245838009642632,
-    -29.188828564775566
-   ]
-  }
- },
  "E": {
   "row": "E",
   "chi": "cbd2",
@@ -435,6 +385,56 @@
    "Gaussian tail": [
     -109.31249055305234,
     -109.09940571994962
+   ]
+  }
+ },
+ "C": {
+  "row": "C",
+  "chi": "cbd4",
+  "du": 21,
+  "dv": 3,
+  "Decompress(u)": "nearest",
+  "T4": 6285296,
+  "patterns": 21,
+  "max |e + delta_u|": 6,
+  "collision term per coordinate": 0.8203125,
+  "k=1 (log2 forward, log2 E-1/C-1)": {
+   "Chernoff (4b)": [
+    -39.66926930811383,
+    -39.59194128371759
+   ],
+   "Gaussian tail: sqrt(Vmax) / exp trick": [
+    -41.292659374141664,
+    -43.705380170743965
+   ],
+   "Gaussian tail": [
+    -43.705380170743965,
+    -43.62018448384747
+   ]
+  }
+ },
+ "C-low": {
+  "row": "C-low",
+  "chi": "cbd4",
+  "du": 21,
+  "dv": 3,
+  "Decompress(u)": "low",
+  "T4": 6285296,
+  "patterns": 12,
+  "max |e + delta_u|": 7,
+  "collision term per coordinate": 0.8203125,
+  "k=1 (log2 forward, log2 E-1/C-1)": {
+   "Chernoff (4b)": [
+    -25.355412655967218,
+    -25.305986886253514
+   ],
+   "Gaussian tail: sqrt(Vmax) / exp trick": [
+    -26.881875387303065,
+    -29.245838009642632
+   ],
+   "Gaussian tail": [
+    -29.245838009642632,
+    -29.188828564775566
    ]
   }
  }

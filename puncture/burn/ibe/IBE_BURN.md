@@ -1372,8 +1372,12 @@ all, 0 bit errors, rms of a coefficient of X 197,959 / 189,654 / 331,195 for row
   sum_t |X_t| >= T4 = q - 1 - 4 (4 + 523,776) = 6,285,296. This rule is not a maximum-likelihood decoder (an
   earlier version of this line said so; corrected 2026-12-12 after the review recorded in 4c(d)): four received
   residues 2,095,104 decode to 1 although each is nearer to Encode(0) (distance 2,095,104 against 2,095,105).
-  The minimum-summed-distance rule would use the threshold q + 1, and neither is maximum likelihood for Gaussian
-  noise. Only the implication "wrong bit => sum_t |X_t| >= T4" is used. Implemented in `fail_check.py` and
+  The minimum-summed-circular-distance rule is not a threshold on sum_t y_t at all (corrected after the tag
+  ibe-burn-review-r3, where this line said "threshold q + 1"; Ng and Astra 6.3 found that wrong for odd q):
+  the distance of w to Encode(1) is (q+1)/2 - y if w <= (q-1)/2 and (q-1)/2 - y if w >= (q+1)/2, so that rule
+  outputs 1 iff sum_t y_t > q + 1 - k/2 with k the number of the four residues in [(q+1)/2, q). Example:
+  residues 4541697, 77216, 7878154, 4418199 have sum_t y_t = q and k = 3; minimum distance gives 1, a
+  threshold q + 1 gives 0. Neither rule is maximum likelihood for Gaussian noise. Only the implication "wrong bit => sum_t |X_t| >= T4" is used. Implemented in `fail_check.py` and
   `fail_regress.py`.
 
 **(c) Forward-law bound for one slot.** Under the forward law of 3.11 the 2,048 coefficients of (s1, s2) are

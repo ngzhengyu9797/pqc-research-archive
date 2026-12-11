@@ -90,8 +90,11 @@ def rep4(tag, name, du, dv, rule):
 
 if __name__ == "__main__":
     res = {"sigma used": SIG, "jensen factor ln": JEN}
-    import os
-    if os.path.exists("fail_mills.json"): res.update(json.load(open("fail_mills.json")))          # rows already computed are kept
+    import os, sys
+    # Every row is recomputed unless --resume is given.  (At tag ibe-burn-review-r3 rows present in fail_mills.json
+    # were skipped silently, so a rerun next to the archived JSON reproduced nothing.)
+    if "--resume" in sys.argv and os.path.exists("fail_mills.json"):
+        res.update(json.load(open("fail_mills.json"))); print("--resume: keeping rows", [k for k in res if isinstance(res[k], dict)], flush=True)
     rows1 = (("A", "cbd2", 23, 4, "nearest"), ("B", "tern", 22, 4, "nearest"), ("B-low", "tern", 22, 4, "low"), ("D-nearest", "cbd2", 22, 4, "nearest"), ("D", "cbd2", 22, 4, "low"),
              ("E", "cbd2", 23, 3, "nearest"), ("F", "tern", 22, 3, "low"), ("F-nearest", "tern", 22, 3, "nearest"), ("G", "cbd2", 22, 3, "low"))
     for args in rows1:

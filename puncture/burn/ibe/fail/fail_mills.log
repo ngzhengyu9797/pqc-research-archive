@@ -214,6 +214,178 @@
  }
 }
 {
+ "row": "E",
+ "chi": "cbd2",
+ "du": 23,
+ "dv": 3,
+ "Decompress(u)": "nearest",
+ "T": 1571325,
+ "collision term per coordinate": 0.375,
+ "patterns": 1,
+ "max |e + delta_u|": 2,
+ "second moment of e + delta_u: worst / mean over residues": [
+  1.0,
+  1.0
+ ],
+ "k=1 (log2 forward, log2 E-1/C-1)": {
+  "Chernoff (4b)": [
+   -35.47903645595177,
+   -35.40987652678391
+  ],
+  "Gaussian tail: sqrt(Vmax) / exp trick": [
+   -38.66941830850764,
+   -39.653463717419676
+  ],
+  "Gaussian tail": [
+   -39.653463717419676,
+   -39.57616650314174
+  ]
+ },
+ "k=4 (log2 forward, log2 E-1/C-1)": {
+  "Chernoff (4b)": [
+   -136.66223983693206,
+   -136.3958416523988
+  ],
+  "Gaussian tail: sqrt(Vmax) / exp trick": [
+   -149.44914427308683,
+   -153.2140193756673
+  ],
+  "Gaussian tail": [
+   -153.2140193756673,
+   -152.9153565136706
+  ]
+ }
+}
+{
+ "row": "F",
+ "chi": "tern",
+ "du": 22,
+ "dv": 3,
+ "Decompress(u)": "low",
+ "T": 1571326,
+ "collision term per coordinate": 0.6666666666666666,
+ "patterns": 4,
+ "max |e + delta_u|": 2,
+ "second moment of e + delta_u: worst / mean over residues": [
+  1.6666666666666665,
+  1.1661779678346156
+ ],
+ "k=1 (log2 forward, log2 E-1/C-1)": {
+  "Chernoff (4b)": [
+   -29.2701591346791,
+   -29.213102280211572
+  ],
+  "Gaussian tail: sqrt(Vmax) / exp trick": [
+   -32.84042029782513,
+   -33.37953076834062
+  ],
+  "Gaussian tail": [
+   -33.37953076834062,
+   -33.314463442852315
+  ]
+ },
+ "k=4 (log2 forward, log2 E-1/C-1)": {
+  "Chernoff (4b)": [
+   -114.03129192006247,
+   -113.8090086437492
+  ],
+  "Gaussian tail: sqrt(Vmax) / exp trick": [
+   -128.32356757802722,
+   -130.36660203364147
+  ],
+  "Gaussian tail": [
+   -130.36660203364147,
+   -130.11247604755513
+  ]
+ }
+}
+{
+ "row": "F-nearest",
+ "chi": "tern",
+ "du": 22,
+ "dv": 3,
+ "Decompress(u)": "nearest",
+ "T": 1571326,
+ "collision term per coordinate": 0.6666666666666666,
+ "patterns": 7,
+ "max |e + delta_u|": 2,
+ "second moment of e + delta_u: worst / mean over residues": [
+  2.6666666666666665,
+  1.1661779678346154
+ ],
+ "k=1 (log2 forward, log2 E-1/C-1)": {
+  "Chernoff (4b)": [
+   -17.90252082006294,
+   -17.86762310461026
+  ],
+  "Gaussian tail: sqrt(Vmax) / exp trick": [
+   -21.49462189259485,
+   -21.782577659599422
+  ],
+  "Gaussian tail": [
+   -21.782577659599422,
+   -21.740116480521912
+  ]
+ },
+ "k=4 (log2 forward, log2 E-1/C-1)": {
+  "Chernoff (4b)": [
+   -70.67282427873769,
+   -70.53506043252446
+  ],
+  "Gaussian tail: sqrt(Vmax) / exp trick": [
+   -85.04476538620845,
+   -86.14343747730554
+  ],
+  "Gaussian tail": [
+   -86.14343747730554,
+   -85.97551649035437
+  ]
+ }
+}
+{
+ "row": "G",
+ "chi": "cbd2",
+ "du": 22,
+ "dv": 3,
+ "Decompress(u)": "low",
+ "T": 1571325,
+ "collision term per coordinate": 0.625,
+ "patterns": 6,
+ "max |e + delta_u|": 3,
+ "second moment of e + delta_u: worst / mean over residues": [
+  1.6875,
+  1.499511301167949
+ ],
+ "k=1 (log2 forward, log2 E-1/C-1)": {
+  "Chernoff (4b)": [
+   -24.182449252692162,
+   -24.135309961347417
+  ],
+  "Gaussian tail: sqrt(Vmax) / exp trick": [
+   -27.029643298076806,
+   -28.153875320380287
+  ],
+  "Gaussian tail": [
+   -28.153875320380287,
+   -28.0989944577535
+  ]
+ },
+ "k=4 (log2 forward, log2 E-1/C-1)": {
+  "Chernoff (4b)": [
+   -93.54432406897227,
+   -93.36197640250518
+  ],
+  "Gaussian tail: sqrt(Vmax) / exp trick": [
+   -104.95282455194062,
+   -109.31249055305234
+  ],
+  "Gaussian tail": [
+   -109.31249055305234,
+   -109.09940571994962
+  ]
+ }
+}
+{
  "row": "C",
  "chi": "cbd4",
  "du": 21,
@@ -238,14 +410,6 @@
   ]
  }
 }
-Traceback (most recent call last):
-  File "/home/ubuntu/repos/pqc-research-archive/puncture/burn/ibe/fail/fail_mills.py", line 96, in <module>
-    res[args[0]] = rep4(*args); print(json.dumps(res[args[0]], indent=1), flush=True); json.dump(res, open("fail_mills.json", "w"), indent=1)
-  File "/home/ubuntu/repos/pqc-research-archive/puncture/burn/ibe/fail/fail_mills.py", line 60, in rep4
-    c = chi(name); emax = max(c); Dv = int(np.abs(fb.cdelta(dv)).max()); T = Q - 1 - 4 * (emax + Dv); dl, cm = delta(du, rule); vals, pats, cnt = patterns(c, dl)
-  File "/home/ubuntu/repos/pqc-research-archive/puncture/burn/ibe/fail/fail_mills.py", line 23, in delta
-    first = np.full(1 << d, Q, dtype=np.int64); np.minimum.at(first, c, y_all); assert (first[c] == u).all() and (np.diff(c) >= 0).all()
-AssertionError
 {
  "row": "C-low",
  "chi": "cbd4",
