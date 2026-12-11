@@ -1,0 +1,23 @@
+{
+ "A": {
+  "encryptions": 48,
+  "identity holds": true,
+  "bit errors": 0,
+  "largest |X| (rep 1) or sum of 4 |X| (rep 4)": 801819,
+  "rms of X": 198114.8214597447
+ },
+ "B": {
+  "encryptions": 48,
+  "identity holds": true,
+  "bit errors": 0,
+  "largest |X| (rep 1) or sum of 4 |X| (rep 4)": 751379,
+  "rms of X": 188691.52652335705
+ },
+ "C": {
+  "encryptions": 48,
+  "identity holds": true,
+  "bit errors": 0,
+  "largest |X| (rep 1) or sum of 4 |X| (rep 4)": 3070400,
+  "rms of X": 327741.9756158385
+ }
+}

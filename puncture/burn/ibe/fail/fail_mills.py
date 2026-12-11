@@ -14,7 +14,7 @@ import json, itertools
 from math import sqrt, log, log2, exp, pi, e as E_
 import numpy as np, fail_bound as fb
 Q, N, SIGMA, chi, best, transfer = fb.Q, fb.N, fb.SIGMA, fb.chi, fb.best, fb.transfer
-SIG = SIGMA * (1 + 1e-12); JEN = 2 * N / (24 * SIG ** 2); B1 = fb.B1; y_all = np.arange(Q, dtype=np.int64)
+SIG = SIGMA * (1 + 1e-12); JEN = 2 * N / (24 * SIGMA ** 2); B1 = fb.B1; y_all = np.arange(Q, dtype=np.int64)
 
 def dlow(j, d): return (-((-(2 * j.astype(np.int64) - 1) * Q) >> (d + 1))) % Q          # ceil((2j-1) q / 2^(d+1)) mod q
 def delta(d, rule):

@@ -1437,7 +1437,7 @@ independent centred discrete Gaussians of width sigma, independent of (h, r, e1)
 
 - Row A. Ng's lambda = 1/22000 gives -51.3000 forward and -51.2000 after transfer (his -51.29997 and "below
   -51.19" confirmed; the difference is T + 1). Optimal lambda (1/22247): the table. Conditioning on (r, e1)
-  and using the exact law of V = ||r||^2 + ||e1||^2 (convolution) gives -51.350 forward, -51.249 after transfer.
+  and using the exact law of V = ||r||^2 + ||e1||^2 (convolution) gives -51.349 forward, -51.249 after transfer.
   Two and three slots: -100.75 and -148.83.
 - Row B is the finding. The proved bound is only 2^-27.5 for one slot, above the 2^-30 target of section 4.
   Cause: at du = 22 the step is 1.998, and for 0.098% of residues t the rounding error is aligned with e1
@@ -1478,7 +1478,8 @@ a in Z^n, C = [-1/2, 1/2]^n.
 - Then exp(-T'^2 / (2 sigma^2 V)) <= exp(-lambda T' + lambda^2 sigma^2 V / 2), and sqrt(V) e^(aV) <= e^((a+b)V) / sqrt(2 e b)
   for any b > 0; the expectation over (r, e1) is bounded as in 4b(c). |a|_1 is replaced by its maximum
   (N (max|r| + max|e1 + delta_u|), times 4 for rep = 4). n = 2048: the Jensen factor is e^(4.4e-6).
-This gains 4.0 to 4.4 bits over Chernoff on every row.
+This gains 3.87 to 4.37 bits over Chernoff, depending on the row (an earlier version said 4.0 to 4.4 on every row;
+three of the rows added later gain 3.87 to 3.96).
 
 **(c) Lower-endpoint Decompress (proposed by the review for variance 1; I also ran it on the other rows).**
 Compress is unchanged. D_low(j) = ceil((2j - 1) q / 2^(du+1)) mod q. Checked over all residues for du = 22, 21:
@@ -1487,16 +1488,16 @@ string as before; only the receiver's reconstruction differs.
 
 | chi, rep, du, dv, Decompress(u) | Ciphertext | Worst / mean second moment of e1 + delta_u | One slot, E-1/C-1, Chernoff | One slot, E-1/C-1, Gaussian tail | eps_u per coordinate (3.2, G2) |
 |---|---|---|---|---|---|
-| variance 1, 1, 23, 4 (row A) | 3,488 B | 1 / 1 | -51.208 | -55.573 | 6/16 |
-| ternary, 1, 22, 4, nearest (row B) | 3,360 B | 8/3 / 1.166 | -27.524 | -31.608 | 2/3 |
+| variance 1, 1, 23, 4 (row A) | 3,488 B | 1 / 1 | -51.207 | -55.573 | 6/16 |
+| ternary, 1, 22, 4, nearest (row B) | 3,360 B | 8/3 / 1.166 | -27.523 | -31.608 | 2/3 |
 | ternary, 1, 22, 4, low | 3,360 B | 5/3 / 1.166 | -42.873 | -47.181 | 2/3 |
-| variance 1, 1, 22, 4, nearest | 3,360 B | 5/2 / 1.500 | -25.756 | -29.767 | 10/16 |
+| variance 1, 1, 22, 4, nearest | 3,360 B | 5/2 / 1.500 | -25.756 | -29.766 | 10/16 |
 | variance 1, 1, 22, 4, low | 3,360 B | 27/16 / 1.500 | -35.957 | -40.122 | 10/16 |
-| variance 2, 4, 21, 3, nearest (row C) | 4,256 B | - | -39.592 | -43.620 | 210/256 |
-| variance 2, 4, 21, 3, low | 4,256 B | - | -25.306 | -29.189 | 210/256 |
+| variance 2, 4, 21, 3, nearest (row C) | 4,256 B | - | -39.591 | -43.620 | 210/256 |
+| variance 2, 4, 21, 3, low | 4,256 B | - | -25.305 | -29.188 | 210/256 |
 
 - The review's figures are reproduced: 5/2 -> 27/16; below 2^-35.9 (Chernoff); below 2^-31.29 for row B (mine
-  -31.61 with the tail of (b)); (10/16)^1024 = 2^-694.4 for eps_u, which is the existing formula of 3.2 evaluated
+  -31.61 with the tail of (b)); (10/16)^1024 <= 2^-694.3 for eps_u (it is 2^-694.35; the review and an earlier version of this line wrote 2^-694.4), which is the existing formula of 3.2 evaluated
   at variance 1, du = 22 (Compress is unchanged, so the formula is too).
 - Not in the review: the same rule on the ternary row gives a bound below 2^-47.18 at 3,360 bytes, better than variance 1
   at that size; and it is harmful at du = 21 (bins of 4: the nearest rule is the right one there).
@@ -1527,10 +1528,10 @@ have not seen that checker and cannot confirm what it does. Its findings, each c
 
 | chi, du, dv, Decompress(u) | Ciphertext | One slot, E-1/C-1, Chernoff | One slot, E-1/C-1, Gaussian tail | Four slots, Gaussian tail | Review | eps_u per coordinate |
 |---|---|---|---|---|---|---|
-| variance 1, 23, 3, exact | 3,360 B | -35.410 | -39.576 | -152.92 | below -39.57 | 6/16 |
+| variance 1, 23, 3, exact | 3,360 B | -35.409 | -39.576 | -152.91 | below -39.57 | 6/16 |
 | ternary, 22, 3, low | 3,232 B | -29.213 | -33.314 | -130.11 | below -33.31 | 2/3 |
-| ternary, 22, 3, nearest | 3,232 B | -17.868 | -21.740 | -85.98 | not given | 2/3 |
-| variance 1, 22, 3, low | 3,232 B | -24.135 | -28.099 | -109.10 | not given | 10/16 |
+| ternary, 22, 3, nearest | 3,232 B | -17.867 | -21.740 | -85.97 | not given | 2/3 |
+| variance 1, 22, 3, low | 3,232 B | -24.135 | -28.098 | -109.09 | not given | 10/16 |
 
   Sizes: u is 1024 du bits, each of the four v_j is 256 dv bits, tag 32 bytes; dv = 4 -> 3 saves 4 * 32 = 128 bytes.
   The variance-1, du = 23, dv = 3 row keeps exact u, the reference chi, and eps_u = (6/16)^1024 unchanged; its bound
@@ -1551,14 +1552,55 @@ slot decryption with the extracted s2, Decode.
 | Bit errors | 0 |
 
 The review reports the same outcome on its own test (2 keys, 112 bodies, 768 slot decodes, 0 errors). This is a
-regression on honest ciphertexts. It is not the authenticated KEM (no Hc, G, tag or erasure), and with largest
-|X| about 1.0e6 against T of 1.57e6 to 1.83e6 it says nothing about the tail.
+regression on honest ciphertexts. It is not the authenticated KEM (no Hc, G, tag or erasure), and it says nothing about the
+tail: the largest |X| is 0.94e6 on the rep = 1 rows against T of 1.57e6 to 1.83e6, and 1.40e6 per coefficient on
+row C, whose threshold is 6.29e6 on a sum of four.
 
 Status: the reference row stays row A (3,488 B); no parameter is adopted. Candidates at 3,360 B: variance 1 with
 dv = 3 (the review's preference: nothing but dv changes), variance 1 or ternary with du = 22 and the low rule.
 At 3,232 B: ternary, du = 22, dv = 3, low rule. Ternary has the smaller estimator figures in 4a (108.6 against
-113.0 classical). Not done: float64 final sums; no fresh reader for 4b and 4c other than the two Astra readings,
-whose checkers I have not seen; no human review.
+113.0 classical). Not done: float64 final sums; no human review. Readers of 4b and 4c: the two Astra readings (checkers not seen
+by me) and the fresh reader of (f).
+
+**(f) Fresh reader of tag `ibe-burn-review-r3` (e017a7e; an AI reader in a separate session; report
+`REVIEW_IBE_R5_reliability_fresh_reader.md`, its scripts and outputs in `fail/review_r5/`).** The brief
+(`REVIEW_BRIEF_IBE_R3.md`) gave no earlier conclusion or number and asked for an independent derivation before
+4b(e), 4c, the reviews or any archived output were opened. The reader reports freezing its code and numbers
+(hashes in `PART1_FROZEN_AT.txt`) before opening them, with two disclosed exceptions: its prose was written
+afterwards, and its reading of 3.0 to 3.2 came after it had seen the conclusion of (c), so that item is a check
+and not an independent derivation.
+- Verdict: no wrong or unsupported inequality in 4b(a) to (d) or in the comparison lemma of (b). Every printed
+  number reproduced, by a rerun of the scripts in a clean directory and by its own code that does not import them.
+- Its own route (exact law of V, a local-limit bound on the lattice orthogonal to b, a shift by max |b_i|) gives,
+  one slot / four slots after transfer: A -55.77 / -213.59, B -31.71 / -125.08, ternary low -47.32 / -183.69,
+  variance 1 du 22 nearest -29.91 / -117.63, variance 1 du 22 low -39.38 / -153.07, variance 1 dv 3
+  -39.75 / -153.56, ternary dv 3 low -33.44 / -130.59, C -42.28 / -158.64. Within 0.2 bits of (c), (d) on six
+  rows (slightly stronger); 0.74 and 1.34 bits weaker on the variance-1 low row and on row C, where its
+  worst-case reduction is lossier. I have read that derivation and not re-proved it; the tables of this document
+  are unchanged and remain the ones produced by `fail_bound.py` and `fail_mills.py`.
+- Errors found, both confirmed by me and corrected after the tag: the "threshold q + 1" sentence of 4b(b)
+  (also found by Ng and Astra 6.3; its form q - 1 + L/2, L the number of residues in the lower half, is my
+  q + 1 - k/2 with k = 4 - L); and "4.0 to 4.4 bits on every row" in (b) (three rows gain 3.87 to 3.96).
+- Rounding: thirteen printed exponents were rounded to nearest and so were stronger than computed, by at most
+  0.005 bits. They are now truncated towards zero (-51.349 in 4b(e); twelve entries in the tables of (c), (d)).
+  (10/16)^1024 is 2^-694.35, now written as <= 2^-694.3. The row C Chernoff figure is -39.591 in both places.
+- Code remarks, confirmed: `fail_mills.py` gives no four-slot Gaussian-tail figure for rep = 4 (none is printed
+  here; the reader's own code gives -161.79); extraction in `fail_check.py` and `fail_regress.py` draws from
+  `os.urandom`, so the rms and largest-|X| values are not reproducible to the digit, only the identity and the
+  zero error counts are; `fail_regress.py` selects slots from a hash of the packed u alone, not Hs(u, H(h));
+  `fail_mills.py` used sigma (1 + 1e-12) in the Jensen factor, where rounding up goes the wrong way (relative
+  effect 1e-18; now the unrounded sigma is used there); the maximum over sign patterns is redundant for the
+  nearest rule and needed for the low rule at du = 21.
+- Further points I accept: the bounds hold for every m, not only a fresh one (the thresholds do not depend on
+  m); the hashed-slot step needs Hs independent of Hid and of the extraction coins, which holds in the
+  random-oracle model; the live-slot bounds are per honest ciphertext, so an adversary choosing among n honest
+  ciphertexts costs a factor n; nothing bounds the probability that no slot is live; 4c(a) listed the review's
+  -39.5 for row C as agreement although that review's decoder minimises summed distances, and the same bound
+  covers both rules because either fails only if sum_t |n_t| >= q - 1.
+- Still open: section 2 does not specify Decode, the rep = 4 rule or the Decompress rule (they are defined only
+  in 4b and 4c); no interval arithmetic; the worst case over residues of r h is the only thing proved, and the
+  whole gap between rows A and B comes from it; not checked by this reader: 3.11, the certificates, the
+  estimator rows, malicious ciphertexts. Three AI readings and no human one.
 
 ## 5. Costs carried over, and new ones
 - Everything in BURN_POOL.md section 7 still applies: one-packet kill of a ciphertext in transit, pool

@@ -1,0 +1,10 @@
+Fri Dec 11 23:31:21 UTC 2026
+Verdicts fixed before opening REVIEW_*.md:
+- 4b(a),(b) thresholds: hold. 'q+1' sentence: wrong as a single threshold; min-summed-distance <=> sum y > q-1+L/2, L=#low-side coords.
+- 4b(c): all steps hold (mgf, independence given r, worst residue, sign patterns, k-slot a->ka, power mean).
+- 4b(d): transfer holds; live-slot joint bounds hold; bound uniform in m.
+- 4b(e), 4c tables: every number reproduced by own code (p2_compare.py) and by rerun.
+- 4c(b) lemma holds. 'gains 4.0 to 4.4 bits on every row' false for C-low, F-nearest, G (3.87-3.96).
+- 4c(c): (10/16)^1024 = 2^-694.35, text says 2^-694.4 (rounded the wrong way for an upper bound).
+- 4c(e): 'largest |X| about 1.0e6' is 1.4e6 for row C; rms in 4b(a) not reproducible (os.urandom).
+- security compat: holds (my reading, done after seeing 4c(c)).
