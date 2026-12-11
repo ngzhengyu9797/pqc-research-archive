@@ -728,8 +728,8 @@ Notation: z_j the N roots, w_j = |f(z_j)|^2 + |g(z_j)|^2, u = 2^-53, T the norm 
 
 **(b) First inequality I cannot justify: the binary64 norm test implies the exact one.** The second quantity
 is computed as q^2 times the squared norm of the coefficients of adj(g)/(f f* + g g*) and adj(f)/(f f* + g g*),
-with f f* + g g* formed in coefficient form through five binary64 FFT round trips and then transformed
-again. The absolute error of the computed w_j is of order u * (constant) * log N * sum_i w_i, about 10^-5
+with f f* + g g* formed in coefficient form by two binary64 FFT multiplications (transform, multiply, inverse transform) and
+then transformed again inside each of the two divisions. The absolute error of the computed w_j is of order u * (constant) * log N * sum_i w_i, about 10^-5
 here, the same at every root. A relative error bound at root j therefore needs a lower bound on w_j. Item
 (a)2 supplies one, but only from the exact inequality, which is the conclusion wanted: the argument is
 circular. Stated as the missing inequality:
@@ -738,7 +738,7 @@ Without it, an (f, g) with some w_j below the error level makes the exact quanti
 term w_j / fl(w_j)^2 can stay small. I have no example of such an (f, g) and expect them to be extremely rare
 (w_j is a sum of four squares of scale q), but the acceptance test does not exclude them, so "e_gs <= 2^-22
 for every accepted key" is not proved. Given the exact inequalities instead, the bound from (a)2 is
-u * const * log N * (1.3689 N)^2 = const * 2^-28.8 per transform; with five transforms and unevaluated
+u * const * log N * (1.3689 N)^2 = const * 2^-28.8 per transform; with these transforms chained and unevaluated
 constants this is borderline against 2^-22, so even the conditional statement is not established by a
 worked constant. Observed: 2^-48.3 to 2^-52.4 on four keys (on the other two the integer norm is the larger
 quantity and the test is exact).
@@ -766,8 +766,8 @@ So the width bound needs roughly kappa_j <= 2^31 at every root, with a margin st
 error analysis of the FFTs, the 15-digit root constants and the nine tree levels below.
 
 What the pinned solver gives. `reduce` leaves its loop only when the computed k rounds to 0 (the other exit,
-Size < size, cannot occur at the top level because f and g fit in 53 bits, so f_adjust = f, and at the last
-pass F_adjust = F). So every coefficient of the computed k is at most 1/2 in absolute value. The true
+Size < size, cannot occur at the top level because both sizes are max(53, .) and f, g fit in 53 bits, so size = 53 <= Size and
+f_adjust = f; F_adjust = F once F, G fit in 53 bits, as they do for the returned values on the six keys). So every coefficient of the computed k is at most 1/2 in absolute value. The true
 coefficients are then at most 1/2 + eta, where eta is the error of that binary64 computation, whose bound
 again needs min_j w_j (it divides by w_j). Taking eta as small, |k(z_j)| <= N/2 (sum of N coefficients), and
 with (a)2,
