@@ -972,11 +972,14 @@ on inputs certified by C2 and C3, and FFT-Klein equivalence.
   2^-1022 has an additional absolute error of at most 2^-1075, so a complex product (four real products)
   moves by at most 2^-1073 in modulus beyond the sqrt(5) u bound, in every slot and hence in the norm. The
   allowance 2^-1000 is added where each error is CREATED, before any key-dependent factor is applied:
-  split of t1 (one product by 0.5 and one by a root: at most 2^-1072); the merged z1 (nine merge levels, one
-  root product each, each level passing earlier errors on with factor at most 1 + c(n) < 1 + 2^-49: at most
-  2^-1069); the product by L10' (2^-1073); the sum forming t0b (exact when subnormal); split of t0b
-  (2^-1072); the E-1 target (ten FFT levels and a division by q: at most 2^-1069). These counts depend only
-  on N. Everything key-dependent (max|L10'|, the gains) multiplies the allowance inside the same interval
+  split of t1 (one product by 0.5 and one by a root: at most 2^-1072); the merged z1 and the E-1 target
+  FFT, which are merge cascades. In a merge both children carry an absolute error; if each is at most E in
+  norm the pair has sqrt(2) E, the merge is an isometry up to the factor 1 + c(n) < 1 + 2^-49, and one root
+  product adds 2^-1073. So A_0 = 0, A_k <= sqrt(2) (1 + 2^-49) A_(k-1) + 2^-1073, and after at most ten levels
+  A <= 2^-1073 sum_{j=0..9} sqrt(2)^j (1 + 2^-49)^j < 75 * 2^-1073 < 2^-1066 (corrected 2026-12-11 after Ng:
+  the earlier count took one error per level and omitted the second child). The division by q adds
+  2^-1074; the product by L10' 2^-1073; the sum forming t0b is exact when subnormal; split of t0b 2^-1072.
+  Every term is below 2^-1066 against the allowance 2^-1000, and the counts depend only on N. Everything key-dependent (max|L10'|, the gains) multiplies the allowance inside the same interval
   recurrence that multiplies the rounding terms, so the final comparison with 2^-23 already includes it for
   whatever multipliers the key has. The stored tree is compared with the exact one directly, so underflow
   while building it is inside the measured differences.
@@ -1021,7 +1024,9 @@ and each ring product chooses int64 convolution (only if N max|a| max|b| < 2^62)
 multiplication from the operand magnitudes before anything is narrowed or multiplied. No extraction is
 refused, so the key law stays the one conditioned on C0 to C3. In the rerun all 1,536 products took the
 int64 path; time per extraction 63.6 ms against 62.8 ms for the original in the same run; the table above
-is the revision 1 run. The sheared key (F + 2^16 f, G + 2^16 g) is refused by setup. These are Python timings of one key and 256
+is the revision 1 run. Revision 3 (same day, after Ng): the product returns zero when either operand is
+zero, before the path choice; previously a zero operand made the magnitude product zero, selected int64, and
+the conversion of a large other operand raised OverflowError. The sheared key (F + 2^16 f, G + 2^16 g) is refused by setup. These are Python timings of one key and 256
 identities; they show the revision costs about the same as the original here, not what a C implementation
 would cost. The pool figure for E-1/C-1 is 227.9 MiB on this sample; the 228.0 MiB benchmark of 5a is still
 the original extractor's.
@@ -1088,9 +1093,10 @@ By the translation lemma (3.10a) the exact recursion run on the reduced target g
 |theta - 1| <= eps(tau) := 2 x / (1 - x^3), x = exp(-2 pi^2 tau^2), decreasing in tau. C2 gives a binary64
 width >= SIGMIN within 2^-24 relative of tau_i, so tau_i >= SIGMIN / (1 + 2^-24) = 1.29828026 and
 eps <= 7.1055 * 10^-15 (Ng: 7.106 * 10^-15; a direct sum over the integers at 65 centres gives the same
-maximum). theta(0, sigma) - 1 <= 2 exp(-2 pi^2 sigma^2), below 10^-(10^8).
+maximum). theta(0, sigma) - 1 <= 2 x / (1 - x^3) with x = exp(-2 pi^2 sigma^2) (the first term 2x alone is a lower
+bound; corrected 2026-12-11 after Ng), below 10^-(10^8); the script keeps it with log1p.
       -1.4552 * 10^-11 <= ln( P_exact / P_forward ) <= -2N ln(1 - eps) + 2N ln theta(0, sigma) <= 1.4552 * 10^-11
-per extraction, for every (c, s). Pool of 131,068: at most 1.9073 * 10^-6 = 2^-19.0. Ng's 3.815 * 10^-6 is twice
+per extraction, for every (c, s). Pool of 131,068: at most 1.9073 * 10^-6 (rounded up) = 2^-19.0. Ng's 3.815 * 10^-6 is twice
 this (it allows eps for theta(0, sigma) as well) and is also a valid bound.
 
 **(e) Projection and composition with 3.7.** Let P_C be the law of (c, s) output by the E-1/C-1 extractor on
@@ -1111,11 +1117,12 @@ a key passing C0 to C3, c uniform.
 
 | Term | Pool ln R_513 | Share of 2^-8 |
 |---|---|---|
-| C-1 sampler on certified inputs (3.7, archived value) | 1.27693 * 10^-3 | 32.69% |
-| Exact recursion against the forward law (this section) | 1.9073 * 10^-6 | 0.05% |
-| Total, rho_513^(N_slots - 4) <= exp(1.27884 * 10^-3) | 1.27884 * 10^-3 = 2^-9.61 | 32.74% |
+| C-1 sampler on certified inputs (3.7; `cert_c1_128_128_16.json` gives 0.001276933300545133) | <= 1.276934 * 10^-3 | 32.69% |
+| Exact recursion against the forward law (this section) | <= 1.9073 * 10^-6 | 0.05% |
+| Total, rho_513^(N_slots - 4) <= exp(1.278841 * 10^-3) | <= 1.278841 * 10^-3 = 2^-9.61 | 32.74% |
 
-So the factor on the inner bracket of the Renyi form (3.2) is at most 1.00128.
+Figures after <= are rounded up (the earlier 1.27884 * 10^-3 was rounded down; corrected 2026-12-11 after Ng).
+So the factor on the inner bracket of the Renyi form (3.2) is at most 1.00128 (1.0012797).
 
 **(f) Checks (`extract/exact_ratio.py`, key 101, three identities, 300-bit replay of the exact recursion on the
 integers of an E-1/C-1 run).** Identity (a): relative difference below 2^-290. Identity (b): sum ln d_i equals
@@ -1130,7 +1137,7 @@ interval code, IEEE-correct binary64, one-ulp pow); the per-key checkers C1 to C
 rounding model of 3.9a, my derivation of 3.9b,c); and the proofs of 3.10(a) and of this section, which have
 had no reader other than Ng's statement of the identities and numerical check of one path. Still symbolic:
 dNTRU^x for the key law conditioned on C0 to C3, and five-sample RLWE. 2^-123.75 remains the value for an
-illustrative inner probability of 2^-128; with the factor 1.00128 included it is 2^-123.748.
+illustrative inner probability of 2^-128; with the factor 1.00128 included that contribution is 2^-123.74865, before the additive abort terms.
 
 What the inequalities are conditional on:
 1. A value for eps_samp (SD form) or rho_a (Renyi form) for the code actually run: see above.

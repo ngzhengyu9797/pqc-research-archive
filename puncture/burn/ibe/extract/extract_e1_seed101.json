@@ -2,7 +2,7 @@
  "revision": "E-1/C-1 (2026-12-11): reduced target, checked tree, exact output; sampler C-1 (2026-12-11): reject current proposal when raw_shift >= 64",
  "seed": 101,
  "ids": 256,
- "setup_with_certificate_s": 8.037774571000227,
+ "setup_with_certificate_s": 8.018506676999998,
  "cert": {
   "C0": true,
   "C1": true,
@@ -17,28 +17,30 @@
   "int64": 1536,
   "python": 0
  },
+ "rmul zero operand with 2^100 entries": true,
+ "rmul 2^100 entries agrees with schoolbook": true,
  "preimage_relation_all": true,
  "both_formulas_agree_first_8": true,
- "max_abs_z": 83,
- "extract_s_mean": 0.06361394412109789,
- "extract_s_median": 0.06325317949995224,
- "extract_s_max": 0.10295135400065192,
+ "max_abs_z": 80,
+ "extract_s_mean": 0.06017118935546961,
+ "extract_s_median": 0.05978155599999724,
+ "extract_s_max": 0.09006268000000262,
  "parts_s_mean (exact target, fft, sampling, exact output)": [
-  0.002777613203118534,
-  0.006986044132805347,
-  0.04836724489451427,
-  0.0054830418906597345
+  0.002637576167968947,
+  0.00662267816015627,
+  0.045790442917968466,
+  0.005120492109375929
  ],
- "norm_ratio_mean": 1.0010852198725506,
- "norm_ratio_max": 1.0364504628577,
+ "norm_ratio_mean": 1.0014784534800614,
+ "norm_ratio_max": 1.0585367095495,
  "rice": {
-  "10": 1914.01171875,
-  "11": 1824.28515625,
-  "12": 1846.3828125,
-  "13": 1928.546875
+  "10": 1913.5625,
+  "11": 1823.9453125,
+  "12": 1846.2265625,
+  "13": 1928.515625
  },
- "pool_131072_MiB_mean": 228.03564453125,
- "pool_131072_extract_hours_one_core": 2.3161130232890397,
- "original_extract_s_mean_same_run": 0.06282799114064375,
- "ratio_E1_over_original": 1.0125095990845028
+ "pool_131072_MiB_mean": 227.9931640625,
+ "pool_131072_extract_hours_one_core": 2.190766147555587,
+ "original_extract_s_mean_same_run": 0.05874829219921879,
+ "ratio_E1_over_original": 1.0242202301204892
 }

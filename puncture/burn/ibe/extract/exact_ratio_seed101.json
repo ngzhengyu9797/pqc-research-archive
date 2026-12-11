@@ -4,26 +4,26 @@
  "paths": [
   {
    "id": 0,
-   "identity 1: |sum d (z-mu)^2 / ||s||^2 - 1| log2": -294.14201900487245,
+   "identity 1: |sum d (z-mu)^2 / ||s||^2 - 1| log2": -289.94743194919585,
    "identity 2: |sum ln d - 2N ln q| log2": -282.0,
-   "path log ratio ln(P_exact / P_forward)": 2.282276513086796e-15,
+   "path log ratio ln(P_exact / P_forward)": -1.3393629889218177e-14,
    "min tau": 1.301511829326403,
    "max imag of centre log2": -350.0,
    "centres of calls <= j unchanged when integer j changes": true
   },
   {
    "id": 1,
-   "identity 1: |sum d (z-mu)^2 / ||s||^2 - 1| log2": -292.43014439166905,
+   "identity 1: |sum d (z-mu)^2 / ||s||^2 - 1| log2": -293.0342157153379,
    "identity 2: |sum ln d - 2N ln q| log2": -282.0,
-   "path log ratio ln(P_exact / P_forward)": -4.1328261346481235e-15,
+   "path log ratio ln(P_exact / P_forward)": -1.384322421510253e-15,
    "min tau": 1.301511829326403,
    "max imag of centre log2": -350.0
   },
   {
    "id": 2,
-   "identity 1: |sum d (z-mu)^2 / ||s||^2 - 1| log2": -290.37429115693556,
+   "identity 1: |sum d (z-mu)^2 / ||s||^2 - 1| log2": -291.35975506377764,
    "identity 2: |sum ln d - 2N ln q| log2": -282.0,
-   "path log ratio ln(P_exact / P_forward)": -1.7533145207682625e-14,
+   "path log ratio ln(P_exact / P_forward)": -4.409178466753646e-14,
    "min tau": 1.301511829326403,
    "max imag of centre log2": -350.0
   }
@@ -32,13 +32,16 @@
   "tau floor = SIGMIN / (1 + 2^-24)": 1.2982802569607583,
   "eps = sup |theta(mu, tau) - 1| bound at the floor": 7.105455539238915e-15,
   "direct max |theta - 1| on 65 centres at the floor": 7.105455539238915e-15,
-  "|theta(0, sigma) - 1| bound log10": -165763291.43009704,
+  "theta(0, sigma) - 1 upper bound 2x/(1-x^3), log10": -165763291.43009704,
   "ln ratio per extraction, upper": 1.455197294436135e-11,
   "ln ratio per extraction, lower": -1.4551972944361246e-11,
   "pool (131,068 extractions), upper": 1.9072979898715534e-06,
   "pool, as log2": -19.000038306206047,
-  "C-1 pool ln R_513 (3.7)": 0.0012769333,
-  "total pool ln R_513 bound": 0.0012788405979898717,
-  "fraction of 2^-8": 0.32738319308540714
+  "pool upper, rounded up": "19073e-10",
+  "C-1 pool ln R_513 (cert_c1_128_128_16.json, full endpoint)": 0.001276933300545133,
+  "total pool ln R_513 bound, rounded up": "1278841e-9",
+  "multiplier exp(total), rounded up": "100127966e-8",
+  "fraction of 2^-8": 0.32738319322496146,
+  "log2 of 16 * (exp(total) * 2^-128)^(512/513)": -123.74864594889148
  }
 }

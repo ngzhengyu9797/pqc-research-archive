@@ -15,8 +15,8 @@ Two target computations are bounded:
 Rounding model: IEEE binary64, round to nearest; complex product |fl(xy) - xy| <= sqrt(5) u |xy| when no real
 product underflows.  Underflow: a real product or quotient whose result is below 2^-1022 has an extra absolute
 error of at most 2^-1075 (sums and differences are exact there), so each complex operation gains at most 2^-1073
-in modulus; ETA = 2^-1000 is added to every error term below and covers all such contributions (at most a few
-dozen operations per term, amplified by factors below 2^10; derivation in IBE_BURN.md 3.10b).
+in modulus; ETA = 2^-1000 is added to every error term below and covers all such contributions (per term at most
+75 * 1.01 * 2^-1073 < 2^-1066 at its point of creation, both children of every merge counted; IBE_BURN.md 3.10b).
 Revision 2 (3.10): every quantity of the bound recursion, the constants c(n), rho(n) and the comparisons with the
 tolerance are evaluated in mpmath interval arithmetic (outward rounding); the reported bound is an upper endpoint.
 usage: FALCON_PY=... SIGMA_MODE=falcon python3 centre_cert.py seed... [--test]"""

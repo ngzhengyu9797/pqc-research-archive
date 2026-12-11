@@ -12,7 +12,7 @@ and check
 and evaluate the path's log ratio  2N ln theta(0, sigma) - sum_i ln theta(mu_i, tau_i).
 Bound: theta(mu, tau) = 1 + 2 sum_{k>=1} exp(-2 pi^2 tau^2 k^2) cos(2 pi k mu)  (Poisson summation).
 usage: FALCON_PY=... SIGMA_MODE=falcon python3 exact_ratio.py seed n_ids [prec]"""
-import sys, json
+import sys, os, json
 _a = sys.argv; sys.argv = sys.argv[:1]
 import mpmath as mp
 import extract_e1 as e1
@@ -55,13 +55,23 @@ if __name__ == "__main__":
             p["centres of calls <= j unchanged when integer j changes"] = bool(tri)
         res["paths"].append(p); print(p, file=sys.stderr)
     tau_min = M(eb.SIGMIN) / (1 + M(2) ** -24); ep = eps_theta(tau_min); es = eps_theta(sig)
-    per = -2 * N * mp.log(1 - ep) + 2 * N * mp.log(1 + es); lo = -2 * N * mp.log(1 + ep) + 2 * N * mp.log(1 - es)
+    # log1p keeps the tiny theta(0, sigma) term; es = 2x/(1-x^3) is an UPPER bound on theta(0, sigma) - 1 (2x alone is a lower bound)
+    per = -2 * N * mp.log1p(-ep) + 2 * N * mp.log1p(es); lo = -2 * N * mp.log1p(ep) + 2 * N * mp.log1p(-es)
+    c1 = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "cert_c1_128_128_16.json")))
+    assert c1["certified"] and c1["calls_in_pool"] == 131068 * 2 * N
+    c1pool = M(c1["pool_lnR_upper_bound"]) * (1 + M(2) ** -50)       # archived endpoint (a binary64), padded
+    tot = 131068 * per + c1pool
+    def up(x, digits):                                               # decimal string rounded UP
+        e = mp.floor(mp.log10(x)); m = mp.ceil(x / M(10) ** (e - digits + 1)); return "%se%d" % (mp.nstr(m, digits + 2).rstrip("0").rstrip("."), int(e) - digits + 1)
     # direct check of the Poisson bound on a grid of centres at tau_min
     worst = max(abs(theta_direct(M(k) / 64, tau_min) - 1) for k in range(65))      # direct sum over integers, not the Poisson form
     res["bound"] = {"tau floor = SIGMIN / (1 + 2^-24)": float(tau_min), "eps = sup |theta(mu, tau) - 1| bound at the floor": float(ep),
-                    "direct max |theta - 1| on 65 centres at the floor": float(worst), "|theta(0, sigma) - 1| bound log10": float(mp.log10(es)) if es > 0 else None,
+                    "direct max |theta - 1| on 65 centres at the floor": float(worst), "theta(0, sigma) - 1 upper bound 2x/(1-x^3), log10": float(mp.log10(es)),
                     "ln ratio per extraction, upper": float(per), "ln ratio per extraction, lower": float(lo),
                     "pool (131,068 extractions), upper": float(131068 * per), "pool, as log2": float(mp.log(131068 * per, 2)),
-                    "C-1 pool ln R_513 (3.7)": 0.0012769333, "total pool ln R_513 bound": float(131068 * per + M("0.0012769333")),
-                    "fraction of 2^-8": float((131068 * per + M("0.0012769333")) * 256)}
+                    "pool upper, rounded up": up(131068 * per, 5),
+                    "C-1 pool ln R_513 (cert_c1_128_128_16.json, full endpoint)": c1["pool_lnR_upper_bound"],
+                    "total pool ln R_513 bound, rounded up": up(tot, 7), "multiplier exp(total), rounded up": up(mp.exp(tot), 9),
+                    "fraction of 2^-8": float(tot * 256),
+                    "log2 of 16 * (exp(total) * 2^-128)^(512/513)": float(mp.log(16 * (mp.exp(tot) * M(2) ** -128) ** (M(512) / 513), 2))}
     print(json.dumps(res, indent=1))

@@ -39,6 +39,7 @@ def rmul(a, b):
     int64 convolution only if N * max|a| * max|b| < 2^62 (then no partial sum can overflow); otherwise
     schoolbook multiplication on Python integers.  Never refuses."""
     ma = max(map(abs, a)); mb = max(map(abs, b))
+    if ma == 0 or mb == 0: return [0] * N          # before the path choice: the product bound is 0 whatever the other operand's size
     if not FORCE_BIG and N * ma * mb < 2 ** 62:
         PATHS["int64"] += 1
         c = np.convolve(np.array(a, dtype=np.int64), np.array(b, dtype=np.int64)); r = c[:N].copy(); r[:N-1] -= c[N:]
@@ -124,6 +125,8 @@ if __name__ == "__main__":
         a = extract(st, hid(i), rb=stream(b"fb%d" % i)); globals()["FORCE_BIG"] = True
         b = extract(st, hid(i), rb=stream(b"fb%d" % i)); globals()["FORCE_BIG"] = False; same &= (a == b)
     res["python_integer_path_agrees (2 identities, same randomness)"] = bool(same); res["products by path in the timed run"] = paths
+    res["rmul zero operand with 2^100 entries"] = (rmul([0] * N, [2 ** 100] * N) == [0] * N and rmul([2 ** 100] * N, [0] * N) == [0] * N)
+    res["rmul 2^100 entries agrees with schoolbook"] = (rmul([2 ** 100 + j for j in range(N)], [3 - j for j in range(N)]) == rc.exmul([2 ** 100 + j for j in range(N)], [3 - j for j in range(N)]))
     tim = np.array(tim); tot = tim.sum(1)
     res.update({"preimage_relation_all": bool(ok), "both_formulas_agree_first_8": bool(coupled), "max_abs_z": zmax,
                 "extract_s_mean": float(tot.mean()), "extract_s_median": float(np.median(tot)), "extract_s_max": float(tot.max()),
