@@ -63,6 +63,25 @@ def setup(key, seed=-1):
     walk(T); assert leaves == o["s64"], "normalised leaves differ from the certified widths"
     return {"f": f, "g": g, "F": F, "G": G, "T": T, "cert": cert}
 
+def keygen_certified(rng, log=None):
+    """The specified generator (IBE_BURN.md 3.9f): X <- extract_bench.keygen(rng); if setup(X) returns, output it;
+    otherwise draw a fresh X from the same rng.  Samples X | S(X), S(X) = "setup returns on this platform".
+    Returns (state, h, stats).  state is the object setup returned: its tree T is the one the certificate examined
+    and is the one extract() uses; nothing is rebuilt.  h = g / f mod q (f is invertible: keygen checked it)."""
+    stats = {"raw_proposals": 0, "candidates_reaching_setup": 0, "refusals": 0, "keygen_s": 0.0, "setup_s": 0.0, "refused_certs": []}
+    while True:
+        t = time.perf_counter(); f, g, F, G, tries = rc.keygen(rng); stats["keygen_s"] += time.perf_counter() - t
+        stats["raw_proposals"] += tries; stats["candidates_reaching_setup"] += 1
+        t = time.perf_counter()
+        try: st = setup((f, g, F, G))
+        except ValueError as e:
+            stats["setup_s"] += time.perf_counter() - t; stats["refusals"] += 1; stats["refused_certs"].append(str(e))
+            if log: log(stats)
+            continue
+        stats["setup_s"] += time.perf_counter() - t
+        h = [int(x) for x in negmul(st["g"], rc.polyinv(st["f"]))]
+        return st, h, stats
+
 def _ffs(t, T, zs, rb):
     n = len(t[0])
     if n > 1:

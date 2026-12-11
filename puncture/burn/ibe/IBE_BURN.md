@@ -78,7 +78,8 @@ an "ideal" case that still had the real key and real extractions; the review of 
   (h, B) the N_slots - 4 revealed pairs are independent in both distributions, a hybrid gives
   (N_slots - 4) Delta(h, B) for the joint distance, and the average over KeyGen gives (N_slots - 4) eps_samp.
 - dNTRU^x: distinguish KeyGen's h from a uniform UNIT of R_q. (Against uniform R_q, unit membership alone
-  would give advantage 2^-13.)
+  would give advantage 2^-13.) KeyGen's key law is the specified generator of 3.9(f): X | S(X) for X a fresh
+  output of `extract_bench.keygen` and S(X) the event that `extract_e1.setup` returns; h = g f^-1.
 - RLWE: five samples (a_k, r a_k + e_k), k = 0..4, a_k uniform in R_q, r and e_k <- chi, against (a_k, U_k)
   with U_k uniform. RLWE^x is the same with a_0 conditioned on being a unit. For any D there is D' (run D if
   a_0 is a unit, else output 0) with Adv_RLWE(D') = (1 - delta_unit) Adv_RLWE^x(D), so
@@ -814,7 +815,7 @@ invertible, solver succeeds, C2; else resample) outputs K_2 = the proposal law c
 dNTRU^x in 3.1 and 3.2 is the assumption for K_2, a uniform unit against h = g/f with (f, g) from K_2. It is
 its own symbolic assumption. K_2 is not K_1 conditioned on an event of known probability: C1 and the binary64
 test can disagree within about 2^-48 of the threshold and on any (f, g) of the kind described in (b), and the
-rejection rate of C2 is unknown (0 of 6). C2 depends on the secret (F, G), so only the key generator can run
+rejection rate of C2 was unknown here (0 of 6; measured later, 3.9f). C2 depends on the secret (F, G), so only the key generator can run
 it; the proof conditions on an honest generator, as it already does. The extraction benchmark of 5a was not
 rerun: it still uses the original generator and sampler, and 228 MiB remains that baseline.
 
@@ -921,10 +922,45 @@ preimage relation s1 + s2 h = c holds in all 25, and ||s|| is 193,393 to 206,196
 Cost: two exact ring products per extraction (q = 1 mod 2N, so a number-theoretic transform applies); not
 benchmarked. The same change removes the large cancellation in the final step z B, which is not analysed here.
 
-**(f) Key distribution.** C3 is again a deterministic predicate on (f, g) through the solver's (F, G) and the
-stored tree. If adopted, the generator outputs K_3 = the proposal law conditioned on C0, C1, C2, C3, and
-dNTRU^x is assumed for K_3 as its own symbolic assumption, replacing K_2. All six keys pass C3 under E-1 and
-none passes it under the pinned target; the rejection rate on fresh proposals is unknown.
+**(f) Key distribution: the specified generator (adopted 2026-12-11, replaces K_2 and the earlier K_3).**
+C3 is again a deterministic predicate on (f, g) through the solver's (F, G) and the stored tree. The
+generator is fixed as code, `extract_e1.keygen_certified`:
+
+    repeat:  X = (f, g, F, G) <- extract_bench.keygen(rng)      (a fresh output of the base generator)
+             if extract_e1.setup(X) returns a state: output (state, h = g f^-1 mod q)
+             (on refusal, draw a fresh X; nothing of the refused candidate is kept)
+
+Write S(X) for "setup returns on X, on the specified platform" (the rounding model of (a); the binary64 tree,
+hence S, is platform-dependent). Candidates are independent, so the generator samples K = the law of X
+conditioned on S(X). The base generator supplies what setup does not check: the binary64 test
+gs_norm(f, g) <= 1.17^2 q, f and g invertible mod q (so h exists and is a unit), and (F, G) being the pinned
+solver's output for (f, g). setup supplies C0, C1, C2, C3 on the tree it built, and the returned state holds
+that same tree, which extract uses; the public key is computed from the f and g of that state. C1 is an
+admission condition; the per-key sampler argument of 3.11 uses C0, C2 and C3 only. dNTRU^x is assumed
+directly for K: distinguish h = g f^-1 with (f, g) from K from a uniform unit of R_q. It is its own symbolic
+assumption, not derived from the assumption for any earlier key law. Every statement "for every admitted
+key" means: for every output of `keygen` on which S holds. All six saved keys pass C3 under E-1 and none passes it under the pinned target.
+
+Refusals measured (`extract/gen_measure.py 104 8`, `gen_measure_104.json`, 2026-12-11): 104 candidates, each
+from its own generator (SeedSequence 2026121101, spawned), one `keygen` output and one `setup` call each, no
+retry, so refused candidates would be counted.
+
+| Quantity | Value |
+|---|---|
+| Raw proposals (f, g) drawn by `keygen` | 2,009 (1 to 86 per candidate) |
+| Candidates reaching `setup` | 104 |
+| Refusals by `setup` | 0 |
+| `keygen` time, summed over candidates | 12,667 s (121.8 s per candidate) |
+| `setup` time, summed over candidates | 1,122 s (10.8 s per candidate) |
+| Wall time, 8 processes | 1,752 s |
+
+With 0 refusals in 104 independent candidates, the one-sided 95% upper limit on the refusal rate is
+1 - 0.05^(1/104) = 2.84%. This is not zero and says nothing about rarer events. The margins are smaller than
+on the six saved keys: the largest C3 bound among the 104 is 2^-25.26 (tolerance 2^-23; the six keys gave
+2^-27.03 at worst), the largest width error 2^-42.9. The states returned for candidates 0 to 3 were used to
+extract two identities each; the preimage relation held. `keygen_certified` itself was run once with the
+first setup call forced to refuse: it drew a fresh candidate and returned a state that extracts correctly.
+Timings are Python on a shared 8-core machine with all cores busy; they are not a C cost.
 
 **(g) What this does and does not establish.** For a key passing C0 to C3 and extraction E-1 with sampler
 C-1: every centre passed to SamplerZ is within 2^-23 of the exact centre on the same integers and below 2^52
@@ -1035,7 +1071,7 @@ the original extractor's.
 **(d) Status.** For the E-1/C-1 extractor and a key passing C0 to C3: the SamplerZ inputs are in the box of
 3.7(a) for every c and every reachable history (3.8d, 3.9, (b)), and the output is exact given the
 integers. Open: randomised FFT-Klein equivalence (next), dNTRU^x for the key law conditioned on C0 to C3
-(symbolic; rejection rate on fresh proposals unknown), RLWE, the arithmetic assumptions of 3.7 and (b), and
+(symbolic; setup refusals 0 of 104 fresh candidates, 3.9f), RLWE, the arithmetic assumptions of 3.7 and (b), and
 all implementation questions (constant time, C port). 2^-123.75 stays conditional.
 
 ### 3.11 Exact recursion against the forward law: a pointwise ratio (added 2026-12-11; proposed by Ng, proof written and checked by me, no other reader)
@@ -1141,10 +1177,10 @@ interval code, IEEE-correct binary64, one-ulp pow); the per-key checks C0, C2 an
 rounding model of 3.9a, my derivation of 3.9b,c; C1 is not used by the pool bound and only shapes the key
 law); and the proofs of 3.10(a) and of this section, which have
 had no reader other than Ng's statement of the identities and numerical check of one path. Still symbolic:
-dNTRU^x for the key law conditioned on C0 to C3, and five-sample RLWE. No code samples K_3: the only
-generator is `extract_bench.keygen` (binary64 norm test) followed by refusal in `extract_e1.setup`, which is
-the proposal law conditioned on the binary64 test and C0 to C3, a sub-law of K_3. "Admitted" in the pool
-bound means setup returns on the key, on a platform satisfying the rounding model.
+dNTRU^x for the key law conditioned on C0 to C3, and five-sample RLWE. At the reviewed tag no code sampled the conditioned law; since then the generator is specified as
+`extract_e1.keygen_certified` (3.9f): an output X of `extract_bench.keygen` conditioned on `setup` returning.
+"Admitted" in the pool bound means X is an output of `keygen` and setup returns on it, on a platform
+satisfying the rounding model.
 
 **(h) Fresh-reader review (2026-12-11).** A separate AI session with no prior context reviewed tag
 `ibe-burn-review-r1` against `REVIEW_BRIEF_IBE_R1.md`. Verdict: the claim holds after a stated narrowing
@@ -1195,8 +1231,13 @@ Findings:
 Tool: malb/lattice-estimator at commit 67e4e7d, `LWE.estimate` with its default cost models, run in the
 `sagemath/sagemath:latest` container. Script `rlwe_estimate.sage`, raw output `rlwe_estimate_67e4e7d.txt`.
 Model: plain LWE with n = 1024, q = 8,380,417, secret and error both from chi; the ring structure is ignored.
-Sample counts m = 1024 and m = 5120 (five ring samples) were both run. Only the BKW cost (above 2^234) and the
-dual attack's chosen m for the third row changed; every lattice figure below is identical for both m.
+The parameter object was built with m = 1024 and with m = 5120 (five ring samples), and the default
+`LWE.estimate` was run on each. What the two runs returned: the same usvp, bdd and dual-hybrid lines; a
+different BKW cost (above 2^234 in both); and, for the third row, a different m chosen by the plain dual attack
+(1024 against 1062). This is not a sensitivity result for dual-hybrid: at this commit its optimiser calls
+`cost` without the sample count (`lwe_dual.py` line 676), and `cost` then sets m = params.n = 1024 (line 589),
+so both runs used m = 1024 there, as the reported "m: 1024" shows. A statement about dual-hybrid with more
+samples would need the count passed explicitly and varied; that was not done here.
 
 "Block size" is the estimator's beta; core-SVP bits are 0.292 beta and 0.265 beta computed from it; "rop" is
 the estimator's own operation count (log2), which includes its sieving-cost model and is not core-SVP.
@@ -1211,6 +1252,10 @@ Reading:
 - The simplified primal formula of `params.py` agrees with the estimator's usvp block size to within 1.
 - It is not the cheapest attack the estimator reports. bdd lowers the block size by 9, and dual-hybrid by 10
   to 16, so the core-SVP figures of section 4 are 3 to 4.4 bits optimistic against this estimator.
+- Smallest block size and lowest reported operation count are two rankings and they differ on the third
+  row: dual-hybrid has the smallest beta (414) but bdd has the lower rop (2^148.0 against 2^148.5). On the
+  first two rows dual-hybrid is lowest in both (2^137.0, 2^141.0). The last column of the table ranks by beta
+  only; its core-SVP figures (for example 120.9) are a block-size proxy, not the estimator's cost.
 - The dual-hybrid cost model is contested in the literature; the bdd figures (110.4, 114.2, 121.2 classical)
   do not depend on it.
 - These are heuristic estimator outputs for plain LWE. They are not a proof, they do not cover attacks that
