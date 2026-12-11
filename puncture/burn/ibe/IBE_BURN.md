@@ -503,7 +503,8 @@ the same integer (they differ with probability below 2^-122 per iteration, see (
 
 **(c) Direct bound on ln R_513(P_C, S_exact).** Sampler inputs: binary64 mu' and sigma'. Ideal law
 S_exact = D_{Z, mu, sigma} with mu = mu' - c, sigma = sigma'/(1 + t), |c| <= dc, |t| <= ds. Let s = floor(mu'),
-r' = mu' - s (exact in binary64 for |mu'| < 2^52), k = z - s in {-18, ..., 19} the 38 outputs revision C can
+r' = mu' - s (CORRECTION 2026-12-11, Ng: not exact; for mu' = -2^-55 the code computes 1.0. See 3.7, which
+uses the rounded value on [0, 1]), k = z - s in {-18, ..., 19} the 38 outputs revision C can
 produce, m = k - r'. One loop iteration proposes k with probability RCDT-prob(z0(k))/2 and accepts with
 probability zc/2^64, so with c0 the binary64 constant INV_2SIGMA2 as a real number,
   P_C(k) is proportional to tau_k alpha_k exp(-m^2 / (2 sigma'^2)),
@@ -536,7 +537,9 @@ Enclosures used (`certify_c.py`):
   sum_j w_j = 1, so only the small quantities q_j - 1 are multiplied by enclosed weights.
 - phi(e) <= (a(a-1)/2) e^2 max(1, (1 + e)^(a-2)) is applied pointwise to the enclosed eps_k (Lagrange
   remainder), not to a global maximum.
-The box: r' in [0, 1), sigma' in [SIGMIN, 1.77722 (1 + ds)], 128 x 128 cells, and (c, t) in 32 x 32 cells.
+The box: r' in [0, 1), sigma' in [SIGMIN, 1.77722 (1 + ds)] (CORRECTION: the script stopped at
+1.7772159497 (1 + ds)(1 + 10^-9) = 1.77721605739, the leaf-lemma endpoint, below the literal 1.77722 (1 + ds)
+printed here; 3.7 uses one endpoint, 1.7773, in both places), 128 x 128 cells, and (c, t) in 32 x 32 cells.
 Status of the computation: the interval arithmetic over cells runs in binary64 numpy with every enclosure
 padded outward by 10^-12 relative. It is a computer-assisted bound with explicit padding, not a formally
 verified interval computation. Soundness test: the exact law of the code (integer arithmetic, 300-bit ideal)
@@ -566,7 +569,8 @@ Against the uncertified 3.5(d) figures: its single-error limits 2^-21.63 (centre
 0.06 and 0.07 bits too generous; its equal split 2^-22.63 with 2^-23.50 does certify, because 3.5 added the
 two errors linearly and they are in fact close to orthogonal.
 
-**(e) Specification taken from this calculation** (replaces items 1, 2, 4 and 6 of 3.5's list; items 3 and 5
+**(e) Specification taken from this calculation** (the per-call figure and box in item 2 are superseded by the
+certificate of 3.7: 4.757 * 10^-12, widths up to 1.7773; the tolerances are unchanged) (replaces items 1, 2, 4 and 6 of 3.5's list; items 3 and 5
 stand):
 1. Sampler: revision C-1.
 2. At every call, for every accepted basis and every history: |mu' - mu| <= 2^-23 and
@@ -591,10 +595,11 @@ solvable) do not depend on the threshold, so the tightened generator outputs exa
 on T. From here on dNTRU^x in 3.1 and 3.2 is the assumption for K_1: h drawn from K_1 against a uniform
 unit. Relation to the earlier statement: the statistical distance between K_0 and K_1 is
 p_gap = Pr_{K_0}[not T], so Adv_dNTRU^x(K_1) <= Adv_dNTRU^x(K_0) + p_gap for the same distinguisher.
-p_gap is not small: among 3,000 proposals of the benchmark generator (`gsnorm_margin.py`) 195 pass the norm
-test (6.5%), all within 5% of the threshold and 116 within 1%, which extrapolates to p_gap of about
-2^-15 for the 2^-21 margin (an estimate from a density, not a measurement of the sliver). So the K_1
-assumption cannot usefully be derived from the K_0 one at a 2^-128 scale; it is made directly. K_1 is the
+p_gap has no measured or proved value. The only evidence (`gsnorm_margin.py`) is on (f, g) proposals that
+pass the norm test, BEFORE the invertibility and NTRU-solve checks, so it is not a sample of K_0: of 3,000
+proposals 195 pass (6.5%), all within 5% of the threshold and 116 within 1%. Extrapolating that density to a
+2^-21 sliver gives about 2^-15, which is an order-of-magnitude indication for norm-passing proposals only.
+So dNTRU^x for K_1 is its own symbolic assumption, made directly and not derived from the K_0 one. K_1 is the
 same generator with the constant 1.17^2 replaced by 1.17^2 (1 - 2^-21), so I see no reason for it to be a
 weaker or stronger assumption than K_0, but that is a judgement, not an argument. The six benchmark keys of
 3.4 were generated under K_0; their gs_norm ratios to the threshold are 0.9706 to 0.9962
@@ -606,8 +611,100 @@ revision C and any inputs meeting item 2 of (e), one direct order-513 bound per 
 after rejection and the full ideal support. Not established: that the code meets item 2 (only observed, on
 six keys); the gs_norm error; the final rounding; randomised FFT-Klein equivalence; constant-time behaviour
 of any implementation. The 2^-123.75 figure of 3.3 stays conditional on the illustrative inner probability
-2^-128 and on all of these. The 228 MiB measurement of 5a is unaffected by revision C (the two codes return
-identical outputs on identical streams except with probability below 2^-122 per iteration).
+2^-128 and on all of these. Attribution of the benchmark (corrected 2026-12-11): the extraction benchmark of 5a (`extract_bench.py`)
+calls the original pinned FFT sampler, not revision C-1, and generates keys with the original threshold
+1.17^2 q, not the tightened one. The 228 MiB figure is the measured baseline for that configuration. No
+measurement of C-1 extraction under K_1 exists; the retry test of (b) compares the two integer samplers on
+shared streams only.
+
+### 3.7 Certificate for C-1 at 2^-23 / 2^-24 (added 2026-12-11 after Ng's review of 3802d80; mine, no reader yet)
+
+Two discrepancies in 3.6 found by Ng, both confirmed, and the padding replaced. Code: `extract/cert_c1.py`;
+output `cert_c1_128_128_16.json`; soundness test `cert_c1_check.py`.
+
+**(a) Statement certified.** Let mu', sigma' be binary64 with |mu'| < 2^52 and
+SIGMIN = 1.298280334344292 <= sigma' <= STOP = 1.7773 (both the binary64 values), and let mu, sigma be reals
+with |mu' - mu| <= 2^-23 and |sigma'/sigma - 1| <= 2^-24. Let P_C be the output law of
+`samplerz_c.samplerz(mu', sigma', SIGMIN)` on uniform bytes. Then
+  ln R_513(P_C || D_{Z, mu, sigma}) <= 4.757092411243042 * 10^-12.
+The same box is written in the checker (constants SIGMIN, STOP, DC, DS; the grids are asserted to end exactly
+on them). STOP covers every width the specification allows: exact widths are at most 1.7772159497 by the
+leaf lemma, so binary64 widths are at most 1.7772159497 (1 + 2^-24) < 1.77722011 < 1.7773.
+
+**(b) Rounded fractional centre (Lemma F).** The code computes s = floor(mu') and r_f = fl(mu' - s). The exact
+difference lies in [0, 1), so r_f lies in the closed interval [0, 1] and |r_f - (mu' - s)| <= 2^-54 (half an
+ulp below 1). Example: mu' = -2^-55 gives s = -1, r_f = 1.0. The sampler's law depends on mu' only through
+(s, r_f), so the derivation of 3.6(c) is repeated with the effective centre s + r_f:
+  m = k - r_f,   c = (s + r_f) - mu,   |c| <= 2^-23 + 2^-54,
+and the checker sweeps r_f over [0, 1] including both endpoints. With r_f = 1 and k = -18 the distance
+|z - r| reaches 19, which is the value used in the bounds below.
+
+**(c) Arithmetic of the checker.** Every real quantity is an interval with binary64 endpoints. The only
+machine properties used: +, -, *, / are correctly rounded, so the exact result lies between the two
+neighbours (`nextafter`) of the computed one, and every operation steps outward by one; comparisons, min,
+max, negation are exact. No library exp, log, pow or numpy reduction touches an enclosed quantity: exp is a
+degree-18 Taylor polynomial at x/256 with an explicit remainder followed by 8 interval squarings, expm1 the
+same polynomial without the constant term, and sums are explicit loops of interval additions. Constants that
+need a transcendental function (tau_k, ln 2, the polynomial error) come from mpmath's interval context at
+200 bits and are widened outward on conversion. The numpy padding of 3.6 is gone. This is directed-rounding
+interval arithmetic implemented in Python by me; it is not a formally verified library, and it relies on
+numpy's binary64 operations being IEEE-correct on this machine. A self-test checks the enclosures of exp
+(20,000 points), expm1 and the four operations against 300-bit values.
+
+**(d) Rejection exponent, operation by operation.** u = 2^-53. x' is the real exponent
+m^2/(2 sigma'^2) - z0^2 c0 with m = z - r_f and c0 the binary64 constant INV_2SIGMA2; x' >= 0 on the box.
+
+| Step in the code | Error model | Bound |
+|---|---|---|
+| `z - r` | one rounding | factor (1 + u) |
+| `(...) ** 2` | square of the above, pow within 1 ulp | (1 + u)^2 (1 + 2u) |
+| `dss = 1 / (2 * sigma * sigma)` | 2 sigma exact, two roundings | (1 + u)^2 |
+| product with dss | one rounding | (1 + u) |
+| `(z0 ** 2) * INV_2SIGMA2` | integer exact, one rounding | u * 324 c0 |
+| `x -= ...` | one rounding | u |x| |
+| Total, Lemma X | |x_fp - x'| <= E_X, using |m| <= 19, sigma' >= SIGMIN | 1.06 * 10^-13 |
+| `s = int(x * ILN2)` | if s <= 63 then x_fp in [s/(ILN2 (1+u)), (s+1)/(ILN2 (1-u))) | gives the range of r |
+| `r = x - s * LN2` | one rounding of s LN2, one of the difference, and 63 |LN2 - ln 2| | E_R = 3.45 * 10^-12 |
+| range of r_fp | from the two rows above | [-3.9 * 10^-11, 0.693147180563] |
+| `int(x * 2^63)` and the 12 Horner steps | each step: floor < 1 unit, and 2^-63 y_i <= 1 + 2^-29 | <= 6.52 units of 2^-63 |
+| polynomial against exp(-rho) on [-2^-30, ln 2 + 2^-30] | interval evaluation on 4,096 subintervals plus Lagrange remainder | 2.674 * 10^-12 absolute |
+| `ccs` scaling, final floor, `- 1`, `>> s` | at most 3 units of 2^-64 lost, never gained | lowers alpha by <= 2^-62 exp(x')/ccs |
+
+Result (Lemma A): for raw shift <= 63,
+  alpha_k - 1 in [-8.906 * 10^-12 - 2^-62 exp(x')/ccs_min, 8.906 * 10^-12],   ccs_min = 0.73047,
+and alpha_k = 0 exactly when the raw shift is >= 64. The checker uses the first enclosure only in cells where
+x' < 63 ln 2 - 10^-6 for certain (which forces raw shift <= 63, asserted with E_X), and alpha_k in
+[0, 1 + 8.906 * 10^-12] otherwise. The scaling constant int(ccs 2^63) is the same for all 38 outputs of a call
+and cancels. The one library fact assumed and not proved here is that C `pow(y, 2.0)`, which Python calls for
+`** 2`, is within 1 ulp. The table of 3.6(c) had E = 9.13 * 10^-12; the per-operation count gives 8.91.
+
+**(e) Result.** Grid 128 x 128 cells in (r_f, sigma') and 16 x 16 in (c, t); 443 s on 8 cores.
+
+| Quantity | Value |
+|---|---|
+| Enclosure failures | none |
+| ln R_513 per call, upper bound | 4.757 * 10^-12 (target 1.4552 * 10^-11; 0.327 of it) |
+| Cell attaining it | r_f in [0.2188, 0.2266], sigma' in [1.29828, 1.30202], c and t at the corner of the box |
+| Pool, 268,427,264 calls | ln R_513 <= 1.2770 * 10^-3 = 2^-9.61 |
+| Budget left of 2^-8 | 2.6293 * 10^-3 = 2^-8.57 (67.3%) |
+| Coarser grids, same code | 9.018 * 10^-12 (16, 16, 4) and 5.648 * 10^-12 (64, 64, 8): both already below target |
+| Soundness test, 3,000 exact laws incl. mu' = -2^-55 and sigma' = STOP | largest 3.9853 * 10^-12 (0.838 of the bound) |
+
+The bound is larger than 3.6's 4.458 * 10^-12 because the box is larger (r_f = 1, widths to 1.7773), the
+(c, t) grid is coarser and every operation is rounded outward; the exact maximum found is unchanged
+(3.985 * 10^-12, at sigma' = SIGMIN with both perturbations at their limits).
+
+**(f) Budget for the exact-recursion comparison.** The remaining 2.629 * 10^-3 of pool ln R_513 is what the
+comparison of the exact-arithmetic recursion with the forward-sampled law may use, together with any
+allowance for final rounding. Per extraction that is 2.006 * 10^-8 = 2^-25.57. The estimate of 3.4 for that
+step, if randomised FFT-Klein equivalence is proved, is about 2^-34 per extraction, 2^-17 for the pool. Note
+the composition: this remainder is additive in ln R only if the two steps are bounded jointly or the
+recursion step is a pointwise ratio bound; two separate order-513 divergences through an intermediate law do
+not add (3.5).
+
+**(g) Not covered.** That the binary64 FFT, tree and recursion deliver inputs inside the box of (a) for every
+accepted basis (only observed); the gs_norm error; final rounding; FFT-Klein equivalence; the pow assumption
+in (d); any constant-time property. The 2^-123.75 figure stays conditional as before.
 
 What the inequalities are conditional on:
 1. A value for eps_samp (SD form) or rho_a (Renyi form) for the code actually run: see above.

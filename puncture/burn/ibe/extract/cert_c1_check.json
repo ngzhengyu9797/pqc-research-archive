@@ -1,0 +1,20 @@
+{
+ "points": 3000,
+ "certified_bound": 4.757092411243042e-12,
+ "largest_exact_lnR": 3.985322531587687e-12,
+ "at": {
+  "mu'": 0.2626607650542035,
+  "sigma'": 1.2982803343442921,
+  "mu' - mu": 1.1920928955078125e-07,
+  "sigma'/sigma - 1": 5.960464477539063e-08
+ },
+ "exact/bound": 0.8377643709776725,
+ "largest_exact_lnR_at_rounding_edge_centres": 3.985322196476213e-12,
+ "edge_at": {
+  "mu'": 1e-300,
+  "sigma'": 1.2982803343442921,
+  "mu' - mu": 1.1920928955078125e-07,
+  "sigma'/sigma - 1": 5.960464477539063e-08
+ },
+ "all_below_bound": true
+}
