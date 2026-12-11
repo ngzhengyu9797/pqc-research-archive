@@ -5,8 +5,10 @@ not implemented or timed. Section 3 was rewritten three times on 2026-12-10 afte
 5f186ac, b0a289e). Two fresh AI readers have since reported: `REVIEW_IBE_R1_fresh_reader.md` (the sampler bound of
 3.7 to 3.11 holds after a stated narrowing, conditional on the stated arithmetic assumptions and on unverified
 checker code) and `REVIEW_IBE_R2_C3_fresh_reader.md` (the constants of the centre-error bound C3 hold under the
-stated rounding model). The outer theorem of 3.2 in its current form, and sections 4a, 4b and 5a, have had no
-independent reader. Nothing here has had human review. Section 4 uses `params.py` / `scan.py` (Gaussian tail,
+stated rounding model). Sections 4b and 4c (honest decoding failure) have had three AI readings: two by Astra 6.3
+(`REVIEW_IBE_R3_...`, `REVIEW_IBE_R4_...`) and one fresh reader (`REVIEW_IBE_R5_reliability_fresh_reader.md`: no
+wrong inequality, corrections of wording and rounding only). The outer theorem of 3.2 in its current form, and
+sections 4a and 5a, have had no independent reader (3.2: brief `REVIEW_BRIEF_IBE_R4.md`, tag `ibe-burn-review-r4`). Nothing here has had human review. Section 4 uses `params.py` / `scan.py` (Gaussian tail,
 hand-written primal core-SVP formula); it is superseded for security by the pinned lattice-estimator run in 4a and
 for honest failures by the bounds in 4b. I could not open the full text of ePrint 2020/1548, 2014/794 or 2026/1449
 (human-verification page); statements about them rest on abstracts and on the figures already recorded in
