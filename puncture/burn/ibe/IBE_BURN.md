@@ -7,8 +7,9 @@ not implemented or timed. Section 3 was rewritten three times on 2026-12-10 afte
 checker code) and `REVIEW_IBE_R2_C3_fresh_reader.md` (the constants of the centre-error bound C3 hold under the
 stated rounding model). Sections 4b and 4c (honest decoding failure) have had three AI readings: two by Astra 6.3
 (`REVIEW_IBE_R3_...`, `REVIEW_IBE_R4_...`) and one fresh reader (`REVIEW_IBE_R5_reliability_fresh_reader.md`: no
-wrong inequality, corrections of wording and rounding only). The outer theorem of 3.2 in its current form, and
-sections 4a and 5a, have had no independent reader (3.2: brief `REVIEW_BRIEF_IBE_R4.md`, tag `ibe-burn-review-r4`). Nothing here has had human review. Section 4 uses `params.py` / `scan.py` (Gaussian tail,
+wrong inequality, corrections of wording and rounding only). The outer theorem of 3.2 has had one fresh AI reader at tag
+`ibe-burn-review-r4` (`REVIEW_IBE_R6_outer_theorem_fresh_reader.md`: both displayed bounds hold after corrections
+to the proof text, which are applied in 3.2). Sections 4a and 5a have had no independent reader. Nothing here has had human review. Section 4 uses `params.py` / `scan.py` (Gaussian tail,
 hand-written primal core-SVP formula); it is superseded for security by the pinned lattice-estimator run in 4a and
 for honest failures by the bounds in 4b. I could not open the full text of ePrint 2020/1548, 2014/794 or 2026/1449
 (human-verification page); statements about them rest on abstracts and on the figures already recorded in
@@ -124,16 +125,36 @@ an "ideal" case that still had the real key and real extractions; the review of 
 Game: section 3 of BURN_POOL.md with user keys s2_i in place of seeds. Corr returns the surviving s2_i, only
 after C* has been punctured. Dec(C*) returns accept/reject and the matching slot index, not K. Erasure is
 atomic and durable. Adv_IB-BP = |Pr[A = 1 | K real] - Pr[A = 1 | K random]|.
+Conventions the proof uses and section 2 leaves implicit (stated here after the reading of tag
+`ibe-burn-review-r4`, see the end of this section): Hc output and tag are 256 bits; Hs returns a uniform ordered
+tuple of four distinct slots, independently per input; H(h) is one fixed string in this one-key game; Compress
+is the rounding map of `extract_bench.comp`, whose bins are cyclic intervals; e2_j <- chi^(256 rep); Dec on
+C != C* returns K or reject (returning the slot index as well changes nothing below); Corr is allowed as soon as
+all four S* slots are erased (this includes the literal reading "after Punc(C*) or Dec(C*)"); q_D counts
+Dec(C*).
 
-G1. Abort if two distinct Hc inputs collide, if two G queries with equal dc give equal tags, or if a Dec query
-C != C* is accepted at a slot whose decoded pair (m_j, dc) the adversary never queried to G. For the last
-event: if dc != dc*, G(m_j, dc) is unsampled, probability 2^-256 per slot. If dc = dc*, then (no Hc collision)
+G1. Abort if two distinct Hc inputs collide, if two G queries with equal dc give equal tags (the challenger's
+own G(m*, dc*) counts as a query: the "+ 1"), or if a Dec query
+C != C* is accepted at a slot whose decoded pair (m_j, dc) the adversary never queried to G, or if Dec(C*) is
+accepted at a slot whose decoded message m_j != m* has (m_j, dc*) never queried by the adversary (this last
+clause was missing at tag `ibe-burn-review-r4`; the "Uses" paragraph needs it; G(m_j, dc*) is then unsampled,
+2^-256 per slot, at most 4 slots, paid by 4 q_D / 2^256 because q_D counts Dec(C*)). For the third
+event: if dc != dc*, G(m_j, dc) is unsampled, probability 2^-256 per slot (it cannot have been sampled inside an
+earlier Dec with the same dc: without an Hc collision that query had the same u, so it erased these slots and
+the present test would not run). A Dec query made before the challenge exists is in this case too: the
+challenger's entry does not exist yet, so every slot test is against an unqueried, unsampled point, including
+for a query that later turns out to share the challenge body. If dc = dc*, then (no Hc collision)
 the body equals the challenge body and tag != tag*; the only non-adversary entry under dc* is the challenger's
 (m*, dc*) with tag*, which therefore cannot match. So after G1 every Dec query other than C* has at most one
 claimed message m_g, from the adversary's own list, and Dec(C*) is the one query whose reference entry is the
 challenger's. Pr[abort] <= ((q_c + q_D + 1)^2 + (q_G + 1)^2) / 2^257 + 4 q_D / 2^256.
+From here on the Dec oracle is the rule "a slot matches iff it decodes to the reference message (m_g from the
+adversary's list, or m* for C*); no reference message, no match". It is identical to the real oracle until a
+G1 abort, and unlike the abort events it can be evaluated without looking for forgeries on slots whose keys the
+simulator will not have. G2, G3 and E0 to E3 are statements about this rule-based game.
 
-G2. Draw S* at KeyGen and program Hs(u*, H(h)) = S*. Abort if (u*, H(h)) was queried to Hs or addressed by Dec
+G2. Draw S* at KeyGen, uniform over ordered tuples of four distinct slots and independent of (h, B), all
+keys, all oracle tables and the adversary's coins (the law of a fresh Hs value), and program Hs(u*, H(h)) = S*. Abort if (u*, H(h)) was queried to Hs or addressed by Dec
 or Punc before the challenge. For a fixed target u, Pr[u* = u] <= eps_u := (max mass chi puts on
 ceil(q / 2^du) consecutive values)^N, because for fixed r the map e1 -> r h + e1 is a translation and each
 compressed coefficient has at most ceil(q / 2^du) preimages. Pr[abort] <= (q_s + q_D + q_P) eps_u.
@@ -151,8 +172,13 @@ is 1, or reject. A slot after the first match is erased unused. A body-equal que
 sharing u* with other v_j, and a query on another u whose slot set meets S* are ordinary uses with a claimed
 message. Corr is available only after C* is punctured, when no S* key survives.
 
-Until Q, (K*, tag*) is uniform and independent of the rest of the view in both cases: tag* is compared only
-inside Dec(C*), whose answer is fixed by the bits. So Adv in G2 <= Pr[Q in G2].
+Until Q the cases "K real" and "K random" are identical, so Adv in G2 <= Pr[Q in G2]. Reason (reworded after
+the reading of tag `ibe-burn-review-r4`; the earlier sentence said tag* "is compared only inside Dec(C*)" and is
+"independent of the rest of the view", which is false as worded since tag* is part of C*): before Q the point
+G(m*, dc*) is unqueried by the adversary; it is not sampled inside a pre-challenge Dec (that needs the
+challenge body before the challenge, excluded by the G2 abort); no oracle answer depends on its K part (Dec(C*)
+returns no key, a body-equal query with another tag never matches it, any other query has dc != dc*); and its
+tag part enters answers only through comparisons whose outcomes are the bits or are certain.
 
 G3[beta], beta in {0,1}^4: the k-th use is answered with beta_k. For fixed randomness G3[beta0] = G2 for the
 true (zero-padded) bits beta0, so Pr[Q in G2] <= sum over the 16 beta of Pr[Q in G3[beta]].
@@ -174,8 +200,29 @@ not need to be: only this probability is used. Summing,
 
     Pr[Q in G3[beta]] <= (N_slots - 4) eps_samp + Adv_dNTRU^x(D1) + Adv_RLWE(D2') / (1 - delta_unit) + q_G / 2^256.
 
+The reductions, written out (the text at tag `ibe-burn-review-r4` gave one sentence each). Common simulator
+Sim(h, a_1..a_4, body mode): (1) draw S* as in G2, m* uniform, tag* and K uniform; (2) Hid(S*_j) := a_j; for
+every other slot draw (s1_i, s2_i) <- D_{Z^2N, sigma}, set Hid(i) := s1_i + s2_i h, keep s2_i; all slots alive;
+(3) Hs, Hc, G lazy tables; if the adversary queries G(m*, x) for any x, output 1 and halt; (4) Dec(C): compute
+the slot set and dc; the reference is "challenge" if C = C*, else the unique m in the adversary's G list whose
+tag part under dc equals the tag (none: no match; two: halt with 0); for each alive addressed slot in order, a
+slot outside S* matches iff Decode(v_j - trunc(u s2)) equals the reference, a slot in S* matches iff the next
+unused bit of beta is 1; stop at the first match; mark all four slots dead; return accept and index for C*,
+else the K part of the adversary's entry, or reject; (5) Punc marks the four slots dead; (6) Challenge: build
+the body by the body mode, halt with 0 if Hs(u*, H(h)) is already defined, else set it to S*; return
+((u*, v*, tag*), K); (7) Corr: refused unless the challenge exists and all four S* slots are dead, then return
+s2_i for all alive i (none of them is in S*); (8) output 0 when the adversary halts. D1(h'): a_j uniform, body
+Body(m*; r h' + e1, r a_j + e2_j) with fresh r, e1, e2_j: E1 on KeyGen's h, E2 on a uniform unit. D2((a_k, b_k)):
+h := a_0, body Body(m*; b_0..b_4); D2' returns 0 if a_0 is not a unit and runs D2 otherwise. Neither uses B or
+an S* key; D2 never needs r; Compress is applied by D2 to raw samples, so no assumption on compressed samples
+is made. Cost: the adversary's time, N_slots - 4 forward samples and ring products, at most 4 q_D slot
+decryptions.
+
 Each abort changes each case's output probability by at most Pr[abort], so the statistical terms carry a
-factor 2 under the stated convention. Result, with D1, D2' taken for the beta that maximises the right side:
+factor 2 under the stated convention. Result, with beta drawn uniformly by one explicit pair D1, D2' (the sum
+over the 16 beta is 16 times the probability with beta uniform; in the Renyi form this uses concavity of
+x^((a-1)/a): the sum of 16 terms x_beta^c is at most 16 (mean x_beta)^c. The earlier text took "the beta that
+maximises", which is valid but not constructive):
 
     Adv_IB-BP <= 16 * [ (N_slots - 4) eps_samp + Adv_dNTRU^x(D1) + (1 - 1/q)^-1024 Adv_RLWE(D2') + q_G / 2^256 ]
                  + 2 (q_s + q_D + q_P) eps_u
@@ -196,6 +243,42 @@ supremum, so Pr[Q in E0] <= ( rho_a^(N_slots - 4) * Pr[Q in E1] )^((a-1)/a) for 
                  + the same last three lines                                                   (Renyi form)
 
 The two forms differ only in the first hop. Which one a concrete claim can use is decided in 3.3.
+
+Reading of tag `ibe-burn-review-r4` (94aca1d) by a fresh AI reader in a separate session (brief
+`REVIEW_BRIEF_IBE_R4.md`, report `REVIEW_IBE_R6_outer_theorem_fresh_reader.md`; not a human review). The reader
+wrote the game, tried attacks and stated its own theorem before reading from "G1." onwards; it discloses that
+the brief itself named G1 to G3, the factor 16, eps_u and E0 to E3, so its route was derived with those hints.
+Verdict: both displayed forms hold for every classical-ROM adversary given the sampler premise and the two
+symbolic assumptions, after corrections to the proof text; no displayed number changes; no attack found inside
+the game; correctness is not used anywhere. I checked each finding against the text above and applied it:
+- Two errors in the text: G1 did not cover Dec(C*) accepting at a slot that decodes to an unqueried m' != m*
+  (added to G1; at most 4 * 2^-256, inside the existing 4 q_D / 2^256); and the "until Q" sentence was false as
+  worded (reworded; the inequality stands).
+- Six gaps, all filled above: the rule-based Dec oracle after G1; D1 and D2 as algorithms; uniform beta in
+  place of the maximising beta; pre-challenge Dec queries in G1; the law and independence of S*; the earlier
+  internal sampling of G(m_j, dc).
+- Confirmed by its own derivation: eps_u holds for every h and r and for adaptively chosen targets; one use
+  per S* key; the pointwise argument for the factor 16 with adaptive bits and fewer than four uses; the
+  ring-LWE embedding with truncation and compression; the unit factor; the Renyi step including the average
+  over keys and the position of the exponent; no missing term for Hid queries, H(h), non-unit h or tag length.
+  I confirmed in `extract_bench.keygen` that g as well as f is tested for invertibility.
+- A sharpening the reader proposes, which I have checked and NOT adopted in the displays: do the sampler hop on
+  G2 (which still holds the four S* keys from Extract_B; given (h, B) the two joint laws still differ only in
+  the N_slots - 4 other pairs) and guess the bits afterwards. Then the SD form reads (N_slots - 4) eps_samp +
+  16 (Adv_dNTRU^x + ... + q_G / 2^256) (multiplier 2^17.0 instead of 2^21.0 on eps_samp) and the Renyi form has
+  16^((a-1)/a) in place of 16. The displayed forms are valid and weaker; for a = 513 the gain in the Renyi form
+  is 0.008 bits.
+- What the theorem does not give, in the reader's words and accepted: any string of the right length burns
+  four slots, so one injected string with the same u makes the receiver reject an honest ciphertext, and
+  N_slots / 4 = 32,768 chosen strings erase the pool (availability is outside the theorem); the adversary does
+  obtain up to four chosen one-bit predicates on the S* keys; forward secrecy here means K* stays pseudorandom
+  against a later copy of every surviving key, and requires erasure that is atomic with respect to releasing
+  the Dec answer, durable, and not undone by backups, replicas or rollback; one challenge, one receiver (Hid
+  does not take h as input), classical random oracles only.
+- Outside this claim, noted by the reader and not changed here: in `../BURN_POOL.md` the display of section 4
+  has no factor 2 on the abort terms and the body of section 5 still says a use needs a claimed message,
+  although the correction paragraph at the top of section 5 overrides both.
+- Not checked by this reader: 3.3 to 3.11, the hardness assumptions, any code.
 
 ### 3.3 Which sampler theorem covers the extraction
 Texts read: Prest 2017 (Renyi divergence), Falcon specification 1.2, Howe-Prest-Ricosset-Rossi 2020,
