@@ -151,7 +151,7 @@ challenger's. Pr[abort] <= ((q_c + q_D + 1)^2 + (q_G + 1)^2) / 2^257 + 4 q_D / 2
 From here on the Dec oracle is the rule "a slot matches iff it decodes to the reference message (m_g from the
 adversary's list, or m* for C*); no reference message, no match". It is identical to the real oracle until a
 G1 abort, and unlike the abort events it can be evaluated without looking for forgeries on slots whose keys the
-simulator will not have. G2, G3 and E0 to E3 are statements about this rule-based game.
+simulator will not have. G2, G2s, G3 and E1 to E3 are statements about this rule-based game.
 
 G2. Draw S* at KeyGen, uniform over ordered tuples of four distinct slots and independent of (h, B), all
 keys, all oracle tables and the adversary's coins (the law of a fresh Hs value), and program Hs(u*, H(h)) = S*. Abort if (u*, H(h)) was queried to Hs or addressed by Dec
@@ -180,15 +180,43 @@ challenge body before the challenge, excluded by the G2 abort); no oracle answer
 returns no key, a body-equal query with another tag never matches it, any other query has dc != dc*); and its
 tag part enters answers only through comparisons whose outcomes are the bits or are certain.
 
-G3[beta], beta in {0,1}^4: the k-th use is answered with beta_k. For fixed randomness G3[beta0] = G2 for the
-true (zero-padded) bits beta0, so Pr[Q in G2] <= sum over the 16 beta of Pr[Q in G3[beta]].
+Order of the next two steps (changed 2026-12-13 on Ng's decision, after the reader of tag `ibe-burn-review-r4`
+proposed it and Astra 6.3 derived it independently; before that the bits were guessed first and the sampler
+hop was made inside each of the 16 guessed games, which is valid and weaker). Write n = N_slots - 4.
 
-Bound on Pr[Q in G3[beta]], beta fixed. In all games below the simulator draws m* itself, uses no S* key
+G2s (sampler hop, before any guessing). As G2, except that for every slot i NOT in S* the pair is forward
+sampled: (s1_i, s2_i) <- D_{Z^2N, sigma}, Hid(i) := s1_i + s2_i h. The four S* slots are exactly as in G2:
+Hid(S*_j) uniform, s2 = Extract_B(Hid(S*_j); fresh rho). G2s is run by a challenger who holds B; it is not a
+reduction and need not be efficient. Product-law argument. In G2 and in G2s the whole run is one fixed
+(randomised) function of: (h, B); S*; the N_slots pairs (Hid(i), s2_i); and further randomness (m*, r, e1,
+e2_j, the Hs, Hc and G tables, the adversary's coins) that is independent of the pairs and has the same law in
+both games. B enters only through the pairs (it is erased at KeyGen). Conditional on (h, B, S*), in both games
+the N_slots pairs are independent of one another (Hid is uniform and independent on distinct slots, Extract
+keeps no state and takes fresh coins per call, forward samples are independent); the four S* pairs have the
+same law in both games; each of the n other pairs has the real one-identity law in G2 and the forward
+one-identity law in G2s. So, conditional on (h, B, S*), the two joint laws of all game inputs are product
+laws that differ in exactly n factors, and Q is an event of those inputs. The transfer is applied to the
+unconditional probability of the event Q, over all randomness of the game; it is not applied conditional on
+any transcript, answer or bit.
+  SD:    |Pr[Q in G2] - Pr[Q in G2s]| <= E_{(h,B)}[n Delta(h, B)] = n eps_samp   (S* is independent of (h, B)
+         and Delta does not depend on S*).
+  Renyi: for each (h, B, S*), Pr[Q in G2 | h, B, S*] <= ( rho_a^n Pr[Q in G2s | h, B, S*] )^((a-1)/a), because
+         R_a multiplies over independent factors, equals 1 on the four identical factors and is at most
+         rho_a on each of the others (rho_a as defined under "Renyi form" below; probability preservation,
+         Prest 2017). Averaging over (h, B, S*), which has the same law in both games, and using concavity
+         of x^((a-1)/a): Pr[Q in G2] <= ( rho_a^n Pr[Q in G2s] )^((a-1)/a).
+
+G3[beta], beta in {0,1}^4, defined on G2s: the k-th use is answered with beta_k. For fixed randomness
+G3[beta0] = G2s for the true (zero-padded) bits beta0, so Pr[Q in G2s] <= sum over the 16 beta of
+Pr[Q in G3[beta]] = 16 Pr[Q in G3[beta]] with beta uniform. (The "Uses" and "until Q" paragraphs above use only
+the game rules and erasure, not the law of the keys, so they hold in G2s as in G2.)
+
+Bound on Pr[Q in G3[beta]]. In all games below the simulator draws m* itself, uses no S* key
 (uses are answered from beta), sets tag*, K* uniform (identical to G3[beta] until Q), and the output is 1 iff Q.
-E0 = G3[beta]: real (h, B); Hid(i) uniform and s2_i = Extract_B(Hid(i)) for i not in S*; body =
-     Body(m*; r h + e1, r Hid(S*_j) + e2_j).
-E1: for i not in S*, (s1_i, s2_i) <- D_{Z^2N, sigma} and Hid(i) = s1_i + s2_i h. The S* slots are untouched
-     (uniform Hid, key never computed). |Pr[Q in E0] - Pr[Q in E1]| <= (N_slots - 4) eps_samp, by 3.1.
+E1 = G3[beta]: real h; for i not in S*, (s1_i, s2_i) <- D_{Z^2N, sigma} and Hid(i) = s1_i + s2_i h; Hid(S*_j)
+     uniform; body = Body(m*; r h + e1, r Hid(S*_j) + e2_j). The S* keys are never read once the uses are
+     answered from beta, so they need not be computed: nothing in E1 uses B. (There is no game E0 any more;
+     the sampler hop is G2 -> G2s.)
 E2: h a uniform unit. E1 uses no trapdoor, so D1 runs it on its input:
      |Pr[Q in E1] - Pr[Q in E2]| <= Adv_dNTRU^x(D1).
 E3: D2 gets an RLWE^x instance, sets h = a_0 (a uniform unit, as in E2), Hid(S*_j) = a_j, builds the revealed
@@ -196,12 +224,14 @@ E3: D2 gets an RLWE^x instance, sets h = a_0 (a uniform unit, as in E2), Hid(S*_
      E3, so |Pr[Q in E2] - Pr[Q in E3]| <= Adv_RLWE^x(D2) = Adv_RLWE(D2') / (1 - delta_unit).
 In E3 the setup (uniform unit h, forward-sampled keys) and the body are independent of m*, and until Q so
 is every oracle answer, hence Pr[Q in E3] <= q_G / 2^256. The setup of E3 is not the real one, and it does
-not need to be: only this probability is used. Summing,
+not need to be: only this probability is used. Summing, for beta uniform (D1 and D2 draw it themselves),
 
-    Pr[Q in G3[beta]] <= (N_slots - 4) eps_samp + Adv_dNTRU^x(D1) + Adv_RLWE(D2') / (1 - delta_unit) + q_G / 2^256.
+    Pr[Q in G3[beta]] <= L := Adv_dNTRU^x(D1) + Adv_RLWE(D2') / (1 - delta_unit) + q_G / 2^256,
+
+and therefore Pr[Q in G2s] <= 16 L, Pr[Q in G2] <= n eps_samp + 16 L, and Pr[Q in G2] <= (rho_a^n 16 L)^((a-1)/a).
 
 The reductions, written out (the text at tag `ibe-burn-review-r4` gave one sentence each). Common simulator
-Sim(h, a_1..a_4, body mode): (1) draw S* as in G2, m* uniform, tag* and K uniform; (2) Hid(S*_j) := a_j; for
+Sim(h, a_1..a_4, body mode): (1) draw S* as in G2, beta uniform in {0,1}^4, m* uniform, tag* and K uniform; (2) Hid(S*_j) := a_j; for
 every other slot draw (s1_i, s2_i) <- D_{Z^2N, sigma}, set Hid(i) := s1_i + s2_i h, keep s2_i; all slots alive;
 (3) Hs, Hc, G lazy tables; if the adversary queries G(m*, x) for any x, output 1 and halt; (4) Dec(C): compute
 the slot set and dc; the reference is "challenge" if C = C*, else the unique m in the adversary's G list whose
@@ -220,29 +250,30 @@ decryptions.
 
 Each abort changes each case's output probability by at most Pr[abort], so the statistical terms carry a
 factor 2 under the stated convention. Result, with beta drawn uniformly by one explicit pair D1, D2' (the sum
-over the 16 beta is 16 times the probability with beta uniform; in the Renyi form this uses concavity of
-x^((a-1)/a): the sum of 16 terms x_beta^c is at most 16 (mean x_beta)^c. The earlier text took "the beta that
+over the 16 beta is 16 times the probability with beta uniform. The earlier text took "the beta that
 maximises", which is valid but not constructive):
 
-    Adv_IB-BP <= 16 * [ (N_slots - 4) eps_samp + Adv_dNTRU^x(D1) + (1 - 1/q)^-1024 Adv_RLWE(D2') + q_G / 2^256 ]
+    Adv_IB-BP <= (N_slots - 4) eps_samp
+                 + 16 * [ Adv_dNTRU^x(D1) + (1 - 1/q)^-1024 Adv_RLWE(D2') + q_G / 2^256 ]
                  + 2 (q_s + q_D + q_P) eps_u
                  + ( (q_c + q_D + 1)^2 + (q_G + 1)^2 ) / 2^256
                  + 8 q_D / 2^256                                                                  (SD form)
 
 The unit-conditioning multiplier is the exact (1 - 1/q)^-1024 = 1.000122197...; the rounded 2^-13.0 for
-delta_unit is not substituted into it. At N_slots = 131,072 the sampler multiplier is 16 * 131,068 = 2,097,088 (2^21.0), and at 2^64 queries of each
+delta_unit is not substituted into it. At N_slots = 131,072 the sampler multiplier is 131,068 (below 2^17; it was 16 * 131,068 = 2,097,088 with the
+earlier ordering), and at 2^64 queries of each
 kind the last three lines total 2^-125.7.
 
-Renyi form. Q is an event, not a distinguishing bit, so the first hop can use probability preservation
+Renyi form. Q is an event, not a distinguishing bit, so the sampler hop can use probability preservation
 instead of statistical distance. Let rho_a = sup over KeyGen outputs (h, B) of R_a(real one-identity pair ||
-forward one-identity pair), R_a as in Prest 2017 (so that it multiplies over independent draws). Given
-(h, B) the N_slots - 4 pairs are independent, and averaging over the common (h, B) cannot exceed the
-supremum, so Pr[Q in E0] <= ( rho_a^(N_slots - 4) * Pr[Q in E1] )^((a-1)/a) for any a > 1, and
+forward one-identity pair), R_a as in Prest 2017 (so that it multiplies over independent draws). By the
+Renyi line of G2s, Pr[Q in G2] <= ( rho_a^(N_slots - 4) * Pr[Q in G2s] )^((a-1)/a) for any a > 1, and
 
-    Adv_IB-BP <= 16 * [ rho_a^(N_slots - 4) * ( Adv_dNTRU^x(D1) + (1 - 1/q)^-1024 Adv_RLWE(D2') + q_G / 2^256 ) ]^((a-1)/a)
+    Adv_IB-BP <= [ 16 * rho_a^(N_slots - 4) * ( Adv_dNTRU^x(D1) + (1 - 1/q)^-1024 Adv_RLWE(D2') + q_G / 2^256 ) ]^((a-1)/a)
                  + the same last three lines                                                   (Renyi form)
 
-The two forms differ only in the first hop. Which one a concrete claim can use is decided in 3.3.
+The 16 is now inside the exponent: 16^(512/513) = 15.91376 at a = 513, a gain of 0.0078 bits over the earlier
+display 16 * [ rho_a^n ( ... ) ]^((a-1)/a). The two forms differ only in the sampler hop. Which one a concrete claim can use is decided in 3.3.
 
 Reading of tag `ibe-burn-review-r4` (94aca1d) by a fresh AI reader in a separate session (brief
 `REVIEW_BRIEF_IBE_R4.md`, report `REVIEW_IBE_R6_outer_theorem_fresh_reader.md`; not a human review). The reader
@@ -262,7 +293,8 @@ the game; correctness is not used anywhere. I checked each finding against the t
   ring-LWE embedding with truncation and compression; the unit factor; the Renyi step including the average
   over keys and the position of the exponent; no missing term for Hid queries, H(h), non-unit h or tag length.
   I confirmed in `extract_bench.keygen` that g as well as f is tested for invertibility.
-- A sharpening the reader proposes, which I have checked and NOT adopted in the displays: do the sampler hop on
+- A sharpening the reader proposed, ADOPTED on 2026-12-13 (game G2s above; at commit 8996803 it was recorded
+  here as checked and not adopted): do the sampler hop on
   G2 (which still holds the four S* keys from Extract_B; given (h, B) the two joint laws still differ only in
   the N_slots - 4 other pairs) and guess the bits afterwards. Then the SD form reads (N_slots - 4) eps_samp +
   16 (Adv_dNTRU^x + ... + q_G / 2^256) (multiplier 2^17.0 instead of 2^21.0 on eps_samp) and the Renyi form has
@@ -295,7 +327,7 @@ ratio is within about 1 +- 4 eps for every fixed (h, B) with ||B||_GS <= 1.17 sq
 | | sigma of `params.py` | Falcon-1024 ratio |
 |---|---|---|
 | eps (from sigma = eta_eps(Z^2N) * 1.17 sqrt(q)) | 2^-64 | 2^-36 |
-| Delta(h, B) <= 2 eps; SD form sampler term 2,097,088 * Delta | 2^-42 | 2^-14 (useless) |
+| Delta(h, B) <= 2 eps; SD form sampler term 131,068 * Delta (2,097,088 * Delta, giving 2^-42 and 2^-14, before the reordering of 3.2) | 2^-46 | 2^-18 (useless) |
 | rho_513 <= 1 + 513 (4 eps)^2 / 2; rho_513^131068 | 1 + 2^-99 | 1 + 2^-43 |
 
 So if the exact-arithmetic theorem applied to the code, either width would do in the Renyi form, and the
@@ -306,7 +338,7 @@ Where the implementation departs from the theorem's hypotheses, in order of how 
    Lemma 8 bounds the ratio to the exact sampler by e^(+-C), C growing like n times the errors of the
    centres and widths. The Falcon specification (2.5.2) reports those errors as at most 2^-40 by experiment
    at q = 12289 and gets a worst-case log-ratio of 20 n * 2^-40. That is a relative error near 2^-26 per
-   extraction, far too large for the SD form (times 2^21) at ANY sigma, and harmless in the Renyi form
+   extraction, far too large for the SD form (times 2^17; 2^21 before the reordering of 3.2) at ANY sigma, and harmless in the Renyi form
    (1 + 513 * 2^-52 / 2 per identity). Here q is 682 times larger. I measured only the top-level target
    t = point * (G, -F) / q against exact integers on the benchmark key (`extract/precision_check.py`,
    16,384 coefficients): absolute error at most 2^-34.1, mean 2^-37.2, so already 2^6 above Falcon's
@@ -331,14 +363,16 @@ Where the implementation departs from the theorem's hypotheses, in order of how 
 
 Conclusion (narrowed 2026-12-10 after review of commit b0a289e).
 - SD form. No available estimate certifies it. The exact-arithmetic term at the Falcon ratio is already
-  2^-14, and at the `params.py` width the only floating-point estimate available (the Falcon formula) is an
-  UPPER estimate of a log-ratio, about 2^-20 to 2^-26, which is far above what the multiplier 2^21 tolerates.
+  2^-18, and at the `params.py` width the only floating-point estimate available (the Falcon formula) is an
+  UPPER estimate of a log-ratio, about 2^-20 to 2^-26, which is far above what the multiplier 2^17 tolerates (2^-14 and 2^21 before the reordering of 3.2).
   That is a failure to certify, not a lower bound: nothing here shows the actual statistical distance of any
   double-precision sampler is large, and the measured quantities are errors of centres on tested runs, not a
   distance between distributions of extracted pairs.
-- Renyi form. Pr[Q in E0] <= ( R * Pr[Q in E1] )^(512/513) holds for any valid bound R on
+- Renyi form. Pr[Q in G2] <= ( R * Pr[Q in G2s] )^(512/513) (written with E0 and E1 before the reordering of 3.2) holds for any valid bound R on
   R_513(actual || forward) for the whole pool. What R has to be made of is in 3.4. The exponent alone turns an
-  INNER probability of 2^-128 into 2^-127.75; the factor 16 then gives 2^-123.75 for that contribution, before
+  INNER probability of 2^-128 into 2^-127.75; with the factor 16 inside the exponent the contribution is
+  (16 * 2^-128)^(512/513) = 2^-123.758, written 2^-123.75 throughout (it was 16 * 2^-127.75 = 2^-123.750 with
+  the earlier ordering; both truncate to the same two decimals), before
   the abort terms are added, and with dNTRU^x and five-sample ring-LWE still symbolic (section 4 only models
   them). "0.25 bits" is the cost of the exponent on the inner bracket, not the loss of the theorem.
 
@@ -505,8 +539,8 @@ computational advantages stay symbolic):
 
 | Route | Change to the code | Sampler cost | Contribution after the factor 16 |
 |---|---|---|---|
-| A. Order a <= 6 | none | exponent 5/6 | about 2^-102.7 |
-| B. Statistical-distance step to the rejecting variant, then order 513 | none | additive 16 * (pool sum of saturated mass): 2^-89.4 if every call were worst, 2^-96.8 at the worst-trace rate | that additive term dominates |
+| A. Order a <= 6 | none | exponent 5/6 | about 2^-103.3 (2^-102.7 with the ordering of 3.2 before 2026-12-13) |
+| B. Statistical-distance step to the rejecting variant, then order 513 | none | additive (pool sum of saturated mass), made on Pr[Q in G2] before the guessing: 2^-93.4 if every call were worst, 2^-100.8 at the worst-trace rate (16 times these, 2^-89.4 and 2^-96.8, with the ordering of 3.2 before 2026-12-13) | that additive term dominates |
 | C. Reject when s >= 64, order 513 | one branch in berexp (must be made constant-time) | exponent 512/513 | about 2^-123.75 |
 
 Route B is valid because the pinned code and the rejecting variant agree unless a saturated output is
@@ -1337,7 +1371,7 @@ No error in the reasoning and no code/analysis mismatch found. Least-checked lin
 derivation (3.9b,c), read for structure only; margin a factor of 16 or more on the six keys. Report:
 `REVIEW_IBE_R1_fresh_reader.md`. The corrections above (endpoint in (e), C0/C2/C3 in (g), stale int64
 sentence in 3.10(c), generator wording) were made after the tag. This is an AI review, not a human one. 2^-123.75 remains the value for an
-illustrative inner probability of 2^-128; with the factor 1.00128 included that contribution is 2^-123.74865, before the additive abort terms.
+illustrative inner probability of 2^-128; with the factor 1.00128 included that contribution is 2^-123.75644 with the ordering of 3.2 adopted on 2026-12-13 (16 inside the exponent), and was 2^-123.74865 with the earlier ordering, before the additive abort terms.
 
 What the inequalities are conditional on:
 1. A value for eps_samp (SD form) or rho_a (Renyi form) for the code actually run: see above.
