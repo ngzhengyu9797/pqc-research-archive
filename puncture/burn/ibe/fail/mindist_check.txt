@@ -1,0 +1,5 @@
+residues violating the per-residue formula: 0
+(0, 2793472, 2793473, 2793473) min-dist, formula with z, formula without z, implemented: (True, True, False, True)
+(4541697, 77216, 7878154, 4418199) min-dist, formula with z, formula without z, implemented: (True, True, True, True)
+(2095104, 2095104, 2095104, 2095104) min-dist, formula with z, formula without z, implemented: (False, False, False, True)
+random and boundary 4-tuples: 2000000 mismatches min-dist vs formula with z: 0

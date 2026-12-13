@@ -133,8 +133,8 @@ C != C* returns K or reject (returning the slot index as well changes nothing be
 all four S* slots are erased (this includes the literal reading "after Punc(C*) or Dec(C*)"); q_D counts
 Dec(C*).
 
-G1. Abort if two distinct Hc inputs collide, if two G queries with equal dc give equal tags (the challenger's
-own G(m*, dc*) counts as a query: the "+ 1"), or if a Dec query
+G1. Abort if two distinct Hc inputs collide, if two G queries with DISTINCT inputs and equal dc give equal tags (a repeated query returns the same tag
+and is not a collision; the challenger's own G(m*, dc*) counts as a query: the "+ 1"), or if a Dec query
 C != C* is accepted at a slot whose decoded pair (m_j, dc) the adversary never queried to G, or if Dec(C*) is
 accepted at a slot whose decoded message m_j != m* has (m_j, dc*) never queried by the adversary (this last
 clause was missing at tag `ibe-burn-review-r4`; the "Uses" paragraph needs it; G(m_j, dc*) is then unsampled,
@@ -142,8 +142,13 @@ clause was missing at tag `ibe-burn-review-r4`; the "Uses" paragraph needs it; G
 event: if dc != dc*, G(m_j, dc) is unsampled, probability 2^-256 per slot (it cannot have been sampled inside an
 earlier Dec with the same dc: without an Hc collision that query had the same u, so it erased these slots and
 the present test would not run). A Dec query made before the challenge exists is in this case too: the
-challenger's entry does not exist yet, so every slot test is against an unqueried, unsampled point, including
-for a query that later turns out to share the challenge body. If dc = dc*, then (no Hc collision)
+challenger's entry does not exist yet, so every slot test whose decoded pair the adversary has not queried is
+against an unsampled point, including for a query that later turns out to share the challenge body. In every
+case of the third and fourth events the 2^-256 is paid once per distinct unqueried pair (m_j, dc) of one Dec
+call: if two slots of the same call decode to the same unqueried m_j, the second test compares against the
+value the first test sampled and compared with the same tag, which did not match (the call would have stopped),
+so it cannot match now. A call tests at most four distinct pairs, hence 4 q_D / 2^256. (The distinct-inputs
+wording and this paragraph were added 2026-12-13 after Astra 6.3's reading of commit 8996803; no term changes.) If dc = dc*, then (no Hc collision)
 the body equals the challenge body and tag != tag*; the only non-adversary entry under dc* is the challenger's
 (m*, dc*) with tag*, which therefore cannot match. So after G1 every Dec query other than C* has at most one
 claimed message m_g, from the adversary's own list, and Dec(C*) is the one query whose reference entry is the
@@ -1493,8 +1498,13 @@ all, 0 bit errors, rms of a coefficient of X 197,959 / 189,654 / 331,195 for row
   residues 2,095,104 decode to 1 although each is nearer to Encode(0) (distance 2,095,104 against 2,095,105).
   The minimum-summed-circular-distance rule is not a threshold on sum_t y_t at all (corrected after the tag
   ibe-burn-review-r3, where this line said "threshold q + 1"; Ng and Astra 6.3 found that wrong for odd q):
-  the distance of w to Encode(1) is (q+1)/2 - y if w <= (q-1)/2 and (q-1)/2 - y if w >= (q+1)/2, so that rule
-  outputs 1 iff sum_t y_t > q + 1 - k/2 with k the number of the four residues in [(q+1)/2, q). Example:
+  the distance of w to Encode(1) is (q+1)/2 - y if 1 <= w <= (q-1)/2 and (q-1)/2 - y if w >= (q+1)/2 or w = 0,
+  so that rule outputs 1 iff sum_t y_t > q + 1 - (k + z)/2 with k the number of the four residues in
+  [(q+1)/2, q) and z the number equal to 0. (Corrected again 2026-12-13: the version at commit 8996803 had no z
+  and was wrong at w = 0, the only residue where its per-residue formula fails; found by Astra 6.3, checked
+  over all q residues and on 2,000,000 four-tuples in `fail/mindist_check.py`. Residues 0, 2793472, 2793473,
+  2793473 have distance sums 8,380,418 to Encode(0) and 8,380,417 to Encode(1), so minimum distance gives 1,
+  and the formula without z gives 0.) Example:
   residues 4541697, 77216, 7878154, 4418199 have sum_t y_t = q and k = 3; minimum distance gives 1, a
   threshold q + 1 gives 0. Neither rule is maximum likelihood for Gaussian noise. Only the implication "wrong bit => sum_t |X_t| >= T4" is used. Implemented in `fail_check.py` and
   `fail_regress.py`.
