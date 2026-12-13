@@ -1,0 +1,6 @@
+##### task 10 lwe n2048-q8380417-ternary ADPS16-classical m = None
+  usvp             log2rop  273.60  beta 937  d=3848  log2mem -
+  bdd              log2rop  274.47  beta 937  eta=935 d=3890  log2mem -
+  bdd_hybrid       log2rop  274.47  beta 937  eta=935 d=3903 zeta=0  log2mem -
+  dual             log2rop  278.86  beta 955  d=3931 m=1883  log2mem 208.1
+  dual_hybrid      log2rop  261.96  beta 897  m=2048 zeta=30 t=110 p=3 beta_=897  log2mem -

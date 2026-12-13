@@ -1,0 +1,6 @@
+##### task 12 lwe n2048-q8380417-cbd-var1 MATZOV m = None
+  usvp             log2rop  302.41  beta 966  d=3849  log2mem -
+  bdd              log2rop  299.69  beta 955  eta=988 d=3906  log2mem -
+  bdd_hybrid       log2rop  299.70  beta 955  eta=988 d=3931 zeta=0  log2mem -
+  dual             log2rop  310.76  beta 992  d=3988 m=1940  log2mem 211.0
+  dual_hybrid      log2rop  292.57  beta 926  m=2048 zeta=30 t=100 p=4 beta_=907  log2mem -

@@ -1,0 +1,2 @@
+##### task 52 dh mlkem768 MATZOV m = 768
+  dual_hybrid      log2rop  196.37  beta 589  m=768 zeta=20 t=60 p=4 beta_=583  log2mem -

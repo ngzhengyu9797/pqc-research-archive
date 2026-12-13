@@ -1766,13 +1766,17 @@ symbolic; no estimator figure below is a bound on an advantage.
 Decision-NTRU for the admitted law X | S(X):
 - Support count (observation by Astra 6.3, re-derived in `hardness/support_count.py` with exact integers): every
   admitted key has ||(f,g)|| < 3387.1 by C1, so |supp(h)| / |R_q^x| < 2^-6593. The law is at statistical distance
-  at least 1 - 2^-6593 from the uniform unit. This is not an efficient distinguisher (membership in the support is
-  the key-recovery problem); it means the assumption is computational only.
+  at least 1 - 2^-6593 from the uniform unit. This is not an efficient distinguisher; it means the assumption is computational only.
+  (Corrected 2026-12-13 after Astra 6.3: I had written that support membership is the key-recovery problem; that
+  equivalence is not established, since a witness must pass every admission stage and a distinguisher need not
+  decide membership. Sharper exact counts, same script: 2^-6604 using the 2,048 signed rotations of each pair,
+  2^-6618 with a maximum-entropy count of the integer points.)
 - No published theorem applies. Stehle-Steinfeld Theorem 3 needs sigma >= 2n sqrt(ln(8nq)) q^(1/2+2eps), more than
   3.9 x 10^5 times the 74.8 used here. Pellet-Mary-Stehle's reductions are for other instance distributions
   (full paper not read). The Ducas-van Woerden fatigue estimate is for ternary secrets.
 - Estimator (NTRU model, conditioning not modelled): key-recovery block size 975 (uSVP) / 954 (BDD), equal to
-  the Falcon-1024 parameters in the same model; no dense-sublattice event below block size 2048.
+  the Falcon-1024 parameters in the same model; the dense-sublattice model reports no event for block sizes up to 1,023
+  (corrected 2026-12-13: the estimator's printed 2048 is its fallback value; larger blocks were not evaluated).
 - 0 refusals in 104 bounds the refusal probability by 2.84% (95%, one-sided). That is too weak to transfer
   hardness from the unconditioned law (the transfer carries an additive p), so dNTRU^x is assumed directly.
 
@@ -1781,14 +1785,25 @@ Five-sample ring-LWE:
   about 900 to 1,100 samples; samples three to five are not used. BKW and Arora-Ge need far more than 5,120.
 - Under one convention for all rows (lowest log2 rop; ADPS16 classical / ADPS16 quantum / MATZOV):
   ternary 110.8 / 100.8 / 136.8; variance 1 (row A) 114.9 / 104.7 / 141.0; variance 2 122.6 / 111.6 / 148.0;
-  ML-KEM-512 115.5 / 106.0 / 139.7; ML-KEM-768 174.3 / 160.0 / 196.4.
-  The three rows are at the ML-KEM-512 level and 48 to 64 bits below ML-KEM-768 (row A: 55 to 59).
+  ML-KEM-512 115.5 / 106.0 / 139.7; ML-KEM-768 173.45 / 159.70 / 195.24 (corrected 2026-12-13 after Astra 6.3:
+  minimum over the sample sweep; was 174.3 / 160.0 / 196.4).
+  The three rows are at the ML-KEM-512 level and 47.2 to 62.6 bits below ML-KEM-768 (row A: 54.2 to 58.5).
+  This makes ring-LWE the weakest estimated component; it does not rank the two assumptions.
 - These are plain-LWE proxies. The LPR and PRS reductions match the ring and modulus but not the error law
   (bounded, variance at most 2, against Gaussian of width omega(sqrt(log n))). Rank 1 is the most structured case.
 
 Recommendation recorded, nothing adopted: N = 1024 with this q stays a valid vehicle for the proofs but does not
 reach the section 0 baseline (ML-KEM-768) on the ring-LWE side; a larger dimension (2048), a module-NTRU
 construction at total dimension about 1536, or a smaller q should be investigated. Row A stays the reference.
+
+### 4e. N = 2048 feasibility study F1 (2026-12-13; exploratory, nothing adopted, one AI author)
+Full report: `FEASIBILITY_N2048.md`. Both moduli 16,760,833 and 8,380,417 are prime and split x^2048 + 1. Forward-law
+one-slot failure bounds (log2) for (q, du, dv, rep) = (16,760,833, 24, 3, 1), (16,760,833, 24, 4, 1),
+(8,380,417, 23, 3, 2): -35.72, -51.75, -34.72 with the present width constant, 0.9 to 1.2 bits weaker with Falcon's
+formula at N = 2048. No C0-C3, sampler or transfer certificate exists at N = 2048. The plain-LWE estimator proxy puts
+every N = 2048 row above the ML-KEM-768 figures; the estimator's NTRU model does not run at this size. The unmodified
+Python pipeline generates valid keys and preimages at N = 2048 (sizes and extraction time about 2 times N = 1024),
+but falcon.py's NTRU solver hung on one of seven candidates. N = 1024 and row A remain the reference.
 
 ## 5. Costs carried over, and new ones
 - Everything in BURN_POOL.md section 7 still applies: one-packet kill of a ciphertext in transit, pool

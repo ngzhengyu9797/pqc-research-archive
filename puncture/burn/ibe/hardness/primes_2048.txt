@@ -1,0 +1,2 @@
+{'q': 16760833, 'prime': True, 'q-1': {2: 14, 3: 1, 11: 1, 31: 1}, '(q-1)/4096': 4092, 'generator': 7, 'primitive 4096th root': 2660205, 'distinct roots of x^2048+1': 2048, 'bits': 24, 'hash acceptance q/2^bits': 0.9990234971046448, '1-(1-1/q)^2048': 0.00012218216972470497}
+{'q': 8380417, 'prime': True, 'q-1': {2: 13, 3: 1, 11: 1, 31: 1}, '(q-1)/4096': 2046, 'generator': 10, 'primitive 4096th root': 1856698, 'distinct roots of x^2048+1': 2048, 'bits': 23, 'hash acceptance q/2^bits': 0.9990235567092896, '1-(1-1/q)^2048': 0.00024434940393402993}

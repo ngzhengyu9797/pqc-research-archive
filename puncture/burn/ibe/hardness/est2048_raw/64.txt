@@ -1,0 +1,5 @@
+##### task 64 ntru n2048-q16760833-ntru ADPS16-classical m = None
+Algorithm functools.partial(<function primal_bdd at 0x7bd8b616f560>, red_cost_model=<estimator.reduction.ADPS16 object at 0x7bd8b63979e0>, red_shape_model=<function GSA at 0x7bd8b6113100>) on NTRUParameters(n=2048, q=16760833, Xs=D(σ=74.84), Xe=D(σ=74.84), m=2048, tag='n2048-q16760833-ntru', ntru_type='circulant') failed with Incorrect bounds 2048 > 1784.
+Algorithm functools.partial(<estimator.ntru_primal.NTRUPrimalHybrid object at 0x7bd8b611f4a0>, mitm=True, babai=True, red_cost_model=<estimator.reduction.ADPS16 object at 0x7bd8b63979e0>, red_shape_model=<function GSA at 0x7bd8b6113100>) on NTRUParameters(n=2048, q=16760833, Xs=D(σ=74.84), Xe=D(σ=74.84), m=2048, tag='n2048-q16760833-ntru', ntru_type='circulant') failed with The lower bound exceeds the upper bound.
+  usvp             log2rop     inf  beta None    log2mem -
+  bdd_hybrid       log2rop  512.17  beta 71  eta=1754 d=1783 zeta=0  log2mem -

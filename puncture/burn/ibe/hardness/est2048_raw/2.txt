@@ -1,0 +1,6 @@
+##### task 2 lwe n2048-q16760833-ternary ADPS16-quantum m = None
+  usvp             log2rop  236.91  beta 894  d=3808  log2mem -
+  bdd              log2rop  237.57  beta 894  eta=890 d=3878  log2mem -
+  bdd_hybrid       log2rop  237.57  beta 894  eta=890 d=3917 zeta=0  log2mem -
+  dual             log2rop  241.15  beta 910  d=3943 m=1895  log2mem 198.7
+  dual_hybrid      log2rop  228.62  beta 862  m=2048 zeta=0 t=130 p=3 beta_=862  log2mem -

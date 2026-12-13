@@ -1,0 +1,5 @@
+##### task 66 ntru n2048-q8380417-ntru MATZOV m = None
+Algorithm functools.partial(<function primal_bdd at 0x7d75053e7560>, red_cost_model=<estimator.reduction.MATZOV object at 0x7d750559b980>, red_shape_model=<function GSA at 0x7d75055c7100>) on NTRUParameters(n=2048, q=8380417, Xs=D(σ=52.92), Xe=D(σ=52.92), m=2048, tag='n2048-q8380417-ntru', ntru_type='circulant') failed with Incorrect bounds 2048 > 1766.
+Algorithm functools.partial(<estimator.ntru_primal.NTRUPrimalHybrid object at 0x7d75055d74d0>, mitm=True, babai=True, red_cost_model=<estimator.reduction.MATZOV object at 0x7d750559b980>, red_shape_model=<function GSA at 0x7d75055c7100>) on NTRUParameters(n=2048, q=8380417, Xs=D(σ=52.92), Xe=D(σ=52.92), m=2048, tag='n2048-q8380417-ntru', ntru_type='circulant') failed with The lower bound exceeds the upper bound.
+  usvp             log2rop     inf  beta None    log2mem -
+  bdd_hybrid       log2rop  512.41  beta 75  eta=1754 d=1765 zeta=0  log2mem -

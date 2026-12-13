@@ -1,0 +1,228 @@
+##### task 0 lwe n2048-q16760833-ternary MATZOV m = None
+  usvp             log2rop  282.26  beta 894  d=3808  log2mem -
+  bdd              log2rop  279.66  beta 883  eta=918 d=3857  log2mem -
+  bdd_hybrid       log2rop  279.67  beta 883  eta=918 d=3899 zeta=0  log2mem -
+  dual             log2rop  289.75  beta 917  d=3955 m=1907  log2mem 196.1
+  dual_hybrid      log2rop  272.21  beta 852  m=2048 zeta=30 t=120 p=3 beta_=837  log2mem -
+##### task 1 lwe n2048-q16760833-ternary ADPS16-classical m = None
+  usvp             log2rop  261.05  beta 894  d=3808  log2mem -
+  bdd              log2rop  261.68  beta 894  eta=890 d=3878  log2mem -
+  bdd_hybrid       log2rop  261.68  beta 894  eta=890 d=3917 zeta=0  log2mem -
+  dual             log2rop  265.72  beta 910  d=3943 m=1895  log2mem 198.7
+  dual_hybrid      log2rop  250.31  beta 857  m=2048 zeta=10 t=130 p=3 beta_=857  log2mem -
+##### task 2 lwe n2048-q16760833-ternary ADPS16-quantum m = None
+  usvp             log2rop  236.91  beta 894  d=3808  log2mem -
+  bdd              log2rop  237.57  beta 894  eta=890 d=3878  log2mem -
+  bdd_hybrid       log2rop  237.57  beta 894  eta=890 d=3917 zeta=0  log2mem -
+  dual             log2rop  241.15  beta 910  d=3943 m=1895  log2mem 198.7
+  dual_hybrid      log2rop  228.62  beta 862  m=2048 zeta=0 t=130 p=3 beta_=862  log2mem -
+##### task 3 lwe n2048-q16760833-cbd-var1 MATZOV m = None
+  usvp             log2rop  289.56  beta 920  d=3867  log2mem -
+  bdd              log2rop  286.95  beta 909  eta=944 d=3918  log2mem -
+  bdd_hybrid       log2rop  286.96  beta 909  eta=944 d=3942 zeta=0  log2mem -
+  dual             log2rop  297.39  beta 944  d=3998 m=1950  log2mem 201.6
+  dual_hybrid      log2rop  280.84  beta 885  m=2048 zeta=30 t=90 p=4 beta_=868  log2mem -
+##### task 4 lwe n2048-q16760833-cbd-var1 ADPS16-classical m = None
+  usvp             log2rop  268.64  beta 920  d=3867  log2mem -
+  bdd              log2rop  269.38  beta 920  eta=917 d=3917  log2mem -
+  bdd_hybrid       log2rop  269.38  beta 920  eta=917 d=3959 zeta=0  log2mem -
+  dual             log2rop  273.60  beta 937  d=3987 m=1939  log2mem 204.3
+  dual_hybrid      log2rop  259.59  beta 889  m=2048 zeta=20 t=90 p=4 beta_=889  log2mem -
+##### task 5 lwe n2048-q16760833-cbd-var1 ADPS16-quantum m = None
+  usvp             log2rop  243.80  beta 920  d=3867  log2mem -
+  bdd              log2rop  244.55  beta 921  eta=915 d=3899  log2mem -
+  bdd_hybrid       log2rop  244.55  beta 921  eta=915 d=3961 zeta=0  log2mem -
+  dual             log2rop  248.31  beta 937  d=3987 m=1939  log2mem 204.3
+  dual_hybrid      log2rop  236.91  beta 894  m=2048 zeta=10 t=90 p=4 beta_=894  log2mem -
+##### task 6 lwe n2048-q16760833-cbd-var2 MATZOV m = None
+  usvp             log2rop  302.75  beta 967  d=3956  log2mem -
+  bdd              log2rop  300.12  beta 955  eta=993 d=4000  log2mem -
+  bdd_hybrid       log2rop  300.13  beta 955  eta=993 d=4016 zeta=0  log2mem -
+  dual             log2rop  311.07  beta 993  d=4075 m=2027  log2mem 211.2
+  dual_hybrid      log2rop  295.19  beta 936  m=2048 zeta=30 t=80 p=5 beta_=916  log2mem -
+##### task 7 lwe n2048-q16760833-cbd-var2 ADPS16-classical m = None
+  usvp             log2rop  282.36  beta 967  d=3956  log2mem -
+  bdd              log2rop  283.23  beta 967  eta=965 d=3977  log2mem -
+  bdd_hybrid       log2rop  283.23  beta 967  eta=965 d=4034 zeta=0  log2mem -
+  dual             log2rop  287.62  beta 985  d=4063 m=2015  log2mem 214.3
+  dual_hybrid      log2rop  274.48  beta 940  m=2048 zeta=20 t=80 p=5 beta_=940  log2mem -
+##### task 8 lwe n2048-q16760833-cbd-var2 ADPS16-quantum m = None
+  usvp             log2rop  256.25  beta 967  d=3956  log2mem -
+  bdd              log2rop  257.13  beta 967  eta=965 d=3977  log2mem -
+  bdd_hybrid       log2rop  257.13  beta 967  eta=965 d=4034 zeta=0  log2mem -
+  dual             log2rop  261.03  beta 985  d=4063 m=2015  log2mem 214.3
+  dual_hybrid      log2rop  250.49  beta 945  m=2048 zeta=10 t=70 p=7 beta_=945  log2mem -
+##### task 9 lwe n2048-q8380417-ternary MATZOV m = None
+  usvp             log2rop  294.30  beta 937  d=3848  log2mem -
+  bdd              log2rop  291.76  beta 926  eta=962 d=3830  log2mem -
+  bdd_hybrid       log2rop  291.78  beta 926  eta=962 d=3886 zeta=0  log2mem -
+  dual             log2rop  302.70  beta 963  d=3943 m=1895  log2mem 205.3
+  dual_hybrid      log2rop  283.15  beta 893  m=2048 zeta=40 t=110 p=3 beta_=876  log2mem -
+##### task 10 lwe n2048-q8380417-ternary ADPS16-classical m = None
+  usvp             log2rop  273.60  beta 937  d=3848  log2mem -
+  bdd              log2rop  274.47  beta 937  eta=935 d=3890  log2mem -
+  bdd_hybrid       log2rop  274.47  beta 937  eta=935 d=3903 zeta=0  log2mem -
+  dual             log2rop  278.86  beta 955  d=3931 m=1883  log2mem 208.1
+  dual_hybrid      log2rop  261.96  beta 897  m=2048 zeta=30 t=110 p=3 beta_=897  log2mem -
+##### task 11 lwe n2048-q8380417-ternary ADPS16-quantum m = None
+  usvp             log2rop  248.31  beta 937  d=3848  log2mem -
+  bdd              log2rop  249.18  beta 937  eta=935 d=3890  log2mem -
+  bdd_hybrid       log2rop  249.18  beta 937  eta=935 d=3903 zeta=0  log2mem -
+  dual             log2rop  253.08  beta 955  d=3931 m=1883  log2mem 208.1
+  dual_hybrid      log2rop  239.44  beta 903  m=2048 zeta=20 t=110 p=3 beta_=903  log2mem -
+##### task 12 lwe n2048-q8380417-cbd-var1 MATZOV m = None
+  usvp             log2rop  302.41  beta 966  d=3849  log2mem -
+  bdd              log2rop  299.69  beta 955  eta=988 d=3906  log2mem -
+  bdd_hybrid       log2rop  299.70  beta 955  eta=988 d=3931 zeta=0  log2mem -
+  dual             log2rop  310.76  beta 992  d=3988 m=1940  log2mem 211.0
+  dual_hybrid      log2rop  292.57  beta 926  m=2048 zeta=30 t=100 p=4 beta_=907  log2mem -
+##### task 13 lwe n2048-q8380417-cbd-var1 ADPS16-classical m = None
+  usvp             log2rop  282.07  beta 966  d=3849  log2mem -
+  bdd              log2rop  282.74  beta 967  eta=960 d=3925  log2mem -
+  bdd_hybrid       log2rop  282.74  beta 967  eta=960 d=3950 zeta=0  log2mem -
+  dual             log2rop  287.33  beta 984  d=3976 m=1928  log2mem 214.1
+  dual_hybrid      log2rop  271.60  beta 930  m=2048 zeta=20 t=100 p=4 beta_=930  log2mem -
+##### task 14 lwe n2048-q8380417-cbd-var1 ADPS16-quantum m = None
+  usvp             log2rop  255.99  beta 966  d=3849  log2mem -
+  bdd              log2rop  256.67  beta 967  eta=960 d=3925  log2mem -
+  bdd_hybrid       log2rop  256.67  beta 967  eta=960 d=3950 zeta=0  log2mem -
+  dual             log2rop  260.76  beta 984  d=3976 m=1928  log2mem 214.1
+  dual_hybrid      log2rop  247.84  beta 935  m=2048 zeta=10 t=100 p=4 beta_=935  log2mem -
+##### task 15 lwe n2048-q8380417-cbd-var2 MATZOV m = None
+  usvp             log2rop  316.73  beta 1017  d=3946  log2mem -
+  bdd              log2rop  313.99  beta 1006  eta=1039 d=3982  log2mem -
+  bdd_hybrid       log2rop  314.00  beta 1006  eta=1039 d=4009 zeta=0  log2mem -
+  dual             log2rop  325.89  beta 1046  d=4069 m=2021  log2mem 221.6
+  dual_hybrid      log2rop  308.63  beta 984  m=2048 zeta=30 t=70 p=7 beta_=962  log2mem -
+##### task 16 lwe n2048-q8380417-cbd-var2 ADPS16-classical m = None
+  usvp             log2rop  296.96  beta 1017  d=3946  log2mem -
+  bdd              log2rop  297.83  beta 1017  eta=1015 d=3967  log2mem -
+  bdd_hybrid       log2rop  297.83  beta 1017  eta=1015 d=4026 zeta=0  log2mem -
+  dual             log2rop  302.51  beta 1036  d=4054 m=2006  log2mem 225.0
+  dual_hybrid      log2rop  288.03  beta 986  m=2048 zeta=20 t=80 p=6 beta_=986  log2mem -
+##### task 17 lwe n2048-q8380417-cbd-var2 ADPS16-quantum m = None
+  usvp             log2rop  269.50  beta 1017  d=3946  log2mem -
+  bdd              log2rop  270.38  beta 1017  eta=1015 d=3967  log2mem -
+  bdd_hybrid       log2rop  270.38  beta 1017  eta=1015 d=4026 zeta=0  log2mem -
+  dual             log2rop  274.54  beta 1036  d=4054 m=2006  log2mem 225.0
+  dual_hybrid      log2rop  262.63  beta 991  m=2048 zeta=10 t=80 p=6 beta_=991  log2mem -
+##### task 18 dh n2048-q16760833-cbd-var1 MATZOV m = 1536
+  dual_hybrid      log2rop  282.58  beta 892  m=1536 zeta=30 t=90 p=4 beta_=874  log2mem -
+##### task 19 dh n2048-q16760833-cbd-var1 MATZOV m = 1792
+  dual_hybrid      log2rop  280.06  beta 883  m=1792 zeta=30 t=90 p=4 beta_=865  log2mem -
+##### task 20 dh n2048-q16760833-cbd-var1 MATZOV m = 2048
+  dual_hybrid      log2rop  280.84  beta 885  m=2048 zeta=30 t=90 p=4 beta_=868  log2mem -
+##### task 21 dh n2048-q16760833-cbd-var1 MATZOV m = 2304
+  dual_hybrid      log2rop  283.63  beta 895  m=2304 zeta=30 t=90 p=4 beta_=877  log2mem -
+##### task 22 dh n2048-q16760833-cbd-var1 MATZOV m = 2560
+  dual_hybrid      log2rop  287.93  beta 909  m=2560 zeta=10 t=120 p=4 beta_=892  log2mem -
+##### task 23 dh n2048-q16760833-cbd-var1 ADPS16-classical m = 1536
+  dual_hybrid      log2rop  261.63  beta 896  m=1536 zeta=20 t=90 p=4 beta_=896  log2mem -
+##### task 24 dh n2048-q16760833-cbd-var1 ADPS16-classical m = 1792
+  dual_hybrid      log2rop  259.00  beta 887  m=1792 zeta=20 t=90 p=4 beta_=887  log2mem -
+##### task 25 dh n2048-q16760833-cbd-var1 ADPS16-classical m = 2048
+  dual_hybrid      log2rop  259.59  beta 889  m=2048 zeta=20 t=90 p=4 beta_=889  log2mem -
+##### task 26 dh n2048-q16760833-cbd-var1 ADPS16-classical m = 2304
+  dual_hybrid      log2rop  262.32  beta 897  m=2304 zeta=0 t=120 p=4 beta_=897  log2mem -
+##### task 27 dh n2048-q16760833-cbd-var1 ADPS16-classical m = 2560
+  dual_hybrid      log2rop  266.23  beta 911  m=2560 zeta=10 t=110 p=4 beta_=911  log2mem -
+##### task 28 dh n2048-q16760833-cbd-var1 ADPS16-quantum m = 1536
+  dual_hybrid      log2rop  239.03  beta 902  m=1536 zeta=10 t=90 p=4 beta_=902  log2mem -
+##### task 29 dh n2048-q16760833-cbd-var1 ADPS16-quantum m = 1792
+  dual_hybrid      log2rop  236.38  beta 892  m=1792 zeta=10 t=90 p=4 beta_=892  log2mem -
+##### task 30 dh n2048-q16760833-cbd-var1 ADPS16-quantum m = 2048
+  dual_hybrid      log2rop  236.91  beta 894  m=2048 zeta=10 t=90 p=4 beta_=894  log2mem -
+##### task 31 dh n2048-q16760833-cbd-var1 ADPS16-quantum m = 2304
+  dual_hybrid      log2rop  239.56  beta 904  m=2304 zeta=10 t=90 p=4 beta_=904  log2mem -
+##### task 32 dh n2048-q16760833-cbd-var1 ADPS16-quantum m = 2560
+  dual_hybrid      log2rop  242.96  beta 916  m=2560 zeta=0 t=110 p=4 beta_=916  log2mem -
+##### task 33 dh n2048-q8380417-cbd-var1 MATZOV m = 1536
+  dual_hybrid      log2rop  293.61  beta 931  m=1536 zeta=30 t=100 p=4 beta_=911  log2mem -
+##### task 34 dh n2048-q8380417-cbd-var1 MATZOV m = 1792
+  dual_hybrid      log2rop  291.71  beta 923  m=1792 zeta=30 t=100 p=4 beta_=903  log2mem -
+##### task 35 dh n2048-q8380417-cbd-var1 MATZOV m = 2048
+  dual_hybrid      log2rop  292.57  beta 926  m=2048 zeta=30 t=100 p=4 beta_=907  log2mem -
+##### task 36 dh n2048-q8380417-cbd-var1 MATZOV m = 2304
+  dual_hybrid      log2rop  295.45  beta 937  m=2304 zeta=30 t=100 p=4 beta_=917  log2mem -
+##### task 37 dh n2048-q8380417-cbd-var1 MATZOV m = 2560
+  dual_hybrid      log2rop  299.78  beta 952  m=2560 zeta=40 t=90 p=4 beta_=931  log2mem -
+##### task 38 dh n2048-q8380417-cbd-var1 ADPS16-classical m = 1536
+  dual_hybrid      log2rop  273.32  beta 936  m=1536 zeta=20 t=100 p=4 beta_=936  log2mem -
+##### task 39 dh n2048-q8380417-cbd-var1 ADPS16-classical m = 1792
+  dual_hybrid      log2rop  270.76  beta 927  m=1792 zeta=20 t=100 p=4 beta_=927  log2mem -
+##### task 40 dh n2048-q8380417-cbd-var1 ADPS16-classical m = 2048
+  dual_hybrid      log2rop  271.60  beta 930  m=2048 zeta=20 t=100 p=4 beta_=930  log2mem -
+##### task 41 dh n2048-q8380417-cbd-var1 ADPS16-classical m = 2304
+  dual_hybrid      log2rop  274.49  beta 940  m=2304 zeta=20 t=100 p=4 beta_=940  log2mem -
+##### task 42 dh n2048-q8380417-cbd-var1 ADPS16-classical m = 2560
+  dual_hybrid      log2rop  279.34  beta 956  m=2560 zeta=30 t=90 p=4 beta_=956  log2mem -
+##### task 43 dh n2048-q8380417-cbd-var1 ADPS16-quantum m = 1536
+  dual_hybrid      log2rop  249.65  beta 942  m=1536 zeta=10 t=100 p=4 beta_=942  log2mem -
+##### task 44 dh n2048-q8380417-cbd-var1 ADPS16-quantum m = 1792
+  dual_hybrid      log2rop  247.33  beta 933  m=1792 zeta=10 t=100 p=4 beta_=933  log2mem -
+##### task 45 dh n2048-q8380417-cbd-var1 ADPS16-quantum m = 2048
+  dual_hybrid      log2rop  247.84  beta 935  m=2048 zeta=10 t=100 p=4 beta_=935  log2mem -
+##### task 46 dh n2048-q8380417-cbd-var1 ADPS16-quantum m = 2304
+  dual_hybrid      log2rop  250.70  beta 946  m=2304 zeta=10 t=100 p=4 beta_=946  log2mem -
+##### task 47 dh n2048-q8380417-cbd-var1 ADPS16-quantum m = 2560
+  dual_hybrid      log2rop  254.93  beta 962  m=2560 zeta=10 t=100 p=4 beta_=962  log2mem -
+##### task 48 dh mlkem768 MATZOV m = 512
+  dual_hybrid      log2rop  197.96  beta 597  m=512 zeta=20 t=60 p=4 beta_=588  log2mem -
+##### task 49 dh mlkem768 MATZOV m = 576
+  dual_hybrid      log2rop  195.89  beta 589  m=576 zeta=20 t=60 p=4 beta_=581  log2mem -
+##### task 50 dh mlkem768 MATZOV m = 640
+  dual_hybrid      log2rop  195.24  beta 586  m=640 zeta=20 t=60 p=4 beta_=579  log2mem -
+##### task 51 dh mlkem768 MATZOV m = 704
+  dual_hybrid      log2rop  195.30  beta 586  m=704 zeta=20 t=60 p=4 beta_=579  log2mem -
+##### task 52 dh mlkem768 MATZOV m = 768
+  dual_hybrid      log2rop  196.37  beta 589  m=768 zeta=20 t=60 p=4 beta_=583  log2mem -
+##### task 53 dh mlkem768 ADPS16-classical m = 512
+  dual_hybrid      log2rop  176.95  beta 606  m=512 zeta=10 t=60 p=4 beta_=606  log2mem -
+##### task 54 dh mlkem768 ADPS16-classical m = 576
+  dual_hybrid      log2rop  174.62  beta 598  m=576 zeta=10 t=60 p=4 beta_=598  log2mem -
+##### task 55 dh mlkem768 ADPS16-classical m = 640
+  dual_hybrid      log2rop  173.45  beta 594  m=640 zeta=10 t=60 p=4 beta_=594  log2mem -
+##### task 56 dh mlkem768 ADPS16-classical m = 704
+  dual_hybrid      log2rop  173.45  beta 594  m=704 zeta=10 t=60 p=4 beta_=594  log2mem -
+##### task 57 dh mlkem768 ADPS16-classical m = 768
+  dual_hybrid      log2rop  174.32  beta 597  m=768 zeta=10 t=60 p=4 beta_=597  log2mem -
+##### task 58 dh mlkem768 ADPS16-quantum m = 512
+  dual_hybrid      log2rop  161.73  beta 609  m=512 zeta=0 t=70 p=4 beta_=609  log2mem -
+##### task 59 dh mlkem768 ADPS16-quantum m = 576
+  dual_hybrid      log2rop  160.26  beta 600  m=576 zeta=0 t=70 p=4 beta_=600  log2mem -
+##### task 60 dh mlkem768 ADPS16-quantum m = 640
+  dual_hybrid      log2rop  159.73  beta 598  m=640 zeta=10 t=50 p=5 beta_=598  log2mem -
+##### task 61 dh mlkem768 ADPS16-quantum m = 704
+  dual_hybrid      log2rop  159.70  beta 598  m=704 zeta=0 t=60 p=5 beta_=598  log2mem -
+##### task 62 dh mlkem768 ADPS16-quantum m = 768
+  dual_hybrid      log2rop  160.03  beta 600  m=768 zeta=10 t=50 p=5 beta_=600  log2mem -
+##### task 63 ntru n2048-q16760833-ntru MATZOV m = None
+Algorithm functools.partial(<function primal_bdd at 0x7da50d44b560>, red_cost_model=<estimator.reduction.MATZOV object at 0x7da50d60b830>, red_shape_model=<function GSA at 0x7da50d633100>) on NTRUParameters(n=2048, q=16760833, Xs=D(σ=74.84), Xe=D(σ=74.84), m=2048, tag='n2048-q16760833-ntru', ntru_type='circulant') failed with Incorrect bounds 2048 > 1784.
+Algorithm functools.partial(<estimator.ntru_primal.NTRUPrimalHybrid object at 0x7da50d63f290>, mitm=True, babai=True, red_cost_model=<estimator.reduction.MATZOV object at 0x7da50d60b830>, red_shape_model=<function GSA at 0x7da50d633100>) on NTRUParameters(n=2048, q=16760833, Xs=D(σ=74.84), Xe=D(σ=74.84), m=2048, tag='n2048-q16760833-ntru', ntru_type='circulant') failed with The lower bound exceeds the upper bound.
+  usvp             log2rop     inf  beta None    log2mem -
+  bdd_hybrid       log2rop  512.41  beta 71  eta=1754 d=1783 zeta=0  log2mem -
+##### task 64 ntru n2048-q16760833-ntru ADPS16-classical m = None
+Algorithm functools.partial(<function primal_bdd at 0x7bd8b616f560>, red_cost_model=<estimator.reduction.ADPS16 object at 0x7bd8b63979e0>, red_shape_model=<function GSA at 0x7bd8b6113100>) on NTRUParameters(n=2048, q=16760833, Xs=D(σ=74.84), Xe=D(σ=74.84), m=2048, tag='n2048-q16760833-ntru', ntru_type='circulant') failed with Incorrect bounds 2048 > 1784.
+Algorithm functools.partial(<estimator.ntru_primal.NTRUPrimalHybrid object at 0x7bd8b611f4a0>, mitm=True, babai=True, red_cost_model=<estimator.reduction.ADPS16 object at 0x7bd8b63979e0>, red_shape_model=<function GSA at 0x7bd8b6113100>) on NTRUParameters(n=2048, q=16760833, Xs=D(σ=74.84), Xe=D(σ=74.84), m=2048, tag='n2048-q16760833-ntru', ntru_type='circulant') failed with The lower bound exceeds the upper bound.
+  usvp             log2rop     inf  beta None    log2mem -
+  bdd_hybrid       log2rop  512.17  beta 71  eta=1754 d=1783 zeta=0  log2mem -
+##### task 65 ntru n2048-q16760833-ntru ADPS16-quantum m = None
+Algorithm functools.partial(<function primal_bdd at 0x7a7571dd3560>, red_cost_model=<estimator.reduction.ADPS16 object at 0x7a75724495e0>, red_shape_model=<function GSA at 0x7a7571d7b100>) on NTRUParameters(n=2048, q=16760833, Xs=D(σ=74.84), Xe=D(σ=74.84), m=2048, tag='n2048-q16760833-ntru', ntru_type='circulant') failed with Incorrect bounds 2048 > 1784.
+Algorithm functools.partial(<estimator.ntru_primal.NTRUPrimalHybrid object at 0x7a7571d872f0>, mitm=True, babai=True, red_cost_model=<estimator.reduction.ADPS16 object at 0x7a75724495e0>, red_shape_model=<function GSA at 0x7a7571d7b100>) on NTRUParameters(n=2048, q=16760833, Xs=D(σ=74.84), Xe=D(σ=74.84), m=2048, tag='n2048-q16760833-ntru', ntru_type='circulant') failed with The lower bound exceeds the upper bound.
+  usvp             log2rop     inf  beta None    log2mem -
+  bdd_hybrid       log2rop  464.81  beta 71  eta=1754 d=1783 zeta=0  log2mem -
+##### task 66 ntru n2048-q8380417-ntru MATZOV m = None
+Algorithm functools.partial(<function primal_bdd at 0x7d75053e7560>, red_cost_model=<estimator.reduction.MATZOV object at 0x7d750559b980>, red_shape_model=<function GSA at 0x7d75055c7100>) on NTRUParameters(n=2048, q=8380417, Xs=D(σ=52.92), Xe=D(σ=52.92), m=2048, tag='n2048-q8380417-ntru', ntru_type='circulant') failed with Incorrect bounds 2048 > 1766.
+Algorithm functools.partial(<estimator.ntru_primal.NTRUPrimalHybrid object at 0x7d75055d74d0>, mitm=True, babai=True, red_cost_model=<estimator.reduction.MATZOV object at 0x7d750559b980>, red_shape_model=<function GSA at 0x7d75055c7100>) on NTRUParameters(n=2048, q=8380417, Xs=D(σ=52.92), Xe=D(σ=52.92), m=2048, tag='n2048-q8380417-ntru', ntru_type='circulant') failed with The lower bound exceeds the upper bound.
+  usvp             log2rop     inf  beta None    log2mem -
+  bdd_hybrid       log2rop  512.41  beta 75  eta=1754 d=1765 zeta=0  log2mem -
+##### task 67 ntru n2048-q8380417-ntru ADPS16-classical m = None
+Algorithm functools.partial(<function primal_bdd at 0x73f9b612f560>, red_cost_model=<estimator.reduction.ADPS16 object at 0x73f9b636b710>, red_shape_model=<function GSA at 0x73f9b6393100>) on NTRUParameters(n=2048, q=8380417, Xs=D(σ=52.92), Xe=D(σ=52.92), m=2048, tag='n2048-q8380417-ntru', ntru_type='circulant') failed with Incorrect bounds 2048 > 1766.
+Algorithm functools.partial(<estimator.ntru_primal.NTRUPrimalHybrid object at 0x73f9b60e3380>, mitm=True, babai=True, red_cost_model=<estimator.reduction.ADPS16 object at 0x73f9b636b710>, red_shape_model=<function GSA at 0x73f9b6393100>) on NTRUParameters(n=2048, q=8380417, Xs=D(σ=52.92), Xe=D(σ=52.92), m=2048, tag='n2048-q8380417-ntru', ntru_type='circulant') failed with The lower bound exceeds the upper bound.
+  usvp             log2rop     inf  beta None    log2mem -
+  bdd_hybrid       log2rop  512.17  beta 75  eta=1754 d=1765 zeta=0  log2mem -
+##### task 68 ntru n2048-q8380417-ntru ADPS16-quantum m = None
+Algorithm functools.partial(<function primal_bdd at 0x714dfda1f560>, red_cost_model=<estimator.reduction.ADPS16 object at 0x714dfd9e32c0>, red_shape_model=<function GSA at 0x714dfd9c7100>) on NTRUParameters(n=2048, q=8380417, Xs=D(σ=52.92), Xe=D(σ=52.92), m=2048, tag='n2048-q8380417-ntru', ntru_type='circulant') failed with Incorrect bounds 2048 > 1766.
+Algorithm functools.partial(<estimator.ntru_primal.NTRUPrimalHybrid object at 0x714dfd9d34d0>, mitm=True, babai=True, red_cost_model=<estimator.reduction.ADPS16 object at 0x714dfd9e32c0>, red_shape_model=<function GSA at 0x714dfd9c7100>) on NTRUParameters(n=2048, q=8380417, Xs=D(σ=52.92), Xe=D(σ=52.92), m=2048, tag='n2048-q8380417-ntru', ntru_type='circulant') failed with The lower bound exceeds the upper bound.
+  usvp             log2rop     inf  beta None    log2mem -
+  bdd_hybrid       log2rop  464.81  beta 75  eta=1754 d=1765 zeta=0  log2mem -

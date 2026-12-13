@@ -1,0 +1,2 @@
+##### task 54 dh mlkem768 ADPS16-classical m = 576
+  dual_hybrid      log2rop  174.62  beta 598  m=576 zeta=10 t=60 p=4 beta_=598  log2mem -

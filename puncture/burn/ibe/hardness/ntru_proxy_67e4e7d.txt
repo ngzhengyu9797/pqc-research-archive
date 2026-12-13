@@ -1,0 +1,9 @@
+n=1024 q=8380417 sigma=74.84 MATZOV | usvp log2rop 303.51 beta 975 d 2047 | bdd log2rop 298.80 beta 955 eta 989
+n=1024 q=8380417 sigma=74.84 ADPS16-classical | usvp log2rop 284.70 beta 975 d 2047 | bdd log2rop 285.41 beta 974 eta 973
+n=1024 q=8380417 sigma=74.84 ADPS16-quantum | usvp log2rop 258.38 beta 975 d 2047 | bdd log2rop 259.11 beta 974 eta 973
+n=2048 q=16760833 sigma=74.84 MATZOV | usvp log2rop inf beta None d None | bdd failed: Incorrect bounds 2048 > 1784.
+n=2048 q=16760833 sigma=74.84 ADPS16-classical | usvp log2rop inf beta None d None | bdd failed: Incorrect bounds 2048 > 1784.
+n=2048 q=16760833 sigma=74.84 ADPS16-quantum | usvp log2rop inf beta None d None | bdd failed: Incorrect bounds 2048 > 1784.
+n=2048 q=8380417 sigma=52.92 MATZOV | usvp log2rop inf beta None d None | bdd failed: Incorrect bounds 2048 > 1766.
+n=2048 q=8380417 sigma=52.92 ADPS16-classical | usvp log2rop inf beta None d None | bdd failed: Incorrect bounds 2048 > 1766.
+n=2048 q=8380417 sigma=52.92 ADPS16-quantum | usvp log2rop inf beta None d None | bdd failed: Incorrect bounds 2048 > 1766.

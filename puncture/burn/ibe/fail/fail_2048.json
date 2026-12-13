@@ -1,0 +1,81 @@
+{
+ "eta": {
+  "eta_1024": 1.298280334344292,
+  "eta_2048": 1.3117343759052242
+ },
+ "signed-shift identity": "ok, 200 vectors",
+ "rows": [
+  {
+   "config": "1",
+   "N": 2048,
+   "q": 16760833,
+   "du": 24,
+   "dv": 3,
+   "rep": 1,
+   "max |delta_v|": 1047552,
+   "ciphertext_bytes": 6560,
+   "public_key_bytes": 6144,
+   "T": 3142653,
+   "eta_1024": {
+    "sigma": 6218.736279360681,
+    "1/lambda": 50971.23006101368,
+    "log2 p_forward (Chernoff, MGF over chi)": -35.72292754631656,
+    "log2 p_forward (conditional on (r,e1), exact law of V)": -35.738923547351284
+   },
+   "eta_2048": {
+    "sigma": 6283.180863589289,
+    "1/lambda": 52021.49504457163,
+    "log2 p_forward (Chernoff, MGF over chi)": -34.81517320695981,
+    "log2 p_forward (conditional on (r,e1), exact law of V)": -34.83085211084867
+   }
+  },
+  {
+   "config": "2",
+   "N": 2048,
+   "q": 16760833,
+   "du": 24,
+   "dv": 4,
+   "rep": 1,
+   "max |delta_v|": 523776,
+   "ciphertext_bytes": 6688,
+   "public_key_bytes": 6144,
+   "T": 3666429,
+   "eta_1024": {
+    "sigma": 6218.736279360681,
+    "1/lambda": 43861.63347815353,
+    "log2 p_forward (Chernoff, MGF over chi)": -51.75176955365983,
+    "log2 p_forward (conditional on (r,e1), exact law of V)": -51.77331499818965
+   },
+   "eta_2048": {
+    "sigma": 6283.180863589289,
+    "1/lambda": 44761.971134811305,
+    "log2 p_forward (Chernoff, MGF over chi)": -50.52101292486162,
+    "log2 p_forward (conditional on (r,e1), exact law of V)": -50.542135567137684
+   }
+  },
+  {
+   "config": "3",
+   "N": 2048,
+   "q": 8380417,
+   "du": 23,
+   "dv": 3,
+   "rep": 2,
+   "max |delta_v|": 523776,
+   "ciphertext_bytes": 6688,
+   "public_key_bytes": 5888,
+   "T": 3142652,
+   "eta_1024": {
+    "sigma": 4397.3107247249,
+    "1/lambda": 50971.249697048974,
+    "log2 p_forward (Chernoff, MGF over chi)": -34.72289658871253,
+    "log2 p_forward (conditional on (r,e1), exact law of V)": -34.73889257893846
+   },
+   "eta_2048": {
+    "sigma": 4442.879928603092,
+    "1/lambda": 52021.504600955945,
+    "log2 p_forward (Chernoff, MGF over chi)": -33.81514287435688,
+    "log2 p_forward (conditional on (r,e1), exact law of V)": -33.830821767645595
+   }
+  }
+ ]
+}

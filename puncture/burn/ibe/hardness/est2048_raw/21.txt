@@ -1,0 +1,2 @@
+##### task 21 dh n2048-q16760833-cbd-var1 MATZOV m = 2304
+  dual_hybrid      log2rop  283.63  beta 895  m=2304 zeta=30 t=90 p=4 beta_=877  log2mem -

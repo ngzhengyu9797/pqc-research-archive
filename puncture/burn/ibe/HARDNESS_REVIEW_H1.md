@@ -3,6 +3,9 @@
 Date 2026-12-13. Start commit `29d8269`. Author: Devin (AI). No human cryptographer has read this. Requested by Ng,
 scoped by the Astra 6.3 instructions of 2026-12-13.
 
+**Corrected 2026-12-13 (second pass) after Astra 6.3's review of commit `74adc28`;** each correction is marked
+"(corrected)" where it applies and listed in the last section. The N = 2048 follow-up is in `FEASIBILITY_N2048.md`.
+
 **Status of every number below.** Nothing here is a security proof or a security level. Both hardness terms of the
 section 3.2 theorem, `Adv^dNTRU^x` and `Adv^RLWE^x`, stay symbolic. Estimator outputs are heuristic operation counts
 for *unstructured* models; they are not bounds on a distinguishing advantage and are never used as one.
@@ -18,7 +21,7 @@ from a pinned source, hypotheses compared by me, proof not re-derived; **[estima
 | lattice-estimator | `malb/lattice-estimator` commit `67e4e7d7f658b572128c22698a0fb6226e1e8358` |
 | Sage container | `sagemath/sagemath@sha256:310dfe23fc786f3a5a06a7b0387c60201ec79b32c0db941b7624505ee5edb565` (SageMath 10.10) |
 | Scripts | `hardness/est.sage`, `hardness/run_est.sh`, `hardness/scale.sage`, `hardness/support_count.py`, `hardness/h_marginal.py` |
-| Raw outputs | `hardness/est_67e4e7d.txt` (97 tasks), `hardness/scale_67e4e7d.txt`, `hardness/support_count.txt`, `hardness/h_marginal.json` |
+| Raw outputs | `hardness/est_67e4e7d.txt` (97 tasks), `hardness/est2048_67e4e7d.txt` (69 tasks; its ML-KEM-768 sweep is used in B3), `hardness/scale_67e4e7d.txt`, `hardness/support_count.txt`, `hardness/h_marginal.json` |
 | [SS11] | Stehlé, Steinfeld, "Making NTRU as Secure as Worst-Case Problems over Ideal Lattices", EUROCRYPT 2011. Theorem 3, Lemma 13, Theorem 4 read in full text |
 | [PS21] | Pellet-Mary, Stehlé, "On the Hardness of the NTRU Problem", ASIACRYPT 2021, ePrint 2021/821. Abstract and the authors' slides read; **the full paper was not obtained** (ePrint blocked automated download) |
 | [DvW21] | Ducas, van Woerden, "NTRU Fatigue: How Stretched is Overstretched?", ASIACRYPT 2021, ePrint 2021/999. Full text read |
@@ -79,13 +82,29 @@ exact integers:
 
     |supp(h)| / |R_q^x| < 2^-6593        (this bound does not give 2^-6594)
 
-I agree with Astra's figure. Consequences:
+I agree with Astra's figure.
+
+**Sharper counts (added in the second pass; proposed by Astra, re-derived in `support_count.py`).**
+- *Rotations.* For an integer pair `(f, g)` in the ball with `f` a unit mod `q`, the 2,048 pairs `(x^j f, x^j g)`,
+  `0 <= j < 2048`, have the same norm and the same `h`, and are distinct (`f != 0` in a domain). So every public
+  key has at least 2,048 preimages among the integer points of the ball, admitted or not, and the ratio is below
+  `2^-6604` (exact; not `2^-6605`).
+- *Maximum entropy.* Let `X` be uniform on the `M` integer points with `|X|^2 <= 11,471,948` and `U` uniform on the
+  unit cube, independent. `X + U` has a density of entropy `ln M` and second moment at most `11,471,948 + d/12`,
+  `d = 2048`; the Gaussian maximises entropy at a given second moment, so `M <= (2 pi e (11,471,948/d + 1/12))^(d/2)`.
+  With rational upper bounds for `pi` and `e` and the rotation factor: ratio below **`2^-6618`** (exact; not
+  `2^-6619`).
+
+Consequences:
 
 - The statistical distance between the admitted law and the uniform unit is at least `1 - 2^-6593`. **No
   statistical argument can support `dNTRU^x` for this generator**; it is a purely computational assumption.
-- It is not an attack. The unbounded distinguisher "is `h` in the support?" needs a membership test, and the only
-  known one is to find a pair `(f, g)` of norm below 3387.1 with `g = hf`, which is the NTRU key-recovery problem
-  (A4). The support is also far too large to enumerate (the bound still allows up to `2^16959` keys, and the proposal has
+- It is not an attack. The unbounded distinguisher "is `h` in the support?" needs a membership test. (corrected)
+  I wrote that membership "is the key-recovery problem"; that equivalence is not established. What holds: the
+  only test I know starts by finding a short pair `(f, g)` with `g = hf`, which is at least as hard as the
+  lattice problem of A4 as far as known algorithms go; and a short pair alone does not prove membership, because
+  the pair must also pass stages 2 to 5 (the `gs_norm` half, the solver, C2, C3). Conversely, a distinguisher need
+  not decide membership at all. So the count neither gives nor excludes an efficient distinguisher. The support is also far too large to enumerate (the bound still allows up to `2^16959` keys, and the proposal has
   roughly 2048 x 8.3 bits of entropy; the second figure is a heuristic, not a proved lower bound).
 - The same count applies to every small-secret NTRU scheme, Falcon and NTRU-HPS included; it is a property of
   the regime, not a defect peculiar to this generator.
@@ -111,10 +130,15 @@ and the extra conditioning on `S`.
 
 | Row | uSVP beta | BDD beta (MATZOV model) | dense sublattice | core-SVP 0.292 / 0.265 x (uSVP beta) |
 |---|---|---|---|---|
-| IB-BP master key | 975 | 954 | not below beta 2048 | 284.7 / 258.4 |
-| Falcon-1024 parameters, same model | 974 | 954 | not below beta 2048 | 284.4 / 258.1 |
-| Falcon-512 parameters, same model | 483 | 463 | not below beta 1024 | 141.0 / 128.0 |
+| IB-BP master key | 975 | 954 | none reported (see note) | 284.7 / 258.4 |
+| Falcon-1024 parameters, same model | 974 | 954 | none reported | 284.4 / 258.1 |
+| Falcon-512 parameters, same model | 483 | 463 | none reported | 141.0 / 128.0 |
 
+- **Dense-sublattice column (corrected).** I wrote "not below beta 2048". The estimator's `primal_dsd` evaluates
+  its success-probability model for block sizes 2 to `n - 1` (so up to 1,023 here), found none with probability
+  above `10^-7`, and then returns the lattice dimension (2,048, or 1,024) as a **fallback value** with an infinite
+  cost. So: the model reports no dense-sublattice event for block sizes up to 1,023; block sizes above that were
+  not evaluated; the printed 2,048 is not a result.
 - **Scale check.** The secret has norm about `1.17 sqrt(q)` and the Gaussian-heuristic length of the NTRU lattice
   is `sqrt(2N q / 2 pi e)`; the ratio (9.36) does not depend on `q`. That is why the IB-BP row equals the
   Falcon-1024 row. It is also why the key is not overstretched: the [DvW21] figure `0.004 n^2.484 ≈ 1.2 x 10^5`
@@ -150,7 +174,8 @@ deviations. This rules out a gross one-coordinate bias and nothing else. It is n
 ### A6. Part A conclusion
 
 `dNTRU^x` is a plausible, unproved, non-standard computational assumption. Plausible: same geometric regime as
-Falcon-1024, no dense-sublattice weakness in the [DvW21] model, key-recovery block size about 950–975. Unproved
+Falcon-1024, no dense-sublattice event reported by the [DvW21] model for block sizes up to 1,023, key-recovery block size
+about 950–975. Unproved
 and non-standard: no reduction applies, the law is statistically far from uniform, and the conditioning on `S`
 and the rounded-Gaussian proposal are specific to this code. It stays symbolic.
 
@@ -192,7 +217,10 @@ model; unavailable with 5,120. Arora–Ge: the estimator reports no finite cost 
 
 ### B3. Comparison with ML-KEM under one convention [estimator]
 
-Same tool, same commit, same call (`LWE.estimate`, secret and error as specified, `m = n`). "ADPS16" is the
+Same tool, same commit. (corrected) Each entry is the lowest figure over usvp, bdd, bdd-hybrid, plain dual, and
+dual-hybrid **minimised over the sample counts that were run**. The first version took ML-KEM-768's dual-hybrid at
+`m = 768` although the sweep already contained a cheaper `m = 640`; the sweep was then refined (512, 576, 640, 704,
+768; `est2048_67e4e7d.txt`). The IB-BP quantum column has no sweep (dual-hybrid at `m = 1024` only). "ADPS16" is the
 core-SVP convention `2^(0.292 beta)` classical and `2^(0.265 beta)` quantum with no polynomial factors; "MATZOV"
 is the estimator's default gate-count model for sieving.
 
@@ -202,15 +230,20 @@ is the estimator's default gate-count model for sieving.
 | IB-BP variance 1 (row A) | 400 | 387 | 114.9 | 104.7 | 141.0 |
 | IB-BP variance 2 | 424 | 414 | 122.6 | 111.6 | 148.0 (bdd) |
 | ML-KEM-512 | 406 | 387 | 115.5 | 106.0 | 139.7 |
-| **ML-KEM-768** | 624 | 589 | 174.3 | 160.0 | 196.4 |
+| **ML-KEM-768** | 624 | 586 | 173.45 (m = 640, 704) | 159.70 (m = 704) | 195.24 (m = 640) |
 | ML-KEM-1024 | 874 | 823 | 241.8 | 221.4 | 262.0 |
 
-**Finding.** Under every convention tried, the three IB-BP rows sit at the ML-KEM-512 level and **48 to 64 bits below
-reusable ML-KEM-768** (row A: 114.9 against 174.3, 104.7 against 160.0, 141.0 against 196.4, so 55 to 59). The reference row A is
+**Finding.** Under every convention tried, the three IB-BP rows sit at the ML-KEM-512 level and **47.2 to 62.6 bits
+below reusable ML-KEM-768** (row A: 114.94 against 173.45, 104.70 against 159.70, 141.04 against 195.24, so 54.2
+to 58.5). ML-KEM-512 and ML-KEM-1024 were not swept and use `m = n`. The reference row A is
 within one bit of ML-KEM-512. The cause is the modulus: `q = 2^23` against 3,329 at a comparable dimension and
 the same narrow noise.
 
 The baseline of section 0 is ML-KEM-768. On this axis IB-BP at `N = 1024` does not meet it.
+
+(corrected) This makes ring-LWE the weakest **estimated** component. It does not show which assumption is weaker:
+the Decision-NTRU distinguishing problem for the admitted law has only key-recovery estimates and is not
+characterised well enough to rank.
 
 ### B4. Cost models, memory, uncertainty
 
@@ -251,8 +284,9 @@ is some comfort about the modulus, none about rank 1.
 
 1. **`N = 1024`, `q = 8,380,417` remains a credible research vehicle** for the proof, sampler and reliability work
    already done: nothing found here breaks it, and its plain-LWE proxy is level with ML-KEM-512.
-2. **It is not a credible route to "like Kyber-768 or better"** on the ring-LWE side: 48 to 64 bits below
-   ML-KEM-768 under every convention (55 to 59 for row A). The NTRU side is not the bottleneck (block size about 950–975).
+2. **It is not a credible route to "like Kyber-768 or better"** on the ring-LWE side: 47.2 to 62.6 bits below
+   ML-KEM-768 under every convention (54.2 to 58.5 for row A). The NTRU key-recovery estimate is not the bottleneck
+   (block size about 950–975); the NTRU distinguishing problem is not estimated.
 3. **A larger dimension or a module construction deserves investigation.** `scale.sage` (exploratory, plain-LWE,
    `q` scaled roughly with `N`; no trapdoor, failure or size analysis exists for any of these rows):
 
@@ -282,3 +316,13 @@ is some comfort about the modulus, none about rank 1.
 - `h_marginal.py` omits stages 4–5 of the generator.
 - Hybrid/combinatorial attacks on the ternary row beyond the estimator's `bdd_mitm_hybrid` (about `2^200`) were
   not examined.
+
+## Corrections made in the second pass (2026-12-13), all raised by Astra 6.3 and confirmed by me
+
+1. B3: ML-KEM-768 now uses its minimum over the sample sweep (173.45 / 159.70 / 195.24 instead of 174.3 / 160.0 /
+   196.4). Gap 47.2–62.6 bits (was "48 to 64"); row A 54.2–58.5 (was "55 to 59"). Astra's quantum figure was
+   160.03; the refined sweep gives 159.70 at `m = 704`.
+2. A2: support membership is not shown equivalent to key recovery.
+3. A4: the dense-sublattice "2048" is the estimator's fallback, and block sizes above `n - 1` were not evaluated.
+4. B3 / Part C: ring-LWE is the weakest *estimated* component only.
+5. A2: sharper support counts `2^-6604` and `2^-6618` added.

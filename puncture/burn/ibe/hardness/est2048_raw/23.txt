@@ -1,0 +1,2 @@
+##### task 23 dh n2048-q16760833-cbd-var1 ADPS16-classical m = 1536
+  dual_hybrid      log2rop  261.63  beta 896  m=1536 zeta=20 t=90 p=4 beta_=896  log2mem -

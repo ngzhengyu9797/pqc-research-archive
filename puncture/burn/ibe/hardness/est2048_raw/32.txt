@@ -1,0 +1,2 @@
+##### task 32 dh n2048-q16760833-cbd-var1 ADPS16-quantum m = 2560
+  dual_hybrid      log2rop  242.96  beta 916  m=2560 zeta=0 t=110 p=4 beta_=916  log2mem -

@@ -1,0 +1,2 @@
+##### task 61 dh mlkem768 ADPS16-quantum m = 704
+  dual_hybrid      log2rop  159.70  beta 598  m=704 zeta=0 t=60 p=5 beta_=598  log2mem -

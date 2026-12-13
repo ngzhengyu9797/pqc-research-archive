@@ -1,0 +1,2 @@
+##### task 33 dh n2048-q8380417-cbd-var1 MATZOV m = 1536
+  dual_hybrid      log2rop  293.61  beta 931  m=1536 zeta=30 t=100 p=4 beta_=911  log2mem -

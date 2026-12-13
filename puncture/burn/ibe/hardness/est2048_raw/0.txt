@@ -1,0 +1,6 @@
+##### task 0 lwe n2048-q16760833-ternary MATZOV m = None
+  usvp             log2rop  282.26  beta 894  d=3808  log2mem -
+  bdd              log2rop  279.66  beta 883  eta=918 d=3857  log2mem -
+  bdd_hybrid       log2rop  279.67  beta 883  eta=918 d=3899 zeta=0  log2mem -
+  dual             log2rop  289.75  beta 917  d=3955 m=1907  log2mem 196.1
+  dual_hybrid      log2rop  272.21  beta 852  m=2048 zeta=30 t=120 p=3 beta_=837  log2mem -

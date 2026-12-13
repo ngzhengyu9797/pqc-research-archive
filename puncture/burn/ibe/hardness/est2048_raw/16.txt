@@ -1,0 +1,6 @@
+##### task 16 lwe n2048-q8380417-cbd-var2 ADPS16-classical m = None
+  usvp             log2rop  296.96  beta 1017  d=3946  log2mem -
+  bdd              log2rop  297.83  beta 1017  eta=1015 d=3967  log2mem -
+  bdd_hybrid       log2rop  297.83  beta 1017  eta=1015 d=4026 zeta=0  log2mem -
+  dual             log2rop  302.51  beta 1036  d=4054 m=2006  log2mem 225.0
+  dual_hybrid      log2rop  288.03  beta 986  m=2048 zeta=20 t=80 p=6 beta_=986  log2mem -

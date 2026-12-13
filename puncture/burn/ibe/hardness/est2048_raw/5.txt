@@ -1,0 +1,6 @@
+##### task 5 lwe n2048-q16760833-cbd-var1 ADPS16-quantum m = None
+  usvp             log2rop  243.80  beta 920  d=3867  log2mem -
+  bdd              log2rop  244.55  beta 921  eta=915 d=3899  log2mem -
+  bdd_hybrid       log2rop  244.55  beta 921  eta=915 d=3961 zeta=0  log2mem -
+  dual             log2rop  248.31  beta 937  d=3987 m=1939  log2mem 204.3
+  dual_hybrid      log2rop  236.91  beta 894  m=2048 zeta=10 t=90 p=4 beta_=894  log2mem -
