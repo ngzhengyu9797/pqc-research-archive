@@ -9,7 +9,11 @@ stated rounding model). Sections 4b and 4c (honest decoding failure) have had th
 (`REVIEW_IBE_R3_...`, `REVIEW_IBE_R4_...`) and one fresh reader (`REVIEW_IBE_R5_reliability_fresh_reader.md`: no
 wrong inequality, corrections of wording and rounding only). The outer theorem of 3.2 has had one fresh AI reader at tag
 `ibe-burn-review-r4` (`REVIEW_IBE_R6_outer_theorem_fresh_reader.md`: both displayed bounds hold after corrections
-to the proof text, which are applied in 3.2). Sections 4a and 5a have had no independent reader. Nothing here has had human review. Section 4 uses `params.py` / `scan.py` (Gaussian tail,
+to the proof text, which are applied in 3.2). Those were the displays at r4. On 2026-12-13 the sampler hop was
+moved before the bit guessing (sharper displays, checked independently by Astra 6.3) and a focused fresh reader
+checked the reordered proof and the G1 wording at tag `ibe-burn-review-r5`
+(`REVIEW_IBE_R7_ordering_G1_fresh_reader.md`: no error, one gap closed afterwards, no term changed).
+Sections 4a and 5a have had no independent reader. Nothing here has had human review. Section 4 uses `params.py` / `scan.py` (Gaussian tail,
 hand-written primal core-SVP formula); it is superseded for security by the pinned lattice-estimator run in 4a and
 for honest failures by the bounds in 4b. I could not open the full text of ePrint 2020/1548, 2014/794 or 2026/1449
 (human-verification page); statements about them rest on abstracts and on the figures already recorded in
@@ -135,7 +139,8 @@ Dec(C*).
 
 G1. Abort if two distinct Hc inputs collide, if two G queries with DISTINCT inputs and equal dc give equal tags (a repeated query returns the same tag
 and is not a collision; the challenger's own G(m*, dc*) counts as a query: the "+ 1"), or if a Dec query
-C != C* is accepted at a slot whose decoded pair (m_j, dc) the adversary never queried to G, or if Dec(C*) is
+C != C* is accepted at a slot whose decoded pair (m_j, dc) the adversary had not queried to G when the Dec
+call is made ("never queried" until 2026-12-13; the rule-based oracle below reads the list at that time), or if Dec(C*) is
 accepted at a slot whose decoded message m_j != m* has (m_j, dc*) never queried by the adversary (this last
 clause was missing at tag `ibe-burn-review-r4`; the "Uses" paragraph needs it; G(m_j, dc*) is then unsampled,
 2^-256 per slot, at most 4 slots, paid by 4 q_D / 2^256 because q_D counts Dec(C*)). For the third
@@ -148,7 +153,13 @@ case of the third and fourth events the 2^-256 is paid once per distinct unqueri
 call: if two slots of the same call decode to the same unqueried m_j, the second test compares against the
 value the first test sampled and compared with the same tag, which did not match (the call would have stopped),
 so it cannot match now. A call tests at most four distinct pairs, hence 4 q_D / 2^256. (The distinct-inputs
-wording and this paragraph were added 2026-12-13 after Astra 6.3's reading of commit 8996803; no term changes.) If dc = dc*, then (no Hc collision)
+wording and this paragraph were added 2026-12-13 after Astra 6.3's reading of commit 8996803; no term changes.)
+"G queries" in the tag-collision event are the adversary's q_G queries and the challenger's one, not
+evaluations inside Dec. A queried point may already have been evaluated inside one Dec call and compared with
+that call's tag T without matching (one call at most: a later Dec with the same dc finds the slots erased);
+its tag is then uniform on the 2^256 - 1 values other than T, so two distinct points collide with probability
+at most 1 / (2^256 - 1), and C(n, 2) / (2^256 - 1) <= n^2 / 2^257 for n = q_G + 1 <= 2^256: the displayed term
+stands. (Gap found by the reader of tag `ibe-burn-review-r5`.) If dc = dc*, then (no Hc collision)
 the body equals the challenge body and tag != tag*; the only non-adversary entry under dc* is the challenger's
 (m*, dc*) with tag*, which therefore cannot match. So after G1 every Dec query other than C* has at most one
 claimed message m_g, from the adversary's own list, and Dec(C*) is the one query whose reference entry is the
@@ -193,11 +204,12 @@ G2s (sampler hop, before any guessing). As G2, except that for every slot i NOT 
 sampled: (s1_i, s2_i) <- D_{Z^2N, sigma}, Hid(i) := s1_i + s2_i h. The four S* slots are exactly as in G2:
 Hid(S*_j) uniform, s2 = Extract_B(Hid(S*_j); fresh rho). G2s is run by a challenger who holds B; it is not a
 reduction and need not be efficient. Product-law argument. In G2 and in G2s the whole run is one fixed
-(randomised) function of: (h, B); S*; the N_slots pairs (Hid(i), s2_i); and further randomness (m*, r, e1,
-e2_j, the Hs, Hc and G tables, the adversary's coins) that is independent of the pairs and has the same law in
+(randomised) function of: (h, B); S*; the N_slots pairs (Hid(i), s2_i); and further randomness (among others
+m*, r, e1, e2_j, the uniform K of the "K random" case, the Hs, Hc and G tables, Hid at inputs that are not
+slots, the adversary's coins) that is independent of the pairs and has the same law in
 both games. B enters only through the pairs (it is erased at KeyGen). Conditional on (h, B, S*), in both games
-the N_slots pairs are independent of one another (Hid is uniform and independent on distinct slots, Extract
-keeps no state and takes fresh coins per call, forward samples are independent); the four S* pairs have the
+the N_slots pairs are independent of one another (where a pair is extracted, Hid is uniform and independent
+on distinct slots and Extract keeps no state and takes fresh coins per call; forward samples are independent); the four S* pairs have the
 same law in both games; each of the n other pairs has the real one-identity law in G2 and the forward
 one-identity law in G2s. So, conditional on (h, B, S*), the two joint laws of all game inputs are product
 laws that differ in exactly n factors, and Q is an event of those inputs. The transfer is applied to the
@@ -303,7 +315,7 @@ the game; correctness is not used anywhere. I checked each finding against the t
   G2 (which still holds the four S* keys from Extract_B; given (h, B) the two joint laws still differ only in
   the N_slots - 4 other pairs) and guess the bits afterwards. Then the SD form reads (N_slots - 4) eps_samp +
   16 (Adv_dNTRU^x + ... + q_G / 2^256) (multiplier 2^17.0 instead of 2^21.0 on eps_samp) and the Renyi form has
-  16^((a-1)/a) in place of 16. The displayed forms are valid and weaker; for a = 513 the gain in the Renyi form
+  16^((a-1)/a) in place of 16. The forms displayed at r4 are valid and weaker; for a = 513 the gain in the Renyi form
   is 0.008 bits.
 - What the theorem does not give, in the reader's words and accepted: any string of the right length burns
   four slots, so one injected string with the same u makes the receiver reject an honest ciphertext, and
@@ -316,6 +328,20 @@ the game; correctness is not used anywhere. I checked each finding against the t
   has no factor 2 on the abort terms and the body of section 5 still says a use needs a claimed message,
   although the correction paragraph at the top of section 5 overrides both.
 - Not checked by this reader: 3.3 to 3.11, the hardness assumptions, any code.
+
+Focused check of tag `ibe-burn-review-r5` (5fd07ff) by another fresh AI reader (brief `REVIEW_BRIEF_IBE_R5.md`,
+report `REVIEW_IBE_R7_ordering_G1_fresh_reader.md`; not a human review). It derived both orders of the sampler
+hop and the guessing before reading G2s, with the hints it discloses (the brief gave L, the two steps and their
+costs), and obtained n eps_samp + 16 L and (16 rho_a^n L)^((a-1)/a) for sampler-first, the r4 forms for
+guess-first. Verdicts: G2s and the product-law argument hold sentence by sentence, including the direction
+of the divergence and the averaging over (h, B, S*); G3[beta] on G2s holds; both displays follow; 131,068,
+16^(512/513) = 15.91376 and 2^-123.75644 reproduced; every updated figure in 3.3, 3.5 and 3.11 is right and
+every earlier one correctly labelled; nothing that held at r4 is weakened. It did not re-derive E2, E3, the
+unit factor or L. One gap and six presentation defects, all confirmed by me and corrected after the tag: the
+tag-collision count assumed fresh uniform tags although a point may have been tested inside one Dec call
+(closed in G1: 1 / (2^256 - 1) per pair, term unchanged); the list of further randomness and the parenthesis
+on Hid in G2s; "E0 to E3" in 4c; "the displayed forms are valid and weaker" above; the status paragraph; and
+"never queried" in G1's third event, which must be "not queried when the Dec call is made".
 
 ### 3.3 Which sampler theorem covers the extraction
 Texts read: Prest 2017 (Renyi divergence), Falcon specification 1.2, Howe-Prest-Ricosset-Rossi 2020,
@@ -1638,7 +1664,7 @@ string as before; only the receiver's reconstruction differs.
   transmitted symbols. (An earlier version listed a "re-encryption check" here. IB-BP has none; that was my error.)
   Step by step in 3.2: G1 needs slot decoding to be deterministic and compares tags; G2 and eps_u use the
   transmitted u; the uses and G3 concern the bits "decoded message equals the reference message", whatever
-  Decode is; E0 to E3 build Body with Compress only. No term depends on Decompress or on dv. The review in
+  Decode is; E1 to E3 (E0 to E3 before the reordering of 3.2) build Body with Compress only. No term depends on Decompress or on dv. The review in
   4c(d) reached the same conclusion; both are AI readings.
 - Lattice-estimator rows of 4a are unaffected (same chi, same n, q).
 
