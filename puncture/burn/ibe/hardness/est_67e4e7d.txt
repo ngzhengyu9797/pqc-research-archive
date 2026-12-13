@@ -1,0 +1,362 @@
+##### task 0 lwe ibbp-ternary MATZOV m = None
+  arora-gb         log2rop     inf  beta None  m=15126081057540268537052160 zeta=45 t=1  log2mem inf
+  bkw              log2rop  234.39  beta None  m=8.280459661034778e+65  log2mem 212.3
+  usvp             log2rop  139.90  beta 387  d=1952  log2mem -
+  bdd              log2rop  137.94  beta 378  eta=411 d=1953  log2mem -
+  bdd_hybrid       log2rop  137.96  beta 378  eta=411 d=1988 zeta=0  log2mem -
+  bdd_mitm_hybrid  log2rop  200.52  beta 387  eta=2 d=1850 zeta=152  log2mem -
+  dual             log2rop  143.45  beta 396  d=2020 m=996  log2mem 92.5
+  dual_hybrid      log2rop  137.03  beta 372  m=1024 zeta=10 t=60 p=3 beta_=382  log2mem -
+##### task 1 lwe ibbp-ternary ADPS16-classical m = None
+  usvp             log2rop  113.00  beta 387  d=1952  log2mem -
+  bdd              log2rop  113.87  beta 387  eta=385 d=1971  log2mem -
+  bdd_hybrid       log2rop  113.87  beta 387  eta=385 d=2004 zeta=0  log2mem -
+  bdd_mitm_hybrid  log2rop  199.78  beta 387  eta=2 d=1856 zeta=146  log2mem -
+  dual             log2rop  115.63  beta 396  d=2020 m=996  log2mem 90.8
+  dual_hybrid      log2rop  110.81  beta 379  m=1024 zeta=10 t=40 p=3 beta_=379  log2mem -
+##### task 2 lwe ibbp-ternary ADPS16-quantum m = None
+  usvp             log2rop  102.56  beta 387  d=1952  log2mem -
+  bdd              log2rop  103.43  beta 387  eta=385 d=1971  log2mem -
+  bdd_hybrid       log2rop  103.43  beta 387  eta=385 d=2004 zeta=0  log2mem -
+  bdd_mitm_hybrid  log2rop  199.68  beta 387  eta=2 d=1860 zeta=142  log2mem -
+  dual             log2rop  104.94  beta 396  d=2020 m=996  log2mem 90.8
+  dual_hybrid      log2rop  100.84  beta 380  m=1024 zeta=0 t=50 p=3 beta_=380  log2mem -
+##### task 3 lwe ibbp-ternary Kyber-classical m = None
+Algorithm functools.partial(<estimator.lwe_dual.MATZOV object at 0x7b0f528cb2c0>, red_cost_model=<estimator.reduction.Kyber object at 0x7b0f52893dd0>) on LWEParameters(n=1024, q=8380417, Xs=D(σ=0.82), Xe=D(σ=0.82), m=5120, tag='ibbp-ternary') failed with Kyber.short_vectors() got an unexpected keyword argument 'sieve_dim'
+  usvp             log2rop  146.44  beta 387  d=1952  log2mem -
+  bdd              log2rop  144.48  beta 378  eta=411 d=1953  log2mem -
+  bdd_hybrid       log2rop  144.50  beta 378  eta=411 d=1988 zeta=0  log2mem -
+  bdd_mitm_hybrid  log2rop  201.75  beta 387  eta=2 d=1842 zeta=159  log2mem -
+  dual             log2rop  150.13  beta 400  d=2027 m=1003  log2mem 84.0
+##### task 4 lwe ibbp-cbd-var1 MATZOV m = None
+  arora-gb         log2rop     inf  beta None    log2mem -
+  bkw              log2rop  248.05  beta None  m=2.911757469420257e+70  log2mem 235.1
+  usvp             log2rop  143.52  beta 400  d=1982  log2mem -
+  bdd              log2rop  141.55  beta 391  eta=424 d=1972  log2mem -
+  bdd_hybrid       log2rop  141.57  beta 391  eta=424 d=2011 zeta=0  log2mem -
+  bdd_mitm_hybrid  log2rop  239.03  beta 401  eta=2 d=1898 zeta=128  log2mem -
+  dual             log2rop  147.04  beta 409  d=2043 m=1019  log2mem 95.0
+  dual_hybrid      log2rop  141.04  beta 387  m=1024 zeta=10 t=40 p=5 beta_=396  log2mem -
+##### task 5 lwe ibbp-cbd-var1 ADPS16-classical m = None
+  usvp             log2rop  116.80  beta 400  d=1982  log2mem -
+  bdd              log2rop  117.62  beta 401  eta=396 d=1985  log2mem -
+  bdd_hybrid       log2rop  117.62  beta 401  eta=396 d=2029 zeta=0  log2mem -
+  bdd_mitm_hybrid  log2rop  238.60  beta 401  eta=2 d=1903 zeta=123  log2mem -
+  dual             log2rop  119.72  beta 410  d=2045 m=1021  log2mem 93.8
+  dual_hybrid      log2rop  114.94  beta 393  m=1024 zeta=0 t=40 p=5 beta_=393  log2mem -
+##### task 6 lwe ibbp-cbd-var1 ADPS16-quantum m = None
+  usvp             log2rop  106.00  beta 400  d=1982  log2mem -
+  bdd              log2rop  106.83  beta 401  eta=396 d=1985  log2mem -
+  bdd_hybrid       log2rop  106.83  beta 401  eta=396 d=2029 zeta=0  log2mem -
+  bdd_mitm_hybrid  log2rop  238.60  beta 401  eta=2 d=1903 zeta=123  log2mem -
+  dual             log2rop  108.65  beta 410  d=2045 m=1021  log2mem 93.8
+  dual_hybrid      log2rop  104.70  beta 395  m=1024 zeta=0 t=40 p=4 beta_=395  log2mem -
+##### task 7 lwe ibbp-cbd-var1 Kyber-classical m = None
+Algorithm functools.partial(<estimator.lwe_dual.MATZOV object at 0x7f5d6fd4f050>, red_cost_model=<estimator.reduction.Kyber object at 0x7f5d6ffc38c0>) on LWEParameters(n=1024, q=8380417, Xs=D(σ=1.00), Xe=D(σ=1.00), m=5120, tag='ibbp-cbd-var1') failed with Kyber.short_vectors() got an unexpected keyword argument 'sieve_dim'
+  usvp             log2rop  150.09  beta 400  d=1982  log2mem -
+  bdd              log2rop  148.12  beta 391  eta=424 d=1972  log2mem -
+  bdd_hybrid       log2rop  148.15  beta 391  eta=424 d=2011 zeta=0  log2mem -
+  bdd_mitm_hybrid  log2rop  239.68  beta 401  eta=2 d=1894 zeta=132  log2mem -
+  dual             log2rop  153.79  beta 413  d=2050 m=1026  log2mem 86.6
+##### task 8 lwe ibbp-cbd-var2 MATZOV m = None
+  arora-gb         log2rop     inf  beta None    log2mem -
+  bkw              log2rop  270.90  beta None  m=2.362754342243045e+77  log2mem 258.0
+  usvp             log2rop  150.19  beta 424  d=2002  log2mem -
+  bdd              log2rop  148.04  beta 415  eta=445 d=2045  log2mem -
+  bdd_hybrid       log2rop  148.05  beta 415  eta=445 d=2053 zeta=0  log2mem -
+  bdd_mitm_hybrid  log2rop  293.34  beta 425  eta=2 d=1962 zeta=104  log2mem -
+  dual             log2rop  154.08  beta 434  d=2086 m=1062  log2mem 100.1
+  dual_hybrid      log2rop  148.46  beta 414  m=1024 zeta=10 t=30 p=8 beta_=421  log2mem -
+##### task 9 lwe ibbp-cbd-var2 ADPS16-classical m = None
+  usvp             log2rop  123.81  beta 424  d=2002  log2mem -
+  bdd              log2rop  124.48  beta 425  eta=418 d=2056  log2mem -
+  bdd_hybrid       log2rop  124.48  beta 425  eta=418 d=2070 zeta=0  log2mem -
+  bdd_mitm_hybrid  log2rop  273.82  beta 425  eta=2 d=2070 zeta=0  log2mem -
+  dual             log2rop  126.73  beta 434  d=2086 m=1062  log2mem 98.8
+  dual_hybrid      log2rop  122.62  beta 419  m=1024 zeta=0 t=30 p=10 beta_=419  log2mem -
+##### task 10 lwe ibbp-cbd-var2 ADPS16-quantum m = None
+  usvp             log2rop  112.36  beta 424  d=2002  log2mem -
+  bdd              log2rop  113.04  beta 425  eta=418 d=2056  log2mem -
+  bdd_hybrid       log2rop  113.04  beta 425  eta=418 d=2070 zeta=0  log2mem -
+  bdd_mitm_hybrid  log2rop  262.34  beta 425  eta=2 d=2070 zeta=0  log2mem -
+  dual             log2rop  115.01  beta 434  d=2086 m=1062  log2mem 98.8
+  dual_hybrid      log2rop  111.57  beta 421  m=1024 zeta=0 t=30 p=7 beta_=421  log2mem -
+##### task 11 lwe ibbp-cbd-var2 Kyber-classical m = None
+Algorithm functools.partial(<estimator.lwe_dual.MATZOV object at 0x7c0b133c3440>, red_cost_model=<estimator.reduction.Kyber object at 0x7c0b13387d10>) on LWEParameters(n=1024, q=8380417, Xs=D(σ=1.41), Xe=D(σ=1.41), m=5120, tag='ibbp-cbd-var2') failed with Kyber.short_vectors() got an unexpected keyword argument 'sieve_dim'
+  usvp             log2rop  156.82  beta 424  d=2002  log2mem -
+  bdd              log2rop  154.67  beta 415  eta=445 d=2045  log2mem -
+  bdd_hybrid       log2rop  154.67  beta 415  eta=445 d=2053 zeta=0  log2mem -
+  bdd_mitm_hybrid  log2rop  293.50  beta 425  eta=2 d=1959 zeta=107  log2mem -
+  dual             log2rop  160.81  beta 438  d=2092 m=1068  log2mem 91.6
+##### task 12 lwe mlkem512 MATZOV m = None
+  arora-gb         log2rop     inf  beta None    log2mem -
+  bkw              log2rop  178.76  beta None  m=1.6424530413707464e+50  log2mem 167.8
+  usvp             log2rop  143.77  beta 406  d=998  log2mem -
+  bdd              log2rop  140.20  beta 389  eta=422 d=1005  log2mem -
+  bdd_hybrid       log2rop  140.21  beta 389  eta=422 d=1013 zeta=0  log2mem -
+  bdd_mitm_hybrid  log2rop  262.07  beta 407  eta=2 d=911 zeta=111  log2mem -
+  dual             log2rop  149.88  beta 424  d=1024 m=512  log2mem 97.1
+  dual_hybrid      log2rop  139.66  beta 387  m=512 zeta=0 t=50 p=5 beta_=391  log2mem -
+##### task 13 lwe mlkem512 ADPS16-classical m = None
+  usvp             log2rop  118.55  beta 406  d=998  log2mem -
+  bdd              log2rop  119.41  beta 406  eta=404 d=1021  log2mem -
+  bdd_hybrid       log2rop  119.41  beta 406  eta=404 d=1024 zeta=0  log2mem -
+  bdd_mitm_hybrid  log2rop  262.07  beta 407  eta=2 d=911 zeta=111  log2mem -
+  dual             log2rop  123.81  beta 424  d=1024 m=512  log2mem 96.7
+  dual_hybrid      log2rop  115.51  beta 395  m=512 zeta=0 t=40 p=5 beta_=395  log2mem -
+##### task 14 lwe mlkem512 ADPS16-quantum m = None
+  usvp             log2rop  107.59  beta 406  d=998  log2mem -
+  bdd              log2rop  108.46  beta 406  eta=404 d=1021  log2mem -
+  bdd_hybrid       log2rop  108.46  beta 406  eta=404 d=1024 zeta=0  log2mem -
+  bdd_mitm_hybrid  log2rop  251.19  beta 407  eta=2 d=1024 zeta=0  log2mem -
+  dual             log2rop  112.36  beta 424  d=1024 m=512  log2mem 96.7
+  dual_hybrid      log2rop  106.00  beta 400  m=512 zeta=0 t=30 p=6 beta_=400  log2mem -
+##### task 15 lwe mlkem512 Kyber-classical m = None
+Algorithm functools.partial(<estimator.lwe_dual.MATZOV object at 0x73b7d1af70b0>, red_cost_model=<estimator.reduction.Kyber object at 0x73b7d1abbb60>) on LWEParameters(n=512, q=3329, Xs=D(σ=1.22), Xe=D(σ=1.22), m=512, tag='Kyber 512') failed with Kyber.short_vectors() got an unexpected keyword argument 'sieve_dim'
+  usvp             log2rop  150.36  beta 406  d=998  log2mem -
+  bdd              log2rop  146.79  beta 389  eta=422 d=1005  log2mem -
+  bdd_hybrid       log2rop  146.80  beta 389  eta=422 d=1013 zeta=0  log2mem -
+  bdd_mitm_hybrid  log2rop  262.16  beta 407  eta=2 d=908 zeta=113  log2mem -
+  dual             log2rop  157.37  beta 431  d=1024 m=512  log2mem 90.2
+##### task 16 lwe mlkem768 MATZOV m = None
+  arora-gb         log2rop     inf  beta None    log2mem -
+  bkw              log2rop  238.25  beta None  m=7.555124449605749e+67  log2mem 226.5
+  usvp             log2rop  204.91  beta 624  d=1427  log2mem -
+  bdd              log2rop  200.96  beta 606  eta=640 d=1420  log2mem -
+  bdd_hybrid       log2rop  200.99  beta 606  eta=640 d=1451 zeta=0  log2mem -
+  bdd_mitm_hybrid  log2rop  358.25  beta 625  eta=2 d=1252 zeta=209  log2mem -
+  dual             log2rop  214.29  beta 654  d=1492 m=724  log2mem 142.8
+  dual_hybrid      log2rop  196.37  beta 589  m=768 zeta=20 t=60 p=4 beta_=583  log2mem -
+##### task 17 lwe mlkem768 ADPS16-classical m = None
+  usvp             log2rop  182.21  beta 624  d=1427  log2mem -
+  bdd              log2rop  183.07  beta 624  eta=622 d=1448  log2mem -
+  bdd_hybrid       log2rop  183.07  beta 624  eta=622 d=1467 zeta=0  log2mem -
+  bdd_mitm_hybrid  log2rop  358.25  beta 625  eta=2 d=1252 zeta=209  log2mem -
+  dual             log2rop  189.22  beta 648  d=1487 m=719  log2mem 143.8
+  dual_hybrid      log2rop  174.32  beta 597  m=768 zeta=10 t=60 p=4 beta_=597  log2mem -
+##### task 18 lwe mlkem768 ADPS16-quantum m = None
+  usvp             log2rop  165.36  beta 624  d=1427  log2mem -
+  bdd              log2rop  166.23  beta 624  eta=622 d=1448  log2mem -
+  bdd_hybrid       log2rop  166.23  beta 624  eta=622 d=1467 zeta=0  log2mem -
+  bdd_mitm_hybrid  log2rop  358.25  beta 625  eta=2 d=1252 zeta=209  log2mem -
+  dual             log2rop  171.72  beta 648  d=1487 m=719  log2mem 143.8
+  dual_hybrid      log2rop  160.03  beta 600  m=768 zeta=10 t=50 p=5 beta_=600  log2mem -
+##### task 19 lwe mlkem768 Kyber-classical m = None
+Algorithm functools.partial(<estimator.lwe_dual.MATZOV object at 0x792ae4073260>, red_cost_model=<estimator.reduction.Kyber object at 0x792ae4037c20>) on LWEParameters(n=768, q=3329, Xs=D(σ=1.00), Xe=D(σ=1.00), m=768, tag='Kyber 768') failed with Kyber.short_vectors() got an unexpected keyword argument 'sieve_dim'
+  usvp             log2rop  212.04  beta 624  d=1427  log2mem -
+  bdd              log2rop  208.09  beta 606  eta=640 d=1420  log2mem -
+  bdd_hybrid       log2rop  208.12  beta 606  eta=640 d=1451 zeta=0  log2mem -
+  bdd_mitm_hybrid  log2rop  358.25  beta 625  eta=2 d=1252 zeta=209  log2mem -
+  dual             log2rop  220.83  beta 655  d=1493 m=725  log2mem 134.6
+##### task 20 lwe mlkem1024 MATZOV m = None
+  arora-gb         log2rop     inf  beta None    log2mem -
+  bkw              log2rop  315.04  beta None  m=4.087288118700695e+90  log2mem 296.7
+  usvp             log2rop  275.10  beta 874  d=1867  log2mem -
+  bdd              log2rop  270.72  beta 855  eta=889 d=1867  log2mem -
+  bdd_hybrid       log2rop  270.75  beta 855  eta=889 d=1902 zeta=0  log2mem -
+  bdd_mitm_hybrid  log2rop  495.91  beta 875  eta=2 d=1606 zeta=307  log2mem -
+  dual             log2rop  288.53  beta 918  d=1954 m=930  log2mem 195.3
+  dual_hybrid      log2rop  261.95  beta 823  m=1024 zeta=30 t=80 p=4 beta_=804  log2mem -
+##### task 21 lwe mlkem1024 ADPS16-classical m = None
+  usvp             log2rop  255.21  beta 874  d=1867  log2mem -
+  bdd              log2rop  256.07  beta 874  eta=872 d=1886  log2mem -
+  bdd_hybrid       log2rop  256.07  beta 874  eta=872 d=1918 zeta=0  log2mem -
+  bdd_mitm_hybrid  log2rop  495.91  beta 875  eta=2 d=1606 zeta=307  log2mem -
+  dual             log2rop  263.97  beta 904  d=1942 m=918  log2mem 197.4
+  dual_hybrid      log2rop  241.76  beta 826  m=1024 zeta=0 t=110 p=4 beta_=826  log2mem -
+##### task 22 lwe mlkem1024 ADPS16-quantum m = None
+  usvp             log2rop  231.61  beta 874  d=1867  log2mem -
+  bdd              log2rop  232.48  beta 874  eta=872 d=1886  log2mem -
+  bdd_hybrid       log2rop  232.48  beta 874  eta=872 d=1918 zeta=0  log2mem -
+  bdd_mitm_hybrid  log2rop  495.91  beta 875  eta=2 d=1606 zeta=307  log2mem -
+  dual             log2rop  239.56  beta 904  d=1942 m=918  log2mem 197.4
+  dual_hybrid      log2rop  221.42  beta 833  m=1024 zeta=0 t=100 p=4 beta_=833  log2mem -
+##### task 23 lwe mlkem1024 Kyber-classical m = None
+Algorithm functools.partial(<estimator.lwe_dual.MATZOV object at 0x7b83a84eb7d0>, red_cost_model=<estimator.reduction.Kyber object at 0x7b83a84e8140>) on LWEParameters(n=1024, q=3329, Xs=D(σ=1.00), Xe=D(σ=1.00), m=1024, tag='Kyber 1024') failed with Kyber.short_vectors() got an unexpected keyword argument 'sieve_dim'
+  usvp             log2rop  282.87  beta 874  d=1867  log2mem -
+  bdd              log2rop  278.48  beta 855  eta=889 d=1867  log2mem -
+  bdd_hybrid       log2rop  278.50  beta 855  eta=889 d=1902 zeta=0  log2mem -
+  bdd_mitm_hybrid  log2rop  496.06  beta 875  eta=2 d=1599 zeta=313  log2mem -
+  dual             log2rop  294.23  beta 914  d=1950 m=926  log2mem 185.7
+##### task 24 dh ibbp-ternary MATZOV m = 768
+  dual_hybrid      log2rop  137.95  beta 377  m=768 zeta=10 t=60 p=3 beta_=385  log2mem -
+##### task 25 dh ibbp-ternary MATZOV m = 896
+  dual_hybrid      log2rop  136.84  beta 372  m=896 zeta=10 t=60 p=3 beta_=381  log2mem -
+##### task 26 dh ibbp-ternary MATZOV m = 1024
+  dual_hybrid      log2rop  137.03  beta 372  m=1024 zeta=10 t=60 p=3 beta_=382  log2mem -
+##### task 27 dh ibbp-ternary MATZOV m = 1152
+  dual_hybrid      log2rop  137.86  beta 375  m=1152 zeta=10 t=60 p=3 beta_=385  log2mem -
+##### task 28 dh ibbp-ternary MATZOV m = 1280
+  dual_hybrid      log2rop  139.68  beta 380  m=1280 zeta=20 t=50 p=3 beta_=389  log2mem -
+##### task 29 dh ibbp-ternary MATZOV m = 1536
+  dual_hybrid      log2rop  144.38  beta 398  m=1536 zeta=20 t=50 p=3 beta_=407  log2mem -
+##### task 30 dh ibbp-ternary MATZOV m = 2048
+  dual_hybrid      log2rop  157.81  beta 445  m=2048 zeta=20 t=60 p=3 beta_=452  log2mem -
+##### task 31 dh ibbp-ternary MATZOV m = 3072
+  dual_hybrid      log2rop  190.70  beta 562  m=3072 zeta=20 t=80 p=3 beta_=563  log2mem -
+##### task 32 dh ibbp-ternary MATZOV m = 5120
+  dual_hybrid      log2rop  267.00  beta 833  m=5120 zeta=40 t=100 p=3 beta_=821  log2mem -
+##### task 33 dh ibbp-ternary ADPS16-classical m = 768
+  dual_hybrid      log2rop  112.42  beta 384  m=768 zeta=10 t=40 p=3 beta_=384  log2mem -
+##### task 34 dh ibbp-ternary ADPS16-classical m = 896
+  dual_hybrid      log2rop  110.86  beta 379  m=896 zeta=10 t=40 p=3 beta_=379  log2mem -
+##### task 35 dh ibbp-ternary ADPS16-classical m = 1024
+  dual_hybrid      log2rop  110.81  beta 379  m=1024 zeta=10 t=40 p=3 beta_=379  log2mem -
+##### task 36 dh ibbp-ternary ADPS16-classical m = 1152
+  dual_hybrid      log2rop  111.76  beta 382  m=1152 zeta=10 t=40 p=3 beta_=382  log2mem -
+##### task 37 dh ibbp-ternary ADPS16-classical m = 1280
+  dual_hybrid      log2rop  113.47  beta 388  m=1280 zeta=10 t=40 p=3 beta_=388  log2mem -
+##### task 38 dh ibbp-ternary ADPS16-classical m = 1536
+  dual_hybrid      log2rop  118.31  beta 405  m=1536 zeta=0 t=60 p=3 beta_=405  log2mem -
+##### task 39 dh ibbp-ternary ADPS16-classical m = 2048
+  dual_hybrid      log2rop  131.70  beta 451  m=2048 zeta=10 t=50 p=3 beta_=451  log2mem -
+##### task 40 dh ibbp-ternary ADPS16-classical m = 3072
+  dual_hybrid      log2rop  165.38  beta 566  m=3072 zeta=0 t=90 p=3 beta_=566  log2mem -
+##### task 41 dh ibbp-ternary ADPS16-classical m = 5120
+  dual_hybrid      log2rop  244.41  beta 837  m=5120 zeta=20 t=110 p=3 beta_=837  log2mem -
+##### task 42 dh ibbp-cbd-var1 MATZOV m = 768
+  dual_hybrid      log2rop  142.70  beta 394  m=768 zeta=20 t=30 p=5 beta_=401  log2mem -
+##### task 43 dh ibbp-cbd-var1 MATZOV m = 896
+  dual_hybrid      log2rop  141.06  beta 387  m=896 zeta=20 t=30 p=5 beta_=395  log2mem -
+##### task 44 dh ibbp-cbd-var1 MATZOV m = 1024
+  dual_hybrid      log2rop  141.04  beta 387  m=1024 zeta=10 t=40 p=5 beta_=396  log2mem -
+##### task 45 dh ibbp-cbd-var1 MATZOV m = 1152
+  dual_hybrid      log2rop  141.94  beta 390  m=1152 zeta=10 t=40 p=5 beta_=399  log2mem -
+##### task 46 dh ibbp-cbd-var1 MATZOV m = 1280
+  dual_hybrid      log2rop  143.56  beta 396  m=1280 zeta=10 t=40 p=5 beta_=404  log2mem -
+##### task 47 dh ibbp-cbd-var1 MATZOV m = 1536
+  dual_hybrid      log2rop  148.19  beta 411  m=1536 zeta=20 t=40 p=4 beta_=419  log2mem -
+##### task 48 dh ibbp-cbd-var1 MATZOV m = 2048
+  dual_hybrid      log2rop  161.72  beta 459  m=2048 zeta=20 t=40 p=5 beta_=465  log2mem -
+##### task 49 dh ibbp-cbd-var1 MATZOV m = 3072
+  dual_hybrid      log2rop  195.08  beta 578  m=3072 zeta=10 t=70 p=4 beta_=578  log2mem -
+##### task 50 dh ibbp-cbd-var1 MATZOV m = 5120
+  dual_hybrid      log2rop  272.76  beta 853  m=5120 zeta=30 t=90 p=4 beta_=840  log2mem -
+##### task 51 dh ibbp-cbd-var1 ADPS16-classical m = 768
+  dual_hybrid      log2rop  117.13  beta 401  m=768 zeta=0 t=40 p=5 beta_=401  log2mem -
+##### task 52 dh ibbp-cbd-var1 ADPS16-classical m = 896
+  dual_hybrid      log2rop  115.20  beta 394  m=896 zeta=0 t=40 p=5 beta_=394  log2mem -
+##### task 53 dh ibbp-cbd-var1 ADPS16-classical m = 1024
+  dual_hybrid      log2rop  114.94  beta 393  m=1024 zeta=0 t=40 p=5 beta_=393  log2mem -
+##### task 54 dh ibbp-cbd-var1 ADPS16-classical m = 1152
+  dual_hybrid      log2rop  115.73  beta 396  m=1152 zeta=0 t=40 p=5 beta_=396  log2mem -
+##### task 55 dh ibbp-cbd-var1 ADPS16-classical m = 1280
+  dual_hybrid      log2rop  117.42  beta 402  m=1280 zeta=0 t=40 p=5 beta_=402  log2mem -
+##### task 56 dh ibbp-cbd-var1 ADPS16-classical m = 1536
+  dual_hybrid      log2rop  121.96  beta 417  m=1536 zeta=0 t=50 p=4 beta_=417  log2mem -
+##### task 57 dh ibbp-cbd-var1 ADPS16-classical m = 2048
+  dual_hybrid      log2rop  135.52  beta 464  m=2048 zeta=10 t=40 p=4 beta_=464  log2mem -
+##### task 58 dh ibbp-cbd-var1 ADPS16-classical m = 3072
+  dual_hybrid      log2rop  169.66  beta 581  m=3072 zeta=10 t=60 p=4 beta_=581  log2mem -
+##### task 59 dh ibbp-cbd-var1 ADPS16-classical m = 5120
+  dual_hybrid      log2rop  250.07  beta 856  m=5120 zeta=20 t=90 p=4 beta_=856  log2mem -
+##### task 60 dh ibbp-cbd-var2 MATZOV m = 768
+  dual_hybrid      log2rop  151.37  beta 425  m=768 zeta=10 t=30 p=10 beta_=430  log2mem -
+##### task 61 dh ibbp-cbd-var2 MATZOV m = 896
+  dual_hybrid      log2rop  148.82  beta 416  m=896 zeta=10 t=40 p=5 beta_=422  log2mem -
+##### task 62 dh ibbp-cbd-var2 MATZOV m = 1024
+  dual_hybrid      log2rop  148.46  beta 414  m=1024 zeta=10 t=30 p=8 beta_=421  log2mem -
+##### task 63 dh ibbp-cbd-var2 MATZOV m = 1152
+  dual_hybrid      log2rop  149.09  beta 416  m=1152 zeta=10 t=30 p=8 beta_=423  log2mem -
+##### task 64 dh ibbp-cbd-var2 MATZOV m = 1280
+  dual_hybrid      log2rop  150.57  beta 421  m=1280 zeta=10 t=40 p=5 beta_=428  log2mem -
+##### task 65 dh ibbp-cbd-var2 MATZOV m = 1536
+  dual_hybrid      log2rop  154.85  beta 435  m=1536 zeta=10 t=40 p=6 beta_=442  log2mem -
+##### task 66 dh ibbp-cbd-var2 MATZOV m = 2048
+  dual_hybrid      log2rop  168.31  beta 483  m=2048 zeta=10 t=40 p=7 beta_=488  log2mem -
+##### task 67 dh ibbp-cbd-var2 MATZOV m = 3072
+  dual_hybrid      log2rop  202.16  beta 603  m=3072 zeta=20 t=40 p=8 beta_=602  log2mem -
+##### task 68 dh ibbp-cbd-var2 MATZOV m = 5120
+  dual_hybrid      log2rop  282.38  beta 888  m=5120 zeta=20 t=70 p=7 beta_=873  log2mem -
+##### task 69 dh ibbp-cbd-var2 ADPS16-classical m = 768
+  dual_hybrid      log2rop  125.87  beta 430  m=768 zeta=0 t=40 p=6 beta_=430  log2mem -
+##### task 70 dh ibbp-cbd-var2 ADPS16-classical m = 896
+  dual_hybrid      log2rop  123.38  beta 422  m=896 zeta=0 t=30 p=10 beta_=422  log2mem -
+##### task 71 dh ibbp-cbd-var2 ADPS16-classical m = 1024
+  dual_hybrid      log2rop  122.62  beta 419  m=1024 zeta=0 t=30 p=10 beta_=419  log2mem -
+##### task 72 dh ibbp-cbd-var2 ADPS16-classical m = 1152
+  dual_hybrid      log2rop  122.93  beta 421  m=1152 zeta=0 t=40 p=5 beta_=421  log2mem -
+##### task 73 dh ibbp-cbd-var2 ADPS16-classical m = 1280
+  dual_hybrid      log2rop  124.39  beta 426  m=1280 zeta=0 t=30 p=8 beta_=426  log2mem -
+##### task 74 dh ibbp-cbd-var2 ADPS16-classical m = 1536
+  dual_hybrid      log2rop  128.52  beta 440  m=1536 zeta=0 t=40 p=6 beta_=440  log2mem -
+##### task 75 dh ibbp-cbd-var2 ADPS16-classical m = 2048
+  dual_hybrid      log2rop  142.21  beta 487  m=2048 zeta=0 t=40 p=7 beta_=487  log2mem -
+##### task 76 dh ibbp-cbd-var2 ADPS16-classical m = 3072
+  dual_hybrid      log2rop  177.24  beta 607  m=3072 zeta=10 t=50 p=5 beta_=607  log2mem -
+##### task 77 dh ibbp-cbd-var2 ADPS16-classical m = 5120
+  dual_hybrid      log2rop  259.90  beta 890  m=5120 zeta=0 t=90 p=6 beta_=890  log2mem -
+##### task 78 dh mlkem768 MATZOV m = 640
+  dual_hybrid      log2rop  195.24  beta 586  m=640 zeta=20 t=60 p=4 beta_=579  log2mem -
+##### task 79 dh mlkem768 MATZOV m = 768
+  dual_hybrid      log2rop  196.37  beta 589  m=768 zeta=20 t=60 p=4 beta_=583  log2mem -
+##### task 80 dh mlkem768 MATZOV m = 896
+  dual_hybrid      log2rop  199.47  beta 600  m=896 zeta=20 t=60 p=4 beta_=593  log2mem -
+##### task 81 dh mlkem768 MATZOV m = 1024
+  dual_hybrid      log2rop  203.94  beta 615  m=1024 zeta=0 t=90 p=4 beta_=608  log2mem -
+##### task 82 dh mlkem768 MATZOV m = 1792
+  dual_hybrid      log2rop  391.74  beta 767  m=1792 zeta=0 t=0 p=2 beta_=754  log2mem -
+##### task 83 dh mlkem768 ADPS16-classical m = 640
+  dual_hybrid      log2rop  173.45  beta 594  m=640 zeta=10 t=60 p=4 beta_=594  log2mem -
+##### task 84 dh mlkem768 ADPS16-classical m = 768
+  dual_hybrid      log2rop  174.32  beta 597  m=768 zeta=10 t=60 p=4 beta_=597  log2mem -
+##### task 85 dh mlkem768 ADPS16-classical m = 896
+  dual_hybrid      log2rop  177.24  beta 607  m=896 zeta=10 t=60 p=4 beta_=607  log2mem -
+##### task 86 dh mlkem768 ADPS16-classical m = 1024
+  dual_hybrid      log2rop  181.51  beta 620  m=1024 zeta=0 t=80 p=4 beta_=620  log2mem -
+##### task 87 dh mlkem768 ADPS16-classical m = 1792
+  dual_hybrid      log2rop  365.94  beta 767  m=1792 zeta=0 t=0 p=2 beta_=767  log2mem -
+##### task 88 ntru ibbp-ntru MATZOV m = None
+  usvp             log2rop  303.51  beta 975  d=2048  log2mem -
+  dsd              log2rop     inf  beta 2048.00000000000  d=2048  log2mem -
+  bdd              log2rop  298.52  beta 954  eta=989 d=2048  log2mem -
+  bdd_hybrid       log2rop  298.52  beta 954  eta=989 d=2048 zeta=0  log2mem -
+  bdd_mitm_hybrid  log2rop  772.91  beta 975  eta=2 d=2048 zeta=0  log2mem -
+##### task 89 ntru ibbp-ntru ADPS16-classical m = None
+  usvp             log2rop  284.70  beta 975  d=2048  log2mem -
+  dsd              log2rop     inf  beta 2048.00000000000  d=2048  log2mem -
+  bdd              log2rop  285.12  beta 973  eta=973 d=2048  log2mem -
+  bdd_hybrid       log2rop  285.12  beta 973  eta=973 d=2048 zeta=0  log2mem -
+  bdd_mitm_hybrid  log2rop  754.10  beta 975  eta=2 d=2048 zeta=0  log2mem -
+##### task 90 ntru ibbp-ntru ADPS16-quantum m = None
+  usvp             log2rop  258.38  beta 975  d=2048  log2mem -
+  dsd              log2rop     inf  beta 2048.00000000000  d=2048  log2mem -
+  bdd              log2rop  258.85  beta 973  eta=973 d=2048  log2mem -
+  bdd_hybrid       log2rop  258.85  beta 973  eta=973 d=2048 zeta=0  log2mem -
+  bdd_mitm_hybrid  log2rop  727.78  beta 975  eta=2 d=2048 zeta=0  log2mem -
+##### task 91 ntru falcon1024-skr MATZOV m = None
+  usvp             log2rop  303.23  beta 974  d=2047  log2mem -
+  dsd              log2rop     inf  beta 2048.00000000000  d=2048  log2mem -
+  bdd              log2rop  298.51  beta 954  eta=989 d=2045  log2mem -
+  bdd_hybrid       log2rop  298.52  beta 954  eta=989 d=2048 zeta=0  log2mem -
+  bdd_mitm_hybrid  log2rop  772.91  beta 975  eta=2 d=2048 zeta=0  log2mem -
+##### task 92 ntru falcon1024-skr ADPS16-classical m = None
+  usvp             log2rop  284.41  beta 974  d=2047  log2mem -
+  dsd              log2rop     inf  beta 2048.00000000000  d=2048  log2mem -
+  bdd              log2rop  285.12  beta 973  eta=973 d=2047  log2mem -
+  bdd_hybrid       log2rop  285.12  beta 973  eta=973 d=2048 zeta=0  log2mem -
+  bdd_mitm_hybrid  log2rop  754.10  beta 975  eta=2 d=2048 zeta=0  log2mem -
+##### task 93 ntru falcon1024-skr ADPS16-quantum m = None
+  usvp             log2rop  258.11  beta 974  d=2047  log2mem -
+  dsd              log2rop     inf  beta 2048.00000000000  d=2048  log2mem -
+  bdd              log2rop  258.85  beta 973  eta=973 d=2047  log2mem -
+  bdd_hybrid       log2rop  258.85  beta 973  eta=973 d=2048 zeta=0  log2mem -
+  bdd_mitm_hybrid  log2rop  727.78  beta 975  eta=2 d=2048 zeta=0  log2mem -
+##### task 94 ntru falcon512-skr MATZOV m = None
+  usvp             log2rop  165.04  beta 483  d=1020  log2mem -
+  dsd              log2rop     inf  beta 1024.00000000000  d=1024  log2mem -
+  bdd              log2rop  160.56  beta 463  eta=496 d=1022  log2mem -
+  bdd_hybrid       log2rop  160.56  beta 463  eta=496 d=1024 zeta=0  log2mem -
+  bdd_mitm_hybrid  log2rop  347.76  beta 483  eta=2 d=1024 zeta=0  log2mem -
+##### task 95 ntru falcon512-skr ADPS16-classical m = None
+  usvp             log2rop  141.04  beta 483  d=1020  log2mem -
+  dsd              log2rop     inf  beta 1024.00000000000  d=1024  log2mem -
+  bdd              log2rop  141.45  beta 481  eta=481 d=1024  log2mem -
+  bdd_hybrid       log2rop  141.45  beta 481  eta=481 d=1024 zeta=0  log2mem -
+  bdd_mitm_hybrid  log2rop  323.75  beta 483  eta=2 d=1024 zeta=0  log2mem -
+##### task 96 ntru falcon512-skr ADPS16-quantum m = None
+  usvp             log2rop  128.00  beta 483  d=1020  log2mem -
+  dsd              log2rop     inf  beta 1024.00000000000  d=1024  log2mem -
+  bdd              log2rop  128.47  beta 481  eta=481 d=1024  log2mem -
+  bdd_hybrid       log2rop  128.47  beta 481  eta=481 d=1024 zeta=0  log2mem -
+  bdd_mitm_hybrid  log2rop  310.71  beta 483  eta=2 d=1024 zeta=0  log2mem -

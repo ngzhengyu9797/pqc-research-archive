@@ -141,7 +141,8 @@ G1. Abort if two distinct Hc inputs collide, if two G queries with DISTINCT inpu
 and is not a collision; the challenger's own G(m*, dc*) counts as a query: the "+ 1"), or if a Dec query
 C != C* is accepted at a slot whose decoded pair (m_j, dc) the adversary had not queried to G when the Dec
 call is made ("never queried" until 2026-12-13; the rule-based oracle below reads the list at that time), or if Dec(C*) is
-accepted at a slot whose decoded message m_j != m* has (m_j, dc*) never queried by the adversary (this last
+accepted at a slot whose decoded message m_j != m* has (m_j, dc*) not queried by the adversary when that Dec
+call is made ("never queried" until 2026-12-13, as for the third event; this last
 clause was missing at tag `ibe-burn-review-r4`; the "Uses" paragraph needs it; G(m_j, dc*) is then unsampled,
 2^-256 per slot, at most 4 slots, paid by 4 q_D / 2^256 because q_D counts Dec(C*)). For the third
 event: if dc != dc*, G(m_j, dc) is unsampled, probability 2^-256 per slot (it cannot have been sampled inside an
@@ -1470,7 +1471,8 @@ different BKW cost (above 2^234 in both); and, for the third row, a different m 
 (1024 against 1062). This is not a sensitivity result for dual-hybrid: at this commit its optimiser calls
 `cost` without the sample count (`lwe_dual.py` line 676), and `cost` then sets m = params.n = 1024 (line 589),
 so both runs used m = 1024 there, as the reported "m: 1024" shows. A statement about dual-hybrid with more
-samples would need the count passed explicitly and varied; that was not done here.
+samples would need the count passed explicitly and varied; that was not done here. (Done 2026-12-13 in 4d: with m
+passed explicitly the dual-hybrid optimum is at m between 896 and 1024, within 0.2 bits of the figures below.)
 
 "Block size" is the estimator's beta; core-SVP bits are 0.292 beta and 0.265 beta computed from it; "rop" is
 the estimator's own operation count (log2), which includes its sieving-cost model and is not core-SVP.
@@ -1757,6 +1759,37 @@ and not an independent derivation.
   whole gap between rows A and B comes from it; not checked by this reader: 3.11, the certificates, the
   estimator rows, malicious ciphertexts. Three AI readings and no human one.
 
+## 4d. Concrete hardness review of the two symbolic assumptions (2026-12-13; mine, AI only, no reader yet)
+Full report: `HARDNESS_REVIEW_H1.md`; scripts and raw outputs in `hardness/`. Both hardness terms of 3.2 stay
+symbolic; no estimator figure below is a bound on an advantage.
+
+Decision-NTRU for the admitted law X | S(X):
+- Support count (observation by Astra 6.3, re-derived in `hardness/support_count.py` with exact integers): every
+  admitted key has ||(f,g)|| < 3387.1 by C1, so |supp(h)| / |R_q^x| < 2^-6593. The law is at statistical distance
+  at least 1 - 2^-6593 from the uniform unit. This is not an efficient distinguisher (membership in the support is
+  the key-recovery problem); it means the assumption is computational only.
+- No published theorem applies. Stehle-Steinfeld Theorem 3 needs sigma >= 2n sqrt(ln(8nq)) q^(1/2+2eps), more than
+  3.9 x 10^5 times the 74.8 used here. Pellet-Mary-Stehle's reductions are for other instance distributions
+  (full paper not read). The Ducas-van Woerden fatigue estimate is for ternary secrets.
+- Estimator (NTRU model, conditioning not modelled): key-recovery block size 975 (uSVP) / 954 (BDD), equal to
+  the Falcon-1024 parameters in the same model; no dense-sublattice event below block size 2048.
+- 0 refusals in 104 bounds the refusal probability by 2.84% (95%, one-sided). That is too weak to transfer
+  hardness from the unconditioned law (the transfer carries an additive p), so dNTRU^x is assumed directly.
+
+Five-sample ring-LWE:
+- With the sample count passed explicitly (m from 768 to 5120), every lattice attack in the estimator is best at
+  about 900 to 1,100 samples; samples three to five are not used. BKW and Arora-Ge need far more than 5,120.
+- Under one convention for all rows (lowest log2 rop; ADPS16 classical / ADPS16 quantum / MATZOV):
+  ternary 110.8 / 100.8 / 136.8; variance 1 (row A) 114.9 / 104.7 / 141.0; variance 2 122.6 / 111.6 / 148.0;
+  ML-KEM-512 115.5 / 106.0 / 139.7; ML-KEM-768 174.3 / 160.0 / 196.4.
+  The three rows are at the ML-KEM-512 level and 48 to 64 bits below ML-KEM-768 (row A: 55 to 59).
+- These are plain-LWE proxies. The LPR and PRS reductions match the ring and modulus but not the error law
+  (bounded, variance at most 2, against Gaussian of width omega(sqrt(log n))). Rank 1 is the most structured case.
+
+Recommendation recorded, nothing adopted: N = 1024 with this q stays a valid vehicle for the proofs but does not
+reach the section 0 baseline (ML-KEM-768) on the ring-LWE side; a larger dimension (2048), a module-NTRU
+construction at total dimension about 1536, or a smaller q should be investigated. Row A stays the reference.
+
 ## 5. Costs carried over, and new ones
 - Everything in BURN_POOL.md section 7 still applies: one-packet kill of a ciphertext in transit, pool
   exhaustion by random packets, and key reuse on rollback, crash before erase, or concurrent decapsulation.
@@ -1817,3 +1850,5 @@ scheme and (ii) a ciphertext of 3.4 to 4.3 kB instead of 17 to 40 kB. My search 
    Enc and Dec open.
 4. Read the full text of Cini et al., Goeth et al. and ePrint 2026/1449 for overlap. Open.
 5. Human cryptographic review. Open.
+6. Decide the dimension question raised by 4d (N = 2048, module-NTRU near total dimension 1536, or smaller q)
+   before further work on N = 1024 compression rows. Open; Ng's decision.

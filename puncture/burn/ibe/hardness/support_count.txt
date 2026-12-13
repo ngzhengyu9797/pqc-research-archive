@@ -1,0 +1,5 @@
+C1 threshold T = 11471947.361, sqrt(T) = 3387.026 (float)
+|supp(h)| / |R_q^x| < 2^-6593  (exact integer comparison; 2^-6594 not established by this bound: True)
+float: Gaussian-heuristic length of a random 2N-dim lattice of volume q^N = 31700; admitted bound 3387.1; ratio 9.36
+float: keygen sigma per coefficient = 74.843; Stehle-Steinfeld Thm 3 needs sigma >= 2n sqrt(ln(8nq)) q^(1/2+2eps) > 2.96e+07 (eps -> 0); short by a factor 3.96e+05
+float: one-sided 95% upper limit on the refusal probability from 0 of 104: 0.0284

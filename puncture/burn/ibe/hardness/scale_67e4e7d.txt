@@ -1,0 +1,15 @@
+n 1024 log2q 23.00 ternary   usvp beta 387 core-SVP 113.0 / 102.6 | bdd(MATZOV) beta 378 log2rop 137.9
+n 1024 log2q 23.00 cbd-var1  usvp beta 400 core-SVP 116.8 / 106.0 | bdd(MATZOV) beta 391 log2rop 141.6
+n 1024 log2q 23.00 cbd-var2  usvp beta 424 core-SVP 123.8 / 112.4 | bdd(MATZOV) beta 415 log2rop 148.0
+n 1536 log2q 23.00 ternary   usvp beta 655 core-SVP 191.3 / 173.6 | bdd(MATZOV) beta 644 log2rop 212.6
+n 1536 log2q 23.00 cbd-var1  usvp beta 675 core-SVP 197.1 / 178.9 | bdd(MATZOV) beta 665 log2rop 218.3
+n 1536 log2q 23.00 cbd-var2  usvp beta 713 core-SVP 208.2 / 188.9 | bdd(MATZOV) beta 702 log2rop 228.7
+n 1536 log2q 24.00 ternary   usvp beta 623 core-SVP 181.9 / 165.1 | bdd(MATZOV) beta 613 log2rop 203.8
+n 1536 log2q 24.00 cbd-var1  usvp beta 642 core-SVP 187.5 / 170.1 | bdd(MATZOV) beta 631 log2rop 209.1
+n 1536 log2q 24.00 cbd-var2  usvp beta 676 core-SVP 197.4 / 179.1 | bdd(MATZOV) beta 665 log2rop 218.6
+n 2048 log2q 24.00 ternary   usvp beta 894 core-SVP 261.0 / 236.9 | bdd(MATZOV) beta 882 log2rop 279.7
+n 2048 log2q 24.00 cbd-var1  usvp beta 920 core-SVP 268.6 / 243.8 | bdd(MATZOV) beta 909 log2rop 286.9
+n 2048 log2q 24.00 cbd-var2  usvp beta 967 core-SVP 282.4 / 256.3 | bdd(MATZOV) beta 955 log2rop 300.1
+n 2048 log2q 25.00 ternary   usvp beta 853 core-SVP 249.1 / 226.0 | bdd(MATZOV) beta 842 log2rop 268.5
+n 2048 log2q 25.00 cbd-var1  usvp beta 877 core-SVP 256.1 / 232.4 | bdd(MATZOV) beta 867 log2rop 275.2
+n 2048 log2q 25.00 cbd-var2  usvp beta 921 core-SVP 268.9 / 244.1 | bdd(MATZOV) beta 910 log2rop 287.3

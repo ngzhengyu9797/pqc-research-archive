@@ -1,0 +1,50 @@
+{
+ "keys": 400,
+ "seed": 2026121301,
+ "proposals": 6061,
+ "norm_rejections": 5661,
+ "invertibility_rejections": 0,
+ "ntt_coordinates chi2 16 bins": [
+  11.448233310811613,
+  15,
+  -0.6484609115546399
+ ],
+ "ntt_coordinates chi2 256 bins": [
+  245.18428638360848,
+  255,
+  -0.43464710454374655
+ ],
+ "ntt_coordinates chi2 4096 bins": [
+  4043.631527386926,
+  4095,
+  -0.5676160952396517
+ ],
+ "coefficients chi2 16 bins": [
+  5.264555016624113,
+  15,
+  -1.7774409415818266
+ ],
+ "coefficients chi2 256 bins": [
+  226.36428413789653,
+  255,
+  -1.2680108112787727
+ ],
+ "coefficients chi2 4096 bins": [
+  4159.004765384512,
+  4095,
+  0.7072457707266974
+ ],
+ "ntt_coordinates quadratic residues": [
+  102246,
+  204800,
+  -0.680590276892052
+ ],
+ "ntt adjacent-coordinate correlation": [
+  0.0009896486439977647,
+  0.6330657914162308
+ ],
+ "coefficient adjacent correlation": [
+  -0.00032334753265637363,
+  -0.20684135011461205
+ ]
+}
