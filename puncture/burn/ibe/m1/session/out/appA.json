@@ -1,0 +1,91 @@
+{
+ "field": {
+  "degree n_L": 2048,
+  "log2 |disc|": 22528,
+  "H_L = log(2 D_L)": 15615.912830835008,
+  "delta_C": "1/2048",
+  "class": "identity: p = 1 mod 4096, residue degree 1, coprime to disc (p odd)"
+ },
+ "split primes <= 1e9": 24732,
+ "threshold h = x: x >= c^2 H^2": {
+  "H^2": 243856733.54023743,
+  "c needed at q": {
+   "16760833": 0.2621684481694966,
+   "8380417": 0.18538109304399206
+  },
+  "c needed at 1e9": 2.025035420231202
+ },
+ "h = x": [
+  {
+   "x": 8380417,
+   "primes = 1 mod 4096 in (x, 2x)": 245,
+   "li-type main term / 2048": 250.6539072116706,
+   "(1/delta) sum w((p-x)/x) log p": 8261804.733513865,
+   "main term eta x": 8380417,
+   "relative deviation of weighted sum": -0.01415350411395222,
+   "sqrt(x) * H_L (error scale with implied constant 1)": 45206427.80982674,
+   "error scale / main term": 5.394293363901431
+  },
+  {
+   "x": 16760833,
+   "primes = 1 mod 4096 in (x, 2x)": 468,
+   "li-type main term / 2048": 480.887166971685,
+   "(1/delta) sum w((p-x)/x) log p": 16364832.778557291,
+   "main term eta x": 16760833,
+   "relative deviation of weighted sum": -0.02362652389906328,
+   "sqrt(x) * H_L (error scale with implied constant 1)": 63931541.407926485,
+   "error scale / main term": 3.814341531111639
+  },
+  {
+   "x": 100000000,
+   "primes = 1 mod 4096 in (x, 2x)": 2558,
+   "li-type main term / 2048": 2596.565171142842,
+   "(1/delta) sum w((p-x)/x) log p": 99001574.55021083,
+   "main term eta x": 100000000,
+   "relative deviation of weighted sum": -0.009984254497891643,
+   "sqrt(x) * H_L (error scale with implied constant 1)": 156159128.3083501,
+   "error scale / main term": 1.5615912830835008
+  },
+  {
+   "x": 500000000,
+   "primes = 1 mod 4096 in (x, 2x)": 11944,
+   "li-type main term / 2048": 11959.181045150732,
+   "(1/delta) sum w((p-x)/x) log p": 497804490.2123311,
+   "main term eta x": 500000000,
+   "relative deviation of weighted sum": -0.004391019575337718,
+   "sqrt(x) * H_L (error scale with implied constant 1)": 349182426.2045825,
+   "error scale / main term": 0.698364852409165
+  }
+ ],
+ "at the moduli": [
+  {
+   "q": 8380417,
+   "q is in the list": true,
+   "next split prime": 8404993,
+   "gap up": 24576,
+   "previous": 8318977,
+   "gap down": 61440,
+   "mean gap 2048 log q": 32648.004060276176,
+   "corollary with c = 1 needs h >= sqrt(q)(H + n log(q/h)); at h = q the right side is": 45206427.80982674
+  },
+  {
+   "q": 16760833,
+   "q is in the list": true,
+   "next split prime": 16801793,
+   "gap up": 40960,
+   "previous": 16736257,
+   "gap down": 24576,
+   "mean gap 2048 log q": 34067.56936387332,
+   "corollary with c = 1 needs h >= sqrt(q)(H + n log(q/h)); at h = q the right side is": 63931541.407926485
+  }
+ ],
+ "sum over listed split p > Y of N^2/p^2": {
+  "100000": 0.0019255623632758424,
+  "1000000": 0.0001357437381837572,
+  "10000000": 1.1895237440951936e-05,
+  "100000000": 9.603693520002447e-07
+ },
+ "elementary bound for p > 1e9 (all k)": 1.024002621446711e-06,
+ "Brun-Titchmarsh-size bound for p > 1e9: integral 2 dt / (2048 log(t/4096) t^2) N^2": 3.301761403315589e-07,
+ "PNT-size value for p > 1e9: N^2/(2048 B log B)": 9.882612210420663e-08
+}

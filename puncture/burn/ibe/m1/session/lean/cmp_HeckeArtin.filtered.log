@@ -1,0 +1,71 @@
+warning: belyi: repository '/home/ubuntu/m1work/lean/co/lean/.lake/packages/belyi' has local changes
+warning: formal-schemes: repository '/home/ubuntu/m1work/lean/co/lean/.lake/packages/formal-schemes' has local changes
+warning: elliptic-curves: repository '/home/ubuntu/m1work/lean/co/lean/.lake/packages/elliptic-curves' has local changes
+warning: tempered-fundamental-groups: repository '/home/ubuntu/m1work/lean/co/lean/.lake/packages/tempered-fundamental-groups' has local changes
+warning: oka: repository '/home/ubuntu/m1work/lean/co/lean/.lake/packages/oka' has local changes
+warning: orbicurve-cores: repository '/home/ubuntu/m1work/lean/co/lean/.lake/packages/orbicurve-cores' has local changes
+warning: pi1: repository '/home/ubuntu/m1work/lean/co/lean/.lake/packages/pi1' has local changes
+warning: heights: repository '/home/ubuntu/m1work/lean/co/lean/.lake/packages/heights' has local changes
+warning: genl: repository '/home/ubuntu/m1work/lean/co/lean/.lake/packages/genl' has local changes
+warning: tate-curves-theta: repository '/home/ubuntu/m1work/lean/co/lean/.lake/packages/tate-curves-theta' has local changes
+warning: iut: repository '/home/ubuntu/m1work/lean/co/lean/.lake/packages/iut' has local changes
+Building ComparatorChallenges.HeckeArtin
+[landrun:warn] 2026/12/14 11:05:20 kernel supports Landlock ABI v4, so these default restrictions are not enforced: device ioctl (ABI v5), pathname UNIX socket connections (ABI v9), UDP bind/connect/send (ABI v10), abstract UNIX socket and signal scoping (ABI v6)
+warning: belyi: repository '/home/ubuntu/m1work/lean/co/lean/.lake/packages/belyi' has local changes
+warning: formal-schemes: repository '/home/ubuntu/m1work/lean/co/lean/.lake/packages/formal-schemes' has local changes
+warning: elliptic-curves: repository '/home/ubuntu/m1work/lean/co/lean/.lake/packages/elliptic-curves' has local changes
+warning: tempered-fundamental-groups: repository '/home/ubuntu/m1work/lean/co/lean/.lake/packages/tempered-fundamental-groups' has local changes
+warning: oka: repository '/home/ubuntu/m1work/lean/co/lean/.lake/packages/oka' has local changes
+warning: orbicurve-cores: repository '/home/ubuntu/m1work/lean/co/lean/.lake/packages/orbicurve-cores' has local changes
+warning: pi1: repository '/home/ubuntu/m1work/lean/co/lean/.lake/packages/pi1' has local changes
+warning: heights: repository '/home/ubuntu/m1work/lean/co/lean/.lake/packages/heights' has local changes
+warning: genl: repository '/home/ubuntu/m1work/lean/co/lean/.lake/packages/genl' has local changes
+warning: tate-curves-theta: repository '/home/ubuntu/m1work/lean/co/lean/.lake/packages/tate-curves-theta' has local changes
+warning: iut: repository '/home/ubuntu/m1work/lean/co/lean/.lake/packages/iut' has local changes
+warning: ComparatorChallenges/HeckeArtin.lean:66:8: declaration uses `sorry`
+warning: ComparatorChallenges/HeckeArtin.lean:102:8: declaration uses `sorry`
+Build completed successfully (8924 jobs).
+[landrun:warn] 2026/12/14 11:05:32 kernel supports Landlock ABI v4, so these default restrictions are not enforced: device ioctl (ABI v5), pathname UNIX socket connections (ABI v9), UDP bind/connect/send (ABI v10), abstract UNIX socket and signal scoping (ABI v6)
+Exporting #[Quot, Quot.mk, Quot.lift, Quot.ind, OAI.NumberTheory.ExtendedRiemannHypothesis.exists_heckeLFunction, OAI.NumberTheory.ExtendedRiemannHypothesis.exists_artinLFunction, propext, Quot.sound, Classical.choice, Nat.add, Nat.sub, Nat.mul, Nat.pow, Nat.gcd, Nat.div, Nat.mod, Nat.beq, Nat.ble, Nat.land, Nat.lor, Nat.xor, Nat.shiftLeft, Nat.shiftRight, String.ofList, Char.ofNat, List, eagerReduce, Nat, String, String.mk, Char, optParam, autoParam, semiOutParam, outParam] from ComparatorChallenges.HeckeArtin
+Building OAI.NumberTheory.ExtendedRiemannHypothesis.Main
+[landrun:warn] 2026/12/14 11:05:50 kernel supports Landlock ABI v4, so these default restrictions are not enforced: device ioctl (ABI v5), pathname UNIX socket connections (ABI v9), UDP bind/connect/send (ABI v10), abstract UNIX socket and signal scoping (ABI v6)
+warning: belyi: repository '/home/ubuntu/m1work/lean/co/lean/.lake/packages/belyi' has local changes
+warning: formal-schemes: repository '/home/ubuntu/m1work/lean/co/lean/.lake/packages/formal-schemes' has local changes
+warning: elliptic-curves: repository '/home/ubuntu/m1work/lean/co/lean/.lake/packages/elliptic-curves' has local changes
+warning: tempered-fundamental-groups: repository '/home/ubuntu/m1work/lean/co/lean/.lake/packages/tempered-fundamental-groups' has local changes
+warning: oka: repository '/home/ubuntu/m1work/lean/co/lean/.lake/packages/oka' has local changes
+warning: orbicurve-cores: repository '/home/ubuntu/m1work/lean/co/lean/.lake/packages/orbicurve-cores' has local changes
+warning: pi1: repository '/home/ubuntu/m1work/lean/co/lean/.lake/packages/pi1' has local changes
+warning: heights: repository '/home/ubuntu/m1work/lean/co/lean/.lake/packages/heights' has local changes
+warning: genl: repository '/home/ubuntu/m1work/lean/co/lean/.lake/packages/genl' has local changes
+warning: tate-curves-theta: repository '/home/ubuntu/m1work/lean/co/lean/.lake/packages/tate-curves-theta' has local changes
+warning: iut: repository '/home/ubuntu/m1work/lean/co/lean/.lake/packages/iut' has local changes
+Build completed successfully (10003 jobs).
+[landrun:warn] 2026/12/14 11:05:59 kernel supports Landlock ABI v4, so these default restrictions are not enforced: device ioctl (ABI v5), pathname UNIX socket connections (ABI v9), UDP bind/connect/send (ABI v10), abstract UNIX socket and signal scoping (ABI v6)
+Exporting #[Quot, Quot.mk, Quot.lift, Quot.ind, OAI.NumberTheory.ExtendedRiemannHypothesis.exists_heckeLFunction, OAI.NumberTheory.ExtendedRiemannHypothesis.exists_artinLFunction, propext, Quot.sound, Classical.choice, Nat.add, Nat.sub, Nat.mul, Nat.pow, Nat.gcd, Nat.div, Nat.mod, Nat.beq, Nat.ble, Nat.land, Nat.lor, Nat.xor, Nat.shiftLeft, Nat.shiftRight, String.ofList, Char.ofNat, List, eagerReduce, Nat, String, String.mk, Char, optParam, autoParam, semiOutParam, outParam] from OAI.NumberTheory.ExtendedRiemannHypothesis.Main
+Running Lean default kernel on solution.
+Lean default kernel accepts the solution
+Your solution is okay!
+	Command being timed: "lake env comparator ComparatorChallenges/HeckeArtin.json"
+	User time (seconds): 418.14
+	System time (seconds): 21.38
+	Percent of CPU this job got: 101%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 7:10.96
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 8500656
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 4
+	Minor (reclaiming a frame) page faults: 1662155
+	Voluntary context switches: 546476
+	Involuntary context switches: 2479
+	Swaps: 0
+	File system inputs: 6824
+	File system outputs: 10904
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0
