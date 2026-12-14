@@ -1,0 +1,1149 @@
+{
+ "set A: 12 solvable P3 refusals": {
+  "cases": 12,
+  "first single shift that works, order +1, -1": {
+   "+1": 8,
+   "-1": 4,
+   "neither": 0
+  },
+  "the ones needing -1": [
+   {
+    "seed": 2026121668,
+    "proposal": 3,
+    "gcd(n(g), n(f+g))": 12289,
+    "combined gcd at +1": 12289
+   },
+   {
+    "seed": 2026121762,
+    "proposal": 8,
+    "gcd(n(g), n(f+g))": 12289,
+    "combined gcd at +1": 12289
+   },
+   {
+    "seed": 2026121768,
+    "proposal": 36,
+    "gcd(n(g), n(f+g))": 12289,
+    "combined gcd at +1": 12289
+   },
+   {
+    "seed": 2026121896,
+    "proposal": 47,
+    "gcd(n(g), n(f+g))": 12289,
+    "combined gcd at +1": 12289
+   }
+  ],
+  "records": [
+   {
+    "seed": 2026121668,
+    "proposal": 3,
+    "gcd(n(f), n(g))": 12289,
+    "gcd(n(g), n(f+g))": 12289,
+    "gcd(n(g), n(f-g))": 1,
+    "gcd(n(f), n(f+g))": 12289,
+    "combined gcd(n(g), n(f), n(f+g))": 12289,
+    "combined gcd(n(g), n(f), n(f+g), n(f-g))": 1
+   },
+   {
+    "seed": 2026121693,
+    "proposal": 38,
+    "gcd(n(f), n(g))": 12289,
+    "gcd(n(g), n(f+g))": 1,
+    "gcd(n(g), n(f-g))": 12289,
+    "gcd(n(f), n(f+g))": 1,
+    "combined gcd(n(g), n(f), n(f+g))": 1,
+    "combined gcd(n(g), n(f), n(f+g), n(f-g))": 1
+   },
+   {
+    "seed": 2026121760,
+    "proposal": 25,
+    "gcd(n(f), n(g))": 114689,
+    "gcd(n(g), n(f+g))": 1,
+    "gcd(n(g), n(f-g))": 1,
+    "gcd(n(f), n(f+g))": 1,
+    "combined gcd(n(g), n(f), n(f+g))": 1,
+    "combined gcd(n(g), n(f), n(f+g), n(f-g))": 1
+   },
+   {
+    "seed": 2026121762,
+    "proposal": 8,
+    "gcd(n(f), n(g))": 12289,
+    "gcd(n(g), n(f+g))": 12289,
+    "gcd(n(g), n(f-g))": 1,
+    "gcd(n(f), n(f+g))": 12289,
+    "combined gcd(n(g), n(f), n(f+g))": 12289,
+    "combined gcd(n(g), n(f), n(f+g), n(f-g))": 1
+   },
+   {
+    "seed": 2026121768,
+    "proposal": 36,
+    "gcd(n(f), n(g))": 12289,
+    "gcd(n(g), n(f+g))": 12289,
+    "gcd(n(g), n(f-g))": 1,
+    "gcd(n(f), n(f+g))": 12289,
+    "combined gcd(n(g), n(f), n(f+g))": 12289,
+    "combined gcd(n(g), n(f), n(f+g), n(f-g))": 1
+   },
+   {
+    "seed": 2026121791,
+    "proposal": 56,
+    "gcd(n(f), n(g))": 12289,
+    "gcd(n(g), n(f+g))": 1,
+    "gcd(n(g), n(f-g))": 1,
+    "gcd(n(f), n(f+g))": 1,
+    "combined gcd(n(g), n(f), n(f+g))": 1,
+    "combined gcd(n(g), n(f), n(f+g), n(f-g))": 1
+   },
+   {
+    "seed": 2026121822,
+    "proposal": 29,
+    "gcd(n(f), n(g))": 151019521,
+    "gcd(n(g), n(f+g))": 1,
+    "gcd(n(g), n(f-g))": 1,
+    "gcd(n(f), n(f+g))": 1,
+    "combined gcd(n(g), n(f), n(f+g))": 1,
+    "combined gcd(n(g), n(f), n(f+g), n(f-g))": 1
+   },
+   {
+    "seed": 2026121826,
+    "proposal": 38,
+    "gcd(n(f), n(g))": 12289,
+    "gcd(n(g), n(f+g))": 1,
+    "gcd(n(g), n(f-g))": 1,
+    "gcd(n(f), n(f+g))": 1,
+    "combined gcd(n(g), n(f), n(f+g))": 1,
+    "combined gcd(n(g), n(f), n(f+g), n(f-g))": 1
+   },
+   {
+    "seed": 2026121858,
+    "proposal": 2,
+    "gcd(n(f), n(g))": 147457,
+    "gcd(n(g), n(f+g))": 1,
+    "gcd(n(g), n(f-g))": 1,
+    "gcd(n(f), n(f+g))": 1,
+    "combined gcd(n(g), n(f), n(f+g))": 1,
+    "combined gcd(n(g), n(f), n(f+g), n(f-g))": 1
+   },
+   {
+    "seed": 2026121889,
+    "proposal": 56,
+    "gcd(n(f), n(g))": 12289,
+    "gcd(n(g), n(f+g))": 1,
+    "gcd(n(g), n(f-g))": 1,
+    "gcd(n(f), n(f+g))": 1,
+    "combined gcd(n(g), n(f), n(f+g))": 1,
+    "combined gcd(n(g), n(f), n(f+g), n(f-g))": 1
+   },
+   {
+    "seed": 2026121894,
+    "proposal": 12,
+    "gcd(n(f), n(g))": 12289,
+    "gcd(n(g), n(f+g))": 1,
+    "gcd(n(g), n(f-g))": 1,
+    "gcd(n(f), n(f+g))": 1,
+    "combined gcd(n(g), n(f), n(f+g))": 1,
+    "combined gcd(n(g), n(f), n(f+g), n(f-g))": 1
+   },
+   {
+    "seed": 2026121896,
+    "proposal": 47,
+    "gcd(n(f), n(g))": 12289,
+    "gcd(n(g), n(f+g))": 12289,
+    "gcd(n(g), n(f-g))": 1,
+    "gcd(n(f), n(f+g))": 12289,
+    "combined gcd(n(g), n(f), n(f+g))": 12289,
+    "combined gcd(n(g), n(f), n(f+g), n(f-g))": 1
+   }
+  ]
+ },
+ "set B: Astra's 91 extra solvable refusals": {
+  "cases": 91,
+  "by modulus": {
+   "16760833": {
+    "single +1": 36,
+    "combined at +1 only": 2,
+    "single -1": 4,
+    "combined at -1 only": 0,
+    "none": 0
+   },
+   "8380417": {
+    "single +1": 46,
+    "combined at +1 only": 2,
+    "single -1": 1,
+    "combined at -1 only": 0,
+    "none": 0
+   }
+  },
+  "the four (combined gcd 1 at +1, single-shift gcd(n(g), n(f+g)) > 1)": [
+   {
+    "q": 16760833,
+    "position": 45566,
+    "gcd(n(f), n(g))": 331777,
+    "gcd(n(g), n(f+g))": 12289,
+    "gcd(n(g), n(f-g))": 1,
+    "gcd(n(f), n(f+g))": 1,
+    "combined gcd(n(g), n(f), n(f+g))": 1,
+    "combined gcd(n(g), n(f), n(f+g), n(f-g))": 1,
+    "no common prime ideal above the primes of the three pairwise gcds": true,
+    "unreduced Bezout pair satisfies f G - g F = q exactly": true,
+    "max bits of unreduced F, G": 70523,
+    "seconds": 1.7692968845367432
+   },
+   {
+    "q": 16760833,
+    "position": 55671,
+    "gcd(n(f), n(g))": 12289,
+    "gcd(n(g), n(f+g))": 65537,
+    "gcd(n(g), n(f-g))": 1,
+    "gcd(n(f), n(f+g))": 1,
+    "combined gcd(n(g), n(f), n(f+g))": 1,
+    "combined gcd(n(g), n(f), n(f+g), n(f-g))": 1,
+    "no common prime ideal above the primes of the three pairwise gcds": true,
+    "unreduced Bezout pair satisfies f G - g F = q exactly": true,
+    "max bits of unreduced F, G": 70468,
+    "seconds": 1.7347760200500488
+   },
+   {
+    "q": 8380417,
+    "position": 22170,
+    "gcd(n(f), n(g))": 12289,
+    "gcd(n(g), n(f+g))": 557057,
+    "gcd(n(g), n(f-g))": 1,
+    "gcd(n(f), n(f+g))": 1,
+    "combined gcd(n(g), n(f), n(f+g))": 1,
+    "combined gcd(n(g), n(f), n(f+g), n(f-g))": 1,
+    "no common prime ideal above the primes of the three pairwise gcds": true,
+    "unreduced Bezout pair satisfies f G - g F = q exactly": true,
+    "max bits of unreduced F, G": 67489,
+    "seconds": 1.680668592453003
+   },
+   {
+    "q": 8380417,
+    "position": 32140,
+    "gcd(n(f), n(g))": 40961,
+    "gcd(n(g), n(f+g))": 12289,
+    "gcd(n(g), n(f-g))": 1,
+    "gcd(n(f), n(f+g))": 1,
+    "combined gcd(n(g), n(f), n(f+g))": 1,
+    "combined gcd(n(g), n(f), n(f+g), n(f-g))": 1,
+    "no common prime ideal above the primes of the three pairwise gcds": true,
+    "unreduced Bezout pair satisfies f G - g F = q exactly": true,
+    "max bits of unreduced F, G": 67425,
+    "seconds": 2.3777670860290527
+   }
+  ],
+  "in all four gcd(n(f), n(f+g)) = 1": true,
+  "records": [
+   {
+    "q": 16760833,
+    "position": 490,
+    "gcd(n(f), n(g))": 12289,
+    "gcd(n(g), n(f+g))": 1,
+    "gcd(n(g), n(f-g))": 12289,
+    "gcd(n(f), n(f+g))": 1,
+    "combined gcd(n(g), n(f), n(f+g))": 1,
+    "combined gcd(n(g), n(f), n(f+g), n(f-g))": 1
+   },
+   {
+    "q": 16760833,
+    "position": 2242,
+    "gcd(n(f), n(g))": 12289,
+    "gcd(n(g), n(f+g))": 1,
+    "gcd(n(g), n(f-g))": 1,
+    "gcd(n(f), n(f+g))": 1,
+    "combined gcd(n(g), n(f), n(f+g))": 1,
+    "combined gcd(n(g), n(f), n(f+g), n(f-g))": 1
+   },
+   {
+    "q": 16760833,
+    "position": 4164,
+    "gcd(n(f), n(g))": 12289,
+    "gcd(n(g), n(f+g))": 1,
+    "gcd(n(g), n(f-g))": 1,
+    "gcd(n(f), n(f+g))": 1,
+    "combined gcd(n(g), n(f), n(f+g))": 1,
+    "combined gcd(n(g), n(f), n(f+g), n(f-g))": 1
+   },
+   {
+    "q": 16760833,
+    "position": 8594,
+    "gcd(n(f), n(g))": 249857,
+    "gcd(n(g), n(f+g))": 1,
+    "gcd(n(g), n(f-g))": 1,
+    "gcd(n(f), n(f+g))": 1,
+    "combined gcd(n(g), n(f), n(f+g))": 1,
+    "combined gcd(n(g), n(f), n(f+g), n(f-g))": 1
+   },
+   {
+    "q": 16760833,
+    "position": 12401,
+    "gcd(n(f), n(g))": 147457,
+    "gcd(n(g), n(f+g))": 1,
+    "gcd(n(g), n(f-g))": 1,
+    "gcd(n(f), n(f+g))": 1,
+    "combined gcd(n(g), n(f), n(f+g))": 1,
+    "combined gcd(n(g), n(f), n(f+g), n(f-g))": 1
+   },
+   {
+    "q": 16760833,
+    "position": 12456,
+    "gcd(n(f), n(g))": 12289,
+    "gcd(n(g), n(f+g))": 1,
+    "gcd(n(g), n(f-g))": 1,
+    "gcd(n(f), n(f+g))": 1,
+    "combined gcd(n(g), n(f), n(f+g))": 1,
+    "combined gcd(n(g), n(f), n(f+g), n(f-g))": 1
+   },
+   {
+    "q": 16760833,
+    "position": 13138,
+    "gcd(n(f), n(g))": 12289,
+    "gcd(n(g), n(f+g))": 1,
+    "gcd(n(g), n(f-g))": 1,
+    "gcd(n(f), n(f+g))": 1,
+    "combined gcd(n(g), n(f), n(f+g))": 1,
+    "combined gcd(n(g), n(f), n(f+g), n(f-g))": 1
+   },
+   {
+    "q": 16760833,
+    "position": 13986,
+    "gcd(n(f), n(g))": 12289,
+    "gcd(n(g), n(f+g))": 1,
+    "gcd(n(g), n(f-g))": 1,
+    "gcd(n(f), n(f+g))": 1,
+    "combined gcd(n(g), n(f), n(f+g))": 1,
+    "combined gcd(n(g), n(f), n(f+g), n(f-g))": 1
+   },
+   {
+    "q": 16760833,
+    "position": 15221,
+    "gcd(n(f), n(g))": 471041,
+    "gcd(n(g), n(f+g))": 1,
+    "gcd(n(g), n(f-g))": 1,
+    "gcd(n(f), n(f+g))": 1,
+    "combined gcd(n(g), n(f), n(f+g))": 1,
+    "combined gcd(n(g), n(f), n(f+g), n(f-g))": 1
+   },
+   {
+    "q": 16760833,
+    "position": 15814,
+    "gcd(n(f), n(g))": 12289,
+    "gcd(n(g), n(f+g))": 1,
+    "gcd(n(g), n(f-g))": 1,
+    "gcd(n(f), n(f+g))": 1,
+    "combined gcd(n(g), n(f), n(f+g))": 1,
+    "combined gcd(n(g), n(f), n(f+g), n(f-g))": 1
+   },
+   {
+    "q": 16760833,
+    "position": 17161,
+    "gcd(n(f), n(g))": 12289,
+    "gcd(n(g), n(f+g))": 12289,
+    "gcd(n(g), n(f-g))": 1,
+    "gcd(n(f), n(f+g))": 12289,
+    "combined gcd(n(g), n(f), n(f+g))": 12289,
+    "combined gcd(n(g), n(f), n(f+g), n(f-g))": 1
+   },
+   {
+    "q": 16760833,
+    "position": 18346,
+    "gcd(n(f), n(g))": 12289,
+    "gcd(n(g), n(f+g))": 1,
+    "gcd(n(g), n(f-g))": 12289,
+    "gcd(n(f), n(f+g))": 1,
+    "combined gcd(n(g), n(f), n(f+g))": 1,
+    "combined gcd(n(g), n(f), n(f+g), n(f-g))": 1
+   },
+   {
+    "q": 16760833,
+    "position": 18529,
+    "gcd(n(f), n(g))": 12289,
+    "gcd(n(g), n(f+g))": 1,
+    "gcd(n(g), n(f-g))": 1,
+    "gcd(n(f), n(f+g))": 1,
+    "combined gcd(n(g), n(f), n(f+g))": 1,
+    "combined gcd(n(g), n(f), n(f+g), n(f-g))": 1
+   },
+   {
+    "q": 16760833,
+    "position": 22215,
+    "gcd(n(f), n(g))": 12289,
+    "gcd(n(g), n(f+g))": 1,
+    "gcd(n(g), n(f-g))": 1,
+    "gcd(n(f), n(f+g))": 1,
+    "combined gcd(n(g), n(f), n(f+g))": 1,
+    "combined gcd(n(g), n(f), n(f+g), n(f-g))": 1
+   },
+   {
+    "q": 16760833,
+    "position": 22252,
+    "gcd(n(f), n(g))": 12289,
+    "gcd(n(g), n(f+g))": 1,
+    "gcd(n(g), n(f-g))": 1,
+    "gcd(n(f), n(f+g))": 1,
+    "combined gcd(n(g), n(f), n(f+g))": 1,
+    "combined gcd(n(g), n(f), n(f+g), n(f-g))": 1
+   },
+   {
+    "q": 16760833,
+    "position": 22513,
+    "gcd(n(f), n(g))": 12289,
+    "gcd(n(g), n(f+g))": 1,
+    "gcd(n(g), n(f-g))": 1,
+    "gcd(n(f), n(f+g))": 1,
+    "combined gcd(n(g), n(f), n(f+g))": 1,
+    "combined gcd(n(g), n(f), n(f+g), n(f-g))": 1
+   },
+   {
+    "q": 16760833,
+    "position": 24007,
+    "gcd(n(f), n(g))": 61441,
+    "gcd(n(g), n(f+g))": 1,
+    "gcd(n(g), n(f-g))": 1,
+    "gcd(n(f), n(f+g))": 1,
+    "combined gcd(n(g), n(f), n(f+g))": 1,
+    "combined gcd(n(g), n(f), n(f+g), n(f-g))": 1
+   },
+   {
+    "q": 16760833,
+    "position": 27828,
+    "gcd(n(f), n(g))": 12289,
+    "gcd(n(g), n(f+g))": 1,
+    "gcd(n(g), n(f-g))": 1,
+    "gcd(n(f), n(f+g))": 1,
+    "combined gcd(n(g), n(f), n(f+g))": 1,
+    "combined gcd(n(g), n(f), n(f+g), n(f-g))": 1
+   },
+   {
+    "q": 16760833,
+    "position": 28896,
+    "gcd(n(f), n(g))": 40961,
+    "gcd(n(g), n(f+g))": 1,
+    "gcd(n(g), n(f-g))": 1,
+    "gcd(n(f), n(f+g))": 1,
+    "combined gcd(n(g), n(f), n(f+g))": 1,
+    "combined gcd(n(g), n(f), n(f+g), n(f-g))": 1
+   },
+   {
+    "q": 16760833,
+    "position": 29847,
+    "gcd(n(f), n(g))": 12289,
+    "gcd(n(g), n(f+g))": 1,
+    "gcd(n(g), n(f-g))": 12289,
+    "gcd(n(f), n(f+g))": 1,
+    "combined gcd(n(g), n(f), n(f+g))": 1,
+    "combined gcd(n(g), n(f), n(f+g), n(f-g))": 1
+   },
+   {
+    "q": 16760833,
+    "position": 32838,
+    "gcd(n(f), n(g))": 12289,
+    "gcd(n(g), n(f+g))": 12289,
+    "gcd(n(g), n(f-g))": 1,
+    "gcd(n(f), n(f+g))": 12289,
+    "combined gcd(n(g), n(f), n(f+g))": 12289,
+    "combined gcd(n(g), n(f), n(f+g), n(f-g))": 1
+   },
+   {
+    "q": 16760833,
+    "position": 37947,
+    "gcd(n(f), n(g))": 40961,
+    "gcd(n(g), n(f+g))": 1,
+    "gcd(n(g), n(f-g))": 1,
+    "gcd(n(f), n(f+g))": 1,
+    "combined gcd(n(g), n(f), n(f+g))": 1,
+    "combined gcd(n(g), n(f), n(f+g), n(f-g))": 1
+   },
+   {
+    "q": 16760833,
+    "position": 38054,
+    "gcd(n(f), n(g))": 12289,
+    "gcd(n(g), n(f+g))": 1,
+    "gcd(n(g), n(f-g))": 12289,
+    "gcd(n(f), n(f+g))": 1,
+    "combined gcd(n(g), n(f), n(f+g))": 1,
+    "combined gcd(n(g), n(f), n(f+g), n(f-g))": 1
+   },
+   {
+    "q": 16760833,
+    "position": 38552,
+    "gcd(n(f), n(g))": 12289,
+    "gcd(n(g), n(f+g))": 1,
+    "gcd(n(g), n(f-g))": 12289,
+    "gcd(n(f), n(f+g))": 1,
+    "combined gcd(n(g), n(f), n(f+g))": 1,
+    "combined gcd(n(g), n(f), n(f+g), n(f-g))": 1
+   },
+   {
+    "q": 16760833,
+    "position": 39104,
+    "gcd(n(f), n(g))": 12289,
+    "gcd(n(g), n(f+g))": 1,
+    "gcd(n(g), n(f-g))": 12289,
+    "gcd(n(f), n(f+g))": 1,
+    "combined gcd(n(g), n(f), n(f+g))": 1,
+    "combined gcd(n(g), n(f), n(f+g), n(f-g))": 1
+   },
+   {
+    "q": 16760833,
+    "position": 39985,
+    "gcd(n(f), n(g))": 12289,
+    "gcd(n(g), n(f+g))": 12289,
+    "gcd(n(g), n(f-g))": 1,
+    "gcd(n(f), n(f+g))": 12289,
+    "combined gcd(n(g), n(f), n(f+g))": 12289,
+    "combined gcd(n(g), n(f), n(f+g), n(f-g))": 1
+   },
+   {
+    "q": 16760833,
+    "position": 40546,
+    "gcd(n(f), n(g))": 12289,
+    "gcd(n(g), n(f+g))": 12289,
+    "gcd(n(g), n(f-g))": 1,
+    "gcd(n(f), n(f+g))": 12289,
+    "combined gcd(n(g), n(f), n(f+g))": 12289,
+    "combined gcd(n(g), n(f), n(f+g), n(f-g))": 1
+   },
+   {
+    "q": 16760833,
+    "position": 41790,
+    "gcd(n(f), n(g))": 12289,
+    "gcd(n(g), n(f+g))": 1,
+    "gcd(n(g), n(f-g))": 1,
+    "gcd(n(f), n(f+g))": 1,
+    "combined gcd(n(g), n(f), n(f+g))": 1,
+    "combined gcd(n(g), n(f), n(f+g), n(f-g))": 1
+   },
+   {
+    "q": 16760833,
+    "position": 43231,
+    "gcd(n(f), n(g))": 40961,
+    "gcd(n(g), n(f+g))": 1,
+    "gcd(n(g), n(f-g))": 1,
+    "gcd(n(f), n(f+g))": 1,
+    "combined gcd(n(g), n(f), n(f+g))": 1,
+    "combined gcd(n(g), n(f), n(f+g), n(f-g))": 1
+   },
+   {
+    "q": 16760833,
+    "position": 44456,
+    "gcd(n(f), n(g))": 12289,
+    "gcd(n(g), n(f+g))": 1,
+    "gcd(n(g), n(f-g))": 1,
+    "gcd(n(f), n(f+g))": 1,
+    "combined gcd(n(g), n(f), n(f+g))": 1,
+    "combined gcd(n(g), n(f), n(f+g), n(f-g))": 1
+   },
+   {
+    "q": 16760833,
+    "position": 44686,
+    "gcd(n(f), n(g))": 12289,
+    "gcd(n(g), n(f+g))": 1,
+    "gcd(n(g), n(f-g))": 1,
+    "gcd(n(f), n(f+g))": 1,
+    "combined gcd(n(g), n(f), n(f+g))": 1,
+    "combined gcd(n(g), n(f), n(f+g), n(f-g))": 1
+   },
+   {
+    "q": 16760833,
+    "position": 44779,
+    "gcd(n(f), n(g))": 12289,
+    "gcd(n(g), n(f+g))": 1,
+    "gcd(n(g), n(f-g))": 1,
+    "gcd(n(f), n(f+g))": 1,
+    "combined gcd(n(g), n(f), n(f+g))": 1,
+    "combined gcd(n(g), n(f), n(f+g), n(f-g))": 1
+   },
+   {
+    "q": 16760833,
+    "position": 44842,
+    "gcd(n(f), n(g))": 12289,
+    "gcd(n(g), n(f+g))": 1,
+    "gcd(n(g), n(f-g))": 1,
+    "gcd(n(f), n(f+g))": 1,
+    "combined gcd(n(g), n(f), n(f+g))": 1,
+    "combined gcd(n(g), n(f), n(f+g), n(f-g))": 1
+   },
+   {
+    "q": 16760833,
+    "position": 45566,
+    "gcd(n(f), n(g))": 331777,
+    "gcd(n(g), n(f+g))": 12289,
+    "gcd(n(g), n(f-g))": 1,
+    "gcd(n(f), n(f+g))": 1,
+    "combined gcd(n(g), n(f), n(f+g))": 1,
+    "combined gcd(n(g), n(f), n(f+g), n(f-g))": 1
+   },
+   {
+    "q": 16760833,
+    "position": 45990,
+    "gcd(n(f), n(g))": 12289,
+    "gcd(n(g), n(f+g))": 1,
+    "gcd(n(g), n(f-g))": 1,
+    "gcd(n(f), n(f+g))": 1,
+    "combined gcd(n(g), n(f), n(f+g))": 1,
+    "combined gcd(n(g), n(f), n(f+g), n(f-g))": 1
+   },
+   {
+    "q": 16760833,
+    "position": 46256,
+    "gcd(n(f), n(g))": 12289,
+    "gcd(n(g), n(f+g))": 1,
+    "gcd(n(g), n(f-g))": 1,
+    "gcd(n(f), n(f+g))": 1,
+    "combined gcd(n(g), n(f), n(f+g))": 1,
+    "combined gcd(n(g), n(f), n(f+g), n(f-g))": 1
+   },
+   {
+    "q": 16760833,
+    "position": 46798,
+    "gcd(n(f), n(g))": 12289,
+    "gcd(n(g), n(f+g))": 1,
+    "gcd(n(g), n(f-g))": 1,
+    "gcd(n(f), n(f+g))": 1,
+    "combined gcd(n(g), n(f), n(f+g))": 1,
+    "combined gcd(n(g), n(f), n(f+g), n(f-g))": 1
+   },
+   {
+    "q": 16760833,
+    "position": 47663,
+    "gcd(n(f), n(g))": 12289,
+    "gcd(n(g), n(f+g))": 1,
+    "gcd(n(g), n(f-g))": 1,
+    "gcd(n(f), n(f+g))": 1,
+    "combined gcd(n(g), n(f), n(f+g))": 1,
+    "combined gcd(n(g), n(f), n(f+g), n(f-g))": 1
+   },
+   {
+    "q": 16760833,
+    "position": 50532,
+    "gcd(n(f), n(g))": 12289,
+    "gcd(n(g), n(f+g))": 1,
+    "gcd(n(g), n(f-g))": 1,
+    "gcd(n(f), n(f+g))": 1,
+    "combined gcd(n(g), n(f), n(f+g))": 1,
+    "combined gcd(n(g), n(f), n(f+g), n(f-g))": 1
+   },
+   {
+    "q": 16760833,
+    "position": 51933,
+    "gcd(n(f), n(g))": 12289,
+    "gcd(n(g), n(f+g))": 1,
+    "gcd(n(g), n(f-g))": 1,
+    "gcd(n(f), n(f+g))": 1,
+    "combined gcd(n(g), n(f), n(f+g))": 1,
+    "combined gcd(n(g), n(f), n(f+g), n(f-g))": 1
+   },
+   {
+    "q": 16760833,
+    "position": 52634,
+    "gcd(n(f), n(g))": 12289,
+    "gcd(n(g), n(f+g))": 1,
+    "gcd(n(g), n(f-g))": 1,
+    "gcd(n(f), n(f+g))": 1,
+    "combined gcd(n(g), n(f), n(f+g))": 1,
+    "combined gcd(n(g), n(f), n(f+g), n(f-g))": 1
+   },
+   {
+    "q": 16760833,
+    "position": 55671,
+    "gcd(n(f), n(g))": 12289,
+    "gcd(n(g), n(f+g))": 65537,
+    "gcd(n(g), n(f-g))": 1,
+    "gcd(n(f), n(f+g))": 1,
+    "combined gcd(n(g), n(f), n(f+g))": 1,
+    "combined gcd(n(g), n(f), n(f+g), n(f-g))": 1
+   },
+   {
+    "q": 8380417,
+    "position": 219,
+    "gcd(n(f), n(g))": 40961,
+    "gcd(n(g), n(f+g))": 1,
+    "gcd(n(g), n(f-g))": 1,
+    "gcd(n(f), n(f+g))": 1,
+    "combined gcd(n(g), n(f), n(f+g))": 1,
+    "combined gcd(n(g), n(f), n(f+g), n(f-g))": 1
+   },
+   {
+    "q": 8380417,
+    "position": 738,
+    "gcd(n(f), n(g))": 40961,
+    "gcd(n(g), n(f+g))": 1,
+    "gcd(n(g), n(f-g))": 1,
+    "gcd(n(f), n(f+g))": 1,
+    "combined gcd(n(g), n(f), n(f+g))": 1,
+    "combined gcd(n(g), n(f), n(f+g), n(f-g))": 1
+   },
+   {
+    "q": 8380417,
+    "position": 1482,
+    "gcd(n(f), n(g))": 147457,
+    "gcd(n(g), n(f+g))": 1,
+    "gcd(n(g), n(f-g))": 1,
+    "gcd(n(f), n(f+g))": 1,
+    "combined gcd(n(g), n(f), n(f+g))": 1,
+    "combined gcd(n(g), n(f), n(f+g), n(f-g))": 1
+   },
+   {
+    "q": 8380417,
+    "position": 2628,
+    "gcd(n(f), n(g))": 12289,
+    "gcd(n(g), n(f+g))": 1,
+    "gcd(n(g), n(f-g))": 1,
+    "gcd(n(f), n(f+g))": 1,
+    "combined gcd(n(g), n(f), n(f+g))": 1,
+    "combined gcd(n(g), n(f), n(f+g), n(f-g))": 1
+   },
+   {
+    "q": 8380417,
+    "position": 3340,
+    "gcd(n(f), n(g))": 12289,
+    "gcd(n(g), n(f+g))": 1,
+    "gcd(n(g), n(f-g))": 1,
+    "gcd(n(f), n(f+g))": 1,
+    "combined gcd(n(g), n(f), n(f+g))": 1,
+    "combined gcd(n(g), n(f), n(f+g), n(f-g))": 1
+   },
+   {
+    "q": 8380417,
+    "position": 10911,
+    "gcd(n(f), n(g))": 12289,
+    "gcd(n(g), n(f+g))": 1,
+    "gcd(n(g), n(f-g))": 1,
+    "gcd(n(f), n(f+g))": 1,
+    "combined gcd(n(g), n(f), n(f+g))": 1,
+    "combined gcd(n(g), n(f), n(f+g), n(f-g))": 1
+   },
+   {
+    "q": 8380417,
+    "position": 12269,
+    "gcd(n(f), n(g))": 12289,
+    "gcd(n(g), n(f+g))": 1,
+    "gcd(n(g), n(f-g))": 1,
+    "gcd(n(f), n(f+g))": 1,
+    "combined gcd(n(g), n(f), n(f+g))": 1,
+    "combined gcd(n(g), n(f), n(f+g), n(f-g))": 1
+   },
+   {
+    "q": 8380417,
+    "position": 13103,
+    "gcd(n(f), n(g))": 12289,
+    "gcd(n(g), n(f+g))": 1,
+    "gcd(n(g), n(f-g))": 1,
+    "gcd(n(f), n(f+g))": 1,
+    "combined gcd(n(g), n(f), n(f+g))": 1,
+    "combined gcd(n(g), n(f), n(f+g), n(f-g))": 1
+   },
+   {
+    "q": 8380417,
+    "position": 14970,
+    "gcd(n(f), n(g))": 12289,
+    "gcd(n(g), n(f+g))": 1,
+    "gcd(n(g), n(f-g))": 1,
+    "gcd(n(f), n(f+g))": 1,
+    "combined gcd(n(g), n(f), n(f+g))": 1,
+    "combined gcd(n(g), n(f), n(f+g), n(f-g))": 1
+   },
+   {
+    "q": 8380417,
+    "position": 17215,
+    "gcd(n(f), n(g))": 12289,
+    "gcd(n(g), n(f+g))": 1,
+    "gcd(n(g), n(f-g))": 12289,
+    "gcd(n(f), n(f+g))": 1,
+    "combined gcd(n(g), n(f), n(f+g))": 1,
+    "combined gcd(n(g), n(f), n(f+g), n(f-g))": 1
+   },
+   {
+    "q": 8380417,
+    "position": 18183,
+    "gcd(n(f), n(g))": 12289,
+    "gcd(n(g), n(f+g))": 1,
+    "gcd(n(g), n(f-g))": 1,
+    "gcd(n(f), n(f+g))": 1,
+    "combined gcd(n(g), n(f), n(f+g))": 1,
+    "combined gcd(n(g), n(f), n(f+g), n(f-g))": 1
+   },
+   {
+    "q": 8380417,
+    "position": 19278,
+    "gcd(n(f), n(g))": 40961,
+    "gcd(n(g), n(f+g))": 1,
+    "gcd(n(g), n(f-g))": 1,
+    "gcd(n(f), n(f+g))": 1,
+    "combined gcd(n(g), n(f), n(f+g))": 1,
+    "combined gcd(n(g), n(f), n(f+g), n(f-g))": 1
+   },
+   {
+    "q": 8380417,
+    "position": 20550,
+    "gcd(n(f), n(g))": 12289,
+    "gcd(n(g), n(f+g))": 1,
+    "gcd(n(g), n(f-g))": 12289,
+    "gcd(n(f), n(f+g))": 1,
+    "combined gcd(n(g), n(f), n(f+g))": 1,
+    "combined gcd(n(g), n(f), n(f+g), n(f-g))": 1
+   },
+   {
+    "q": 8380417,
+    "position": 22170,
+    "gcd(n(f), n(g))": 12289,
+    "gcd(n(g), n(f+g))": 557057,
+    "gcd(n(g), n(f-g))": 1,
+    "gcd(n(f), n(f+g))": 1,
+    "combined gcd(n(g), n(f), n(f+g))": 1,
+    "combined gcd(n(g), n(f), n(f+g), n(f-g))": 1
+   },
+   {
+    "q": 8380417,
+    "position": 25193,
+    "gcd(n(f), n(g))": 12289,
+    "gcd(n(g), n(f+g))": 1,
+    "gcd(n(g), n(f-g))": 12289,
+    "gcd(n(f), n(f+g))": 1,
+    "combined gcd(n(g), n(f), n(f+g))": 1,
+    "combined gcd(n(g), n(f), n(f+g), n(f-g))": 1
+   },
+   {
+    "q": 8380417,
+    "position": 25483,
+    "gcd(n(f), n(g))": 12289,
+    "gcd(n(g), n(f+g))": 1,
+    "gcd(n(g), n(f-g))": 1,
+    "gcd(n(f), n(f+g))": 1,
+    "combined gcd(n(g), n(f), n(f+g))": 1,
+    "combined gcd(n(g), n(f), n(f+g), n(f-g))": 1
+   },
+   {
+    "q": 8380417,
+    "position": 27023,
+    "gcd(n(f), n(g))": 12289,
+    "gcd(n(g), n(f+g))": 1,
+    "gcd(n(g), n(f-g))": 1,
+    "gcd(n(f), n(f+g))": 1,
+    "combined gcd(n(g), n(f), n(f+g))": 1,
+    "combined gcd(n(g), n(f), n(f+g), n(f-g))": 1
+   },
+   {
+    "q": 8380417,
+    "position": 27110,
+    "gcd(n(f), n(g))": 12289,
+    "gcd(n(g), n(f+g))": 1,
+    "gcd(n(g), n(f-g))": 1,
+    "gcd(n(f), n(f+g))": 1,
+    "combined gcd(n(g), n(f), n(f+g))": 1,
+    "combined gcd(n(g), n(f), n(f+g), n(f-g))": 1
+   },
+   {
+    "q": 8380417,
+    "position": 28907,
+    "gcd(n(f), n(g))": 12289,
+    "gcd(n(g), n(f+g))": 1,
+    "gcd(n(g), n(f-g))": 1,
+    "gcd(n(f), n(f+g))": 1,
+    "combined gcd(n(g), n(f), n(f+g))": 1,
+    "combined gcd(n(g), n(f), n(f+g), n(f-g))": 1
+   },
+   {
+    "q": 8380417,
+    "position": 28947,
+    "gcd(n(f), n(g))": 12289,
+    "gcd(n(g), n(f+g))": 1,
+    "gcd(n(g), n(f-g))": 1,
+    "gcd(n(f), n(f+g))": 1,
+    "combined gcd(n(g), n(f), n(f+g))": 1,
+    "combined gcd(n(g), n(f), n(f+g), n(f-g))": 1
+   },
+   {
+    "q": 8380417,
+    "position": 29455,
+    "gcd(n(f), n(g))": 503369729,
+    "gcd(n(g), n(f+g))": 1,
+    "gcd(n(g), n(f-g))": 1,
+    "gcd(n(f), n(f+g))": 1,
+    "combined gcd(n(g), n(f), n(f+g))": 1,
+    "combined gcd(n(g), n(f), n(f+g), n(f-g))": 1
+   },
+   {
+    "q": 8380417,
+    "position": 29526,
+    "gcd(n(f), n(g))": 12289,
+    "gcd(n(g), n(f+g))": 1,
+    "gcd(n(g), n(f-g))": 1,
+    "gcd(n(f), n(f+g))": 1,
+    "combined gcd(n(g), n(f), n(f+g))": 1,
+    "combined gcd(n(g), n(f), n(f+g), n(f-g))": 1
+   },
+   {
+    "q": 8380417,
+    "position": 30177,
+    "gcd(n(f), n(g))": 61441,
+    "gcd(n(g), n(f+g))": 1,
+    "gcd(n(g), n(f-g))": 1,
+    "gcd(n(f), n(f+g))": 1,
+    "combined gcd(n(g), n(f), n(f+g))": 1,
+    "combined gcd(n(g), n(f), n(f+g), n(f-g))": 1
+   },
+   {
+    "q": 8380417,
+    "position": 30576,
+    "gcd(n(f), n(g))": 12289,
+    "gcd(n(g), n(f+g))": 1,
+    "gcd(n(g), n(f-g))": 1,
+    "gcd(n(f), n(f+g))": 1,
+    "combined gcd(n(g), n(f), n(f+g))": 1,
+    "combined gcd(n(g), n(f), n(f+g), n(f-g))": 1
+   },
+   {
+    "q": 8380417,
+    "position": 30962,
+    "gcd(n(f), n(g))": 12289,
+    "gcd(n(g), n(f+g))": 1,
+    "gcd(n(g), n(f-g))": 1,
+    "gcd(n(f), n(f+g))": 1,
+    "combined gcd(n(g), n(f), n(f+g))": 1,
+    "combined gcd(n(g), n(f), n(f+g), n(f-g))": 1
+   },
+   {
+    "q": 8380417,
+    "position": 31452,
+    "gcd(n(f), n(g))": 12289,
+    "gcd(n(g), n(f+g))": 1,
+    "gcd(n(g), n(f-g))": 1,
+    "gcd(n(f), n(f+g))": 1,
+    "combined gcd(n(g), n(f), n(f+g))": 1,
+    "combined gcd(n(g), n(f), n(f+g), n(f-g))": 1
+   },
+   {
+    "q": 8380417,
+    "position": 32140,
+    "gcd(n(f), n(g))": 40961,
+    "gcd(n(g), n(f+g))": 12289,
+    "gcd(n(g), n(f-g))": 1,
+    "gcd(n(f), n(f+g))": 1,
+    "combined gcd(n(g), n(f), n(f+g))": 1,
+    "combined gcd(n(g), n(f), n(f+g), n(f-g))": 1
+   },
+   {
+    "q": 8380417,
+    "position": 32890,
+    "gcd(n(f), n(g))": 12289,
+    "gcd(n(g), n(f+g))": 1,
+    "gcd(n(g), n(f-g))": 12289,
+    "gcd(n(f), n(f+g))": 1,
+    "combined gcd(n(g), n(f), n(f+g))": 1,
+    "combined gcd(n(g), n(f), n(f+g), n(f-g))": 1
+   },
+   {
+    "q": 8380417,
+    "position": 33726,
+    "gcd(n(f), n(g))": 12289,
+    "gcd(n(g), n(f+g))": 1,
+    "gcd(n(g), n(f-g))": 12289,
+    "gcd(n(f), n(f+g))": 1,
+    "combined gcd(n(g), n(f), n(f+g))": 1,
+    "combined gcd(n(g), n(f), n(f+g), n(f-g))": 1
+   },
+   {
+    "q": 8380417,
+    "position": 33729,
+    "gcd(n(f), n(g))": 12289,
+    "gcd(n(g), n(f+g))": 1,
+    "gcd(n(g), n(f-g))": 1,
+    "gcd(n(f), n(f+g))": 1,
+    "combined gcd(n(g), n(f), n(f+g))": 1,
+    "combined gcd(n(g), n(f), n(f+g), n(f-g))": 1
+   },
+   {
+    "q": 8380417,
+    "position": 33820,
+    "gcd(n(f), n(g))": 12289,
+    "gcd(n(g), n(f+g))": 1,
+    "gcd(n(g), n(f-g))": 1,
+    "gcd(n(f), n(f+g))": 1,
+    "combined gcd(n(g), n(f), n(f+g))": 1,
+    "combined gcd(n(g), n(f), n(f+g), n(f-g))": 1
+   },
+   {
+    "q": 8380417,
+    "position": 34410,
+    "gcd(n(f), n(g))": 40961,
+    "gcd(n(g), n(f+g))": 1,
+    "gcd(n(g), n(f-g))": 1,
+    "gcd(n(f), n(f+g))": 1,
+    "combined gcd(n(g), n(f), n(f+g))": 1,
+    "combined gcd(n(g), n(f), n(f+g), n(f-g))": 1
+   },
+   {
+    "q": 8380417,
+    "position": 35551,
+    "gcd(n(f), n(g))": 12289,
+    "gcd(n(g), n(f+g))": 1,
+    "gcd(n(g), n(f-g))": 1,
+    "gcd(n(f), n(f+g))": 1,
+    "combined gcd(n(g), n(f), n(f+g))": 1,
+    "combined gcd(n(g), n(f), n(f+g), n(f-g))": 1
+   },
+   {
+    "q": 8380417,
+    "position": 38169,
+    "gcd(n(f), n(g))": 12289,
+    "gcd(n(g), n(f+g))": 1,
+    "gcd(n(g), n(f-g))": 1,
+    "gcd(n(f), n(f+g))": 1,
+    "combined gcd(n(g), n(f), n(f+g))": 1,
+    "combined gcd(n(g), n(f), n(f+g), n(f-g))": 1
+   },
+   {
+    "q": 8380417,
+    "position": 38435,
+    "gcd(n(f), n(g))": 40961,
+    "gcd(n(g), n(f+g))": 1,
+    "gcd(n(g), n(f-g))": 1,
+    "gcd(n(f), n(f+g))": 1,
+    "combined gcd(n(g), n(f), n(f+g))": 1,
+    "combined gcd(n(g), n(f), n(f+g), n(f-g))": 1
+   },
+   {
+    "q": 8380417,
+    "position": 41267,
+    "gcd(n(f), n(g))": 12289,
+    "gcd(n(g), n(f+g))": 1,
+    "gcd(n(g), n(f-g))": 1,
+    "gcd(n(f), n(f+g))": 1,
+    "combined gcd(n(g), n(f), n(f+g))": 1,
+    "combined gcd(n(g), n(f), n(f+g), n(f-g))": 1
+   },
+   {
+    "q": 8380417,
+    "position": 44084,
+    "gcd(n(f), n(g))": 12289,
+    "gcd(n(g), n(f+g))": 1,
+    "gcd(n(g), n(f-g))": 12289,
+    "gcd(n(f), n(f+g))": 1,
+    "combined gcd(n(g), n(f), n(f+g))": 1,
+    "combined gcd(n(g), n(f), n(f+g), n(f-g))": 1
+   },
+   {
+    "q": 8380417,
+    "position": 45946,
+    "gcd(n(f), n(g))": 12289,
+    "gcd(n(g), n(f+g))": 1,
+    "gcd(n(g), n(f-g))": 1,
+    "gcd(n(f), n(f+g))": 1,
+    "combined gcd(n(g), n(f), n(f+g))": 1,
+    "combined gcd(n(g), n(f), n(f+g), n(f-g))": 1
+   },
+   {
+    "q": 8380417,
+    "position": 46415,
+    "gcd(n(f), n(g))": 12289,
+    "gcd(n(g), n(f+g))": 1,
+    "gcd(n(g), n(f-g))": 1,
+    "gcd(n(f), n(f+g))": 1,
+    "combined gcd(n(g), n(f), n(f+g))": 1,
+    "combined gcd(n(g), n(f), n(f+g), n(f-g))": 1
+   },
+   {
+    "q": 8380417,
+    "position": 47073,
+    "gcd(n(f), n(g))": 12289,
+    "gcd(n(g), n(f+g))": 12289,
+    "gcd(n(g), n(f-g))": 1,
+    "gcd(n(f), n(f+g))": 12289,
+    "combined gcd(n(g), n(f), n(f+g))": 12289,
+    "combined gcd(n(g), n(f), n(f+g), n(f-g))": 1
+   },
+   {
+    "q": 8380417,
+    "position": 47219,
+    "gcd(n(f), n(g))": 12289,
+    "gcd(n(g), n(f+g))": 1,
+    "gcd(n(g), n(f-g))": 1,
+    "gcd(n(f), n(f+g))": 1,
+    "combined gcd(n(g), n(f), n(f+g))": 1,
+    "combined gcd(n(g), n(f), n(f+g), n(f-g))": 1
+   },
+   {
+    "q": 8380417,
+    "position": 47227,
+    "gcd(n(f), n(g))": 12289,
+    "gcd(n(g), n(f+g))": 1,
+    "gcd(n(g), n(f-g))": 12289,
+    "gcd(n(f), n(f+g))": 1,
+    "combined gcd(n(g), n(f), n(f+g))": 1,
+    "combined gcd(n(g), n(f), n(f+g), n(f-g))": 1
+   },
+   {
+    "q": 8380417,
+    "position": 51265,
+    "gcd(n(f), n(g))": 12289,
+    "gcd(n(g), n(f+g))": 1,
+    "gcd(n(g), n(f-g))": 12289,
+    "gcd(n(f), n(f+g))": 1,
+    "combined gcd(n(g), n(f), n(f+g))": 1,
+    "combined gcd(n(g), n(f), n(f+g), n(f-g))": 1
+   },
+   {
+    "q": 8380417,
+    "position": 51694,
+    "gcd(n(f), n(g))": 12289,
+    "gcd(n(g), n(f+g))": 1,
+    "gcd(n(g), n(f-g))": 1,
+    "gcd(n(f), n(f+g))": 1,
+    "combined gcd(n(g), n(f), n(f+g))": 1,
+    "combined gcd(n(g), n(f), n(f+g), n(f-g))": 1
+   },
+   {
+    "q": 8380417,
+    "position": 53248,
+    "gcd(n(f), n(g))": 40961,
+    "gcd(n(g), n(f+g))": 1,
+    "gcd(n(g), n(f-g))": 1,
+    "gcd(n(f), n(f+g))": 1,
+    "combined gcd(n(g), n(f), n(f+g))": 1,
+    "combined gcd(n(g), n(f), n(f+g), n(f-g))": 1
+   },
+   {
+    "q": 8380417,
+    "position": 53648,
+    "gcd(n(f), n(g))": 12289,
+    "gcd(n(g), n(f+g))": 1,
+    "gcd(n(g), n(f-g))": 1,
+    "gcd(n(f), n(f+g))": 1,
+    "combined gcd(n(g), n(f), n(f+g))": 1,
+    "combined gcd(n(g), n(f), n(f+g), n(f-g))": 1
+   },
+   {
+    "q": 8380417,
+    "position": 53752,
+    "gcd(n(f), n(g))": 12289,
+    "gcd(n(g), n(f+g))": 1,
+    "gcd(n(g), n(f-g))": 1,
+    "gcd(n(f), n(f+g))": 1,
+    "combined gcd(n(g), n(f), n(f+g))": 1,
+    "combined gcd(n(g), n(f), n(f+g), n(f-g))": 1
+   },
+   {
+    "q": 8380417,
+    "position": 54734,
+    "gcd(n(f), n(g))": 12289,
+    "gcd(n(g), n(f+g))": 1,
+    "gcd(n(g), n(f-g))": 1,
+    "gcd(n(f), n(f+g))": 1,
+    "combined gcd(n(g), n(f), n(f+g))": 1,
+    "combined gcd(n(g), n(f), n(f+g), n(f-g))": 1
+   },
+   {
+    "q": 8380417,
+    "position": 55868,
+    "gcd(n(f), n(g))": 12289,
+    "gcd(n(g), n(f+g))": 1,
+    "gcd(n(g), n(f-g))": 1,
+    "gcd(n(f), n(f+g))": 1,
+    "combined gcd(n(g), n(f), n(f+g))": 1,
+    "combined gcd(n(g), n(f), n(f+g), n(f-g))": 1
+   }
+  ]
+ },
+ "seconds": 41.92607021331787
+}
