@@ -1827,10 +1827,10 @@ one-slot bound and are withdrawn (error found by Astra 6.3; 4b(c) at N = 1024 wa
 the Chernoff bounds after transfer are −139.79, −201.51, −135.79 and the Gaussian-tail bounds −156.40, −218.91,
 −151.95 (configuration 3: −152.60 with a V-dependent |a|_1 bound). P2 replaces the pass-limited binary64 reduction by
 one exact integer step at every degree; for f invertible mod q the output is then the unique solution with projection
-coefficients in [−1/2, 1/2), so the admitted law is the proposal law conditioned on solvability and C0-C3 only. Both
+coefficients in [−1/2, 1/2), so the admitted law is the proposal law (norm test, f and g invertible mod q) conditioned on solvability and C0-C3, as evaluated on this platform. Both
 seed-101 streams, P1's refused degree-8 candidate, seed 2026121491 proposal 123 (C3 2^-23.894) and the stalled F1
 candidate are reproduced; 16 + 8 fresh keys pass C0-C3 with no setup refusal; four-slot shared-coin decryption gave 0
-bit errors in 2,621,440 fresh-key bits. The exact solver took 17 to 22 s where P1's took 137 to 168 s. Finite runs
+bit errors in 2,621,440 fresh-key bits. The exact solver took 17 to 22 s where P1's took 137 to 168 s (four paired runs, three keys, one machine; a fresh reader measured ratios 5.3 to 7.1). That reader (`REVIEW_N2048_P2_fresh_reader.md`) confirmed the bounds, the uniqueness proof and the tables by its own derivations and found two errors in the report text (g-invertibility omitted from the law; a wrong extraction-time range), corrected after the tag. Finite runs
 only; pinned at `ibe-n2048-pilot-p2` for a fresh reader; N = 1024 row A remains the reference.
 
 ## 5. Costs carried over, and new ones

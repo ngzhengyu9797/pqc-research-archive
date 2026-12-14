@@ -273,8 +273,9 @@ The Gaussian-tail columns use the comparison lemma of IBE_BURN.md 4c(b) with n =
 worst case |a|₁ ≤ 4N (rep 1) or 8N (rep 2, a = w₀ ± w₁). Configurations 1 and 2 agree with Astra. For configuration
 3 my worst-case figure is 0.4 bit weaker than Astra's. Astra's −152.40 is what the linearised bound gives with
 T′ = T − 2N (I get −152.408 that way), i.e. with |a|₁ ≤ 4N, which the worst case of w₀ ± w₁ does not satisfy. I
-could not see Astra's derivation, so this is my inference. The figure is nevertheless a valid upper bound by another
-route: |a|₁ ≤ √(2N)·|a|₂ = 64√(2V) for every V (Cauchy–Schwarz), and with that V-dependent shift the exact-law sum
+could not see Astra's derivation, so this is my inference. The figure is nevertheless implied (with 0.19 bit of room, in binary64 without interval arithmetic) by another
+route: |a|₁ ≤ √(2N)·|a|₂ for every V (Cauchy–Schwarz), i.e. 64√V for rep 1 and 64√(2V) for rep 2 (the code also takes
+the minimum with V, 4N and, for rep 2, 2|w|₁), and with that V-dependent shift the exact-law sum
 gives −156.68, −219.24, −152.60 for configurations 1–3. All are conditional on the §4 transfer premises, concern
 honest senders only, and are not security statements.
 

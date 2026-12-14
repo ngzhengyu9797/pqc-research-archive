@@ -1,8 +1,10 @@
 # IB-BP at N = 2048: exact-reduction generator and C0–C3 pilot (P2)
 
 Status: exploratory experiment on top of `91aabc9`. **Nothing is adopted.** N = 1024 row A stays the reference;
-P1 (`PILOT_N2048.md`, `extract/n2048.py`, tag `ibe-n2048-pilot-p1`) is unchanged except for the withdrawn four-slot
-column (its §9). Everything below is my own work and has had no reader. Astra 6.3 supplied the instruction and the
+Relative to `91aabc9` (P1's tag plus its post-review corrections), P1's files are unchanged except for the withdrawn
+four-slot column (`PILOT_N2048.md` §9, `pilot_budget.py`). Everything below is my own work. The version pinned at tag
+`ibe-n2048-pilot-p2` was read by one fresh AI reader (`REVIEW_N2048_P2_fresh_reader.md`); its corrections are applied
+after the tag and listed in §6, and the corrected text has had no reader. Astra 6.3 supplied the instruction and the
 figures I compare against (marked); its files did not reach me. No human cryptographic review. Finite runs are not
 proofs; Decision-NTRU and five-sample ring-LWE stay symbolic; no constant-time or deployment claim.
 
@@ -16,7 +18,8 @@ Reproduce (falcon.py checkout in `FALCON_PY`; `KEYDIR2048` any empty directory):
     Q2048=16760833 python3 extract/p2_setup.py regress 2026121491 48
     Q2048=16760833 python3 extract/p2_setup.py fresh 2026121501 32 64   # section 3
     python3 fail/fail_2048_k.py                                     # section 4
-    extract/p2_logs/run.sh is the batch as run; outputs in extract/p2_*.json and extract/p2_logs/.
+    extract/p2_logs/run.sh is the second part of the batch (three regress runs and all fresh runs); the solver runs and
+    the regress runs for 2026121409 and -2026121304 were launched by hand with the commands above. falcon.py at `5145a81`; outputs in extract/p2_*.json and extract/p2_logs/.
 
 ## 1. Generator and admitted law
 
@@ -37,7 +40,8 @@ returns the same (F, G) for every solution it is given: the unique one whose pro
 stated property; I did not see its proof.
 
 **Admitted law.** X ← falcon.py proposal (f, g rounded Gaussians from `numpy.random.default_rng`, binary64 FFT norm
-test 1.17²q, NTT invertibility of f), conditioned on: the solver not raising `ValueError`; and C0–C3 setup returning
+test 1.17²q, then f invertible mod q, then g invertible mod q — corrected after the tag: the pinned text omitted g;
+no proposal was refused for either reason), conditioned on: the solver not raising `ValueError`; and C0–C3 setup returning
 (`p2_setup.py`: `ValueError`/`AssertionError` in setup = refusal, fresh X from the same stream). (F, G) is then a
 function of (f, g). Compared with P1 the reduction-limit condition is gone, and no solver outcome depends on
 floating point. Still platform-defined: the proposal sampler and norm test (NumPy, binary64), and the setup
@@ -72,9 +76,11 @@ Gap bits by degree on seed 101: 23,232, 11,600, 5,800, 2,912, 1,464, 728, 368, 1
 | seed 101 after two draws | 20.9 s | 154.8 s | four in parallel |
 | seed 2026121491 | 18.8 s | 137.6 s | three in parallel |
 
-P2 is 7 to 8 times faster here; Astra measured 9.79 s against 45.30 s on its machine. The ratio differs, the sign
-does not. P1's time is almost all in the 483–484 binary64 passes at degree 1024. Four paired measurements, pure
-Python, no variance estimate.
+P2 is 7.3 to 7.9 times faster in these four pairs, which are three distinct keys at one modulus on one machine; the
+fresh reader measured 5.3 to 7.1 on four keys at both moduli, and Astra 9.79 s against 45.30 s. P1 makes 483–484
+binary64 passes at degree 1024; I infer, without a per-degree timing, that this is where its time goes (pinned
+version stated it as fact). Pure Python, no variance estimate; the machine-state column is from my notes, not from
+an archived log.
 
 ## 3. Fresh trials (seeds fixed before running, none discarded)
 
@@ -94,7 +100,8 @@ regression seeds. 32 identities and 64 bodies per key and configuration.
 | 131,072 slots | 472.3 MiB | 455.8 MiB |
 | Generator time per key (8 in parallel) | 89–125 s | 90–106 s |
 
-Extraction took 250–260 ms per identity with eight processes in parallel and 140–159 ms on the q = 16,760,833
+Extraction took 159–269 ms (q = 16,760,833) and 223–268 ms (q = 8,380,417) per identity as per-key means with eight
+processes in parallel (corrected after the tag; the pinned "250–260 ms" was the mean over keys), and 140–159 ms on the q = 16,760,833
 regression keys with three; the extractor is P1's, so P1's 151 ms is the comparable figure.
 Zero C0–C3 refusals in 16 and 8 keys bound the refusal rate only at 17.1% and 31.2% (95%), per key law.
 
@@ -124,8 +131,31 @@ Astra reports finding no N-dependent obstacle to keeping η, which I have not re
 ## 5. Not done, limits
 
 - No reader yet; pinned for one at tag `ibe-n2048-pilot-p2`.
-- The uniqueness argument and `adjdet` are checked by assertion on 29 solves, not proved in general by a reader.
+- The residual assertion (29 solves) tests the integer arithmetic only; it cannot fail in exact arithmetic. The
+  empirical evidence for uniqueness is the equal-(F, G) comparisons: P1's solver on 3 keys (the reader adds a
+  fourth), stored P1 or no-limit falcon.py keys on 3.
 - The §3.7 per-call certificate is not regenerated at N = 2048.
 - 24 fresh keys; C3 room as low as 0.89 bit on a regression key, so C3 refusals should be expected at scale.
 - Interval arithmetic was not used for §4; timings are pure Python on a shared machine.
 - Hardness: unchanged from H1/F1; estimator figures are heuristic operation counts.
+
+## 6. Fresh-reader check of the pinned version (2026-12-14)
+
+One fresh AI reader on tag `ibe-n2048-pilot-p2`, own derivations first; not a human review. Report:
+`REVIEW_N2048_P2_fresh_reader.md` (its frozen notes: `REVIEW_N2048_P2_fresh_reader_part1_notes.md`). It disclosed that
+it saw "P1 used a fourth power" in code comments before deriving the bound. I re-checked each point against the code
+and the archived JSON before editing.
+
+Held, by its own derivation or rerun: E_V[g⁴] and the invalidity of the fourth power; all Chernoff and exact-law
+figures; worst-case shifts 4N and 8N; the V-dependent bound (−152.595); the uniqueness proof (plus its own test on
+119 small-degree keys); `adjdet`, `projection`, the re-check; Karatsuba changes nothing; the five candidates with
+proposal indices and C3; three fresh keys of its own, no setup refusal; the decryption test's structure; every
+cell of the fresh tables. Corrected after the tag: g-invertibility in the admitted law (§1, error); extraction-time
+range (§3, error); what the residual assertion shows (§5); timing wording and the degree-1024 inference (§2);
+`run.sh` description and falcon.py revision; the baseline for "P1 unchanged"; `PILOT_N2048.md` §9's Cauchy–Schwarz
+wording and "valid" (non-interval binary64, 0.19 bit of room). Left as recorded defects of the test script, no
+result affected: `worst_noise_over_q4` is per coefficient for rep 2; sender coins are seeded by |seed|, so the two
+seed-101 regression keys saw the same sender stream; `try_setup` treats `AssertionError` as a refusal where
+`extract_e1.keygen_certified` catches `ValueError` only. Not checked by the reader: the transfer premises at
+N = 2048, keeping η, any Astra figure, interval validity, hardness.
+
