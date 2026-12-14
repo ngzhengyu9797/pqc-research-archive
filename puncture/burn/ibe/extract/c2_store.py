@@ -20,12 +20,14 @@ burn_and_take(slots) -- the only way key material leaves the store:
    5 write header(intent cleared); SYNC;  anchor.advance(epoch)            (anchor: optional monotonic counter kept elsewhere)
    6 return the keys read in 2 (None for a slot that was not alive); unlock
    The caller (decapsulate) computes K only from that return value, so no K is released unless step 4's sync has returned.
-   A crash before 3's sync leaves the state unchanged; after it, recovery (step 1 of the next open / call) completes the burn.
+   A crash before the intent header reaches the medium leaves the state unchanged (that can happen before 3's sync returns, not
+   after); once it is on the medium, recovery (step 1 of the next open / call) completes the burn.
 open(): if an anchor is given and header.epoch < anchor value -> RollbackDetected (the store is older than the counter).
 What this does not give: (a) physical erasure -- overwriting a block in place does not remove older copies kept by the storage
    stack (flash translation layers, copy-on-write or snapshotting filesystems, journals in data mode, backups, swap, hibernation
    images); (b) erasure of the in-memory copies (Python objects are not wiped); (c) rollback detection without an anchor that the
-   adversary cannot roll back together with the file; (d) sync semantics stronger than what os.fsync provides on the platform."""
+   adversary cannot roll back together with the file, and none against an adversary who can EDIT the file (the checksums are
+   unkeyed); FileAnchor is a stand-in: its update is not atomic and a missing file reads as 0; (d) sync semantics stronger than what os.fsync provides on the platform."""
 import os, struct, hashlib, threading
 BLK = 4096; PAY = 3904; RICE_K = 12; HDR_MAGIC = b"IBBPSTO1"; REC_MAGIC = b"IBR1"; NHDR = 2
 class StoreError(Exception): pass
@@ -37,15 +39,19 @@ class SimulatedCrash(BaseException): pass
 
 class RealFile:
     def __init__(self, path, create=False):
-        self.path = path; self.fd = os.open(path, os.O_RDWR | (os.O_CREAT if create else 0), 0o600)
+        self.path = path; self.fd = os.open(path, os.O_RDWR | (os.O_CREAT if create else 0), 0o600); self.pid = os.getpid(); self._m = threading.Lock()
     def pread(self, n, off):
         b = os.pread(self.fd, n, off); return b + bytes(n - len(b))
     def pwrite(self, b, off): os.pwrite(self.fd, b, off)
     def sync(self): os.fsync(self.fd)
     def lock(self):
-        import fcntl; fcntl.flock(self.fd, fcntl.LOCK_EX)
+        """flock excludes other open file descriptions only (P4 reader, E1): a mutex excludes threads sharing this handle, and a
+        handle inherited through fork is reopened so that parent and child hold different descriptions."""
+        import fcntl
+        if os.getpid() != self.pid: self.fd = os.open(self.path, os.O_RDWR); self.pid = os.getpid(); self._m = threading.Lock()
+        self._m.acquire(); fcntl.flock(self.fd, fcntl.LOCK_EX)
     def unlock(self):
-        import fcntl; fcntl.flock(self.fd, fcntl.LOCK_UN)
+        import fcntl; fcntl.flock(self.fd, fcntl.LOCK_UN); self._m.release()
     def close(self): os.close(self.fd)
 class SimDisk:
     """durable image + writes not yet synced.  crash(mode): 'drop' loses every unsynced write, 'keep' keeps all,
@@ -117,7 +123,7 @@ def parse_record(b, slot, pkh, n):
     return rice_decode(b[48:48 + ln], n)
 
 class Store:
-    def __init__(self, dev, n, anchor=None, hook=None): self.dev, self.n, self.anchor, self.hook = dev, n, anchor, hook; self.S = self.pkh = None
+    def __init__(self, dev, n, anchor=None, hook=None): self.dev, self.n, self.anchor, self.hook = dev, n, anchor, hook; self.S = self.pkh = None; self._opened = False
     def _cp(self, name):
         if self.hook: self.hook(name, self)
     # ---- header ----
@@ -140,20 +146,23 @@ class Store:
     @classmethod
     def create(cls, dev, n, S, pkh):
         st = cls(dev, n); st.S, st.pkh = S, pkh
-        dev.pwrite(st._hdr_bytes(1, 0, None), 0); dev.pwrite(bytes(BLK), BLK); dev.pwrite(bytes(BLK), (NHDR + S - 1) * BLK); return st
-    def put(self, slot, s2): self.dev.pwrite(make_record(slot, self.pkh, s2), (NHDR + slot) * BLK)       # PayloadOverflow before any write
+        dev.pwrite(st._hdr_bytes(1, 0, None), 0); dev.pwrite(st._hdr_bytes(0, 0, None), BLK); dev.pwrite(bytes(BLK), (NHDR + S - 1) * BLK); return st
+    def put(self, slot, s2):
+        if self._opened: raise StoreError("put() is for pool generation only: an opened store never gains a live record")
+        self.dev.pwrite(make_record(slot, self.pkh, s2), (NHDR + slot) * BLK)       # PayloadOverflow before any write
     def finish(self): self.dev.sync()
     # ---- use ----
     @classmethod
     def open(cls, dev, n, pkh, anchor=None, hook=None):
-        st = cls(dev, n, anchor, hook); h = st._read_hdr(); st.S = h["S"]
-        if h["pkh"] != pkh: raise WrongKey("store belongs to another public key")
-        st.pkh = pkh
-        if anchor is not None and h["epoch"] < anchor.get(): raise RollbackDetected("store epoch %d < anchor %d" % (h["epoch"], anchor.get()))
-        dev.lock()
-        try: h = st._recover(st._read_hdr())
+        st = cls(dev, n, anchor, hook); st._opened = True; dev.lock()                # header, anchor check, recovery and anchor advance all under the lock (E5)
+        try:
+            h = st._read_hdr(); st.S = h["S"]
+            if h["pkh"] != pkh: raise WrongKey("store belongs to another public key")
+            st.pkh = pkh
+            if anchor is not None and h["epoch"] < anchor.get(): raise RollbackDetected("store epoch %d < anchor %d" % (h["epoch"], anchor.get()))
+            h = st._recover(h)
+            if anchor is not None: anchor.advance(h["epoch"])
         finally: dev.unlock()
-        if anchor is not None: anchor.advance(h["epoch"])
         return st
     def _zero(self, slots, cp=None):
         for k, i in enumerate(slots):

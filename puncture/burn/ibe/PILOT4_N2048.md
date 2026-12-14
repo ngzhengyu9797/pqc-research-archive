@@ -110,8 +110,9 @@ first 14 buckets, geometric bounds for the rest, lower bound on the normaliser),
 
 All four of Astra's figures are implied by mine (mine are 1.9 to 2.1 bits smaller). A non-rigorous cross-check with the
 exact law of S (fixed-point polynomial powering) gives −380.49 for the forward one-identity figure at 3,904 B, so the
-Chernoff step loses about 5.6 bits there. At q = 8,380,417 (configuration 3) the same payload gives −1,778. Mean payload:
-≤ 3,777.43 B predicted; 3,777.84 B measured on 64 keys (max 3,789 B).
+Chernoff step loses about 5.6 bits there. At q = 8,380,417 (configuration 3) the same payload gives −1,778. Mean code length before byte
+padding: ≤ 3,777.43 B predicted; payloads measured on 64 keys average 3,777.84 B (max 3,789 B), consistent with about half
+a byte of padding *(corrected after the tag: 3,777.43 is not a bound on the padded mean)*.
 
 **Limits.** Conditional on the transfer premises; the union bound treats the pool size as exactly 131,072. The bound is on
 the honest pool generator only. Overflow is handled explicitly in the prototype (section 5), not assumed away.
@@ -143,14 +144,17 @@ the honest pool generator only. Overflow is handled explicitly in the prototype 
   compute" made explicit.
 
 Differences from `IBE_BURN.md` §2, to be reconciled if this is taken further: pkh covers the parameters and S as well as
-h; Hs, Hc and G all take pkh; S need not be a power of two.
+h; Hs and Hc take pkh, and G depends on it only through dc *(corrected after the tag: the pinned text said G takes pkh)*;
+S need not be a power of two; the four records are burnt **before** the slots are tried, where §2 erases after. As in
+§2, Hid takes the slot index only, so two public keys share all identity points.
 
 ## 5. Receiver state and functional tests (`extract/c2_store.py`, `extract/c2_test.py`)
 
 **Design.** File of 4,096-byte blocks: two header copies, then one record per slot. A live record holds magic, slot, k,
 pkh, payload length, the 3,904-byte payload area, 112 reserved bytes and a SHA3-256 checksum (192 non-payload bytes); a
 burnt record is 4,096 zero bytes; anything else counts as not alive. A key whose code exceeds 3,904 bytes raises
-`PayloadOverflow` and its slot is left burnt from birth, which leaves the law of the stored keys unchanged.
+`PayloadOverflow` and its slot is left burnt from birth. This conditions each stored key on not overflowing; the change is bounded by the
+section 3 figure under the same premises *(the pinned text said the law is unchanged)*.
 
 State transitions of `burn_and_take(slots)`, the only way key material leaves the store:
 
@@ -165,8 +169,9 @@ State transitions of `burn_and_take(slots)`, the only way key material leaves th
 | 6 | return the keys (None where not alive); unlock |
 
 `decapsulate` computes K only from step 6's return value. **Proved (about the program, given that `fsync` makes writes
-durable and block writes are atomic):** no K is released before step 4's sync returned; a crash before step 3's sync
-leaves the state unchanged; a crash after it is completed by recovery, so the four records are never left partly burnt
+durable and block writes are atomic):** no K is released before step 4's sync returned; a crash before the intent
+header reaches the medium leaves the state unchanged (the write can land before step 3's sync returns, and recovery then
+burns: *corrected after the tag*); once it is on the medium the burn is completed by recovery, so the four records are never left partly burnt
 after recovery. The anchor is an optional monotonic counter kept outside the store; opening a store whose epoch is below
 the anchor raises `RollbackDetected`.
 
@@ -217,7 +222,7 @@ storage stack, which this work did not and cannot test from inside a VM.
 | Does `fsync` + in-place overwrite remove the old bytes from the medium? | **Not established.** Flash translation layers remap writes; copy-on-write and snapshotting filesystems, data-mode journals, backups, swap and hibernation images can retain the old block. On this VM's ext4 the overwrite is in place at the filesystem level; nothing is known below it. |
 | Is the in-memory copy erased? | No. Python objects are not wiped; a real implementation needs locked, wiped buffers. |
 | Is rollback prevented? | Only detected, and only with a counter the adversary cannot roll back with the file (section 5). Without one, restoring an old image restores the keys. |
-| Cost of the ordering | 3 syncs and 5 block writes per decapsulation; 9.6 ms median here. |
+| Cost of the ordering | 3 syncs and 6 block writes per decapsulation *(the pinned text said 5)*; 9.6 ms median here. |
 
 **Direction I would test next (not implemented).** Keep the 488 MiB of records encrypted under per-record keys arranged in
 a key tree whose root lives in a small erasable store (TPM NV, secure element, or a battery-backed register); a burn then
@@ -233,3 +238,50 @@ construction for secure deletion on media that cannot overwrite in place; it add
 - v1's positivity branches are exercised by injected faults only.
 - Sections 4–6 are one design by one author; no reader has seen them at the time of the tag.
 - The test pool has 64 slots; nothing was run at 131,072 slots.
+
+## 8. Fresh-reader check of the pinned version (2026-12-14)
+
+An AI reader (not a human cryptographer) reviewed tag `ibe-n2048-pilot-p4` under `REVIEW_BRIEF_N2048_P4.md`; its report and
+frozen Part 1 notes are `REVIEW_N2048_P4_fresh_reader.md` and `REVIEW_N2048_P4_fresh_reader_part1_notes.md`. I checked each
+finding against the code and outputs. All corrections are after the tag; the tag is not moved.
+
+**Errors, all confirmed.**
+
+| | Finding | Check and correction |
+|---|---|---|
+| E1 | `flock` does not exclude two threads sharing one `Store`, nor a parent and a forked child: both callers got the four live keys | Reproduced (`extract/c2_lock_test.py`, pinned code: 4 and 4 in both cases; control with one handle each: 4 and 0). **Fixed in `c2_store.py`**: a mutex per handle, and a handle inherited through fork is reopened. After the fix: 4 and 0 in all three cases. The pinned §5 row "8 threads" ran on the simulator's mutex with one store per thread and did not exercise this. Each caller still synced the zeros before returning, so no K preceded a synced burn; the defect was that key material left the store twice. |
+| E2 | "G takes pkh" | Wrong; G takes m and dc. Text corrected (section 4). |
+| E3 | "5 block writes" | 6. Corrected (section 6). |
+| E4 | "mean payload ≤ 3,777.43 B" | It is the unpadded mean. Corrected (section 3). The overflow bound is unaffected. |
+| E5 | `open()` checked the anchor before taking the lock: a false `RollbackDetected` on an honest store | Confirmed by reading. **Fixed**: header read, anchor check, recovery and anchor advance are all under the lock. |
+| E6 | "a crash before step 3's sync leaves the state unchanged" | Too strong; the archived rows already show "intent written / keep" ending burnt. Corrected (section 5 and the file header). |
+
+**Gaps.**
+- **G1 (setup v1):** tree_cert.py:128 also divides by the square root of the *binary64* leaf; v1 guards only the interval
+  statement, so a non-positive binary64 leaf would be an arithmetic exception (abort), not a refusal. Left as it is and
+  now stated: no input reaching it is known, and whether it should be a refusal is a design decision for the next revision.
+- **G3:** header and record checksums are unkeyed. Rollback detection covers verbatim restores only; an adversary who can
+  edit the file can forge any epoch. Now stated in the file header.
+- **G4:** `FileAnchor` is not atomic and a missing file reads as 0 (fails open). It is a stand-in; now stated. The anchor
+  advance in `open()` is now under the store lock.
+- **G5:** `put()` worked on an opened store and could revive a burnt slot. **Fixed**: it raises on an opened store.
+- **G6:** a fresh store had one valid header copy. **Fixed**: both copies are written at creation; a flipped bit in copy 0
+  of a fresh store now opens with all slots live (`c2_lock_test_fixed.json`).
+- **G7, G10:** the conditioning by overflow, and two further differences from §2 (burn-before-try; Hid without pk).
+  Corrected in sections 5 and 4.
+- **G2, G8, G9:** already stated limits (injected faults only; transfer premises; the test pool is re-extracted per
+  machine and cached, so payload statistics are not bit-reproducible).
+
+After the fixes `c2_test.py 64` was rerun on the same pool: every boolean, count and slot list is identical to the pinned
+output (timings differ); `c2_test_S64.json` is the rerun. `c2_lock_test_pinned.json` / `_fixed.json` hold the E1, G5, G6
+cases before and after.
+
+**Confirmed by the reader's own derivation or rerun:** the 101 / 12 / 0 split (own replay of all 299 streams, written
+before reading this report), "12 of 311", the unchanged solver predicate, the nine substitutions and typed classification
+of v1, the raise-site list, the Rice method and figures (its own bound: −135.91, −200.01, −357.15, −776.15), encodings,
+domain separation, slot selection, K only after the burn, every row of the §5 table, a second master key at pool size 40,
+and 96 crash cases of its own inside recovery. It notes 151019521 = 12289².
+
+**Not checked by the reader:** the transfer premises (§3.7, §3.10, §3.11, `p3_budget.json`), whether C0–C3 imply what the
+certificate is used for, P2's uniqueness property beyond one case, every Astra figure, q = 8,380,417 at N = 2048, any run at
+131,072 slots, real power loss or storage below the filesystem, hardness, CCA, constant time.

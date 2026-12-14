@@ -31,8 +31,8 @@
    "K recovered": true,
    "four records zero afterwards": true,
    "same ciphertext again: rejected": true,
-   "enc s (Python)": 0.034972328500089134,
-   "dec s (Python, simulated disk)": 0.014520244250093128
+   "enc s (Python)": 0.03438328624997666,
+   "dec s (Python, simulated disk)": 0.014303580999921905
   },
   "2 survival patterns (16 patterns x 4 ciphertexts; slots pre-burnt through the store)": {
    "cases": 64,
@@ -297,8 +297,8 @@
    "burnt file: the four records are zero": true
   },
   "9 burn_and_take on a real file (ext4, this VM): seconds, median / max of 12": [
-   0.009574057000008906,
-   0.020393850000345992
+   0.009350686000288988,
+   0.015766327000164893
   ]
  }
 }

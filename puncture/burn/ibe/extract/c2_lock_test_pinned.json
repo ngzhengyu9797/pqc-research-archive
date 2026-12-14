@@ -1,0 +1,16 @@
+{
+ "two threads, one Store": [
+  4,
+  4
+ ],
+ "two threads, one Store each": [
+  4,
+  0
+ ],
+ "parent and forked child, Store opened before fork": [
+  4,
+  4
+ ],
+ "put() on an opened store": "accepted; slot alive again: True",
+ "fresh store, one bit of header copy 0 flipped": "HeaderCorrupt"
+}
