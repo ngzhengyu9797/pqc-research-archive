@@ -189,7 +189,7 @@ of all 4,096 calls were recorded and compared with the exact recursion replayed 
 | Unit-triangularity (six calls) | holds | holds |
 | Path ln(P_exact/P_forward) | 2.2·10⁻¹⁴ | 8.6·10⁻¹⁵ |
 
-These agree with the figures Astra reports. The 65.48% budget therefore stands **conditional** on: the §3.7 lemmas,
+Astra reports that its own replays passed the same identities (no figures given to compare). The 65.48% budget therefore stands **conditional** on: the §3.7 lemmas,
 the proofs of §3.10(a) and §3.11 (AI-read only), and C0–C3 holding for the key in use.
 
 ## 5. Admitted law for P3, and the planned 299-candidate trial
@@ -204,6 +204,32 @@ Trial (to run on this pin; seeds fixed here in advance): q = 16,760,833, seeds 2
 that outcome is recorded whatever it is. No regression key is pooled. With 0 refusals in 299 the one-sided 95% bound
 on the first-setup refusal rate would be 1 − 0.05^{1/299} = 0.997%; any refusals will be reported by class with a
 Clopper–Pearson bound.
+
+### 5a. Result of the trial (added after the tag; run on the pinned code at `c714900`)
+
+Run before the focused reader reported; if a reader finding affects setup, the trial will be repeated on new seeds
+and both reported. Finite measurement; `extract/p3_trial/` (299 records), `extract/p3_trial_summary.py`.
+
+| | q = 16,760,833, seeds 2026121601 … 2026121899 |
+|---|---|
+| Candidates reaching setup (one per seed) | 299 |
+| First setup outcome: certified | 299 |
+| Refused: C0–C3 verdict / refused: positivity / arithmetic exception | 0 / 0 / 0 |
+| One-sided 95% Clopper–Pearson limit on the first-setup non-certification rate | 0.997% |
+| Proposals | 12,296 |
+| Refused before setup: norm / gcd (solver `ValueError`) / f not invertible / g not invertible | 11,882 / 113 / 1 / 1 |
+| C3 centre bound (log2), worst five | −24.005, −24.206, −24.281, −24.530, −24.555 |
+| C3 centre bound (log2), best | −26.577 |
+| Keys with less than 1 bit of C3 room | 0 |
+| Worst binary64 width relative error (log2) | −42.19 |
+| Exact preimage checks, 4 identities per key | 1,196 / 1,196 |
+
+What this does and does not say. The limit 0.997% is for the event "the first candidate of a fresh stream that
+reaches setup is not certified", under this program, platform and modulus; it is not a bound on anything else, and
+says nothing about q = 8,380,417. No regression key is included (seed 2026121491 with 0.894 bit of room and the
+constructed keys of §2–§3 are regression cases). The 113 "gcd" refusals are solver refusals; by §2 some of them may
+be solvable inputs, which this trial does not separate. The two invertibility refusals are the first observed in
+any N = 2048 run.
 
 ## 6. Not done / limits
 

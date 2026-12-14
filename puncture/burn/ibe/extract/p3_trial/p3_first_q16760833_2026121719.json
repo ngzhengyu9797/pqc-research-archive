@@ -1,0 +1,36 @@
+{
+ "mode": "first",
+ "N": 2048,
+ "q": 16760833,
+ "eta": 1.298280334344292,
+ "generator": "P2 (exact reduction at every degree)",
+ "setup": "P3 (n2048_p3: cabs_hi, classify)",
+ "seed": 2026121719,
+ "proposal reasons, in order": [
+  "norm",
+  "norm",
+  "norm",
+  "norm",
+  "norm",
+  "norm",
+  "ok"
+ ],
+ "proposals": 7,
+ "keygen_s": 32.317860849000226,
+ "first setup outcome": {
+  "class": "certified",
+  "cert": {
+   "C0": true,
+   "C1": true,
+   "C2": true,
+   "C3": true,
+   "width_relerr_log2": -42.928042363831274,
+   "centre_bound_log2": -25.42465482146821
+  },
+  "setup_s": 18.110271807999652
+ },
+ "extract": {
+  "ids": 4,
+  "preimage_relation_all (exact integers)": true
+ }
+}

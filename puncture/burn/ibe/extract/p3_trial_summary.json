@@ -1,0 +1,56 @@
+{
+ "seeds": [
+  2026121601,
+  2026121899
+ ],
+ "candidates reaching setup": 299,
+ "first setup outcome, by class": {
+  "certified": 299
+ },
+ "not certified (seed, record)": [],
+ "one-sided 95% Clopper-Pearson upper limit on the first-setup non-certification rate": 0.00996914679289923,
+ "proposals": 12296,
+ "proposal outcomes": {
+  "norm": 11882,
+  "gcd": 113,
+  "ok": 299,
+  "g not invertible": 1,
+  "f not invertible": 1
+ },
+ "C3 centre bound log2: worst five (value, seed)": [
+  [
+   -24.005268316973563,
+   2026121624
+  ],
+  [
+   -24.205877527024754,
+   2026121729
+  ],
+  [
+   -24.280623604307692,
+   2026121878
+  ],
+  [
+   -24.530424459315775,
+   2026121698
+  ],
+  [
+   -24.554805252299417,
+   2026121703
+  ]
+ ],
+ "C3 centre bound log2: best": [
+  -26.577119862932953,
+  2026121730
+ ],
+ "C3 bound within 1 bit of -23": 0,
+ "width relerr log2: worst (value, seed)": [
+  -42.192996695031475,
+  2026121682
+ ],
+ "exact preimage checks on certified keys (4 identities each): all pass": true,
+ "keygen_s total / setup_s total": [
+  11405.504298644002,
+  5324.450656071998
+ ]
+}
