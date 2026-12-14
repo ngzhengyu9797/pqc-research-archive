@@ -1,0 +1,2189 @@
+{
+ "summary": {
+  "refusals": 113,
+  "P4 solvable": 12,
+  "of these D = 1": 12,
+  "P4 impossible mod 2": 101,
+  "of these D even": 101,
+  "of these D exactly 2^k": 100,
+  "solvable: gcd(n(g), n(f), n(f+g)) > 1 (the shift a = 1 alone does not certify)": [
+   [
+    2026121668,
+    3,
+    -1,
+    [
+     23187,
+     12289,
+     12289,
+     1
+    ]
+   ],
+   [
+    2026121762,
+    8,
+    -1,
+    [
+     23126,
+     12289,
+     12289,
+     1
+    ]
+   ],
+   [
+    2026121768,
+    36,
+    -1,
+    [
+     23170,
+     12289,
+     12289,
+     1
+    ]
+   ],
+   [
+    2026121896,
+    47,
+    -1,
+    [
+     23157,
+     12289,
+     12289,
+     1
+    ]
+   ]
+  ]
+ },
+ "rows": [
+  {
+   "seed": 2026121601,
+   "proposal": 25,
+   "P4 class": "impossible mod 2",
+   "P4 a": null,
+   "shifts used": [
+    0,
+    1,
+    -1
+   ],
+   "running gcd (after n(g), then each shift)": [
+    23222,
+    2,
+    2,
+    2
+   ],
+   "D_{0,1,-1}": 2,
+   "D even": true
+  },
+  {
+   "seed": 2026121603,
+   "proposal": 37,
+   "P4 class": "impossible mod 2",
+   "P4 a": null,
+   "shifts used": [
+    0,
+    1,
+    -1
+   ],
+   "running gcd (after n(g), then each shift)": [
+    23197,
+    4,
+    4,
+    4
+   ],
+   "D_{0,1,-1}": 4,
+   "D even": true
+  },
+  {
+   "seed": 2026121603,
+   "proposal": 48,
+   "P4 class": "impossible mod 2",
+   "P4 a": null,
+   "shifts used": [
+    0,
+    1,
+    -1
+   ],
+   "running gcd (after n(g), then each shift)": [
+    23181,
+    2,
+    2,
+    2
+   ],
+   "D_{0,1,-1}": 2,
+   "D even": true
+  },
+  {
+   "seed": 2026121604,
+   "proposal": 90,
+   "P4 class": "impossible mod 2",
+   "P4 a": null,
+   "shifts used": [
+    0,
+    1,
+    -1
+   ],
+   "running gcd (after n(g), then each shift)": [
+    23202,
+    2,
+    2,
+    2
+   ],
+   "D_{0,1,-1}": 2,
+   "D even": true
+  },
+  {
+   "seed": 2026121607,
+   "proposal": 5,
+   "P4 class": "impossible mod 2",
+   "P4 a": null,
+   "shifts used": [
+    0,
+    1,
+    -1
+   ],
+   "running gcd (after n(g), then each shift)": [
+    23153,
+    4,
+    4,
+    4
+   ],
+   "D_{0,1,-1}": 4,
+   "D even": true
+  },
+  {
+   "seed": 2026121608,
+   "proposal": 24,
+   "P4 class": "impossible mod 2",
+   "P4 a": null,
+   "shifts used": [
+    0,
+    1,
+    -1
+   ],
+   "running gcd (after n(g), then each shift)": [
+    23270,
+    2,
+    2,
+    2
+   ],
+   "D_{0,1,-1}": 2,
+   "D even": true
+  },
+  {
+   "seed": 2026121614,
+   "proposal": 51,
+   "P4 class": "impossible mod 2",
+   "P4 a": null,
+   "shifts used": [
+    0,
+    1,
+    -1
+   ],
+   "running gcd (after n(g), then each shift)": [
+    23122,
+    2,
+    2,
+    2
+   ],
+   "D_{0,1,-1}": 2,
+   "D even": true
+  },
+  {
+   "seed": 2026121614,
+   "proposal": 56,
+   "P4 class": "impossible mod 2",
+   "P4 a": null,
+   "shifts used": [
+    0,
+    1,
+    -1
+   ],
+   "running gcd (after n(g), then each shift)": [
+    23261,
+    2,
+    2,
+    2
+   ],
+   "D_{0,1,-1}": 2,
+   "D even": true
+  },
+  {
+   "seed": 2026121616,
+   "proposal": 12,
+   "P4 class": "impossible mod 2",
+   "P4 a": null,
+   "shifts used": [
+    0,
+    1,
+    -1
+   ],
+   "running gcd (after n(g), then each shift)": [
+    23198,
+    8,
+    8,
+    8
+   ],
+   "D_{0,1,-1}": 8,
+   "D even": true
+  },
+  {
+   "seed": 2026121619,
+   "proposal": 23,
+   "P4 class": "impossible mod 2",
+   "P4 a": null,
+   "shifts used": [
+    0,
+    1,
+    -1
+   ],
+   "running gcd (after n(g), then each shift)": [
+    23196,
+    2,
+    2,
+    2
+   ],
+   "D_{0,1,-1}": 2,
+   "D even": true
+  },
+  {
+   "seed": 2026121621,
+   "proposal": 2,
+   "P4 class": "impossible mod 2",
+   "P4 a": null,
+   "shifts used": [
+    0,
+    1,
+    -1
+   ],
+   "running gcd (after n(g), then each shift)": [
+    23111,
+    8,
+    8,
+    8
+   ],
+   "D_{0,1,-1}": 8,
+   "D even": true
+  },
+  {
+   "seed": 2026121622,
+   "proposal": 63,
+   "P4 class": "impossible mod 2",
+   "P4 a": null,
+   "shifts used": [
+    0,
+    1,
+    -1
+   ],
+   "running gcd (after n(g), then each shift)": [
+    23169,
+    4,
+    4,
+    4
+   ],
+   "D_{0,1,-1}": 4,
+   "D even": true
+  },
+  {
+   "seed": 2026121624,
+   "proposal": 17,
+   "P4 class": "impossible mod 2",
+   "P4 a": null,
+   "shifts used": [
+    0,
+    1,
+    -1
+   ],
+   "running gcd (after n(g), then each shift)": [
+    23168,
+    2,
+    2,
+    2
+   ],
+   "D_{0,1,-1}": 2,
+   "D even": true
+  },
+  {
+   "seed": 2026121627,
+   "proposal": 7,
+   "P4 class": "impossible mod 2",
+   "P4 a": null,
+   "shifts used": [
+    0,
+    1,
+    -1
+   ],
+   "running gcd (after n(g), then each shift)": [
+    23182,
+    4,
+    4,
+    4
+   ],
+   "D_{0,1,-1}": 4,
+   "D even": true
+  },
+  {
+   "seed": 2026121632,
+   "proposal": 4,
+   "P4 class": "impossible mod 2",
+   "P4 a": null,
+   "shifts used": [
+    0,
+    1,
+    -1
+   ],
+   "running gcd (after n(g), then each shift)": [
+    23246,
+    2,
+    2,
+    2
+   ],
+   "D_{0,1,-1}": 2,
+   "D even": true
+  },
+  {
+   "seed": 2026121645,
+   "proposal": 29,
+   "P4 class": "impossible mod 2",
+   "P4 a": null,
+   "shifts used": [
+    0,
+    1,
+    -1
+   ],
+   "running gcd (after n(g), then each shift)": [
+    23108,
+    2,
+    2,
+    2
+   ],
+   "D_{0,1,-1}": 2,
+   "D even": true
+  },
+  {
+   "seed": 2026121654,
+   "proposal": 7,
+   "P4 class": "impossible mod 2",
+   "P4 a": null,
+   "shifts used": [
+    0,
+    1,
+    -1
+   ],
+   "running gcd (after n(g), then each shift)": [
+    23185,
+    2,
+    2,
+    2
+   ],
+   "D_{0,1,-1}": 2,
+   "D even": true
+  },
+  {
+   "seed": 2026121668,
+   "proposal": 3,
+   "P4 class": "solvable",
+   "P4 a": -1,
+   "shifts used": [
+    0,
+    1,
+    -1
+   ],
+   "running gcd (after n(g), then each shift)": [
+    23187,
+    12289,
+    12289,
+    1
+   ],
+   "D_{0,1,-1}": 1,
+   "D even": false
+  },
+  {
+   "seed": 2026121670,
+   "proposal": 92,
+   "P4 class": "impossible mod 2",
+   "P4 a": null,
+   "shifts used": [
+    0,
+    1,
+    -1
+   ],
+   "running gcd (after n(g), then each shift)": [
+    23184,
+    2,
+    2,
+    2
+   ],
+   "D_{0,1,-1}": 2,
+   "D even": true
+  },
+  {
+   "seed": 2026121678,
+   "proposal": 66,
+   "P4 class": "impossible mod 2",
+   "P4 a": null,
+   "shifts used": [
+    0,
+    1,
+    -1
+   ],
+   "running gcd (after n(g), then each shift)": [
+    23280,
+    2,
+    2,
+    2
+   ],
+   "D_{0,1,-1}": 2,
+   "D even": true
+  },
+  {
+   "seed": 2026121681,
+   "proposal": 8,
+   "P4 class": "impossible mod 2",
+   "P4 a": null,
+   "shifts used": [
+    0,
+    1,
+    -1
+   ],
+   "running gcd (after n(g), then each shift)": [
+    23216,
+    2,
+    2,
+    2
+   ],
+   "D_{0,1,-1}": 2,
+   "D even": true
+  },
+  {
+   "seed": 2026121681,
+   "proposal": 22,
+   "P4 class": "impossible mod 2",
+   "P4 a": null,
+   "shifts used": [
+    0,
+    1,
+    -1
+   ],
+   "running gcd (after n(g), then each shift)": [
+    23171,
+    8,
+    8,
+    8
+   ],
+   "D_{0,1,-1}": 8,
+   "D even": true
+  },
+  {
+   "seed": 2026121688,
+   "proposal": 50,
+   "P4 class": "impossible mod 2",
+   "P4 a": null,
+   "shifts used": [
+    0,
+    1,
+    -1
+   ],
+   "running gcd (after n(g), then each shift)": [
+    23176,
+    2,
+    2,
+    2
+   ],
+   "D_{0,1,-1}": 2,
+   "D even": true
+  },
+  {
+   "seed": 2026121692,
+   "proposal": 4,
+   "P4 class": "impossible mod 2",
+   "P4 a": null,
+   "shifts used": [
+    0,
+    1,
+    -1
+   ],
+   "running gcd (after n(g), then each shift)": [
+    23067,
+    2,
+    2,
+    2
+   ],
+   "D_{0,1,-1}": 2,
+   "D even": true
+  },
+  {
+   "seed": 2026121693,
+   "proposal": 38,
+   "P4 class": "solvable",
+   "P4 a": 1,
+   "shifts used": [
+    0,
+    1
+   ],
+   "running gcd (after n(g), then each shift)": [
+    23155,
+    12289,
+    1
+   ],
+   "D_{0,1,-1}": 1,
+   "D even": false
+  },
+  {
+   "seed": 2026121695,
+   "proposal": 16,
+   "P4 class": "impossible mod 2",
+   "P4 a": null,
+   "shifts used": [
+    0,
+    1,
+    -1
+   ],
+   "running gcd (after n(g), then each shift)": [
+    23149,
+    2,
+    2,
+    2
+   ],
+   "D_{0,1,-1}": 2,
+   "D even": true
+  },
+  {
+   "seed": 2026121695,
+   "proposal": 35,
+   "P4 class": "impossible mod 2",
+   "P4 a": null,
+   "shifts used": [
+    0,
+    1,
+    -1
+   ],
+   "running gcd (after n(g), then each shift)": [
+    23123,
+    2,
+    2,
+    2
+   ],
+   "D_{0,1,-1}": 2,
+   "D even": true
+  },
+  {
+   "seed": 2026121698,
+   "proposal": 47,
+   "P4 class": "impossible mod 2",
+   "P4 a": null,
+   "shifts used": [
+    0,
+    1,
+    -1
+   ],
+   "running gcd (after n(g), then each shift)": [
+    23191,
+    2,
+    2,
+    2
+   ],
+   "D_{0,1,-1}": 2,
+   "D even": true
+  },
+  {
+   "seed": 2026121698,
+   "proposal": 97,
+   "P4 class": "impossible mod 2",
+   "P4 a": null,
+   "shifts used": [
+    0,
+    1,
+    -1
+   ],
+   "running gcd (after n(g), then each shift)": [
+    23221,
+    196624,
+    16,
+    16
+   ],
+   "D_{0,1,-1}": 16,
+   "D even": true
+  },
+  {
+   "seed": 2026121698,
+   "proposal": 166,
+   "P4 class": "impossible mod 2",
+   "P4 a": null,
+   "shifts used": [
+    0,
+    1,
+    -1
+   ],
+   "running gcd (after n(g), then each shift)": [
+    23161,
+    8,
+    8,
+    8
+   ],
+   "D_{0,1,-1}": 8,
+   "D even": true
+  },
+  {
+   "seed": 2026121700,
+   "proposal": 37,
+   "P4 class": "impossible mod 2",
+   "P4 a": null,
+   "shifts used": [
+    0,
+    1,
+    -1
+   ],
+   "running gcd (after n(g), then each shift)": [
+    23207,
+    4,
+    4,
+    4
+   ],
+   "D_{0,1,-1}": 4,
+   "D even": true
+  },
+  {
+   "seed": 2026121711,
+   "proposal": 54,
+   "P4 class": "impossible mod 2",
+   "P4 a": null,
+   "shifts used": [
+    0,
+    1,
+    -1
+   ],
+   "running gcd (after n(g), then each shift)": [
+    23126,
+    2,
+    2,
+    2
+   ],
+   "D_{0,1,-1}": 2,
+   "D even": true
+  },
+  {
+   "seed": 2026121713,
+   "proposal": 15,
+   "P4 class": "impossible mod 2",
+   "P4 a": null,
+   "shifts used": [
+    0,
+    1,
+    -1
+   ],
+   "running gcd (after n(g), then each shift)": [
+    23132,
+    8,
+    8,
+    8
+   ],
+   "D_{0,1,-1}": 8,
+   "D even": true
+  },
+  {
+   "seed": 2026121714,
+   "proposal": 11,
+   "P4 class": "impossible mod 2",
+   "P4 a": null,
+   "shifts used": [
+    0,
+    1,
+    -1
+   ],
+   "running gcd (after n(g), then each shift)": [
+    23231,
+    2,
+    2,
+    2
+   ],
+   "D_{0,1,-1}": 2,
+   "D even": true
+  },
+  {
+   "seed": 2026121718,
+   "proposal": 10,
+   "P4 class": "impossible mod 2",
+   "P4 a": null,
+   "shifts used": [
+    0,
+    1,
+    -1
+   ],
+   "running gcd (after n(g), then each shift)": [
+    23125,
+    2,
+    2,
+    2
+   ],
+   "D_{0,1,-1}": 2,
+   "D even": true
+  },
+  {
+   "seed": 2026121723,
+   "proposal": 14,
+   "P4 class": "impossible mod 2",
+   "P4 a": null,
+   "shifts used": [
+    0,
+    1,
+    -1
+   ],
+   "running gcd (after n(g), then each shift)": [
+    23184,
+    2,
+    2,
+    2
+   ],
+   "D_{0,1,-1}": 2,
+   "D even": true
+  },
+  {
+   "seed": 2026121727,
+   "proposal": 8,
+   "P4 class": "impossible mod 2",
+   "P4 a": null,
+   "shifts used": [
+    0,
+    1,
+    -1
+   ],
+   "running gcd (after n(g), then each shift)": [
+    23162,
+    4,
+    4,
+    4
+   ],
+   "D_{0,1,-1}": 4,
+   "D even": true
+  },
+  {
+   "seed": 2026121731,
+   "proposal": 79,
+   "P4 class": "impossible mod 2",
+   "P4 a": null,
+   "shifts used": [
+    0,
+    1,
+    -1
+   ],
+   "running gcd (after n(g), then each shift)": [
+    23182,
+    2,
+    2,
+    2
+   ],
+   "D_{0,1,-1}": 2,
+   "D even": true
+  },
+  {
+   "seed": 2026121731,
+   "proposal": 82,
+   "P4 class": "impossible mod 2",
+   "P4 a": null,
+   "shifts used": [
+    0,
+    1,
+    -1
+   ],
+   "running gcd (after n(g), then each shift)": [
+    23136,
+    2,
+    2,
+    2
+   ],
+   "D_{0,1,-1}": 2,
+   "D even": true
+  },
+  {
+   "seed": 2026121731,
+   "proposal": 83,
+   "P4 class": "impossible mod 2",
+   "P4 a": null,
+   "shifts used": [
+    0,
+    1,
+    -1
+   ],
+   "running gcd (after n(g), then each shift)": [
+    23129,
+    2,
+    2,
+    2
+   ],
+   "D_{0,1,-1}": 2,
+   "D even": true
+  },
+  {
+   "seed": 2026121731,
+   "proposal": 111,
+   "P4 class": "impossible mod 2",
+   "P4 a": null,
+   "shifts used": [
+    0,
+    1,
+    -1
+   ],
+   "running gcd (after n(g), then each shift)": [
+    23116,
+    2,
+    2,
+    2
+   ],
+   "D_{0,1,-1}": 2,
+   "D even": true
+  },
+  {
+   "seed": 2026121731,
+   "proposal": 152,
+   "P4 class": "impossible mod 2",
+   "P4 a": null,
+   "shifts used": [
+    0,
+    1,
+    -1
+   ],
+   "running gcd (after n(g), then each shift)": [
+    23211,
+    2,
+    2,
+    2
+   ],
+   "D_{0,1,-1}": 2,
+   "D even": true
+  },
+  {
+   "seed": 2026121731,
+   "proposal": 190,
+   "P4 class": "impossible mod 2",
+   "P4 a": null,
+   "shifts used": [
+    0,
+    1,
+    -1
+   ],
+   "running gcd (after n(g), then each shift)": [
+    23186,
+    8,
+    8,
+    8
+   ],
+   "D_{0,1,-1}": 8,
+   "D even": true
+  },
+  {
+   "seed": 2026121732,
+   "proposal": 5,
+   "P4 class": "impossible mod 2",
+   "P4 a": null,
+   "shifts used": [
+    0,
+    1,
+    -1
+   ],
+   "running gcd (after n(g), then each shift)": [
+    23112,
+    8,
+    8,
+    8
+   ],
+   "D_{0,1,-1}": 8,
+   "D even": true
+  },
+  {
+   "seed": 2026121734,
+   "proposal": 7,
+   "P4 class": "impossible mod 2",
+   "P4 a": null,
+   "shifts used": [
+    0,
+    1,
+    -1
+   ],
+   "running gcd (after n(g), then each shift)": [
+    23154,
+    2,
+    2,
+    2
+   ],
+   "D_{0,1,-1}": 2,
+   "D even": true
+  },
+  {
+   "seed": 2026121742,
+   "proposal": 40,
+   "P4 class": "impossible mod 2",
+   "P4 a": null,
+   "shifts used": [
+    0,
+    1,
+    -1
+   ],
+   "running gcd (after n(g), then each shift)": [
+    23173,
+    24578,
+    24578,
+    2
+   ],
+   "D_{0,1,-1}": 2,
+   "D even": true
+  },
+  {
+   "seed": 2026121742,
+   "proposal": 57,
+   "P4 class": "impossible mod 2",
+   "P4 a": null,
+   "shifts used": [
+    0,
+    1,
+    -1
+   ],
+   "running gcd (after n(g), then each shift)": [
+    23115,
+    2,
+    2,
+    2
+   ],
+   "D_{0,1,-1}": 2,
+   "D even": true
+  },
+  {
+   "seed": 2026121748,
+   "proposal": 29,
+   "P4 class": "impossible mod 2",
+   "P4 a": null,
+   "shifts used": [
+    0,
+    1,
+    -1
+   ],
+   "running gcd (after n(g), then each shift)": [
+    23170,
+    2,
+    2,
+    2
+   ],
+   "D_{0,1,-1}": 2,
+   "D even": true
+  },
+  {
+   "seed": 2026121751,
+   "proposal": 41,
+   "P4 class": "impossible mod 2",
+   "P4 a": null,
+   "shifts used": [
+    0,
+    1,
+    -1
+   ],
+   "running gcd (after n(g), then each shift)": [
+    23209,
+    2,
+    2,
+    2
+   ],
+   "D_{0,1,-1}": 2,
+   "D even": true
+  },
+  {
+   "seed": 2026121758,
+   "proposal": 18,
+   "P4 class": "impossible mod 2",
+   "P4 a": null,
+   "shifts used": [
+    0,
+    1,
+    -1
+   ],
+   "running gcd (after n(g), then each shift)": [
+    23167,
+    2,
+    2,
+    2
+   ],
+   "D_{0,1,-1}": 2,
+   "D even": true
+  },
+  {
+   "seed": 2026121759,
+   "proposal": 11,
+   "P4 class": "impossible mod 2",
+   "P4 a": null,
+   "shifts used": [
+    0,
+    1,
+    -1
+   ],
+   "running gcd (after n(g), then each shift)": [
+    23244,
+    2,
+    2,
+    2
+   ],
+   "D_{0,1,-1}": 2,
+   "D even": true
+  },
+  {
+   "seed": 2026121760,
+   "proposal": 25,
+   "P4 class": "solvable",
+   "P4 a": 1,
+   "shifts used": [
+    0,
+    1
+   ],
+   "running gcd (after n(g), then each shift)": [
+    23129,
+    114689,
+    1
+   ],
+   "D_{0,1,-1}": 1,
+   "D even": false
+  },
+  {
+   "seed": 2026121762,
+   "proposal": 8,
+   "P4 class": "solvable",
+   "P4 a": -1,
+   "shifts used": [
+    0,
+    1,
+    -1
+   ],
+   "running gcd (after n(g), then each shift)": [
+    23126,
+    12289,
+    12289,
+    1
+   ],
+   "D_{0,1,-1}": 1,
+   "D even": false
+  },
+  {
+   "seed": 2026121764,
+   "proposal": 28,
+   "P4 class": "impossible mod 2",
+   "P4 a": null,
+   "shifts used": [
+    0,
+    1,
+    -1
+   ],
+   "running gcd (after n(g), then each shift)": [
+    23163,
+    2,
+    2,
+    2
+   ],
+   "D_{0,1,-1}": 2,
+   "D even": true
+  },
+  {
+   "seed": 2026121767,
+   "proposal": 14,
+   "P4 class": "impossible mod 2",
+   "P4 a": null,
+   "shifts used": [
+    0,
+    1,
+    -1
+   ],
+   "running gcd (after n(g), then each shift)": [
+    23270,
+    8,
+    8,
+    8
+   ],
+   "D_{0,1,-1}": 8,
+   "D even": true
+  },
+  {
+   "seed": 2026121767,
+   "proposal": 26,
+   "P4 class": "impossible mod 2",
+   "P4 a": null,
+   "shifts used": [
+    0,
+    1,
+    -1
+   ],
+   "running gcd (after n(g), then each shift)": [
+    23053,
+    4,
+    4,
+    4
+   ],
+   "D_{0,1,-1}": 4,
+   "D even": true
+  },
+  {
+   "seed": 2026121767,
+   "proposal": 30,
+   "P4 class": "impossible mod 2",
+   "P4 a": null,
+   "shifts used": [
+    0,
+    1,
+    -1
+   ],
+   "running gcd (after n(g), then each shift)": [
+    23260,
+    4,
+    4,
+    4
+   ],
+   "D_{0,1,-1}": 4,
+   "D even": true
+  },
+  {
+   "seed": 2026121768,
+   "proposal": 36,
+   "P4 class": "solvable",
+   "P4 a": -1,
+   "shifts used": [
+    0,
+    1,
+    -1
+   ],
+   "running gcd (after n(g), then each shift)": [
+    23170,
+    12289,
+    12289,
+    1
+   ],
+   "D_{0,1,-1}": 1,
+   "D even": false
+  },
+  {
+   "seed": 2026121770,
+   "proposal": 28,
+   "P4 class": "impossible mod 2",
+   "P4 a": null,
+   "shifts used": [
+    0,
+    1,
+    -1
+   ],
+   "running gcd (after n(g), then each shift)": [
+    23105,
+    2,
+    2,
+    2
+   ],
+   "D_{0,1,-1}": 2,
+   "D even": true
+  },
+  {
+   "seed": 2026121771,
+   "proposal": 34,
+   "P4 class": "impossible mod 2",
+   "P4 a": null,
+   "shifts used": [
+    0,
+    1,
+    -1
+   ],
+   "running gcd (after n(g), then each shift)": [
+    23188,
+    2,
+    2,
+    2
+   ],
+   "D_{0,1,-1}": 2,
+   "D even": true
+  },
+  {
+   "seed": 2026121776,
+   "proposal": 21,
+   "P4 class": "impossible mod 2",
+   "P4 a": null,
+   "shifts used": [
+    0,
+    1,
+    -1
+   ],
+   "running gcd (after n(g), then each shift)": [
+    23128,
+    24578,
+    24578,
+    24578
+   ],
+   "D_{0,1,-1}": 24578,
+   "D even": true
+  },
+  {
+   "seed": 2026121778,
+   "proposal": 18,
+   "P4 class": "impossible mod 2",
+   "P4 a": null,
+   "shifts used": [
+    0,
+    1,
+    -1
+   ],
+   "running gcd (after n(g), then each shift)": [
+    23185,
+    2,
+    2,
+    2
+   ],
+   "D_{0,1,-1}": 2,
+   "D even": true
+  },
+  {
+   "seed": 2026121780,
+   "proposal": 3,
+   "P4 class": "impossible mod 2",
+   "P4 a": null,
+   "shifts used": [
+    0,
+    1,
+    -1
+   ],
+   "running gcd (after n(g), then each shift)": [
+    23214,
+    2,
+    2,
+    2
+   ],
+   "D_{0,1,-1}": 2,
+   "D even": true
+  },
+  {
+   "seed": 2026121780,
+   "proposal": 17,
+   "P4 class": "impossible mod 2",
+   "P4 a": null,
+   "shifts used": [
+    0,
+    1,
+    -1
+   ],
+   "running gcd (after n(g), then each shift)": [
+    23236,
+    2,
+    2,
+    2
+   ],
+   "D_{0,1,-1}": 2,
+   "D even": true
+  },
+  {
+   "seed": 2026121781,
+   "proposal": 25,
+   "P4 class": "impossible mod 2",
+   "P4 a": null,
+   "shifts used": [
+    0,
+    1,
+    -1
+   ],
+   "running gcd (after n(g), then each shift)": [
+    23208,
+    2,
+    2,
+    2
+   ],
+   "D_{0,1,-1}": 2,
+   "D even": true
+  },
+  {
+   "seed": 2026121783,
+   "proposal": 148,
+   "P4 class": "impossible mod 2",
+   "P4 a": null,
+   "shifts used": [
+    0,
+    1,
+    -1
+   ],
+   "running gcd (after n(g), then each shift)": [
+    23158,
+    32,
+    32,
+    32
+   ],
+   "D_{0,1,-1}": 32,
+   "D even": true
+  },
+  {
+   "seed": 2026121784,
+   "proposal": 34,
+   "P4 class": "impossible mod 2",
+   "P4 a": null,
+   "shifts used": [
+    0,
+    1,
+    -1
+   ],
+   "running gcd (after n(g), then each shift)": [
+    23132,
+    4,
+    4,
+    4
+   ],
+   "D_{0,1,-1}": 4,
+   "D even": true
+  },
+  {
+   "seed": 2026121785,
+   "proposal": 18,
+   "P4 class": "impossible mod 2",
+   "P4 a": null,
+   "shifts used": [
+    0,
+    1,
+    -1
+   ],
+   "running gcd (after n(g), then each shift)": [
+    23202,
+    2,
+    2,
+    2
+   ],
+   "D_{0,1,-1}": 2,
+   "D even": true
+  },
+  {
+   "seed": 2026121791,
+   "proposal": 46,
+   "P4 class": "impossible mod 2",
+   "P4 a": null,
+   "shifts used": [
+    0,
+    1,
+    -1
+   ],
+   "running gcd (after n(g), then each shift)": [
+    23188,
+    2,
+    2,
+    2
+   ],
+   "D_{0,1,-1}": 2,
+   "D even": true
+  },
+  {
+   "seed": 2026121791,
+   "proposal": 56,
+   "P4 class": "solvable",
+   "P4 a": 1,
+   "shifts used": [
+    0,
+    1
+   ],
+   "running gcd (after n(g), then each shift)": [
+    23168,
+    12289,
+    1
+   ],
+   "D_{0,1,-1}": 1,
+   "D even": false
+  },
+  {
+   "seed": 2026121793,
+   "proposal": 8,
+   "P4 class": "impossible mod 2",
+   "P4 a": null,
+   "shifts used": [
+    0,
+    1,
+    -1
+   ],
+   "running gcd (after n(g), then each shift)": [
+    23230,
+    8,
+    8,
+    8
+   ],
+   "D_{0,1,-1}": 8,
+   "D even": true
+  },
+  {
+   "seed": 2026121795,
+   "proposal": 11,
+   "P4 class": "impossible mod 2",
+   "P4 a": null,
+   "shifts used": [
+    0,
+    1,
+    -1
+   ],
+   "running gcd (after n(g), then each shift)": [
+    23139,
+    2,
+    2,
+    2
+   ],
+   "D_{0,1,-1}": 2,
+   "D even": true
+  },
+  {
+   "seed": 2026121795,
+   "proposal": 109,
+   "P4 class": "impossible mod 2",
+   "P4 a": null,
+   "shifts used": [
+    0,
+    1,
+    -1
+   ],
+   "running gcd (after n(g), then each shift)": [
+    23226,
+    2,
+    2,
+    2
+   ],
+   "D_{0,1,-1}": 2,
+   "D even": true
+  },
+  {
+   "seed": 2026121798,
+   "proposal": 26,
+   "P4 class": "impossible mod 2",
+   "P4 a": null,
+   "shifts used": [
+    0,
+    1,
+    -1
+   ],
+   "running gcd (after n(g), then each shift)": [
+    23252,
+    2,
+    2,
+    2
+   ],
+   "D_{0,1,-1}": 2,
+   "D even": true
+  },
+  {
+   "seed": 2026121799,
+   "proposal": 8,
+   "P4 class": "impossible mod 2",
+   "P4 a": null,
+   "shifts used": [
+    0,
+    1,
+    -1
+   ],
+   "running gcd (after n(g), then each shift)": [
+    23129,
+    2,
+    2,
+    2
+   ],
+   "D_{0,1,-1}": 2,
+   "D even": true
+  },
+  {
+   "seed": 2026121802,
+   "proposal": 14,
+   "P4 class": "impossible mod 2",
+   "P4 a": null,
+   "shifts used": [
+    0,
+    1,
+    -1
+   ],
+   "running gcd (after n(g), then each shift)": [
+    23238,
+    4,
+    4,
+    4
+   ],
+   "D_{0,1,-1}": 4,
+   "D even": true
+  },
+  {
+   "seed": 2026121804,
+   "proposal": 12,
+   "P4 class": "impossible mod 2",
+   "P4 a": null,
+   "shifts used": [
+    0,
+    1,
+    -1
+   ],
+   "running gcd (after n(g), then each shift)": [
+    23113,
+    8,
+    8,
+    8
+   ],
+   "D_{0,1,-1}": 8,
+   "D even": true
+  },
+  {
+   "seed": 2026121812,
+   "proposal": 1,
+   "P4 class": "impossible mod 2",
+   "P4 a": null,
+   "shifts used": [
+    0,
+    1,
+    -1
+   ],
+   "running gcd (after n(g), then each shift)": [
+    23197,
+    8,
+    8,
+    8
+   ],
+   "D_{0,1,-1}": 8,
+   "D even": true
+  },
+  {
+   "seed": 2026121812,
+   "proposal": 19,
+   "P4 class": "impossible mod 2",
+   "P4 a": null,
+   "shifts used": [
+    0,
+    1,
+    -1
+   ],
+   "running gcd (after n(g), then each shift)": [
+    23154,
+    2,
+    2,
+    2
+   ],
+   "D_{0,1,-1}": 2,
+   "D even": true
+  },
+  {
+   "seed": 2026121816,
+   "proposal": 15,
+   "P4 class": "impossible mod 2",
+   "P4 a": null,
+   "shifts used": [
+    0,
+    1,
+    -1
+   ],
+   "running gcd (after n(g), then each shift)": [
+    23158,
+    4,
+    4,
+    4
+   ],
+   "D_{0,1,-1}": 4,
+   "D even": true
+  },
+  {
+   "seed": 2026121819,
+   "proposal": 31,
+   "P4 class": "impossible mod 2",
+   "P4 a": null,
+   "shifts used": [
+    0,
+    1,
+    -1
+   ],
+   "running gcd (after n(g), then each shift)": [
+    23060,
+    2,
+    2,
+    2
+   ],
+   "D_{0,1,-1}": 2,
+   "D even": true
+  },
+  {
+   "seed": 2026121822,
+   "proposal": 7,
+   "P4 class": "impossible mod 2",
+   "P4 a": null,
+   "shifts used": [
+    0,
+    1,
+    -1
+   ],
+   "running gcd (after n(g), then each shift)": [
+    23258,
+    2,
+    2,
+    2
+   ],
+   "D_{0,1,-1}": 2,
+   "D even": true
+  },
+  {
+   "seed": 2026121822,
+   "proposal": 8,
+   "P4 class": "impossible mod 2",
+   "P4 a": null,
+   "shifts used": [
+    0,
+    1,
+    -1
+   ],
+   "running gcd (after n(g), then each shift)": [
+    23236,
+    2,
+    2,
+    2
+   ],
+   "D_{0,1,-1}": 2,
+   "D even": true
+  },
+  {
+   "seed": 2026121822,
+   "proposal": 19,
+   "P4 class": "impossible mod 2",
+   "P4 a": null,
+   "shifts used": [
+    0,
+    1,
+    -1
+   ],
+   "running gcd (after n(g), then each shift)": [
+    23235,
+    2,
+    2,
+    2
+   ],
+   "D_{0,1,-1}": 2,
+   "D even": true
+  },
+  {
+   "seed": 2026121822,
+   "proposal": 29,
+   "P4 class": "solvable",
+   "P4 a": 1,
+   "shifts used": [
+    0,
+    1
+   ],
+   "running gcd (after n(g), then each shift)": [
+    23206,
+    151019521,
+    1
+   ],
+   "D_{0,1,-1}": 1,
+   "D even": false
+  },
+  {
+   "seed": 2026121823,
+   "proposal": 127,
+   "P4 class": "impossible mod 2",
+   "P4 a": null,
+   "shifts used": [
+    0,
+    1,
+    -1
+   ],
+   "running gcd (after n(g), then each shift)": [
+    23252,
+    2,
+    2,
+    2
+   ],
+   "D_{0,1,-1}": 2,
+   "D even": true
+  },
+  {
+   "seed": 2026121824,
+   "proposal": 61,
+   "P4 class": "impossible mod 2",
+   "P4 a": null,
+   "shifts used": [
+    0,
+    1,
+    -1
+   ],
+   "running gcd (after n(g), then each shift)": [
+    23201,
+    4,
+    4,
+    4
+   ],
+   "D_{0,1,-1}": 4,
+   "D even": true
+  },
+  {
+   "seed": 2026121826,
+   "proposal": 38,
+   "P4 class": "solvable",
+   "P4 a": 1,
+   "shifts used": [
+    0,
+    1
+   ],
+   "running gcd (after n(g), then each shift)": [
+    23195,
+    12289,
+    1
+   ],
+   "D_{0,1,-1}": 1,
+   "D even": false
+  },
+  {
+   "seed": 2026121828,
+   "proposal": 23,
+   "P4 class": "impossible mod 2",
+   "P4 a": null,
+   "shifts used": [
+    0,
+    1,
+    -1
+   ],
+   "running gcd (after n(g), then each shift)": [
+    23223,
+    2,
+    2,
+    2
+   ],
+   "D_{0,1,-1}": 2,
+   "D even": true
+  },
+  {
+   "seed": 2026121846,
+   "proposal": 13,
+   "P4 class": "impossible mod 2",
+   "P4 a": null,
+   "shifts used": [
+    0,
+    1,
+    -1
+   ],
+   "running gcd (after n(g), then each shift)": [
+    23165,
+    2,
+    2,
+    2
+   ],
+   "D_{0,1,-1}": 2,
+   "D even": true
+  },
+  {
+   "seed": 2026121849,
+   "proposal": 10,
+   "P4 class": "impossible mod 2",
+   "P4 a": null,
+   "shifts used": [
+    0,
+    1,
+    -1
+   ],
+   "running gcd (after n(g), then each shift)": [
+    23161,
+    2,
+    2,
+    2
+   ],
+   "D_{0,1,-1}": 2,
+   "D even": true
+  },
+  {
+   "seed": 2026121849,
+   "proposal": 49,
+   "P4 class": "impossible mod 2",
+   "P4 a": null,
+   "shifts used": [
+    0,
+    1,
+    -1
+   ],
+   "running gcd (after n(g), then each shift)": [
+    23123,
+    2,
+    2,
+    2
+   ],
+   "D_{0,1,-1}": 2,
+   "D even": true
+  },
+  {
+   "seed": 2026121851,
+   "proposal": 65,
+   "P4 class": "impossible mod 2",
+   "P4 a": null,
+   "shifts used": [
+    0,
+    1,
+    -1
+   ],
+   "running gcd (after n(g), then each shift)": [
+    23106,
+    8,
+    8,
+    8
+   ],
+   "D_{0,1,-1}": 8,
+   "D even": true
+  },
+  {
+   "seed": 2026121858,
+   "proposal": 2,
+   "P4 class": "solvable",
+   "P4 a": 1,
+   "shifts used": [
+    0,
+    1
+   ],
+   "running gcd (after n(g), then each shift)": [
+    23187,
+    147457,
+    1
+   ],
+   "D_{0,1,-1}": 1,
+   "D even": false
+  },
+  {
+   "seed": 2026121862,
+   "proposal": 4,
+   "P4 class": "impossible mod 2",
+   "P4 a": null,
+   "shifts used": [
+    0,
+    1,
+    -1
+   ],
+   "running gcd (after n(g), then each shift)": [
+    23148,
+    2,
+    2,
+    2
+   ],
+   "D_{0,1,-1}": 2,
+   "D even": true
+  },
+  {
+   "seed": 2026121863,
+   "proposal": 21,
+   "P4 class": "impossible mod 2",
+   "P4 a": null,
+   "shifts used": [
+    0,
+    1,
+    -1
+   ],
+   "running gcd (after n(g), then each shift)": [
+    23227,
+    4,
+    4,
+    4
+   ],
+   "D_{0,1,-1}": 4,
+   "D even": true
+  },
+  {
+   "seed": 2026121863,
+   "proposal": 27,
+   "P4 class": "impossible mod 2",
+   "P4 a": null,
+   "shifts used": [
+    0,
+    1,
+    -1
+   ],
+   "running gcd (after n(g), then each shift)": [
+    23157,
+    2,
+    2,
+    2
+   ],
+   "D_{0,1,-1}": 2,
+   "D even": true
+  },
+  {
+   "seed": 2026121870,
+   "proposal": 15,
+   "P4 class": "impossible mod 2",
+   "P4 a": null,
+   "shifts used": [
+    0,
+    1,
+    -1
+   ],
+   "running gcd (after n(g), then each shift)": [
+    23195,
+    2,
+    2,
+    2
+   ],
+   "D_{0,1,-1}": 2,
+   "D even": true
+  },
+  {
+   "seed": 2026121878,
+   "proposal": 50,
+   "P4 class": "impossible mod 2",
+   "P4 a": null,
+   "shifts used": [
+    0,
+    1,
+    -1
+   ],
+   "running gcd (after n(g), then each shift)": [
+    23174,
+    2,
+    2,
+    2
+   ],
+   "D_{0,1,-1}": 2,
+   "D even": true
+  },
+  {
+   "seed": 2026121878,
+   "proposal": 90,
+   "P4 class": "impossible mod 2",
+   "P4 a": null,
+   "shifts used": [
+    0,
+    1,
+    -1
+   ],
+   "running gcd (after n(g), then each shift)": [
+    23109,
+    24578,
+    2,
+    2
+   ],
+   "D_{0,1,-1}": 2,
+   "D even": true
+  },
+  {
+   "seed": 2026121884,
+   "proposal": 14,
+   "P4 class": "impossible mod 2",
+   "P4 a": null,
+   "shifts used": [
+    0,
+    1,
+    -1
+   ],
+   "running gcd (after n(g), then each shift)": [
+    23129,
+    2,
+    2,
+    2
+   ],
+   "D_{0,1,-1}": 2,
+   "D even": true
+  },
+  {
+   "seed": 2026121888,
+   "proposal": 2,
+   "P4 class": "impossible mod 2",
+   "P4 a": null,
+   "shifts used": [
+    0,
+    1,
+    -1
+   ],
+   "running gcd (after n(g), then each shift)": [
+    23209,
+    2,
+    2,
+    2
+   ],
+   "D_{0,1,-1}": 2,
+   "D even": true
+  },
+  {
+   "seed": 2026121889,
+   "proposal": 56,
+   "P4 class": "solvable",
+   "P4 a": 1,
+   "shifts used": [
+    0,
+    1
+   ],
+   "running gcd (after n(g), then each shift)": [
+    23099,
+    12289,
+    1
+   ],
+   "D_{0,1,-1}": 1,
+   "D even": false
+  },
+  {
+   "seed": 2026121891,
+   "proposal": 12,
+   "P4 class": "impossible mod 2",
+   "P4 a": null,
+   "shifts used": [
+    0,
+    1,
+    -1
+   ],
+   "running gcd (after n(g), then each shift)": [
+    23158,
+    2,
+    2,
+    2
+   ],
+   "D_{0,1,-1}": 2,
+   "D even": true
+  },
+  {
+   "seed": 2026121893,
+   "proposal": 47,
+   "P4 class": "impossible mod 2",
+   "P4 a": null,
+   "shifts used": [
+    0,
+    1,
+    -1
+   ],
+   "running gcd (after n(g), then each shift)": [
+    23172,
+    2,
+    2,
+    2
+   ],
+   "D_{0,1,-1}": 2,
+   "D even": true
+  },
+  {
+   "seed": 2026121893,
+   "proposal": 50,
+   "P4 class": "impossible mod 2",
+   "P4 a": null,
+   "shifts used": [
+    0,
+    1,
+    -1
+   ],
+   "running gcd (after n(g), then each shift)": [
+    23236,
+    2,
+    2,
+    2
+   ],
+   "D_{0,1,-1}": 2,
+   "D even": true
+  },
+  {
+   "seed": 2026121893,
+   "proposal": 72,
+   "P4 class": "impossible mod 2",
+   "P4 a": null,
+   "shifts used": [
+    0,
+    1,
+    -1
+   ],
+   "running gcd (after n(g), then each shift)": [
+    23146,
+    2,
+    2,
+    2
+   ],
+   "D_{0,1,-1}": 2,
+   "D even": true
+  },
+  {
+   "seed": 2026121894,
+   "proposal": 5,
+   "P4 class": "impossible mod 2",
+   "P4 a": null,
+   "shifts used": [
+    0,
+    1,
+    -1
+   ],
+   "running gcd (after n(g), then each shift)": [
+    23174,
+    2,
+    2,
+    2
+   ],
+   "D_{0,1,-1}": 2,
+   "D even": true
+  },
+  {
+   "seed": 2026121894,
+   "proposal": 12,
+   "P4 class": "solvable",
+   "P4 a": 1,
+   "shifts used": [
+    0,
+    1
+   ],
+   "running gcd (after n(g), then each shift)": [
+    23212,
+    12289,
+    1
+   ],
+   "D_{0,1,-1}": 1,
+   "D even": false
+  },
+  {
+   "seed": 2026121894,
+   "proposal": 115,
+   "P4 class": "impossible mod 2",
+   "P4 a": null,
+   "shifts used": [
+    0,
+    1,
+    -1
+   ],
+   "running gcd (after n(g), then each shift)": [
+    23154,
+    2,
+    2,
+    2
+   ],
+   "D_{0,1,-1}": 2,
+   "D even": true
+  },
+  {
+   "seed": 2026121896,
+   "proposal": 8,
+   "P4 class": "impossible mod 2",
+   "P4 a": null,
+   "shifts used": [
+    0,
+    1,
+    -1
+   ],
+   "running gcd (after n(g), then each shift)": [
+    23133,
+    2,
+    2,
+    2
+   ],
+   "D_{0,1,-1}": 2,
+   "D even": true
+  },
+  {
+   "seed": 2026121896,
+   "proposal": 47,
+   "P4 class": "solvable",
+   "P4 a": -1,
+   "shifts used": [
+    0,
+    1,
+    -1
+   ],
+   "running gcd (after n(g), then each shift)": [
+    23157,
+    12289,
+    12289,
+    1
+   ],
+   "D_{0,1,-1}": 1,
+   "D even": false
+  },
+  {
+   "seed": 2026121896,
+   "proposal": 180,
+   "P4 class": "impossible mod 2",
+   "P4 a": null,
+   "shifts used": [
+    0,
+    1,
+    -1
+   ],
+   "running gcd (after n(g), then each shift)": [
+    23141,
+    2,
+    2,
+    2
+   ],
+   "D_{0,1,-1}": 2,
+   "D even": true
+  }
+ ]
+}

@@ -1,0 +1,130 @@
+{
+ "n = 2, coefficients in [-6, 6], exhaustive": {
+  "pairs": 28561,
+  "coprime": 18904,
+  "D_{0..n-1} = 1 <=> coprime: mismatches": 0,
+  "coprime pairs with D_K > 1, by K": {
+   "{0}": 1216,
+   "{0,1}": 0,
+   "{0,1,-1}": 0
+  },
+  "non-coprime pairs with D_K = 1, by K (must be 0)": {
+   "{0}": 0,
+   "{0,1}": 0,
+   "{0,1,-1}": 0
+  }
+ },
+ "n = 4, coefficients in [-2, 2], exhaustive": {
+  "pairs": 390625,
+  "coprime": 280304,
+  "D_{0..n-1} = 1 <=> coprime: mismatches": 0,
+  "coprime pairs with D_K > 1, by K": {
+   "{0}": 20992,
+   "{0,1}": 1280,
+   "{0,1,-1}": 320
+  },
+  "non-coprime pairs with D_K = 1, by K (must be 0)": {
+   "{0}": 0,
+   "{0,1}": 0,
+   "{0,1,-1}": 0
+  }
+ },
+ "n = 8, 20000 random pairs, coefficients in [-3, 3]": {
+  "pairs": 20000,
+  "coprime": 14498,
+  "D_{0..n-1} = 1 <=> coprime: mismatches": 0,
+  "coprime pairs with D_K > 1, by K": {
+   "{0}": 2057,
+   "{0,1}": 581,
+   "{0,1,-1}": 142
+  },
+  "non-coprime pairs with D_K = 1, by K (must be 0)": {
+   "{0}": 0,
+   "{0,1}": 0,
+   "{0,1,-1}": 0
+  }
+ },
+ "tightness, n = 4, p = 17": {
+  "f": [
+   25,
+   5,
+   2,
+   5
+  ],
+  "g": [
+   5,
+   8,
+   -1,
+   -2
+  ],
+  "coprime (lattice index 1)": true,
+  "D_{0..n-2} mod p": 0,
+  "D_{0..n-1}": 1
+ },
+ "tightness, n = 8, p = 17": {
+  "f": [
+   6,
+   -6,
+   5,
+   8,
+   2,
+   8,
+   5,
+   -6
+  ],
+  "g": [
+   3,
+   -5,
+   4,
+   7,
+   8,
+   -3,
+   -1,
+   -6
+  ],
+  "coprime (lattice index 1)": true,
+  "D_{0..n-2} mod p": 0,
+  "D_{0..n-1}": 1
+ },
+ "tightness, n = 16, p = 97": {
+  "f": [
+   42,
+   4,
+   34,
+   31,
+   40,
+   18,
+   -43,
+   7,
+   -11,
+   7,
+   -43,
+   18,
+   40,
+   31,
+   34,
+   4
+  ],
+  "g": [
+   7,
+   21,
+   25,
+   39,
+   -9,
+   17,
+   11,
+   -10,
+   -35,
+   23,
+   32,
+   15,
+   4,
+   14,
+   -48,
+   26
+  ],
+  "coprime (lattice index 1)": true,
+  "D_{0..n-2} mod p": 0,
+  "D_{0..n-1}": 1
+ }
+}

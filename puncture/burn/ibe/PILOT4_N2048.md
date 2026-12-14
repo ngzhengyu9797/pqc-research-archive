@@ -103,16 +103,18 @@ first 14 buckets, geometric bounds for the rest, lower bound on the normaliser),
 
 | Payload | Pool payload | Forward, one identity | Any of 131,072 slots, after transfer | Astra |
 |---|---|---|---|---|
-| 3,856 B | 482 MiB | −153.21 | **−135.91** | < −134 |
-| 3,872 B | 484 MiB | −217.39 | **−199.97** | < −198 |
+| 3,856 B | 482 MiB | −153.20 | **−135.90** | < −134 |
+| 3,872 B | 484 MiB | −217.39 | **−199.96** | < −198 |
 | 3,904 B | 488 MiB | −374.85 | **−357.12** | < −355 |
-| 3,968 B | 496 MiB | −794.67 | **−776.12** | < −774 |
+| 3,968 B | 496 MiB | −794.66 | **−776.11** | < −774 |
 
-All four of Astra's figures are implied by mine (mine are 1.9 to 2.1 bits smaller). A non-rigorous cross-check with the
+All four of Astra's figures are implied by mine (mine are 1.9 to 2.1 bits smaller). *Corrected after the tag (Astra): the
+pinned table rounded three entries to nearest (−135.91, −199.97, −776.12; forward −153.21, −794.67); an upper bound must be
+rounded up, as it now is. The 3,904 B row was already safe.* A non-rigorous cross-check with the
 exact law of S (fixed-point polynomial powering) gives −380.49 for the forward one-identity figure at 3,904 B, so the
 Chernoff step loses about 5.6 bits there. At q = 8,380,417 (configuration 3) the same payload gives −1,778. Mean code length before byte
-padding: ≤ 3,777.43 B predicted; payloads measured on 64 keys average 3,777.84 B (max 3,789 B), consistent with about half
-a byte of padding *(corrected after the tag: 3,777.43 is not a bound on the padded mean)*.
+padding: ≤ 3,777.44 B predicted (3,777.4327); payloads measured on 64 keys average 3,777.84 B (max 3,789 B), consistent with about half
+a byte of padding *(corrected after the tag: this is not a bound on the padded mean)*.
 
 **Limits.** Conditional on the transfer premises; the union bound treats the pool size as exactly 131,072. The bound is on
 the honest pool generator only. Overflow is handled explicitly in the prototype (section 5), not assumed away.
