@@ -64,3 +64,15 @@ No subset S ever certified a non-coprime pair (it cannot, by ⇐).
 - Astra's refusal-rate enclosure (3.0226–3.0230% before the norm filter) and its prime enumeration are **not** checked here.
 - `openai/math` at `0a7d702` exists and contains the December 12 release named by Astra (checked: the commit, `history.md`,
   `lean/docs/384.md`). I have not read the manuscripts or built the Lean proofs, and nothing in this note uses them.
+
+## 5. Comparison with Astra's note (received after this note was committed at `420a045`)
+
+Astra's `math-note.md` §1 states the same theorem with the same proof (per-prime avoidance, min(p, N) ≥ r via the 2-adic
+order); I find no step that fails, and the two derivations agree. Differences:
+- Astra adds a constructive consequence (Bézout combination of norms and adjugates gives fU + gV = 1). Not checked by running it.
+- The tightness examples of section 2 are not in Astra's note.
+- Astra's 12-case result (shift −1 needed in 4, +1 in 8) equals section 3's.
+- `prime_model.py` rerun here: output identical to `prime_model.txt` (enclosures 0.0302263–0.0302295 at both q). This
+  reproduces the arithmetic only. The analytic steps of Astra's §3 (Fourier estimate, Bonferroni comparison, large-prime
+  tails) are **not** reviewed here; the local value b_12289 = 0.0235525 is confirmed from the formula.
+- The law in Astra's §3 is the ideal rounded-normal proposal before the norm filter; P4's 12/311 is after it. Not comparable.

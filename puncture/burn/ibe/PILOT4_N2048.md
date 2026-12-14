@@ -208,7 +208,9 @@ Astra's comparison with reusable-key ML-KEM-768 was not rerun (OpenSSL 3.0.2 her
 (a reusable key decrypts the same ciphertext again) is not in question.
 
 **Consequences of the specification, visible in the tests.**
-- Any 6,688-byte string burns four slots. S/4 junk strings spend the whole pool; altering v or the tag of an intercepted
+- Any 6,688-byte string burns four slots. S/4 strings spend the whole pool if their four-slot sets are
+  disjoint (corrected after the tag, Astra: arbitrary strings overlap; 32,768 uniform four-subsets spend 63.21% of 131,072
+  slots in expectation); altering v or the tag of an intercepted
   ciphertext spends exactly its slots. This is §2's rule "erase all four whether or not any matched", needed by the outer
   theorem; availability against an active sender is not a property of the scheme.
 - A crash between steps 3 and 6 loses the message: the slots are burnt and K was never released (at most once, not exactly once).
