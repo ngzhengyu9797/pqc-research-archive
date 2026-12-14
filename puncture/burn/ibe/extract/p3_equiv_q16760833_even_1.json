@@ -1,0 +1,139 @@
+{
+ "mode": "equiv",
+ "N": 2048,
+ "q": 16760833,
+ "eta": 1.298280334344292,
+ "generator": "P2 (exact reduction at every degree)",
+ "setup": "P3 (n2048_p3: cabs_hi, classify)",
+ "key": "even_1",
+ "pinned cabs_hi": {
+  "exception": "ComplexResult",
+  "message": "square root of a negative number",
+  "where": "libmpf.py:1794 raise ComplexResult(\"square root of a negative number\")",
+  "class": "arithmetic exception"
+ },
+ "P3 cabs_hi": {
+  "class": "certified",
+  "cert": {
+   "C0": true,
+   "C1": true,
+   "C2": true,
+   "C3": true,
+   "width_relerr_log2": -45.55650711048124,
+   "centre_bound_log2": -27.580822968196824
+  },
+  "reports": [
+   {
+    "shift_c": 0,
+    "prec_bits": 320,
+    "fG-gF=q_exact": true,
+    "||(f,g)||^2 / T": [
+     0.9885198928909245,
+     0.9885198928909245
+    ],
+    "q^2 mean(1/w) / T": [
+     0.9155076916171934,
+     0.9155076916171934
+    ],
+    "mean(w) vs integer norm, abs enclosure width": 1.2928588550208093e-86,
+    "C1_exact_norm_test": true,
+    "gs_norm_binary64/T": 0.9885198928909245,
+    "pinned_test_passes": true,
+    "gs_norm_binary64_relerr_log2": -300.0,
+    "w/q min, max": [
+     0.08954672202042789,
+     5.380246443837906
+    ],
+    "w max/min log2": 5.9088878257954836,
+    "Babai k: max |coefficient|": 0.4998831090825094,
+    "Babai k: max |k(z_j)|": 24.36742095940362,
+    "kappa max log2": 11.430899491835468,
+    "root D11 vs q^2/w: max rel enclosure": 1.6387959950753242e-90,
+    "leaf enclosure rel width max log2": -297.74688217301684,
+    "binary64 leaf (squared norm) relerr max log2": -44.551678919281144,
+    "binary64 width relerr max log2": -45.55650711048124,
+    "min width - SIGMIN": 0.007517294075486625,
+    "STOP - max width": 0.01031523364701159,
+    "C2_tree_test": true,
+    "certified": true
+   },
+   {
+    "eps_w max / u": 6.538715401168562,
+    "c(N) / u": 6.889050633159532,
+    "rho(N) / u": 83.01966898686317,
+    "root: max |L10|": 24.36742095940362,
+    "root: max |L10' - L10| log2": -41.79026586397226,
+    "gain root": 34.798632963018555,
+    "max |f(z_j)|": 7738.58592299412,
+    "max |F(z_j)|": 106981.87980293688,
+    "basis FFT error log2 (f, F)": [
+     -36.95017170211058,
+     -32.887474234754535
+    ],
+    "all nodes: max |L10' - L10| log2": -39.10137435957726,
+    "max |L10| by node size": {
+     "2": 0.02952173583823122,
+     "4": 0.10402126986120566,
+     "8": 0.09175745219277937,
+     "16": 0.17449680802273493,
+     "32": 0.27200590770734684,
+     "64": 0.5012817801366338,
+     "128": 0.7582755353842339,
+     "256": 0.837590065326429,
+     "512": 0.9382984433697917,
+     "1024": 1.6382016915416636e-90,
+     "2048": 24.36742095940362
+    },
+    "reduced": {
+     "||t0||, ||t1|| bound log2": [
+      4.5,
+      4.5
+     ],
+     "target error bound log2 (t0, t1)": [
+      -42.107344803077204,
+      -42.107344803077204
+     ],
+     "centre error bound log2": -27.580822968196824,
+     "bound / 2^-23": 0.0417863927372698,
+     "bound (upper endpoint, hex of binary64 rounded up)": "0x1.56506ac72e2abp-28",
+     "|mu'| bound log2": 15.575003532327866,
+     "largest intermediate norm log2": 15.587105767407582,
+     "largest single terms (node size, operation, log2)": [
+      [
+       512,
+       "stored L10 error * residual",
+       -28.051727487463936
+      ],
+      [
+       2048,
+       "stored L10 error * residual",
+       -29.49758364112753
+      ],
+      [
+       2048,
+       "L10 * (error of merged z1)",
+       -29.708257884911685
+      ],
+      [
+       256,
+       "stored L10 error * residual",
+       -29.793932517251086
+      ],
+      [
+       512,
+       "L10 * (error of merged z1)",
+       -30.570362866746372
+      ],
+      [
+       256,
+       "L10 * (error of merged z1)",
+       -31.098153086146255
+      ]
+     ],
+     "C3": true
+    }
+   }
+  ]
+ },
+ "identical records (class, verdicts, every reported number)": false
+}

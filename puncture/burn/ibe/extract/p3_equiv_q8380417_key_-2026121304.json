@@ -1,0 +1,256 @@
+{
+ "mode": "equiv",
+ "N": 2048,
+ "q": 8380417,
+ "eta": 1.298280334344292,
+ "generator": "P2 (exact reduction at every degree)",
+ "setup": "P3 (n2048_p3: cabs_hi, classify)",
+ "key": "key_-2026121304",
+ "pinned cabs_hi": {
+  "class": "certified",
+  "cert": {
+   "C0": true,
+   "C1": true,
+   "C2": true,
+   "C3": true,
+   "width_relerr_log2": -44.357898039497556,
+   "centre_bound_log2": -26.41790253697074
+  },
+  "reports": [
+   {
+    "shift_c": 0,
+    "prec_bits": 320,
+    "fG-gF=q_exact": true,
+    "||(f,g)||^2 / T": [
+     0.9833376710134092,
+     0.9833376710134092
+    ],
+    "q^2 mean(1/w) / T": [
+     0.9980413377674388,
+     0.9980413377674388
+    ],
+    "mean(w) vs integer norm, abs enclosure width": 7.9409495894656025e-87,
+    "C1_exact_norm_test": true,
+    "gs_norm_binary64/T": 0.9980413377674399,
+    "pinned_test_passes": true,
+    "gs_norm_binary64_relerr_log2": -49.67614924440614,
+    "w/q min, max": [
+     0.054819212700868494,
+     6.851079565461777
+    ],
+    "w max/min log2": 6.965505921116398,
+    "Babai k: max |coefficient|": 0.499913582021643,
+    "Babai k: max |k(z_j)|": 33.051682050056954,
+    "kappa max log2": 15.412187167633899,
+    "root D11 vs q^2/w: max rel enclosure": 1.9632375241416364e-89,
+    "leaf enclosure rel width max log2": -295.8434714655807,
+    "binary64 leaf (squared norm) relerr max log2": -43.35566944254531,
+    "binary64 width relerr max log2": -44.357898039497556,
+    "min width - SIGMIN": 0.0012736269711637327,
+    "STOP - max width": 0.0018258095923431306,
+    "C2_tree_test": true,
+    "certified": true
+   },
+   {
+    "eps_w max / u": 6.538715401168562,
+    "c(N) / u": 6.889050633159532,
+    "rho(N) / u": 83.01966898686317,
+    "root: max |L10|": 33.051682050056954,
+    "root: max |L10' - L10| log2": -40.50502608433128,
+    "gain root": 95.96136083767769,
+    "max |f(z_j)|": 6816.4866292825845,
+    "max |F(z_j)|": 218278.92889245375,
+    "basis FFT error log2 (f, F)": [
+     -37.093067091908175,
+     -32.77034510603924
+    ],
+    "all nodes: max |L10' - L10| log2": -38.362713144262,
+    "max |L10| by node size": {
+     "2": 0.12601568784852335,
+     "4": 0.11178044650211949,
+     "8": 0.11435919933400598,
+     "16": 0.17008241821782458,
+     "32": 0.24676186252798163,
+     "64": 0.4461482481778724,
+     "128": 0.672863388030379,
+     "256": 0.7107008323203633,
+     "512": 0.8746005498922361,
+     "1024": 0.9670663772456026,
+     "2048": 33.051682050056954
+    },
+    "reduced": {
+     "||t0||, ||t1|| bound log2": [
+      4.5,
+      4.5
+     ],
+     "target error bound log2 (t0, t1)": [
+      -42.107344803077204,
+      -42.107344803077204
+     ],
+     "centre error bound log2": -26.41790253697074,
+     "bound / 2^-23": 0.09356400729207186,
+     "bound (upper endpoint, hex of binary64 rounded up)": "0x1.7f3cf8f66f38ep-27",
+     "|mu'| bound log2": 16.216594107155167,
+     "largest intermediate norm log2": 16.218281841988365,
+     "largest single terms (node size, operation, log2)": [
+      [
+       1024,
+       "stored L10 error * residual",
+       -26.931095629911493
+      ],
+      [
+       2048,
+       "stored L10 error * residual",
+       -27.776340011636247
+      ],
+      [
+       512,
+       "stored L10 error * residual",
+       -28.78672677053285
+      ],
+      [
+       2048,
+       "L10 * (error of merged z1)",
+       -28.834641324293806
+      ],
+      [
+       256,
+       "stored L10 error * residual",
+       -28.92794468021198
+      ],
+      [
+       1024,
+       "L10 * (error of merged z1)",
+       -29.541524992098584
+      ]
+     ],
+     "C3": true
+    }
+   }
+  ]
+ },
+ "P3 cabs_hi": {
+  "class": "certified",
+  "cert": {
+   "C0": true,
+   "C1": true,
+   "C2": true,
+   "C3": true,
+   "width_relerr_log2": -44.357898039497556,
+   "centre_bound_log2": -26.41790253697074
+  },
+  "reports": [
+   {
+    "shift_c": 0,
+    "prec_bits": 320,
+    "fG-gF=q_exact": true,
+    "||(f,g)||^2 / T": [
+     0.9833376710134092,
+     0.9833376710134092
+    ],
+    "q^2 mean(1/w) / T": [
+     0.9980413377674388,
+     0.9980413377674388
+    ],
+    "mean(w) vs integer norm, abs enclosure width": 7.9409495894656025e-87,
+    "C1_exact_norm_test": true,
+    "gs_norm_binary64/T": 0.9980413377674399,
+    "pinned_test_passes": true,
+    "gs_norm_binary64_relerr_log2": -49.67614924440614,
+    "w/q min, max": [
+     0.054819212700868494,
+     6.851079565461777
+    ],
+    "w max/min log2": 6.965505921116398,
+    "Babai k: max |coefficient|": 0.499913582021643,
+    "Babai k: max |k(z_j)|": 33.051682050056954,
+    "kappa max log2": 15.412187167633899,
+    "root D11 vs q^2/w: max rel enclosure": 1.9632375241416364e-89,
+    "leaf enclosure rel width max log2": -295.8434714655807,
+    "binary64 leaf (squared norm) relerr max log2": -43.35566944254531,
+    "binary64 width relerr max log2": -44.357898039497556,
+    "min width - SIGMIN": 0.0012736269711637327,
+    "STOP - max width": 0.0018258095923431306,
+    "C2_tree_test": true,
+    "certified": true
+   },
+   {
+    "eps_w max / u": 6.538715401168562,
+    "c(N) / u": 6.889050633159532,
+    "rho(N) / u": 83.01966898686317,
+    "root: max |L10|": 33.051682050056954,
+    "root: max |L10' - L10| log2": -40.50502608433128,
+    "gain root": 95.96136083767769,
+    "max |f(z_j)|": 6816.4866292825845,
+    "max |F(z_j)|": 218278.92889245375,
+    "basis FFT error log2 (f, F)": [
+     -37.093067091908175,
+     -32.77034510603924
+    ],
+    "all nodes: max |L10' - L10| log2": -38.362713144262,
+    "max |L10| by node size": {
+     "2": 0.12601568784852335,
+     "4": 0.11178044650211949,
+     "8": 0.11435919933400598,
+     "16": 0.17008241821782458,
+     "32": 0.24676186252798163,
+     "64": 0.4461482481778724,
+     "128": 0.672863388030379,
+     "256": 0.7107008323203633,
+     "512": 0.8746005498922361,
+     "1024": 0.9670663772456026,
+     "2048": 33.051682050056954
+    },
+    "reduced": {
+     "||t0||, ||t1|| bound log2": [
+      4.5,
+      4.5
+     ],
+     "target error bound log2 (t0, t1)": [
+      -42.107344803077204,
+      -42.107344803077204
+     ],
+     "centre error bound log2": -26.41790253697074,
+     "bound / 2^-23": 0.09356400729207186,
+     "bound (upper endpoint, hex of binary64 rounded up)": "0x1.7f3cf8f66f38ep-27",
+     "|mu'| bound log2": 16.216594107155167,
+     "largest intermediate norm log2": 16.218281841988365,
+     "largest single terms (node size, operation, log2)": [
+      [
+       1024,
+       "stored L10 error * residual",
+       -26.931095629911493
+      ],
+      [
+       2048,
+       "stored L10 error * residual",
+       -27.776340011636247
+      ],
+      [
+       512,
+       "stored L10 error * residual",
+       -28.78672677053285
+      ],
+      [
+       2048,
+       "L10 * (error of merged z1)",
+       -28.834641324293806
+      ],
+      [
+       256,
+       "stored L10 error * residual",
+       -28.92794468021198
+      ],
+      [
+       1024,
+       "L10 * (error of merged z1)",
+       -29.541524992098584
+      ]
+     ],
+     "C3": true
+    }
+   }
+  ]
+ },
+ "identical records (class, verdicts, every reported number)": true
+}

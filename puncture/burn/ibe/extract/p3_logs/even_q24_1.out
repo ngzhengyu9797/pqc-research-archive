@@ -1,0 +1,46 @@
+{
+ "seed": 1,
+ "q": 16760833,
+ "proposals": [
+  "norm",
+  "norm",
+  "norm",
+  "norm",
+  "norm",
+  "norm",
+  "norm",
+  "norm",
+  "norm",
+  "norm",
+  "norm",
+  "norm",
+  "norm",
+  "norm",
+  "norm",
+  "norm",
+  "norm",
+  "norm",
+  "norm",
+  "norm",
+  "norm",
+  "norm",
+  "norm",
+  "norm",
+  "norm",
+  "norm",
+  "ok"
+ ],
+ "fG-gF=q (exact)": true,
+ "F, G odd coefficients all zero": true,
+ "setup": {
+  "returned": false,
+  "exception": "mpmath.libmp.libmpf.ComplexResult",
+  "message": "square root of a negative number",
+  "frames": [
+   "centre_cert.py:35 cabs_hi: def cabs_hi(x): return IV(HI(iv.sqrt(x.n2())))",
+   "ctx_iv.py:364 g: return ctx.make_mpf(f_real(x._mpi_, prec))",
+   "libmpi.py:283 mpi_sqrt: a = mpf_sqrt(sa, prec, round_floor)",
+   "libmpf.py:1794 mpf_sqrt: raise ComplexResult(\"square root of a negative number\")"
+  ]
+ }
+}

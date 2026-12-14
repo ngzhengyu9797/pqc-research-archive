@@ -279,6 +279,11 @@ the minimum with V, 4N and, for rep 2, 2|w|₁), and with that V-dependent shift
 gives −156.68, −219.24, −152.60 for configurations 1–3. All are conditional on the §4 transfer premises, concern
 honest senders only, and are not security statements.
 
+**Corrected in P3 (2026-12-14, `PILOT3_N2048.md` §1).** The paragraph above is wrong about configuration 3: the worst
+case for a = w ± Jw is |a|₁ ≤ 4N, not 8N (pairwise, |x + y| + |x − y| = 2·max(|x|, |y|) ≤ 4 over N pairs), so T′ = T − 2N
+is justified and Astra's −152.40 is a valid worst-case bound. Configuration 3's Gaussian columns in the table become
+−152.408 (linearised) and −152.468 (exact law, interval upper endpoint); −151.953 and −152.013 were valid but weaker.
+
 P1's decryption regression drew fresh sender coins per identity, so it never exercised a shared-coin body. P2
 (`PILOT2_N2048.md`) replaces it with a four-slot shared-coin test.
 

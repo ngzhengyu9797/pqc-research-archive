@@ -1827,11 +1827,29 @@ one-slot bound and are withdrawn (error found by Astra 6.3; 4b(c) at N = 1024 wa
 the Chernoff bounds after transfer are −139.79, −201.51, −135.79 and the Gaussian-tail bounds −156.40, −218.91,
 −151.95 (configuration 3: −152.60 with a V-dependent |a|_1 bound). P2 replaces the pass-limited binary64 reduction by
 one exact integer step at every degree; for f invertible mod q the output is then the unique solution with projection
-coefficients in [−1/2, 1/2), so the admitted law is the proposal law (norm test, f and g invertible mod q) conditioned on solvability and C0-C3, as evaluated on this platform. Both
+coefficients in [−1/2, 1/2), so the admitted law is the proposal law (norm test, f and g invertible mod q) conditioned on the P2 solver returning (which requires gcd(N(f), N(g)) = 1; this is sufficient, not necessary, for the equation to be solvable: corrected in 4h) and C0-C3, as evaluated on this platform. Both
 seed-101 streams, P1's refused degree-8 candidate, seed 2026121491 proposal 123 (C3 2^-23.894) and the stalled F1
 candidate are reproduced; 16 + 8 fresh keys pass C0-C3 with no setup refusal; four-slot shared-coin decryption gave 0
 bit errors in 2,621,440 fresh-key bits. The exact solver took 17 to 22 s where P1's took 137 to 168 s (four paired runs, three keys, one machine; a fresh reader measured ratios 5.3 to 7.1). That reader (`REVIEW_N2048_P2_fresh_reader.md`) confirmed the bounds, the uniqueness proof and the tables by its own derivations and found two errors in the report text (g-invertibility omitted from the law; a wrong extraction-time range), corrected after the tag. Finite runs
 only; pinned at `ibe-n2048-pilot-p2` for a fresh reader; N = 1024 row A remains the reference.
+
+### 4h. N = 2048 pilot P3: corrections to 4g, interval reliability bounds, setup exception, sampler composition (2026-12-14; exploratory, nothing adopted, one AI author)
+Full report: `PILOT3_N2048.md`. (i) Configuration 3: 4g's worst-case figure −151.95 used |w ± Jw|_1 <= 8N; pairwise
+|x + y| + |x − y| = 2 max(|x|, |y|) <= 4 gives 4N, so T' = T − 2N holds and Astra's −152.40 is a valid bound (error
+mine, shared by the P2 reader). Interval upper endpoints from the exact law (3 + 4z + z^4)^4096 / 8^4096, four slots
+after transfer: −156.460, −218.985, −152.468 (worst-case shift) and −156.683, −219.238, −152.594 (V-dependent
+shift); one slot −39.900, −56.113, −38.878. (ii) The P2 solver refuses whenever gcd(N(f), N(g)) != 1; a constructed
+input with f, g in the two different primes above 5 is solvable, passes C0-C3 and is refused, so the admitted law is
+conditioned on the concrete solver predicate, not on solvability. (iii) `centre_cert.cabs_hi` raises on inputs with
+exact zeros (even-power f, g) because an interval product re * re can have a negative lower endpoint; this is an
+arithmetic exception, not a refusal, and mpmath's ComplexResult is a ValueError, which the generators would have
+counted as a refusal (no archived run contains one). A loader (`extract/n2048_p3.py`) takes the nonnegative upper
+endpoint before the square root; it returns the same number wherever the original returns. The N = 1024 files are
+not edited. (iv) The per-call certificate was regenerated (identical output); 536,854,528 calls give pool
+ln R_513 <= 0.002557681197071, 65.476639% of 2^-8, conditional on 3.7, 3.10(a), 3.11 read at N = 2048 (no further
+smoothing requirement found for the retained eta) and on C0-C3 per key. One extraction per modulus replayed at 300
+bits lies inside the certificate box at all 4,096 calls. Finite runs and unreviewed derivations; N = 1024 row A
+remains the reference.
 
 ## 5. Costs carried over, and new ones
 - Everything in BURN_POOL.md section 7 still applies: one-packet kill of a ciphertext in transit, pool

@@ -1,0 +1,36 @@
+{
+ "key": "fresh_2026121502",
+ "q": 16760833,
+ "identity": 0,
+ "prec": 300,
+ "calls": 4096,
+ "setup": {
+  "class": "certified",
+  "cert": {
+   "C0": true,
+   "C1": true,
+   "C2": true,
+   "C3": true,
+   "width_relerr_log2": -44.507739682776354,
+   "centre_bound_log2": -25.621311398453745
+  }
+ },
+ "sigma' min, max (binary64)": [
+  1.303389783386981,
+  1.770249043507052
+ ],
+ "SIGMIN, STOP": [
+  1.298280334344292,
+  1.7773
+ ],
+ "max |mu' - mu| log2 (box: -23)": -37.63973796216041,
+ "max |sigma'/sigma - 1| log2 (box: -24)": -44.507739682776354,
+ "every call inside the certificate box": true,
+ "translation: every (v - u) / q integral": true,
+ "identity 1: |sum d (y - mu)^2 / |s|^2 - 1| log2": -287.896712191588,
+ "identity 2: |sum ln d - 2N ln q| log2": -280.1926450779424,
+ "centres of calls <= j unchanged when integer j changes (j = 0, 1, 7, 1000, 2047, 4095)": true,
+ "path ln(P_exact / P_forward)": 2.1809665753685393e-14,
+ "min tau": 1.303389783386981,
+ "max imag of reference centre log2": -350.0
+}

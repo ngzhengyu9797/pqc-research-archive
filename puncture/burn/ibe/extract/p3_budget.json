@@ -1,0 +1,28 @@
+{
+ "N": 2048,
+ "calls per extraction": 4096,
+ "pool extractions": 131068,
+ "scalar calls in pool": 536854528,
+ "per-call ln R_513 (regenerated certificate)": 4.757092411243042e-12,
+ "eps(tau_min) upper": 7.105455539238917e-15,
+ "per-call target at N = 2048: 2^-8 / (POOL * CALLS)": 7.276179665564823e-12,
+ "per-call bound / target, upper": 0.653789849879108,
+ "q = 16760833": {
+  "exact vs forward per extraction, upper": 2.9103945888722706e-11,
+  "ln R_513 per extraction, upper": 1.9514154462340227e-08,
+  "pool: sampler, upper": 0.002553866601090266,
+  "pool: exact vs forward, upper": 3.8145959797431077e-06,
+  "pool total ln R_513, upper": 0.0025576811970700088,
+  "share of 2^-8, upper": 0.6547663864499222
+ },
+ "q = 8380417": {
+  "exact vs forward per extraction, upper": 2.9103945888722706e-11,
+  "ln R_513 per extraction, upper": 1.9514154462340227e-08,
+  "pool: sampler, upper": 0.002553866601090266,
+  "pool: exact vs forward, upper": 3.8145959797431077e-06,
+  "pool total ln R_513, upper": 0.0025576811970700088,
+  "share of 2^-8, upper": 0.6547663864499222
+ },
+ "underflow, eleven levels: sum_{j<11} (sqrt(2)(1+2^-49))^j, upper": 106.84062043356747,
+ "107 p < 2^-1004 < ETA = 2^-1000": true
+}

@@ -39,6 +39,11 @@ returns the same (F, G) for every solution it is given: the unique one whose pro
 `ValueError` when the two degree-1 norms are not coprime) also depends on (f, g) only. This agrees with Astra's
 stated property; I did not see its proof.
 
+**Corrected in P3 (`PILOT3_N2048.md` §2):** "conditioned on solvability" in earlier wording is inaccurate. The solver
+requires gcd(N(f), N(g)) = 1 for the absolute norms, which is sufficient but not necessary for f G − g F = q to be
+solvable; a constructed solvable input that the solver refuses is archived. The law is conditioned on the solver
+returning. Also, `ValueError` in setup includes mpmath's `ComplexResult` (an arithmetic exception, P3 §3).
+
 **Admitted law.** X ← falcon.py proposal (f, g rounded Gaussians from `numpy.random.default_rng`, binary64 FFT norm
 test 1.17²q, then f invertible mod q, then g invertible mod q — corrected after the tag: the pinned text omitted g;
 no proposal was refused for either reason), conditioned on: the solver not raising `ValueError`; and C0–C3 setup returning
@@ -125,6 +130,9 @@ this size says nothing about events of probability 2^−35 or smaller.
 See `PILOT_N2048.md` §9: corrected Chernoff −139.79, −201.51, −135.79 (equal to Astra's); Gaussian tail −156.40,
 −218.91 (Astra −156.39, −218.90) and, for configuration 3, −151.95 with the worst-case |a|₁ against Astra's −152.40,
 which I reproduce only with T′ = T − 2N; a V-dependent |a|₁ bound gives −152.60, so Astra's figure is a valid bound.
+**Corrected in P3 (`PILOT3_N2048.md` §1):** the worst case for configuration 3 is |a|₁ ≤ 4N, not 8N, so T′ = T − 2N is
+justified; the worst-case figure is −152.408 (linearised), −152.468 (exact law, interval), and my statement that
+T − 2N "is not justified" (also in §6 below, where the reader agreed with it) was wrong.
 The sampler budget (65.5% of 2^−8) is unchanged from P1 §4 and conditional on §3.7, §3.10(a), §3.11 at N = 2048;
 Astra reports finding no N-dependent obstacle to keeping η, which I have not re-derived.
 

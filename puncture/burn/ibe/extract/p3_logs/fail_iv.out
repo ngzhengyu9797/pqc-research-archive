@@ -1,0 +1,97 @@
+{
+ "pair identity |x+y| + |x-y| = 2 max(|x|,|y|) <= 4 on all 25 pairs": true,
+ "sum of coefficients == 8^4096": true,
+ "precision bits": 160,
+ "rows": [
+  {
+   "config": "1",
+   "q": 16760833,
+   "rep": 1,
+   "T": 3142653,
+   "Chernoff, k=1: log2 forward / transferred (upper endpoints)": [
+    -35.73892354779395,
+    -35.66925700205688
+   ],
+   "Chernoff, k=4: log2 forward / transferred (upper endpoints)": [
+    -140.1176410680941,
+    -139.84450715244813
+   ],
+   "Gaussian tail, worst-case shift 2N, k=1: log2 forward / transferred (upper endpoints)": [
+    -39.920041471468146,
+    -39.84222459839448
+   ],
+   "Gaussian tail, worst-case shift 2N, k=4: log2 forward / transferred (upper endpoints)": [
+    -156.7661034042974,
+    -156.46051634569588
+   ],
+   "Gaussian tail, V-dependent shift, k=1: log2 forward / transferred (upper endpoints)": [
+    -39.978678230810914,
+    -39.900747056062116
+   ],
+   "Gaussian tail, V-dependent shift, k=4: log2 forward / transferred (upper endpoints)": [
+    -156.98946755341157,
+    -156.68344508711198
+   ]
+  },
+  {
+   "config": "2",
+   "q": 16760833,
+   "rep": 1,
+   "T": 3666429,
+   "Chernoff, k=1: log2 forward / transferred (upper endpoints)": [
+    -51.77331499863231,
+    -51.672392329209394
+   ],
+   "Chernoff, k=4: log2 forward / transferred (upper endpoints)": [
+    -201.98145672856776,
+    -201.5877305796655
+   ],
+   "Gaussian tail, worst-case shift 2N, k=1: log2 forward / transferred (upper endpoints)": [
+    -56.15546248856192,
+    -56.04599762130289
+   ],
+   "Gaussian tail, worst-case shift 2N, k=4: log2 forward / transferred (upper endpoints)": [
+    -219.41300896609292,
+    -218.98530318319936
+   ],
+   "Gaussian tail, V-dependent shift, k=1: log2 forward / transferred (upper endpoints)": [
+    -56.223158657717605,
+    -56.113561829115184
+   ],
+   "Gaussian tail, V-dependent shift, k=4: log2 forward / transferred (upper endpoints)": [
+    -219.66712771253842,
+    -219.23892657146467
+   ]
+  },
+  {
+   "config": "3",
+   "q": 8380417,
+   "rep": 2,
+   "T": 3142652,
+   "Chernoff, k=1: log2 forward / transferred (upper endpoints)": [
+    -34.738892579381144,
+    -34.67117541175014
+   ],
+   "Chernoff, k=4: log2 forward / transferred (upper endpoints)": [
+    -136.1175209884184,
+    -135.85218457780104
+   ],
+   "Gaussian tail, worst-case shift 2N, k=1: log2 forward / transferred (upper endpoints)": [
+    -38.92000368201663,
+    -38.844136200345396
+   ],
+   "Gaussian tail, worst-case shift 2N, k=4: log2 forward / transferred (upper endpoints)": [
+    -152.76595608299854,
+    -152.46816658252817
+   ],
+   "Gaussian tail, V-dependent shift, k=1: log2 forward / transferred (upper endpoints)": [
+    -38.95402449457678,
+    -38.87809069553214
+   ],
+   "Gaussian tail, V-dependent shift, k=4: log2 forward / transferred (upper endpoints)": [
+    -152.8927230618909,
+    -152.5946864522999
+   ]
+  }
+ ]
+}

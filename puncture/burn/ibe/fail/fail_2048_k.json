@@ -7,7 +7,7 @@
    "dv": 3,
    "rep": 1,
    "T": 3142653,
-   "T'": 3138557.0,
+   "T'": 3138557,
    "ln R per extraction": 1.9514154462340223e-08,
    "k=1": {
     "Chernoff, forward / transferred": [
@@ -30,7 +30,7 @@
      -39.97867823027795,
      -39.900747055532136
     ],
-    "NOT a bound for rep 2 by the worst-case rule (comparison only): linearised with T' = T - 2N, forward / transferred": [
+    "linearised with T' = T - 2N again (same as the linearised row since P3), forward / transferred": [
      -39.90389254834812,
      -39.8261071546587
     ],
@@ -60,7 +60,7 @@
      -156.98946755261883,
      -156.6834450863227
     ],
-    "NOT a bound for rep 2 by the worst-case rule (comparison only): linearised with T' = T - 2N, forward / transferred": [
+    "linearised with T' = T - 2N again (same as the linearised row since P3), forward / transferred": [
      -156.7060632076782,
      -156.40059318649892
     ],
@@ -77,7 +77,7 @@
    "dv": 4,
    "rep": 1,
    "T": 3666429,
-   "T'": 3662333.0,
+   "T'": 3662333,
    "ln R per extraction": 1.9514154462340223e-08,
    "k=1": {
     "Chernoff, forward / transferred": [
@@ -100,7 +100,7 @@
      -56.223158657153014,
      -56.11356182855364
     ],
-    "NOT a bound for rep 2 by the worst-case rule (comparison only): linearised with T' = T - 2N, forward / transferred": [
+    "linearised with T' = T - 2N again (same as the linearised row since P3), forward / transferred": [
      -56.13380650576574,
      -56.02438385290007
     ],
@@ -130,7 +130,7 @@
      -219.66712771162764,
      -219.23892657055762
     ],
-    "NOT a bound for rep 2 by the worst-case rule (comparison only): linearised with T' = T - 2N, forward / transferred": [
+    "linearised with T' = T - 2N again (same as the linearised row since P3), forward / transferred": [
      -219.33337109736448,
      -218.9058205539831
     ],
@@ -147,7 +147,7 @@
    "dv": 3,
    "rep": 2,
    "T": 3142652,
-   "T'": 3134460.0,
+   "T'": 3138556,
    "ln R per extraction": 1.9514154462340223e-08,
    "k=1": {
     "Chernoff, forward / transferred": [
@@ -155,22 +155,22 @@
      -34.65521060226283
     ],
     "Gaussian tail linearised (sqrt(Vmax), exp trick), forward": [
-     -37.79444011463228,
-     -38.78627915573224
+     -37.9120360085804,
+     -38.903854769610156
     ],
     "Gaussian tail linearised, forward / transferred": [
-     -38.78627915573224,
-     -38.71067234565416
+     -38.903854769610156,
+     -38.8280187673023
     ],
     "Gaussian tail, exact law of V, forward / transferred": [
-     -38.80238796542191,
-     -38.72674975415535
+     -38.92000368148377,
+     -38.84413619981553
     ],
     "Gaussian tail, exact law of V, V-dependent |a|_1, forward / transferred": [
      -38.95402449404386,
      -38.87809069500221
     ],
-    "NOT a bound for rep 2 by the worst-case rule (comparison only): linearised with T' = T - 2N, forward / transferred": [
+    "linearised with T' = T - 2N again (same as the linearised row since P3), forward / transferred": [
      -38.903854769610156,
      -38.8280187673023
     ],
@@ -185,22 +185,22 @@
      -135.79339667187335
     ],
     "Gaussian tail linearised (sqrt(Vmax), exp trick), forward": [
-     -148.37305763988329,
-     -152.24994077342095
+     -148.82933410443835,
+     -152.70591592494236
     ],
     "Gaussian tail linearised, forward / transferred": [
-     -152.24994077342095,
-     -151.95315715074898
+     -152.70591592494236,
+     -152.4082434618191
     ],
     "Gaussian tail, exact law of V, forward / transferred": [
-     -152.30983657169162,
-     -152.01293619307762
+     -152.76595608220617,
+     -152.46816658173933
     ],
     "Gaussian tail, exact law of V, V-dependent |a|_1, forward / transferred": [
      -152.8927230610983,
      -152.5946864515108
     ],
-    "NOT a bound for rep 2 by the worst-case rule (comparison only): linearised with T' = T - 2N, forward / transferred": [
+    "linearised with T' = T - 2N again (same as the linearised row since P3), forward / transferred": [
      -152.70591592494236,
      -152.4082434618191
     ],
