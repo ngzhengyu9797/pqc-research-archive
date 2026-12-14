@@ -1,8 +1,9 @@
 # IB-BP at N = 2048: bounded generator and C0–C3 pilot (P1)
 
 Status: exploratory experiment on top of `04bdfc7` (FEASIBILITY_N2048.md, "F1"). **Nothing is adopted.** N = 1024
-row A stays the reference and no existing tag is moved. Everything below is my own work and has had no reader other
-than me when this file was pinned; Astra 6.3's review of F1 supplied the instruction, the degree-4 formula and
+row A stays the reference and no existing tag is moved. Everything below is my own work. The version pinned at tag
+`ibe-n2048-pilot-p1` was read by one fresh AI reader (`REVIEW_N2048_P1_fresh_reader.md`); its corrections are applied
+here after the tag and listed in §8, and the corrected text has had no reader. Astra 6.3's review of F1 supplied the instruction, the degree-4 formula and
 four figures I compare against (marked). No human cryptographic review. Finite runs are not proofs; both hardness
 assumptions stay symbolic.
 
@@ -23,7 +24,7 @@ Reproduce (falcon.py checkout in `FALCON_PY`, as in F1):
 
 F1's stalled candidate is `default_rng(2026121304)` *after* the two self-test draws `feas_2048.py` makes
 (`--f1`); without them the same seed gives a different, unremarkable key. On that stream the 101st proposal is the
-first to pass the norm test, and falcon.py's binary64 reduction loop at degree 4 does this on it:
+first to pass the norm test, and falcon.py's binary64 reduction loop does this on it at degree 4:
 
 | Passes | 0 | 10 | 100 | 1,000 | 3,000 | 10,000 | 30,000 |
 |---|---|---|---|---|---|---|---|
@@ -38,11 +39,13 @@ A = F f* + G g*, D = f f* + g g* = d0 + d1 (x − x^3) (asserted), k = round(A·
 coefficientwise with exact integers (ties upward), (F, G) ← (F, G) − k (f, g). The code asserts
 D·D(−x) = d0² − 2d1² and that it is positive. Degree 2 uses the same step with D = d0.
 
-Result on the stalled candidate: one exact step takes (F, G) from 38,800 to 5,568 bits; the exact residual
+Result on the stalled candidate: one exact step takes (F, G) from 38,800 to 5,568 bits (falcon.py's size measure,
+which rounds up to a multiple of 8; the exact maxima are 38,798 and 5,565 bits); the exact residual
 max |A D(−x)/det − k| is 0.4871 ≤ 1/2; the solver then completes and f G − g F = q holds in exact integers,
 max |F|, |G| = 2,491, 2,310. Setup on that key passes C0–C3 with centre-error bound 2^−26.4179 (Astra: −26.418).
-For seed 101 at q = 16,760,833 the exact step reproduces F1's key bit for bit (so C3 is my −25.632; Astra reports
-−24.970 for that seed, which I could not reconcile without its files).
+For seed 101 at q = 16,760,833 the pilot generator gives C3 = −25.632; Astra reports −24.970 for that seed, which I
+could not reconcile without its files. (The pinned version said this key equals F1's bit for bit. That was
+unsupported: F1 archived no key or hash, and its stream differs by the two self-test draws.)
 
 ## 2. Reduction limits, retries and the admitted key law
 
@@ -55,25 +58,45 @@ Generator `keygen_bounded` (`n2048.py`), one rng stream:
    refused if it wants more than **4 + ⌊gap/16⌋** passes, gap = max(53, bits(F, G)) − max(53, bits(f, g)) at entry.
 4. The candidate then goes to `extract_e1.setup`; a C0–C3 refusal also causes a redraw from the same stream.
 
-All tests are deterministic functions of (f, g), so the admitted law is: i.i.d. rounded-Gaussian proposals
-conditioned on [(a)–(e) pass and C0–C3 pass], and h = g/f under that law. The Decision-NTRU assumption for this
+On one fixed platform all tests are deterministic functions of (f, g), so the admitted law is: i.i.d.
+rounded-Gaussian proposals conditioned on [(a)–(e) pass and C0–C3 pass], and h = g/f under that law. The predicate
+is the concrete program, not a mathematical statement independent of it:
+- the proposals come from NumPy's `Generator.normal` and `rint`; (a), the binary64 FFT loop behind (e), and C2, C3
+  use binary64 arithmetic and `cmath.sqrt`. Another NumPy version, libm or CPU may admit a different set;
+- `keygen_bounded` catches every `ValueError` from the solver and logs it as "gcd", so (d) means "any ValueError";
+- other exceptions (`OverflowError`, `ZeroDivisionError`, an `AssertionError` inside the solver) are not caught:
+  the program aborts instead of redrawing. None occurred in the pilot;
+- `pilot_setup.py` treats an `AssertionError` in setup as a refusal and redraws; `extract_e1.keygen_certified` does
+  not. The two programs therefore define the same law only on runs where no assertion fires (none did). The Decision-NTRU assumption for this
 pilot is stated for that conditioned law, at this N, q and limit rule. It is a different law from H1's (new
 dimension, new predicate (e)); nothing from H1 transfers, and no reduction to the unconditioned law is claimed.
 
-The limit is provisional and its form is not derived from an analysis: each pass can remove at most about 53 bits,
-so ⌈gap/53⌉ passes are necessary, and 4 + gap/16 allows about 3.3 times that. Observed slack is in §3.
+The limit is a provisional empirical rule, not derived from an analysis. (The pinned version argued from 53 bits
+per pass and 3.3 times headroom; that does not describe what the loop does.) What the archived pass counts show:
+- degrees 8 to 512: the loop usually exits after 0 to 3 passes because its rounded quotient k is 0, while (F, G) is
+  still thousands of bits larger than (f, g). It returns an unreduced pair silently, so pass counts at these degrees
+  do not measure reduction, and the limit does not detect this;
+- degree 1024 is where reduction happens: 462 to 485 passes for a gap near 11,550 bits, about 24 bits per pass, so
+  4 + gap/16 leaves about 1.5 times headroom there;
+- degree 2048: one pass. Observed slack is in §3.
 
 One refusal by rule (e) occurred (seed 2026121409, proposal 43, degree 8, limit 366). Replaying it without a limit
 (`pilot_deg8.py`): the binary64 loop exits by itself after 745 passes with (F, G) still at 8,745 bits against
 2,944 for (f, g) (exact projection residual about 2^5812), that is, it returns an unreduced pair. An exact step at
 degree 8 (D inverted through the norm tower, checked by D·adj = det) reduces the same input to 2,943 bits with
-residual 0.355, and the key completes with f G − g F = q. So the binary64 failure is not confined to degree 4, and
-rule (e) rejected a candidate an exact solver would accept. This is the main open design point of the generator.
+residual 0.355, and the key completes with f G − g F = q. falcon.py's own loop with no limit
+(`pilot_solver.py 2026121409 --nolimit`) also completes this candidate, with the same max |F|, |G| = 3,414, 3,095;
+the reader reports the two keys identical. So rule (e) refused a candidate that unmodified falcon.py accepts, and
+the exact degree-8 step agrees with falcon.py on this one input. That is not evidence of a general exact solver at
+degrees ≥ 8. (The pinned version said an exact solver would accept what the binary64 loop cannot; wrong.) Open
+design points: the silent non-reduction at degrees 8 to 512, and a limit that refuses candidates falcon.py solves.
 
 ## 3. C0–C3, extraction and decryption
 
-Regression keys (existed before the pilot; F1's keys, plus the two seed-2026121304 keys) and fresh keys (seeds
-chosen before running, first run reported, none discarded) are kept apart.
+Regression keys (generated by the pilot generator while it was being developed, from seeds 101–103, 2026121301,
+2026121304 and the F1 stream of 2026121304) and fresh keys (seeds chosen before running, first run reported, none
+discarded) are kept apart. Only the F1-stream key is tied to F1; the others are not F1's keys. Refusal reasons are
+archived for the fresh trials only; the regression files record proposal counts but not reasons.
 
 **Refusals, fresh trials.**
 
@@ -99,9 +122,12 @@ C3 (reduced-target centre error ≤ 2^−23) all hold on every key.
 | Regression, q = 16,760,833 (101, 102, 103) | 3 | −24.91 to −26.03 | 0.00102 | 0.00148 |
 | Regression, q = 8,380,417 (2026121301, 2026121304, F1 stream) | 3 | −25.45 to −26.42 | 0.00127 | 0.00183 |
 
-Zero setup refusals in 24 fresh keys bounds the refusal rate only at about 11.7% (95%, 1 − 0.05^(1/24)); it is
-not a certificate rate. The C2 margins are thin: the worst key sits 0.0008 above the lower edge of the box and
-0.0012 below the upper edge, against a box 0.479 wide, so refusals should be expected in a larger sample.
+Zero setup refusals bound the refusal rate (95%, 1 − 0.05^(1/n)) at 17.1% for the 16 keys at q = 16,760,833 and
+31.2% for the 8 keys at q = 8,380,417; the two key laws differ, so they are not pooled. Neither is a certificate
+rate. The two width margins are small (0.0008 and 0.0012 against a box 0.479 wide), but they mostly restate the
+norm test (a), which already bounds the Gram–Schmidt norms the leaf widths come from, so they are not an
+independent sign that C2 will refuse. (The pinned version predicted refusals from them; that did not follow.) C3,
+with 1.8 bits of room on the worst key, is the condition more likely to bind; the sample is too small to say.
 
 **Reduction passes, fresh trials** (all solver calls; slack = limit − passes used, smallest seen):
 
@@ -110,7 +136,8 @@ not a certificate rate. The C2 margins are thin: the worst key sits 0.0008 above
 | Max passes, q = 16,760,833 | 366 (refused) / 314 | 3 | 3 | 1 | 485 | 1 |
 | Smallest slack | 0 | 518 | 608 | 654 | 233 | 3 |
 
-At q = 8,380,417: at most 2 passes at degree 8, 6 at 512, 462 at 1024 (slack 231).
+At q = 8,380,417: at most 2 passes at degree 8, 26 at 512, 462 at 1024 (smallest slack 228). (The pinned version
+said 6 and 231, which were wrong.)
 
 **Extraction (E-1/C-1 path, exact integer target and output), pure Python, one core.**
 
@@ -177,8 +204,10 @@ IBE_BURN.md still describes N = 1024 only and is left as it is.
 ## 5. Corrections to F1 (both of Astra's points confirmed)
 
 - **Capacity:** slots / 4 is not a number of successful messages. With 131,072 slots and 32,768 independent honest
-  messages, 63.21% of slots are spent and the next message finds all four spent with probability 15.97%
-  (1 − (1 − 4/S)^m and its fourth power). F1 §5 is rewritten with a table.
+  messages, 63.21% of slots are spent in expectation and the next message finds all four spent with probability
+  about 15.97%. Model: each message spends four distinct slots, uniform (as Hs is specified), so a given slot is
+  spent with probability 1 − (1 − 4/S)^m; the fourth power treats the four slots as independent, an approximation.
+  Four independent draws would give 1 − (1 − 1/S)^(4m); the two agree to five digits here. F1 §5 is rewritten with a table.
 - **Estimator gap:** 68.92 to 114.58 bits above ML-KEM-768 (recomputed from F1's table, not a new Sage run); F1 said
   69 to 113.
 
@@ -192,10 +221,28 @@ distinguisher and says nothing about computational hardness.
 ## 7. Not done, and limits
 
 - No proof that the generator terminates or of its acceptance rate; 24 fresh keys.
-- The limit rule is provisional (§2); exact reduction at degrees ≥ 8 is tested on one input only.
+- The limit rule is provisional (§2); exact reduction at degrees ≥ 8 is tested on one input only; the binary64
+  loop's silent non-reduction at degrees 8 to 512 is not handled.
+- η is the N = 1024 Falcon value; the same formula at N = 2048 gives about 1.3117. Whether every forward-law
+  argument outside the §4 premises survives the smaller constant was not checked.
 - §3.3–3.11 were not re-proved at N = 2048; the transfer in §4 is conditional on them.
-- `tree_cert.py`, `centre_cert.py`, `extract_e1.py` are loaded by source substitution of N, Q and the hash mask
-  (`n2048.py`); their comments still describe N = 1024.
+- Only `extract_bench.py` is loaded by source substitution of N, Q and the hash mask (`n2048.py`); `tree_cert.py`,
+  `centre_cert.py` and `extract_e1.py` are imported unchanged and read N and Q from it. Their comments still
+  describe N = 1024.
 - No interval arithmetic on the failure sums; no constant-time claim; pure Python throughout.
 - NTRU-side estimator still does not run at N = 2048 (F1 §3).
 - Astra's three sandbox files did not reach me, so its solver and checker were not compared with mine line by line.
+
+## 8. Fresh-reader check of the pinned version (2026-12-14)
+
+One fresh AI reader, on tag `ibe-n2048-pilot-p1`, derivations before reading this report; not a human review.
+Report: `REVIEW_N2048_P1_fresh_reader.md`. I re-checked each point below against the archived outputs before editing.
+
+Held: the degree-4 formula, determinant positivity, rounding and residual; the stalled-seed trace; every count in
+the fresh refusal table; C0–C3 results; the §4 arithmetic (not its premises); 107p; the estimator gap; the support
+count. Corrected after the tag, in the sections marked "pinned version": the q = 8,380,417 pass figures (§3); the
+limit rationale and the description of the loop at degrees 8 to 512 (§2); the degree-8 candidate (§2); key
+provenance (§1, §3); the reading of the width margins and the pooled refusal bound (§3); the admitted-law
+statement (§2); the capacity model (§5); bit-size units (§1); source-substitution wording (§7). `centre_cert.py`'s
+output labels `c(1024)`, `rho(1024)` are renamed `c(N)`, `rho(N)`. Not checked by the reader: §3.7, §3.10(a), §3.11
+at N = 2048, and the consequences of keeping η.

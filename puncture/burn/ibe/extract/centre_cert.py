@@ -114,7 +114,7 @@ def certify(seed, key=None, B64=None, T64=None):
     groot = iv.sqrt(lamroot / minleaf)
     fmax = IV(max(HI(cabs_hi(x)) for x in ff)); Fmax = IV(max(HI(cabs_hi(x)) for x in Ff))
     db = IV(max(HI(cdiff_hi(-B64[0][1][i], ff[i])) for i in range(N))); dd = IV(max(HI(cdiff_hi(-B64[1][1][i], Ff[i])) for i in range(N)))
-    res = {"seed": seed, "eps_w max / u": fl_(max(HI(x) for x in eps.values()) / M(2) ** -53), "c(1024) / u": fl_(c[N] / U), "rho(1024) / u": fl_(rho[N] / U),
+    res = {"seed": seed, "eps_w max / u": fl_(max(HI(x) for x in eps.values()) / M(2) ** -53), "c(N) / u": fl_(c[N] / U), "rho(N) / u": fl_(rho[N] / U),
            "root: max |L10|": fl_(nd["L"]), "root: max |L10' - L10| log2": lg(nd["dL"]), "gain root": fl_(groot),
            "max |f(z_j)|": fl_(fmax), "max |F(z_j)|": fl_(Fmax), "basis FFT error log2 (f, F)": [lg(db), lg(dd)]}
     def tree_stats(x, acc):

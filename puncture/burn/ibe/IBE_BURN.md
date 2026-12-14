@@ -1800,20 +1800,25 @@ construction at total dimension about 1536, or a smaller q should be investigate
 Full report: `FEASIBILITY_N2048.md`. Both moduli 16,760,833 and 8,380,417 are prime and split x^2048 + 1. Forward-law
 one-slot failure bounds (log2) for (q, du, dv, rep) = (16,760,833, 24, 3, 1), (16,760,833, 24, 4, 1),
 (8,380,417, 23, 3, 2): -35.72, -51.75, -34.72 with the present width constant, 0.9 to 1.2 bits weaker with Falcon's
-formula at N = 2048. No C0-C3, sampler or transfer certificate exists at N = 2048. The plain-LWE estimator proxy puts
+formula at N = 2048. No C0-C3, sampler or transfer certificate existed at N = 2048 at the time of F1 (see 4f). The plain-LWE estimator proxy puts
 every N = 2048 row above the ML-KEM-768 figures; the estimator's NTRU model does not run at this size. The unmodified
 Python pipeline generates valid keys and preimages at N = 2048 (sizes and extraction time about 2 times N = 1024),
 but falcon.py's NTRU solver hung on one of seven candidates. N = 1024 and row A remain the reference.
 
 ### 4f. N = 2048 bounded generator and C0-C3 pilot P1 (2026-12-14; exploratory, nothing adopted, one AI author)
-Full report: `PILOT_N2048.md`. The stalled F1 candidate is reproduced (binary64 reduction at degree 4 diverges) and is
-solved by one exact integer reduction step; the pilot generator uses exact steps at degrees 2 and 4, a pass limit
+Full report: `PILOT_N2048.md`. The stalled F1 candidate is reproduced (the binary64 reduction loop at degree 4 grows
+the coefficients instead of reducing them) and is solved by one exact integer reduction step; the pilot generator uses exact steps at degrees 2 and 4, a pass limit
 4 + floor(gap/16) at degrees >= 8 and redraws on any refusal, so its key law is the proposal law conditioned on
 those tests and on C0-C3. With the present width constant, 16 fresh keys at q = 16,760,833 and 8 at q = 8,380,417
 all pass C0-C3 (worst centre bound 2^-24.79; smallest width margin 0.0008), with one reduction-limit refusal in
 1,246 proposals. With 4,096 calls per extraction the pool budget ln R_513 is 0.002558 (65.5% of 2^-8), conditional
 on 3.7, 3.10(a) and 3.11 read at N = 2048, which was not re-reviewed. Eleven merge levels give an underflow sum
-below 107 p, still inside ETA. F1's capacity and estimator-gap wording are corrected there. Finite runs only; no
+below 107 p, still inside ETA. F1's capacity and estimator-gap wording are corrected there. A fresh AI reader of tag
+`ibe-n2048-pilot-p1` (`REVIEW_N2048_P1_fresh_reader.md`) confirmed the exact step, the counts and the arithmetic, and
+found four statements that did not follow, corrected after the tag: the pass limit is an empirical rule with about
+1.5 times headroom at degree 1024; at degrees 8 to 512 the binary64 loop usually returns an unreduced pair silently;
+the refused candidate is one unmodified falcon.py solves; the small width margins restate the norm test and do not
+predict C2 refusals. The admitted law is defined by the concrete program and platform. Finite runs only; no
 N = 2048 parameter is adopted and N = 1024 row A remains the reference.
 
 ## 5. Costs carried over, and new ones

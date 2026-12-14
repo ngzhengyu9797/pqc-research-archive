@@ -4,7 +4,8 @@
 Do not adopt new parameters yet."). Written by Devin (AI). No human reviewer and no second AI reader has seen it.
 
 **Status of everything below: exploratory.** N = 1024, q = 8,380,417, row A stays the reference design. No N = 2048
-row is adopted, no certificate (C0–C3, sampler box, E-1/C-1 transfer) exists at N = 2048, and both hardness
+row is adopted, no certificate (C0–C3, sampler box, E-1/C-1 transfer) existed at N = 2048 when this was written
+(a later finite pilot on 24 keys is in `PILOT_N2048.md`; statements below are as of F1), and both hardness
 assumptions stay symbolic. Estimator figures are heuristic operation counts, not advantages. Nothing here is a
 security, CCA, constant-time or deployment claim.
 
@@ -173,9 +174,10 @@ ML-KEM-768 for scale: public key 1,184 B, ciphertext 1,088 B.
 **Pool capacity against offline availability** (corrected after Astra 6.3's review; the first version called
 slots / 4 the number of messages available, which is wrong). Each first message spends four hashed slots, and the
 four slots of a new message can coincide with slots already spent, so slots / 4 is not a count of messages that
-succeed. Model: every message's four slots independent and uniform on S slots, honest senders only. After m
-messages the expected fraction of spent slots is 1 − (1 − 4/S)^m; the next message has every slot spent with
-probability about that fraction to the fourth power (`extract/pilot_budget.py`).
+succeed. Model: each message spends four distinct slots, uniform and independent across messages, honest senders
+only. After m messages the expected fraction of spent slots is 1 − (1 − 4/S)^m; the next message has every slot
+spent with probability about that fraction to the fourth power (an approximation that treats its four slots as
+independent; four independent draws per message would give 1 − (1 − 1/S)^(4m), equal to five digits here) (`extract/pilot_budget.py`).
 
 | Slots S | Honest messages m | Slots spent | Next message: all four spent | Next message: at least one spent |
 |---|---|---|---|---|
