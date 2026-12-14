@@ -1,0 +1,35 @@
+[
+ {
+  "seed": 2026121858,
+  "proposal (1-based)": 2,
+  "f(1), g(1) parity": [
+   1,
+   0
+  ],
+  "gcd(N(f), N(g)): even, bits": [
+   false,
+   18
+  ],
+  "odd part of the gcd": 147457,
+  "class": "solvable",
+  "a": 1,
+  "f G - g F == q (exact integers)": true,
+  "final residual in [-1/2, 1/2)": true,
+  "max |F|, |G|": [
+   3835,
+   4032
+  ],
+  "setup": {
+   "class": "certified",
+   "cert": {
+    "C0": true,
+    "C1": true,
+    "C2": true,
+    "C3": true,
+    "width_relerr_log2": -44.24313031867503,
+    "centre_bound_log2": -25.043038120600553
+   },
+   "setup_s": 21.987194691000013
+  }
+ }
+]

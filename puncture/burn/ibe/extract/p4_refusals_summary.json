@@ -1,0 +1,125 @@
+{
+ "q": 16760833,
+ "seeds with a solver refusal": 83,
+ "solver refusals in the archived P3 logs": 113,
+ "classes": {
+  "impossible mod 2": 101,
+  "solvable": 12
+ },
+ "solvable": [
+  {
+   "seed": 2026121668,
+   "proposal": 3,
+   "a": -1,
+   "odd part of gcd": 12289,
+   "setup class": "certified",
+   "C3 log2": -25.558884641153053,
+   "width relerr log2": -43.29490975374802
+  },
+  {
+   "seed": 2026121693,
+   "proposal": 38,
+   "a": 1,
+   "odd part of gcd": 12289,
+   "setup class": "certified",
+   "C3 log2": -25.245349231758414,
+   "width relerr log2": -44.30875906268481
+  },
+  {
+   "seed": 2026121760,
+   "proposal": 25,
+   "a": 1,
+   "odd part of gcd": 114689,
+   "setup class": "certified",
+   "C3 log2": -25.79192076727379,
+   "width relerr log2": -43.55729930030246
+  },
+  {
+   "seed": 2026121762,
+   "proposal": 8,
+   "a": -1,
+   "odd part of gcd": 12289,
+   "setup class": "certified",
+   "C3 log2": -25.39683200951476,
+   "width relerr log2": -44.53127938365115
+  },
+  {
+   "seed": 2026121768,
+   "proposal": 36,
+   "a": -1,
+   "odd part of gcd": 12289,
+   "setup class": "certified",
+   "C3 log2": -26.018295252897488,
+   "width relerr log2": -44.26503048688962
+  },
+  {
+   "seed": 2026121791,
+   "proposal": 56,
+   "a": 1,
+   "odd part of gcd": 12289,
+   "setup class": "certified",
+   "C3 log2": -26.185614233858967,
+   "width relerr log2": -43.258784749187846
+  },
+  {
+   "seed": 2026121822,
+   "proposal": 29,
+   "a": 1,
+   "odd part of gcd": 151019521,
+   "setup class": "certified",
+   "C3 log2": -24.680269731486607,
+   "width relerr log2": -42.61377291628746
+  },
+  {
+   "seed": 2026121826,
+   "proposal": 38,
+   "a": 1,
+   "odd part of gcd": 12289,
+   "setup class": "certified",
+   "C3 log2": -24.94834153465099,
+   "width relerr log2": -43.150799708372986
+  },
+  {
+   "seed": 2026121858,
+   "proposal": 2,
+   "a": 1,
+   "odd part of gcd": 147457,
+   "setup class": "certified",
+   "C3 log2": -25.043038120600553,
+   "width relerr log2": -44.24313031867503
+  },
+  {
+   "seed": 2026121889,
+   "proposal": 56,
+   "a": 1,
+   "odd part of gcd": 12289,
+   "setup class": "certified",
+   "C3 log2": -25.312427046350813,
+   "width relerr log2": -43.213919691104984
+  },
+  {
+   "seed": 2026121894,
+   "proposal": 12,
+   "a": 1,
+   "odd part of gcd": 12289,
+   "setup class": "certified",
+   "C3 log2": -23.484555237853556,
+   "width relerr log2": -43.2727289228863
+  },
+  {
+   "seed": 2026121896,
+   "proposal": 47,
+   "a": -1,
+   "odd part of gcd": 12289,
+   "setup class": "certified",
+   "C3 log2": -25.86703090854667,
+   "width relerr log2": -43.85068787679572
+  }
+ ],
+ "solvable: all certified": true,
+ "solvable: worst C3 log2": -23.484555237853556,
+ "solvable / (solvable + ok) among proposals that pass norm and invertibility and are solvable": [
+  12,
+  311
+ ]
+}

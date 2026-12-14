@@ -1,0 +1,86 @@
+[
+ {
+  "seed": 2026121731,
+  "proposal (1-based)": 79,
+  "f(1), g(1) parity": [
+   0,
+   0
+  ],
+  "gcd(N(f), N(g)): even, bits": [
+   true,
+   2
+  ],
+  "odd part of the gcd": 1,
+  "class": "impossible mod 2"
+ },
+ {
+  "seed": 2026121731,
+  "proposal (1-based)": 82,
+  "f(1), g(1) parity": [
+   0,
+   0
+  ],
+  "gcd(N(f), N(g)): even, bits": [
+   true,
+   2
+  ],
+  "odd part of the gcd": 1,
+  "class": "impossible mod 2"
+ },
+ {
+  "seed": 2026121731,
+  "proposal (1-based)": 83,
+  "f(1), g(1) parity": [
+   0,
+   0
+  ],
+  "gcd(N(f), N(g)): even, bits": [
+   true,
+   2
+  ],
+  "odd part of the gcd": 1,
+  "class": "impossible mod 2"
+ },
+ {
+  "seed": 2026121731,
+  "proposal (1-based)": 111,
+  "f(1), g(1) parity": [
+   0,
+   0
+  ],
+  "gcd(N(f), N(g)): even, bits": [
+   true,
+   2
+  ],
+  "odd part of the gcd": 1,
+  "class": "impossible mod 2"
+ },
+ {
+  "seed": 2026121731,
+  "proposal (1-based)": 152,
+  "f(1), g(1) parity": [
+   0,
+   0
+  ],
+  "gcd(N(f), N(g)): even, bits": [
+   true,
+   2
+  ],
+  "odd part of the gcd": 1,
+  "class": "impossible mod 2"
+ },
+ {
+  "seed": 2026121731,
+  "proposal (1-based)": 190,
+  "f(1), g(1) parity": [
+   0,
+   0
+  ],
+  "gcd(N(f), N(g)): even, bits": [
+   true,
+   4
+  ],
+  "odd part of the gcd": 1,
+  "class": "impossible mod 2"
+ }
+]

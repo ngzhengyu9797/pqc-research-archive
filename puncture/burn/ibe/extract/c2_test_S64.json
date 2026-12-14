@@ -1,0 +1,304 @@
+{
+ "N": 2048,
+ "q": 16760833,
+ "du, dv, rep": [
+  24,
+  4,
+  1
+ ],
+ "ciphertext bytes": 6688,
+ "pool slots S (test pool)": 64,
+ "master key": "first_2026121601",
+ "setup": "v1",
+ "encoding": "IBBP-P4c2-t1/",
+ "master key certificate": {
+  "C0": true,
+  "C1": true,
+  "C2": true,
+  "C3": true,
+  "width_relerr_log2": -43.936583906073196,
+  "centre_bound_log2": -26.14506829035671
+ },
+ "pool extraction s": 28.668495114000052,
+ "Rice k=12 payload bytes: min, mean, max (cap 3904)": [
+  3768,
+  3777.84375,
+  3789
+ ],
+ "store bytes": 270336,
+ "tests": {
+  "1 round trip (4 ciphertexts, fresh store each)": {
+   "K recovered": true,
+   "four records zero afterwards": true,
+   "same ciphertext again: rejected": true,
+   "enc s (Python)": 0.034972328500089134,
+   "dec s (Python, simulated disk)": 0.014520244250093128
+  },
+  "2 survival patterns (16 patterns x 4 ciphertexts; slots pre-burnt through the store)": {
+   "cases": 64,
+   "K iff a slot was alive": true,
+   "matching slot = first alive": true,
+   "four records zero afterwards": true,
+   "replay rejected": true
+  },
+  "3 message stream on one store (later messages through surviving slots)": {
+   "messages": 192,
+   "recovered": 28,
+   "rejected with all four slots spent": 164,
+   "outcome as predicted from the live set": true,
+   "K correct whenever recovered": true,
+   "by number of live slots among the four": {
+    "4": 7,
+    "3": 3,
+    "2": 9,
+    "1": 9,
+    "0": 164
+   },
+   "live slots at the end": 0,
+   "store agrees with the model on every slot": true
+  },
+  "4 malformed ciphertexts and records": {
+   "wrong length (0, 6687, 6689, 100 bytes)": {
+    "all rejected": true,
+    "store image unchanged, no sync": true,
+    "original still decrypts": true
+   },
+   "tag bit flipped": {
+    "rejected": true,
+    "same four slots": true,
+    "four records zero": true,
+    "original afterwards": "rejected"
+   },
+   "v_1 bit flipped": {
+    "rejected": true,
+    "four records zero": true,
+    "original afterwards": "rejected"
+   },
+   "v_2 bit flipped": {
+    "rejected": true,
+    "four records zero": true,
+    "original afterwards": "rejected"
+   },
+   "v_3 bit flipped": {
+    "rejected": true,
+    "four records zero": true,
+    "original afterwards": "rejected"
+   },
+   "v_4 bit flipped": {
+    "rejected": true,
+    "four records zero": true,
+    "original afterwards": "rejected"
+   },
+   "u bit flipped": {
+    "rejected": true,
+    "slots named by the altered u": [
+     53,
+     40,
+     58,
+     4
+    ],
+    "original's slots": [
+     11,
+     30,
+     27,
+     33
+    ],
+    "common slots": 0,
+    "altered slots zero": true,
+    "original afterwards": "decrypts"
+   },
+   "all-zero 6,688 bytes": {
+    "rejected": true,
+    "its four slots zero": true,
+    "other slots untouched": true
+   },
+   "all-0xFF 6,688 bytes (every u word >= q)": {
+    "rejected": true,
+    "its four slots zero": true,
+    "other slots untouched": true
+   },
+   "SHAKE-random 6,688 bytes": {
+    "rejected": true,
+    "its four slots zero": true,
+    "other slots untouched": true
+   },
+   "stored record of slot S_1 corrupted (one bit)": {
+    "record counted as not alive": true,
+    "K recovered through S_2": true,
+    "corrupted record zeroed": true
+   },
+   "ciphertext made for another pool size (other pkh)": {
+    "rejected": true
+   },
+   "store opened with another pkh": "WrongKey"
+  },
+  "5 payload overflow": {
+   "synthetic key (all coefficients 20000): Rice bytes": 4608,
+   "put": "PayloadOverflow",
+   "slot left burnt (zero record, not alive)": true,
+   "key of exactly 3,904 bytes accepted and read back": true
+  },
+  "6 crashes, simulated disk (12 points x 4 loss modes)": {
+   "cases": 48,
+   "K released in a crashed run": 0,
+   "after recovery: four records all zero or all alive": true,
+   "all alive only if the crash preceded the intent sync (or the intent write was lost)": true,
+   "burnt -> replay rejected; unchanged -> ciphertext still decrypts": true,
+   "rows": {
+    "before intent / drop": "unchanged",
+    "before intent / keep": "unchanged",
+    "before intent / first 1 unsynced writes kept": "unchanged",
+    "before intent / first 2 unsynced writes kept": "unchanged",
+    "intent written / drop": "unchanged",
+    "intent written / keep": "burnt",
+    "intent written / first 1 unsynced writes kept": "burnt",
+    "intent written / first 2 unsynced writes kept": "burnt",
+    "intent synced / drop": "burnt",
+    "intent synced / keep": "burnt",
+    "intent synced / first 1 unsynced writes kept": "burnt",
+    "intent synced / first 2 unsynced writes kept": "burnt",
+    "zeroed 1 / drop": "burnt",
+    "zeroed 1 / keep": "burnt",
+    "zeroed 1 / first 1 unsynced writes kept": "burnt",
+    "zeroed 1 / first 2 unsynced writes kept": "burnt",
+    "zeroed 2 / drop": "burnt",
+    "zeroed 2 / keep": "burnt",
+    "zeroed 2 / first 1 unsynced writes kept": "burnt",
+    "zeroed 2 / first 2 unsynced writes kept": "burnt",
+    "zeroed 3 / drop": "burnt",
+    "zeroed 3 / keep": "burnt",
+    "zeroed 3 / first 1 unsynced writes kept": "burnt",
+    "zeroed 3 / first 2 unsynced writes kept": "burnt",
+    "zeroed 4 / drop": "burnt",
+    "zeroed 4 / keep": "burnt",
+    "zeroed 4 / first 1 unsynced writes kept": "burnt",
+    "zeroed 4 / first 2 unsynced writes kept": "burnt",
+    "zeros synced / drop": "burnt",
+    "zeros synced / keep": "burnt",
+    "zeros synced / first 1 unsynced writes kept": "burnt",
+    "zeros synced / first 2 unsynced writes kept": "burnt",
+    "clear written / drop": "burnt",
+    "clear written / keep": "burnt",
+    "clear written / first 1 unsynced writes kept": "burnt",
+    "clear written / first 2 unsynced writes kept": "burnt",
+    "clear synced / drop": "burnt",
+    "clear synced / keep": "burnt",
+    "clear synced / first 1 unsynced writes kept": "burnt",
+    "clear synced / first 2 unsynced writes kept": "burnt",
+    "anchor advanced / drop": "burnt",
+    "anchor advanced / keep": "burnt",
+    "anchor advanced / first 1 unsynced writes kept": "burnt",
+    "anchor advanced / first 2 unsynced writes kept": "burnt",
+    "before release / drop": "burnt",
+    "before release / keep": "burnt",
+    "before release / first 1 unsynced writes kept": "burnt",
+    "before release / first 2 unsynced writes kept": "burnt"
+   },
+   "at release: durable image has the four records zero and nothing unsynced": true,
+   "syncs per decapsulation": 3
+  },
+  "7a process killed at each point, real file (os._exit; page cache survives, so this is the 'keep' mode)": {
+   "rows": {
+    "before intent": [
+     "unchanged",
+     "exit 77"
+    ],
+    "intent written": [
+     "burnt",
+     "exit 77"
+    ],
+    "intent synced": [
+     "burnt",
+     "exit 77"
+    ],
+    "zeroed 1": [
+     "burnt",
+     "exit 77"
+    ],
+    "zeroed 2": [
+     "burnt",
+     "exit 77"
+    ],
+    "zeroed 3": [
+     "burnt",
+     "exit 77"
+    ],
+    "zeroed 4": [
+     "burnt",
+     "exit 77"
+    ],
+    "zeros synced": [
+     "burnt",
+     "exit 77"
+    ],
+    "clear written": [
+     "burnt",
+     "exit 77"
+    ],
+    "clear synced": [
+     "burnt",
+     "exit 77"
+    ],
+    "anchor advanced": [
+     "burnt",
+     "exit 77"
+    ],
+    "before release": [
+     "burnt",
+     "exit 77"
+    ]
+   },
+   "all as required": true
+  },
+  "7b overlapping decapsulations": {
+   "8 processes, same ciphertext": {
+    "exit codes": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "K released by": 1,
+    "rejected by": 7,
+    "stderr": []
+   },
+   "2 processes, two ciphertexts sharing one slot": {
+    "slots": [
+     [
+      35,
+      55,
+      51,
+      27
+     ],
+     [
+      43,
+      22,
+      55,
+      32
+     ]
+    ],
+    "rounds": 6,
+    "both keys recovered": 6
+   },
+   "8 threads, same ciphertext, simulated disk": {
+    "K released by": 1,
+    "rejected by": 7
+   }
+  },
+  "8 rollback": {
+   "store restored, anchor kept": "RollbackDetected (store epoch 0 < anchor 1)",
+   "store AND anchor restored: original ciphertext": "decrypts again",
+   "store restored, no anchor configured: original ciphertext": "decrypts again",
+   "first decapsulation recovered K": true,
+   "burnt file: the four records are zero": true
+  },
+  "9 burn_and_take on a real file (ext4, this VM): seconds, median / max of 12": [
+   0.009574057000008906,
+   0.020393850000345992
+  ]
+ }
+}

@@ -1857,6 +1857,24 @@ solver (not rerun by me). (vi) 299 pre-fixed seeds at q = 16,760,833, first cand
 certified, 0 refusals, 0 arithmetic exceptions; one-sided 95% limit 0.997% on the first-setup non-certification
 rate for this program, platform and modulus; worst C3 bound 2^-24.005. Finite measurement; nothing adopted.
 
+### 4i. N = 2048 pilot P4: solver refusals classified, common setup v1, fixed-size records, configuration 2 end to end (2026-12-14; exploratory, nothing adopted, one AI author)
+
+Full report: `PILOT4_N2048.md`. Starts from `b1aff79`; the solver predicate is P3's, unchanged; tags p1-p3 unmoved.
+- **Solver refusals.** Of the 113 "gcd" refusals of the P3 trial, 101 are impossible (f(1), g(1) both even: the unique
+  prime above 2 divides f G - g F) and 12 are solvable: h = f + a g, a in {1, -1}, is accepted by the same solver and
+  F = U - a G solves the original equation. All 12 certify. Seed 2026121894 proposal 12 has C3 bound 2^-23.4846 and is
+  kept as a regression case; it is not a key of the generator, whose admitted law is unchanged.
+- **Setup v1** (`extract/setup_v1.py`): one implementation for N = 1024 and N = 2048, explicit positivity checks at the
+  six raise sites, typed refusals (`NotCertified`, `PositivityRefusal`), everything else an arithmetic exception. Agrees
+  with the pinned programs on 13 keys (every reported number). Row A's generator is NOT switched to it.
+- **Fixed-size record.** A 3,904-byte Rice (k = 12) payload overflows on some slot of a 131,072-slot pool with
+  probability < 2^-357.1 (interval; forward law, then the one-identity transfer; conditional on the transfer premises).
+- **Configuration 2 prototype** (`extract/c2_scheme.py`, `c2_store.py`, `c2_test.py`): test encodings, domain separation,
+  slot selection, tag check, and a receiver state machine that syncs the burn of the four records before any key is
+  released. All survival patterns, replay, malformed inputs, overlapping decapsulations, 60 crash cases and rollback
+  behave as specified on a 64-slot test pool. Restoring the store together with its counter makes the original
+  ciphertext decrypt again; physical erasure and in-memory erasure are not established.
+
 ## 5. Costs carried over, and new ones
 - Everything in BURN_POOL.md section 7 still applies: one-packet kill of a ciphertext in transit, pool
   exhaustion by random packets, and key reuse on rollback, crash before erase, or concurrent decapsulation.

@@ -1,0 +1,275 @@
+{
+ "mode": "sites",
+ "N": 2048,
+ "q": 16760833,
+ "setup": "v1",
+ "sources sha256": {
+  "tree_cert.py": "067b29060eb68404027ac3b80f6f2a6e2e1d7d281159c67ee9f0d184e9d2cc0d",
+  "centre_cert.py": "87876227567c719317a1a978b1d655f3783d42848ec8f1a3940caacaeaffc083"
+ },
+ "key": "first_2026121601",
+ "tests": {
+  "0 certified key, no fault": {
+   "pinned programs": {
+    "returned": true,
+    "cert": {
+     "C0": true,
+     "C1": true,
+     "C2": true,
+     "C3": true,
+     "width_relerr_log2": -43.936583906073196,
+     "centre_bound_log2": -26.14506829035671
+    }
+   },
+   "P3 classifier": "certified",
+   "v1": {
+    "class": "certified",
+    "cert": {
+     "C0": true,
+     "C1": true,
+     "C2": true,
+     "C3": true,
+     "width_relerr_log2": -43.936583906073196,
+     "centre_bound_log2": -26.14506829035671
+    }
+   }
+  },
+  "1a f = g = 0 (the binary64 tree construction divides by zero before any certificate program runs)": {
+   "pinned programs": {
+    "returned": false,
+    "exception": "builtins.ZeroDivisionError",
+    "is a ValueError": false,
+    "where": "extract_e1.py:54",
+    "message": "complex division by zero"
+   },
+   "P3 classifier": "arithmetic exception",
+   "v1": {
+    "class": "arithmetic exception",
+    "exception": "builtins.ZeroDivisionError",
+    "message": "complex division by zero"
+   }
+  },
+  "1 tree_cert.py:97   enclosures of f(z_5), g(z_5) containing 0 (injected)": {
+   "pinned programs": {
+    "returned": false,
+    "exception": "builtins.AssertionError",
+    "is a ValueError": false,
+    "where": "tree_cert.py:97",
+    "message": ""
+   },
+   "P3 classifier": "refused: positivity",
+   "v1": {
+    "class": "refused: positivity",
+    "site": "tree_cert: w_j (root pivots)"
+   }
+  },
+  "2 tree_cert.py:117  a leaf enclosure with lower endpoint 0 (injected)": {
+   "pinned programs": {
+    "returned": false,
+    "exception": "builtins.ZeroDivisionError",
+    "is a ValueError": false,
+    "where": "tree_cert.py:117",
+    "message": ""
+   },
+   "P3 classifier": "refused: positivity",
+   "v1": {
+    "class": "refused: positivity",
+    "site": "tree_cert: leaf enclosures"
+   }
+  },
+  "3 tree_cert.py:128  a leaf enclosure with lower endpoint -1 (injected)": {
+   "pinned programs": {
+    "returned": false,
+    "exception": "mpmath.libmp.libmpf.ComplexResult",
+    "is a ValueError": true,
+    "where": "tree_cert.py:128",
+    "message": "square root of a negative number"
+   },
+   "P3 classifier": "refused: positivity",
+   "v1": {
+    "class": "refused: positivity",
+    "site": "tree_cert: leaf enclosures"
+   }
+  },
+  "4 centre_cert.py:49  root G11 replaced by 0 (injected)": {
+   "pinned programs": {
+    "returned": false,
+    "exception": "builtins.AssertionError",
+    "is a ValueError": false,
+    "where": "centre_cert.py:49",
+    "message": ""
+   },
+   "P3 classifier": "refused: positivity",
+   "v1": {
+    "class": "refused: positivity",
+    "site": "centre_cert: min D11 of a node"
+   }
+  },
+  "5 centre_cert.py:114 a leaf enclosure with lower endpoint 0 after exact_tree (injected)": {
+   "pinned programs": {
+    "returned": false,
+    "exception": "mpmath.libmp.libmpf.ComplexResult",
+    "is a ValueError": true,
+    "where": "centre_cert.py:114",
+    "message": "square root of a negative number"
+   },
+   "P3 classifier": "refused: positivity",
+   "v1": {
+    "class": "refused: positivity",
+    "site": "centre_cert: smallest leaf enclosure (root gain)"
+   }
+  },
+  "6 centre_cert.py:74  a leaf enclosure with lower endpoint -1 on entry to bound (injected)": {
+   "pinned programs": {
+    "returned": false,
+    "exception": "mpmath.libmp.libmpf.ComplexResult",
+    "is a ValueError": true,
+    "where": "centre_cert.py:74",
+    "message": "square root of a negative number"
+   },
+   "P3 classifier": "refused: positivity",
+   "v1": {
+    "class": "refused: positivity",
+    "site": "centre_cert: leaf enclosures below a node (gain)"
+   }
+  },
+  "7 unrelated ValueError injected into iv.sqrt at tree_cert.py:128": {
+   "pinned programs": {
+    "returned": false,
+    "exception": "builtins.ValueError",
+    "is a ValueError": true,
+    "where": "tree_cert.py:128",
+    "message": "injected, unrelated to the key"
+   },
+   "P3 classifier": "refused: positivity",
+   "v1": {
+    "class": "arithmetic exception",
+    "exception": "builtins.ValueError",
+    "message": "injected, unrelated to the key"
+   }
+  },
+  "8 unrelated ValueError injected into centre_cert.cdiff_hi": {
+   "pinned programs": {
+    "returned": false,
+    "exception": "builtins.ValueError",
+    "is a ValueError": true,
+    "where": "centre_cert.py:62",
+    "message": "injected, unrelated to the key"
+   },
+   "P3 classifier": "arithmetic exception",
+   "v1": {
+    "class": "arithmetic exception",
+    "exception": "builtins.ValueError",
+    "message": "injected, unrelated to the key"
+   }
+  },
+  "9 sheared key (F + 2^16 f, G + 2^16 g)": {
+   "pinned programs": {
+    "returned": false,
+    "exception": "builtins.ValueError",
+    "is a ValueError": true,
+    "where": "extract_e1.py:58",
+    "message": "key not certified: {'C0': True, 'C1': True, 'C2': False, 'C3': False, 'width_relerr_log2': -18.925844212977808, 'centre_bound_log2': -2.6539133678279447}"
+   },
+   "P3 classifier": "refused: C0-C3 verdict",
+   "v1": {
+    "class": "refused: C0-C3 verdict",
+    "cert": {
+     "C0": true,
+     "C1": true,
+     "C2": false,
+     "C3": false,
+     "width_relerr_log2": -18.925844212977808,
+     "centre_bound_log2": -2.6539133678279447
+    }
+   }
+  },
+  "10 certified key again, after all patches were removed": {
+   "pinned programs": {
+    "returned": true,
+    "cert": {
+     "C0": true,
+     "C1": true,
+     "C2": true,
+     "C3": true,
+     "width_relerr_log2": -43.936583906073196,
+     "centre_bound_log2": -26.14506829035671
+    }
+   },
+   "P3 classifier": "certified",
+   "v1": {
+    "class": "certified",
+    "cert": {
+     "C0": true,
+     "C1": true,
+     "C2": true,
+     "C3": true,
+     "width_relerr_log2": -43.936583906073196,
+     "centre_bound_log2": -26.14506829035671
+    }
+   }
+  }
+ },
+ "summary": {
+  "0 certified key, no fault": [
+   "returned",
+   "certified",
+   "certified"
+  ],
+  "1a f = g = 0 (the binary64 tree construction divides by zero before any certificate program runs)": [
+   "builtins.ZeroDivisionError @ extract_e1.py:54",
+   "arithmetic exception",
+   "arithmetic exception"
+  ],
+  "1 tree_cert.py:97   enclosures of f(z_5), g(z_5) containing 0 (injected)": [
+   "builtins.AssertionError @ tree_cert.py:97",
+   "refused: positivity",
+   "refused: positivity: tree_cert: w_j (root pivots)"
+  ],
+  "2 tree_cert.py:117  a leaf enclosure with lower endpoint 0 (injected)": [
+   "builtins.ZeroDivisionError @ tree_cert.py:117",
+   "refused: positivity",
+   "refused: positivity: tree_cert: leaf enclosures"
+  ],
+  "3 tree_cert.py:128  a leaf enclosure with lower endpoint -1 (injected)": [
+   "mpmath.libmp.libmpf.ComplexResult @ tree_cert.py:128",
+   "refused: positivity",
+   "refused: positivity: tree_cert: leaf enclosures"
+  ],
+  "4 centre_cert.py:49  root G11 replaced by 0 (injected)": [
+   "builtins.AssertionError @ centre_cert.py:49",
+   "refused: positivity",
+   "refused: positivity: centre_cert: min D11 of a node"
+  ],
+  "5 centre_cert.py:114 a leaf enclosure with lower endpoint 0 after exact_tree (injected)": [
+   "mpmath.libmp.libmpf.ComplexResult @ centre_cert.py:114",
+   "refused: positivity",
+   "refused: positivity: centre_cert: smallest leaf enclosure (root gain)"
+  ],
+  "6 centre_cert.py:74  a leaf enclosure with lower endpoint -1 on entry to bound (injected)": [
+   "mpmath.libmp.libmpf.ComplexResult @ centre_cert.py:74",
+   "refused: positivity",
+   "refused: positivity: centre_cert: leaf enclosures below a node (gain)"
+  ],
+  "7 unrelated ValueError injected into iv.sqrt at tree_cert.py:128": [
+   "builtins.ValueError @ tree_cert.py:128",
+   "refused: positivity",
+   "arithmetic exception"
+  ],
+  "8 unrelated ValueError injected into centre_cert.cdiff_hi": [
+   "builtins.ValueError @ centre_cert.py:62",
+   "arithmetic exception",
+   "arithmetic exception"
+  ],
+  "9 sheared key (F + 2^16 f, G + 2^16 g)": [
+   "builtins.ValueError @ extract_e1.py:58",
+   "refused: C0-C3 verdict",
+   "refused: C0-C3 verdict"
+  ],
+  "10 certified key again, after all patches were removed": [
+   "returned",
+   "certified",
+   "certified"
+  ]
+ }
+}

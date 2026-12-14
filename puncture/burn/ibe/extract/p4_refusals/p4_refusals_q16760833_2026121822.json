@@ -1,0 +1,77 @@
+[
+ {
+  "seed": 2026121822,
+  "proposal (1-based)": 7,
+  "f(1), g(1) parity": [
+   0,
+   0
+  ],
+  "gcd(N(f), N(g)): even, bits": [
+   true,
+   2
+  ],
+  "odd part of the gcd": 1,
+  "class": "impossible mod 2"
+ },
+ {
+  "seed": 2026121822,
+  "proposal (1-based)": 8,
+  "f(1), g(1) parity": [
+   0,
+   0
+  ],
+  "gcd(N(f), N(g)): even, bits": [
+   true,
+   2
+  ],
+  "odd part of the gcd": 1,
+  "class": "impossible mod 2"
+ },
+ {
+  "seed": 2026121822,
+  "proposal (1-based)": 19,
+  "f(1), g(1) parity": [
+   0,
+   0
+  ],
+  "gcd(N(f), N(g)): even, bits": [
+   true,
+   2
+  ],
+  "odd part of the gcd": 1,
+  "class": "impossible mod 2"
+ },
+ {
+  "seed": 2026121822,
+  "proposal (1-based)": 29,
+  "f(1), g(1) parity": [
+   0,
+   1
+  ],
+  "gcd(N(f), N(g)): even, bits": [
+   false,
+   28
+  ],
+  "odd part of the gcd": 151019521,
+  "class": "solvable",
+  "a": 1,
+  "f G - g F == q (exact integers)": true,
+  "final residual in [-1/2, 1/2)": true,
+  "max |F|, |G|": [
+   3087,
+   3692
+  ],
+  "setup": {
+   "class": "certified",
+   "cert": {
+    "C0": true,
+    "C1": true,
+    "C2": true,
+    "C3": true,
+    "width_relerr_log2": -42.61377291628746,
+    "centre_bound_log2": -24.680269731486607
+   },
+   "setup_s": 25.943331585999886
+  }
+ }
+]

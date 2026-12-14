@@ -1,0 +1,229 @@
+{
+ "N": 2048,
+ "rice k": 12,
+ "eta": 1.298280334344292,
+ "order a": 513,
+ "ln R per extraction": 1.9514154462340227e-08,
+ "slots": 131072,
+ "precision bits": 220,
+ "rows": [
+  {
+   "q": 16760833,
+   "sigma": 6218.736279360682,
+   "mean of phi (upper)": 0.7555964126008982,
+   "mean payload bytes (upper)": 3777.43268162583,
+   "P(phi = j), j < 8 (midpoints)": [
+    0.489830840938494,
+    0.3224072959549599,
+    0.13959391902121057,
+    0.039742768718741925,
+    0.0074346115388889585,
+    0.0009130138067825671,
+    7.35330555221516e-05,
+    3.879913961164795e-06
+   ],
+   "payloads": [
+    {
+     "payload bytes": 3840,
+     "B = 8P - 14N": 2048,
+     "lam": 0.26,
+     "pool MiB": 480.0,
+     "forward law, one identity, log2 (Chernoff, upper)": -99.29483277367859,
+     "after transfer, one identity, log2 (upper)": -99.10127556668445,
+     "after transfer, union over 131072 slots, log2 (upper)": -82.10127556668445,
+     "cross-check, exact law of S, forward, one identity, log2 (not rigorous)": -104.07130894077852
+    },
+    {
+     "payload bytes": 3856,
+     "B = 8P - 14N": 2176,
+     "lam": 0.32,
+     "pool MiB": 482.0,
+     "forward law, one identity, log2 (Chernoff, upper)": -153.20712936091374,
+     "after transfer, one identity, log2 (upper)": -152.9084799578431,
+     "after transfer, union over 131072 slots, log2 (upper)": -135.9084799578431,
+     "cross-check, exact law of S, forward, one identity, log2 (not rigorous)": -158.2524520294233
+    },
+    {
+     "payload bytes": 3872,
+     "B = 8P - 14N": 2304,
+     "lam": 0.37,
+     "pool MiB": 484.0,
+     "forward law, one identity, log2 (Chernoff, upper)": -217.39347316285924,
+     "after transfer, one identity, log2 (upper)": -216.9697041812273,
+     "after transfer, union over 131072 slots, log2 (upper)": -199.9697041812273,
+     "cross-check, exact law of S, forward, one identity, log2 (not rigorous)": -222.70306961650675
+    },
+    {
+     "payload bytes": 3904,
+     "B = 8P - 14N": 2560,
+     "lam": 0.48,
+     "pool MiB": 488.0,
+     "forward law, one identity, log2 (Chernoff, upper)": -374.85242563959713,
+     "after transfer, one identity, log2 (upper)": -374.1217191287708,
+     "after transfer, union over 131072 slots, log2 (upper)": -357.1217191287708,
+     "cross-check, exact law of S, forward, one identity, log2 (not rigorous)": -380.48994495013864
+    },
+    {
+     "payload bytes": 3936,
+     "B = 8P - 14N": 2816,
+     "lam": 0.57,
+     "pool MiB": 492.0,
+     "forward law, one identity, log2 (Chernoff, upper)": -568.2117094065522,
+     "after transfer, one identity, log2 (upper)": -567.104084213919,
+     "after transfer, union over 131072 slots, log2 (upper)": -550.104084213919,
+     "cross-check, exact law of S, forward, one identity, log2 (not rigorous)": -574.0756257830305
+    },
+    {
+     "payload bytes": 3968,
+     "B = 8P - 14N": 3072,
+     "lam": 0.66,
+     "pool MiB": 496.0,
+     "forward law, one identity, log2 (Chernoff, upper)": -794.6664805781508,
+     "after transfer, one identity, log2 (upper)": -793.1174230830387,
+     "after transfer, union over 131072 slots, log2 (upper)": -776.1174230830387,
+     "cross-check, exact law of S, forward, one identity, log2 (not rigorous)": -800.7617643239531
+    },
+    {
+     "payload bytes": 4000,
+     "B = 8P - 14N": 3328,
+     "lam": 0.74,
+     "pool MiB": 500.0,
+     "forward law, one identity, log2 (Chernoff, upper)": -1052.1158578015838,
+     "after transfer, one identity, log2 (upper)": -1050.0649496686094,
+     "after transfer, union over 131072 slots, log2 (upper)": -1033.0649496686094,
+     "cross-check, exact law of S, forward, one identity, log2 (not rigorous)": -1058.3544021890048
+    },
+    {
+     "payload bytes": 4032,
+     "B = 8P - 14N": 3584,
+     "lam": 0.81,
+     "pool MiB": 504.0,
+     "forward law, one identity, log2 (Chernoff, upper)": -1338.6585487701338,
+     "after transfer, one identity, log2 (upper)": -1336.0490778867334,
+     "after transfer, union over 131072 slots, log2 (upper)": -1319.0490778867334,
+     "cross-check, exact law of S, forward, one identity, log2 (not rigorous)": -1345.0491369818897
+    },
+    {
+     "payload bytes": 4064,
+     "B = 8P - 14N": 3840,
+     "lam": 0.89,
+     "pool MiB": 508.0,
+     "forward law, one identity, log2 (Chernoff, upper)": -1652.8575349897308,
+     "after transfer, one identity, log2 (upper)": -1649.6355904489822,
+     "after transfer, union over 131072 slots, log2 (upper)": -1632.6355904489822,
+     "cross-check, exact law of S, forward, one identity, log2 (not rigorous)": null
+    }
+   ],
+   "cross-check total mass log2 (should be ~0)": -8.789574929765447e-17
+  },
+  {
+   "q": 8380417,
+   "sigma": 4397.3107247249,
+   "mean of phi (upper)": 0.4195480810262508,
+   "mean payload bytes (upper)": 3691.4043087427203,
+   "P(phi = j), j < 8 (midpoints)": [
+    0.6483350585797498,
+    0.28918059966764315,
+    0.05728346779338585,
+    0.005006177176384646,
+    0.0001914926118928717,
+    3.181300840654724e-06,
+    2.2799905727075465e-08,
+    7.010510658227072e-11
+   ],
+   "payloads": [
+    {
+     "payload bytes": 3840,
+     "B = 8P - 14N": 2048,
+     "lam": 0.99,
+     "pool MiB": 480.0,
+     "forward law, one identity, log2 (Chernoff, upper)": -953.9925601012422,
+     "after transfer, one identity, log2 (upper)": -952.1329254530638,
+     "after transfer, union over 131072 slots, log2 (upper)": -935.1329254530638,
+     "cross-check, exact law of S, forward, one identity, log2 (not rigorous)": -960.0156522477756
+    },
+    {
+     "payload bytes": 3856,
+     "B = 8P - 14N": 2176,
+     "lam": 1.07,
+     "pool MiB": 482.0,
+     "forward law, one identity, log2 (Chernoff, upper)": -1144.8296853189697,
+     "after transfer, one identity, log2 (upper)": -1142.5980484773843,
+     "after transfer, union over 131072 slots, log2 (upper)": -1125.5980484773843,
+     "cross-check, exact law of S, forward, one identity, log2 (not rigorous)": -1150.9203259163091
+    },
+    {
+     "payload bytes": 3872,
+     "B = 8P - 14N": 2304,
+     "lam": 1.15,
+     "pool MiB": 484.0,
+     "forward law, one identity, log2 (Chernoff, upper)": -1349.5022565755603,
+     "after transfer, one identity, log2 (upper)": -1346.8716478601802,
+     "after transfer, union over 131072 slots, log2 (upper)": -1329.8716478601802,
+     "cross-check, exact law of S, forward, one identity, log2 (not rigorous)": -1355.7000944632578
+    },
+    {
+     "payload bytes": 3904,
+     "B = 8P - 14N": 2560,
+     "lam": 1.29,
+     "pool MiB": 488.0,
+     "forward law, one identity, log2 (Chernoff, upper)": -1798.5764925248766,
+     "after transfer, one identity, log2 (upper)": -1795.0704954353266,
+     "after transfer, union over 131072 slots, log2 (upper)": -1778.0704954353266,
+     "cross-check, exact law of S, forward, one identity, log2 (not rigorous)": null
+    },
+    {
+     "payload bytes": 3936,
+     "B = 8P - 14N": 2816,
+     "lam": 1.42,
+     "pool MiB": 492.0,
+     "forward law, one identity, log2 (Chernoff, upper)": -2297.8450613022837,
+     "after transfer, one identity, log2 (upper)": -2293.3658311351946,
+     "after transfer, union over 131072 slots, log2 (upper)": -2276.3658311351946,
+     "cross-check, exact law of S, forward, one identity, log2 (not rigorous)": null
+    },
+    {
+     "payload bytes": 3968,
+     "B = 8P - 14N": 3072,
+     "lam": 1.54,
+     "pool MiB": 496.0,
+     "forward law, one identity, log2 (Chernoff, upper)": -2844.630038900476,
+     "after transfer, one identity, log2 (upper)": -2839.0849510772505,
+     "after transfer, union over 131072 slots, log2 (upper)": -2822.0849510772505,
+     "cross-check, exact law of S, forward, one identity, log2 (not rigorous)": null
+    },
+    {
+     "payload bytes": 4000,
+     "B = 8P - 14N": 3328,
+     "lam": 1.66,
+     "pool MiB": 500.0,
+     "forward law, one identity, log2 (Chernoff, upper)": -3436.8748158883973,
+     "after transfer, one identity, log2 (upper)": -3430.1752548156824,
+     "after transfer, union over 131072 slots, log2 (upper)": -3413.1752548156824,
+     "cross-check, exact law of S, forward, one identity, log2 (not rigorous)": null
+    },
+    {
+     "payload bytes": 4032,
+     "B = 8P - 14N": 3584,
+     "lam": 1.78,
+     "pool MiB": 504.0,
+     "forward law, one identity, log2 (Chernoff, upper)": -4072.9769419818463,
+     "after transfer, one identity, log2 (upper)": -4065.0374157510546,
+     "after transfer, union over 131072 slots, log2 (upper)": -4048.0374157510546,
+     "cross-check, exact law of S, forward, one identity, log2 (not rigorous)": null
+    },
+    {
+     "payload bytes": 4064,
+     "B = 8P - 14N": 3840,
+     "lam": 1.89,
+     "pool MiB": 508.0,
+     "forward law, one identity, log2 (Chernoff, upper)": -4751.566140023651,
+     "after transfer, one identity, log2 (upper)": -4742.3038278317645,
+     "after transfer, union over 131072 slots, log2 (upper)": -4725.3038278317645,
+     "cross-check, exact law of S, forward, one identity, log2 (not rigorous)": null
+    }
+   ],
+   "cross-check total mass log2 (should be ~0)": -2.1368201090107964e-35
+  }
+ ]
+}

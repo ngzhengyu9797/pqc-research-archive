@@ -1,0 +1,35 @@
+{
+ "mode": "equiv",
+ "N": 1024,
+ "q": 8380417,
+ "setup": "v1",
+ "sources sha256": {
+  "tree_cert.py": "067b29060eb68404027ac3b80f6f2a6e2e1d7d281159c67ee9f0d184e9d2cc0d",
+  "centre_cert.py": "87876227567c719317a1a978b1d655f3783d42848ec8f1a3940caacaeaffc083"
+ },
+ "key": "key_105",
+ "pinned programs": {
+  "returned": true,
+  "cert": {
+   "C0": true,
+   "C1": true,
+   "C2": true,
+   "C3": true,
+   "width_relerr_log2": -43.66516150339609,
+   "centre_bound_log2": -28.147982608094193
+  }
+ },
+ "v1": {
+  "class": "certified",
+  "cert": {
+   "C0": true,
+   "C1": true,
+   "C2": true,
+   "C3": true,
+   "width_relerr_log2": -43.66516150339609,
+   "centre_bound_log2": -28.147982608094193
+  }
+ },
+ "identical reports (every number of tree_cert and centre_cert, incl. the 'pinned' target mode)": true,
+ "same verdicts": true
+}

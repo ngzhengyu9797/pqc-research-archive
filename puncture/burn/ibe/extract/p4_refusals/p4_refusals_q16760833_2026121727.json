@@ -1,0 +1,16 @@
+[
+ {
+  "seed": 2026121727,
+  "proposal (1-based)": 8,
+  "f(1), g(1) parity": [
+   0,
+   0
+  ],
+  "gcd(N(f), N(g)): even, bits": [
+   true,
+   3
+  ],
+  "odd part of the gcd": 1,
+  "class": "impossible mod 2"
+ }
+]

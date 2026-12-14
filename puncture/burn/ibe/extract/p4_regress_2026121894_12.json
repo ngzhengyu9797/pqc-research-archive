@@ -1,0 +1,34 @@
+{
+ "seed": 2026121894,
+ "proposal (1-based)": 12,
+ "q": 16760833,
+ "setup": "v1",
+ "norm test passes": true,
+ "f, g invertible mod q": [
+  true,
+  true
+ ],
+ "P3 solver on (f, g)": "refused (ValueError)",
+ "gcd(N(f), N(g))": 12289,
+ "f(1), g(1) parity": [
+  1,
+  0
+ ],
+ "f G - g F == q (exact integers)": true,
+ "final residual in [-1/2, 1/2)": true,
+ "setup v1": {
+  "class": "certified",
+  "cert": {
+   "C0": true,
+   "C1": true,
+   "C2": true,
+   "C3": true,
+   "width_relerr_log2": -43.2727289228863,
+   "centre_bound_log2": -23.484555237853556
+  },
+  "setup_s": 36.25954575500009
+ },
+ "C3 room, bits": 0.4845552378535558,
+ "extractions": 8,
+ "exact preimage relation, all": true
+}
