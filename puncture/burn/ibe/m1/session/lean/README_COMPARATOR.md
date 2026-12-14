@@ -50,3 +50,7 @@ What a pass means: the three (resp. two) named theorems in the solution module h
 challenge module, their proofs are accepted by the Lean 4.34.1 kernel, and they use no axiom beyond the three listed.
 It does not show that the Lean statements say what the manuscript says (that is §3.3 of `M1.md`, partial), nor that the
 manuscript's proof is the one formalised, nor anything about Lean's kernel or Mathlib's definitions being right.
+
+Note added after the run: `run_cmp.sh` and `setup.sh` here differ from the scripts as run in two respects (they now exit
+non-zero on failure, and `setup.sh` no longer downloads the elan installer; see `M1.md` §11 C16). The recorded run
+installed elan 4.5.0 with the upstream `elan-init.sh` from the master branch, unverified.

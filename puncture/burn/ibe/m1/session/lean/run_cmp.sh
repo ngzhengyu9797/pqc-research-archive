@@ -5,5 +5,7 @@ cd ~/m1work/lean/co/lean
 for c in ExtendedRiemannHypothesis HeckeArtin; do
   echo "=== $c start $(date -u +%FT%TZ)"
   /usr/bin/time -v lake env comparator ComparatorChallenges/$c.json > ~/m1work/lean/cmp_$c.log 2>&1
-  echo "=== $c exit $? end $(date -u +%FT%TZ)"
+  rc=$?; echo "=== $c exit $rc end $(date -u +%FT%TZ)"
+  [ $rc -eq 0 ] || fail=1
 done
+exit ${fail:-0}   # added after the recorded run (Devin Review): a failed Comparator check now fails the script
