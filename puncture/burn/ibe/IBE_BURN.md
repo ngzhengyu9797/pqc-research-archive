@@ -1850,6 +1850,12 @@ ln R_513 <= 0.002557681197071, 65.476639% of 2^-8, conditional on 3.7, 3.10(a), 
 smoothing requirement found for the retained eta) and on C0-C3 per key. One extraction per modulus replayed at 300
 bits lies inside the certificate box at all 4,096 calls. Finite runs and unreviewed derivations; N = 1024 row A
 remains the reference.
+After the tag: (v) a focused AI reader (not a human) found no error in any figure or proof step; one labelling error
+in the outcome classes (four further raise sites are positivity refusals, not arithmetic exceptions) and two
+citation errors are corrected; its own run estimates that about 2.2% of proposals are solvable but refused by the
+solver (not rerun by me). (vi) 299 pre-fixed seeds at q = 16,760,833, first candidate reaching setup each: 299
+certified, 0 refusals, 0 arithmetic exceptions; one-sided 95% limit 0.997% on the first-setup non-certification
+rate for this program, platform and modulus; worst C3 bound 2^-24.005. Finite measurement; nothing adopted.
 
 ## 5. Costs carried over, and new ones
 - Everything in BURN_POOL.md section 7 still applies: one-packet kill of a ciphertext in transit, pool

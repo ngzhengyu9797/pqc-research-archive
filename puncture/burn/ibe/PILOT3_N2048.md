@@ -38,7 +38,8 @@ enumeration in `fail_2048_iv.py`.) The same pair argument gives |x + y| + |x −
 V = |r|² + |e₁|² is taken exactly from the integer coefficients of (3 + 4z + z⁴)^4096 (their sum is asserted equal to
 8^4096). Bound: Σ_v P(V = v)·min(1, g(v))^k with g the Gaussian comparison bound of IBE_BURN.md 4c(b) (n = 4096,
 J = 2N/(24σ²), T′ = T − |a|₁/2), all in 160-bit interval arithmetic; σ = η·1.17·√q with η = 1.298280334344292 as a
-decimal. Transfer (B_k R^k)^(512/513) with R per extraction from §4. log2, upper endpoints, after transfer:
+decimal. Transfer (B_k R^k)^(512/513) with R per extraction read from `pilot_budget.json` (binary64; §4's interval endpoint is
+4·10⁻²⁴ larger in ln R, covered by the 10⁻⁹ the script adds to every printed endpoint). log2, upper endpoints, after transfer:
 
 | Config | k | Chernoff per V | Gaussian tail, worst-case shift 2N | Gaussian tail, V-dependent shift |
 |---|---|---|---|---|
@@ -167,8 +168,9 @@ time. I re-ran the program; I did not re-prove the floating-point lemmas of §3.
   gives a larger η at N = 2048 (about 1.3117) because Falcon's own argument spreads a fixed ε over more calls; here
   the per-call term is evaluated explicitly at the smaller η and summed, so keeping η costs exactly the table's
   figures and nothing else in these three sections. I agree with Astra that no further smoothing requirement
-  appears. The text of §3.11 still says "N = 1024" and "2,048 calls"; it is not edited (row A), this section is the
-  N = 2048 reading.
+  appears. IBE_BURN.md still says "N = 1024" and "2,048 … calls" (§3.3, §3.9, §3.11), "at most ten levels, < 75 p"
+  (§3.10(b)), and the certificate JSON's own pool fields are N = 1024 counts; none is edited (row A), no P3 figure
+  uses them, and this section is the N = 2048 reading.
 - **Eleven-level allowance (§3.10(b), C3).** One more merge level: Σ_{j<11}(√2(1 + 2^−49))^j = 106.84 < 107, as
   already used by `centre_cert.py` when N = 2048. c(n), ρ(n) are computed by the program for n up to N.
 - **What makes every call lie in the box** is per key: C2 (widths) and C3 (centres). Width margins are thin at
@@ -197,7 +199,7 @@ the proofs of §3.10(a) and §3.11 (AI-read only), and C0–C3 holding for the k
 P3 generator = P2 generator (unchanged solver) with setup evaluated through `n2048_p3`: X ← proposal; redraw on
 norm, f or g not invertible mod q, P2 solver `ValueError`; then setup; redraw only on **refused: C0–C3 verdict** or
 **refused: positivity**; an arithmetic exception aborts and is reported. On every input where P2's setup returned or
-refused by verdict, P3 does the same (§3), so P2's 24 fresh keys are also P3 outputs for their streams.
+refused by verdict, P3 does the same (§3), so P2's 24 fresh keys are also P3 outputs for their streams (by the proof in §3; the equivalence runs cover 2 of the 24).
 
 Trial (to run on this pin; seeds fixed here in advance): q = 16,760,833, seeds 2026121601 … 2026121899 (299 seeds),
 `p3_setup.py first seed`: each seed's generator runs to its **first** candidate reaching setup, setup runs once, and
@@ -239,3 +241,44 @@ any N = 2048 run.
 - §3.7's floating-point lemmas are not re-proved; the certificate program was rerun (§4).
 - The script defects of `p2_setup.py` recorded in P2's reader section are left as they are.
 - Hardness, CCA, constant time and side channels are untouched by P3.
+
+## 7. Focused-reader check of the pinned version (2026-12-14)
+
+An AI reader (not a human; separate session, Part 1 derived and frozen before it opened any P3 file) checked tag
+`ibe-n2048-pilot-p3`: `REVIEW_N2048_P3_fresh_reader.md`, frozen notes `REVIEW_N2048_P3_fresh_reader_part1_notes.md`.
+It did not see §5a (the trial was not yet archived). I checked each finding against the code before changing anything.
+
+**Verdict.** No error in a number, table entry or proof step. Its own interval code reproduces the six worst-case
+entries of §1 to 10⁻⁹; reruns of `fail_2048_iv.py`, `p3_budget.py`, `cert_c1.py`, `p3_solvable.py`, `p3_even.py`
+match the archive; replays on two keys of its own stay in the box; its independent reading of where N and η enter
+agrees with §4 (two AI readings, not a proof review).
+
+**Errors in my text or code, corrected after the tag.**
+- **Classification (E1; confirmed by reading the four lines).** Besides the two asserts, a non-positive leaf or pivot
+  enclosure can raise at `tree_cert.py:117`, `:128` and `centre_cert.py:74`, `:114`. `classify` filed that as
+  "arithmetic exception, not a refusal". It is a positivity refusal. `n2048_p3.classify` now files exceptions at
+  those four sites as **refused: positivity**. Conservative either way (nothing accepted). No input triggering it is
+  known, so the new branch is untested. The trial of §5a is unaffected: all 299 outcomes are "certified", which this
+  change does not touch.
+- **Source of R (E2)** and **stale-text citations (E3)**: reworded in §1 and §4 above.
+
+**Gaps, now stated.**
+- **Solvable but refused.** The reader estimated it (its run, not mine, not rerun by me): 4,000 proposals at
+  q = 16,760,833 without the norm filter gave 2,954 with gcd 1, 957 with even gcd (all unsolvable) and 89 with odd
+  gcd > 1, all 89 solvable; about 2.2% of proposals. So the solver predicate removes a measurable part of the
+  solvable mass, mostly at p = 12289. Also, P2's "8 gcd in 959" is 8 of the 32 proposals that passed the norm test.
+- **mpmath version.** The "same number" argument of §3 relies on `iv.sqrt` returning the upward-rounded root of the
+  upper endpoint. My runs used mpmath 1.4.1; the reader's 1.3.0 gave identical records.
+- **Counting rule of the trial.** An arithmetic exception counts as "not certified" in the numerator
+  (`p3_trial_summary.py`); none occurred.
+- **Cause of the exact zeros (reader's derivation).** For f, g, F, G in Z[x²] the Gram entries are functions of x², so
+  the odd part under the split vanishes and the child's off-diagonal entry is exactly 0. Whether other inputs can
+  produce an exact zero is not proved either way.
+- **`p3_solvable.py`** labels any solver `ValueError` as the degree-1 gcd refusal without inspecting it; the reader
+  confirmed the gcd is 5^1024 for the archived input.
+- **Astra's figures** cannot be checked from the archive.
+
+**Not checked by the reader:** §3.7's floating-point lemmas and `cert_c1.py` itself; §3.11 line by line; the
+comparison lemma of §4c(b); the reference recursion used by the replay; equivalence on the archived P2 keys (the key
+files are not in the repository); the 299-seed trial; hardness, CCA, constant time. One observation it did not
+pursue: unmodified falcon.py did not return in 14 CPU minutes on an even-power pair at N = 1024.
