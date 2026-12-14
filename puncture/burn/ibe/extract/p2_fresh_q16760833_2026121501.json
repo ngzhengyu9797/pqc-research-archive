@@ -1,0 +1,371 @@
+{
+ "mode": "fresh",
+ "seed": 2026121501,
+ "N": 2048,
+ "q": 16760833,
+ "eta": 1.298280334344292,
+ "sigma": 6218.736279360681,
+ "revision": "E-1/C-1 (2026-12-11): reduced target, checked tree, exact output; sampler C-1 (2026-12-11): reject current proposal when raw_shift >= 64",
+ "generator": "P2: exact reduction at degrees (2, 4, 8, 16, 32, 64, 128, 256, 512, 1024, 2048), no pass limit",
+ "candidates": [
+  {
+   "returned": true,
+   "cert": {
+    "C0": true,
+    "C1": true,
+    "C2": true,
+    "C3": true,
+    "width_relerr_log2": -43.634404994127856,
+    "centre_bound_log2": -25.32356264765949
+   },
+   "setup_s": 34.26569430100017,
+   "keygen_s": 90.79917352700022,
+   "proposals": 119
+  }
+ ],
+ "proposal reasons, in order": [
+  "norm",
+  "norm",
+  "norm",
+  "norm",
+  "norm",
+  "norm",
+  "norm",
+  "norm",
+  "norm",
+  "norm",
+  "norm",
+  "norm",
+  "norm",
+  "norm",
+  "norm",
+  "norm",
+  "norm",
+  "norm",
+  "norm",
+  "norm",
+  "norm",
+  "norm",
+  "norm",
+  "norm",
+  "norm",
+  "norm",
+  "norm",
+  "norm",
+  "norm",
+  "norm",
+  "norm",
+  "norm",
+  "norm",
+  "norm",
+  "norm",
+  "norm",
+  "norm",
+  "norm",
+  "norm",
+  "norm",
+  "norm",
+  "norm",
+  "norm",
+  "norm",
+  "norm",
+  "norm",
+  "norm",
+  "norm",
+  "norm",
+  "norm",
+  "norm",
+  "norm",
+  "norm",
+  "norm",
+  "norm",
+  "norm",
+  "norm",
+  "norm",
+  "norm",
+  "norm",
+  "norm",
+  "norm",
+  "norm",
+  "norm",
+  "norm",
+  "norm",
+  "norm",
+  "norm",
+  "norm",
+  "norm",
+  "norm",
+  "norm",
+  "norm",
+  "norm",
+  "norm",
+  "norm",
+  "norm",
+  "norm",
+  "norm",
+  "norm",
+  "norm",
+  "norm",
+  "norm",
+  "norm",
+  "norm",
+  "norm",
+  "norm",
+  "norm",
+  "norm",
+  "norm",
+  "norm",
+  "norm",
+  "norm",
+  "gcd",
+  "norm",
+  "norm",
+  "norm",
+  "norm",
+  "norm",
+  "norm",
+  "norm",
+  "norm",
+  "norm",
+  "norm",
+  "norm",
+  "norm",
+  "norm",
+  "norm",
+  "norm",
+  "norm",
+  "norm",
+  "norm",
+  "norm",
+  "norm",
+  "norm",
+  "norm",
+  "norm",
+  "norm",
+  "ok"
+ ],
+ "generator_s": 125.06488055799991,
+ "setup": {
+  "returned": true,
+  "cert": {
+   "C0": true,
+   "C1": true,
+   "C2": true,
+   "C3": true,
+   "width_relerr_log2": -43.634404994127856,
+   "centre_bound_log2": -25.32356264765949
+  },
+  "setup_s": 34.26569430100017,
+  "keygen_s": 90.79917352700022,
+  "proposals": 119
+ },
+ "exact steps": 11,
+ "max |residual| by degree, all solver calls (recomputed from each output; asserted in [-1/2, 1/2))": {
+  "2": 0.39085804047864586,
+  "4": 0.3267019397007789,
+  "8": 0.19017165423151355,
+  "16": 0.4748120914518223,
+  "32": 0.4729444039551068,
+  "64": 0.49974661772713175,
+  "128": 0.49688079898877013,
+  "256": 0.49992658593111877,
+  "512": 0.49884186142375764,
+  "1024": 0.49969394638529785,
+  "2048": 0.4994015062417831
+ },
+ "max gap bits by degree, all solver calls": {
+  "2": 23232,
+  "4": 11600,
+  "8": 5800,
+  "16": 2896,
+  "32": 1464,
+  "64": 728,
+  "128": 368,
+  "256": 184,
+  "512": 91,
+  "1024": 19,
+  "2048": 0
+ },
+ "tree_cert": {
+  "seed": 2026121501,
+  "shift_c": 0,
+  "prec_bits": 320,
+  "fG-gF=q_exact": true,
+  "||(f,g)||^2 / T": [
+   0.9937464252040772,
+   0.9937464252040772
+  ],
+  "q^2 mean(1/w) / T": [
+   0.9682188191885215,
+   0.9682188191885215
+  ],
+  "mean(w) vs integer norm, abs enclosure width": 1.5724808188041678e-86,
+  "C1_exact_norm_test": true,
+  "gs_norm_binary64/T": 0.9937464252040772,
+  "pinned_test_passes": true,
+  "gs_norm_binary64_relerr_log2": -300.0,
+  "w/q min, max": [
+   0.025561636034879077,
+   6.822909998479099
+  ],
+  "w max/min log2": 8.060263198687919,
+  "Babai k: max |coefficient|": 0.4994015062417831,
+  "Babai k: max |k(z_j)|": 35.02735096795854,
+  "kappa max log2": 13.460946820615062,
+  "root D11 vs q^2/w: max rel enclosure": 9.521514718010234e-90,
+  "leaf enclosure rel width max log2": -295.6504485279376,
+  "binary64 leaf (squared norm) relerr max log2": -42.63551049250336,
+  "binary64 width relerr max log2": -43.634404994127856,
+  "min width - SIGMIN": 0.004078896401762844,
+  "STOP - max width": 0.005650164158814919,
+  "C2_tree_test": true,
+  "certified": true,
+  "seconds": 13.134148120880127
+ },
+ "centre_cert": {
+  "seed": 2026121501,
+  "eps_w max / u": 6.538715401168562,
+  "c(N) / u": 6.889050633159532,
+  "rho(N) / u": 83.01966898686317,
+  "root: max |L10|": 35.02735096795854,
+  "root: max |L10' - L10| log2": -39.72405221477141,
+  "gain root": 51.69461818262331,
+  "max |f(z_j)|": 9216.807674087935,
+  "max |F(z_j)|": 172806.39697823738,
+  "basis FFT error log2 (f, F)": [
+   -36.82367583178947,
+   -32.569035329192786
+  ],
+  "all nodes: max |L10' - L10| log2": -38.050622933313804,
+  "max |L10| by node size": {
+   "2": 0.02892496382801726,
+   "4": 0.09979516985005092,
+   "8": 0.16517495202722557,
+   "16": 0.18122014776119533,
+   "32": 0.33827539185112177,
+   "64": 0.4851903314937159,
+   "128": 0.7217177838881396,
+   "256": 0.819801544819431,
+   "512": 0.9340151883757037,
+   "1024": 0.9622506948785738,
+   "2048": 35.02735096795854
+  },
+  "reduced": {
+   "||t0||, ||t1|| bound log2": [
+    4.5,
+    4.5
+   ],
+   "target error bound log2 (t0, t1)": [
+    -42.107344803077204,
+    -42.107344803077204
+   ],
+   "centre error bound log2": -25.32356264765949,
+   "bound / 2^-23": 0.1997735311880871,
+   "bound (upper endpoint, hex of binary64 rounded up)": "0x1.9922dd7879625p-26",
+   "|mu'| bound log2": 16.301418238410267,
+   "largest intermediate norm log2": 16.302766075175853,
+   "largest single terms (node size, operation, log2)": [
+    [
+     1024,
+     "stored L10 error * residual",
+     -25.598523207310496
+    ],
+    [
+     2048,
+     "stored L10 error * residual",
+     -27.03365677691956
+    ],
+    [
+     512,
+     "stored L10 error * residual",
+     -28.223621041439166
+    ],
+    [
+     2048,
+     "L10 * (error of merged z1)",
+     -28.78903749794565
+    ],
+    [
+     1024,
+     "L10 * (error of merged z1)",
+     -29.442672733204596
+    ],
+    [
+     512,
+     "L10 * (error of merged z1)",
+     -30.077042063900812
+    ]
+   ],
+   "C3": true
+  },
+  "seconds": 18.430402994155884
+ },
+ "max |F|, |G|": [
+  3559,
+  3307
+ ],
+ "max |f|, |g|": [
+  279,
+  289
+ ],
+ "extract": {
+  "ids": 32,
+  "preimage_relation_all (exact integers)": true,
+  "max_abs_z": 113,
+  "s2_max_abs": 27001,
+  "extract_s_mean": 0.1589610264062742,
+  "extract_s_median": 0.14224173949992291,
+  "extract_s_max": 0.25111564200005887,
+  "parts_s_mean (exact target, fft, sampling, exact output)": [
+   0.009364779187535532,
+   0.017644461593746996,
+   0.11313397975000328,
+   0.01881780587498838
+  ],
+  "products by path": {
+   "int64": 192,
+   "python": 0
+  },
+  "norm_ratio_mean": 0.9982225325388816,
+  "norm_ratio_max": 1.01792598171045,
+  "s2_std_over_sigma": 0.9974859574728379,
+  "rice_k": 12,
+  "rice_bytes_mean": 3777.375,
+  "rice_bytes_max": 3790,
+  "s2_gaussian_entropy_bytes": 3749.3426544029485,
+  "pool_MiB": {
+   "131072": 472.171875,
+   "65536": 236.0859375,
+   "32768": 118.04296875
+  },
+  "pool_extract_core_hours_python": {
+   "131072": 5.78759434808977,
+   "65536": 2.893797174044885,
+   "32768": 1.4468985870224425
+  }
+ },
+ "decrypt four-slot shared coins": {
+  "config 1: du 24, dv 3, rep 1": {
+   "bodies (one u, shared r, e1)": 64,
+   "slot decryptions": 256,
+   "distinct slots used": 32,
+   "bits": 65536,
+   "bit_errors": 0,
+   "slots with an error": 0,
+   "bodies with all four slots wrong": 0,
+   "worst_noise_over_q4": 0.5712868805506266,
+   "ciphertext_bytes": 6560
+  },
+  "config 2: du 24, dv 4, rep 1": {
+   "bodies (one u, shared r, e1)": 64,
+   "slot decryptions": 256,
+   "distinct slots used": 32,
+   "bits": 65536,
+   "bit_errors": 0,
+   "slots with an error": 0,
+   "bodies with all four slots wrong": 0,
+   "worst_noise_over_q4": 0.5415418195503767,
+   "ciphertext_bytes": 6688
+  }
+ }
+}

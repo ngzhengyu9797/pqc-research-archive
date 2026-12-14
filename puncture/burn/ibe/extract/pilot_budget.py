@@ -19,11 +19,14 @@ for Q in (16760833, 8380417):
          "per-call target 2^-8 / (POOL * CALLS)": float(M(2) ** -8 / (POOL * CALLS)), "per-call bound / target": float(PER_CALL / (M(2) ** -8 / (POOL * CALLS)))}
     assert tot < M(2) ** -8
     fb = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "fail", "fail_2048.json")))
-    r["one-slot failure, log2: forward (Chernoff) -> after transfer (p R)^(512/513); four slots (p^4 R^4)^(512/513)"] = {}
+    # CORRECTED after tag ibe-n2048-pilot-p1 (Astra 6.3): the pinned version also printed "four slots" as (p^4 R^4)^(512/513),
+    # the fourth power of the AVERAGED one-slot bound.  The four slots share (r, e1), so that is not a bound; the k-slot
+    # bound is E_V[g(V)^k], computed in fail/fail_2048_k.py.  Only the one-slot figure is printed here now.
+    r["one-slot failure, log2: forward (Chernoff) -> after transfer (p R)^(512/513)"] = {}
     for row in fb["rows"]:
         if row["q"] != Q: continue
         lp = M(row["eta_1024"]["log2 p_forward (Chernoff, MGF over chi)"]); lr = per / mp.log(2)
-        r[list(r)[-1]]["config " + row["config"]] = [float(lp), float((lp + lr) * (A - 1) / A), float((4 * lp + 4 * lr) * (A - 1) / A)]
+        r[list(r)[-1]]["config " + row["config"]] = [float(lp), float((lp + lr) * (A - 1) / A)]
     out["q = %d" % Q] = r
 # underflow allowance, eleven merge levels (3.10b with N = 2048): A_k <= sqrt(2) (1 + 2^-49) A_(k-1) + p, A_0 = 0
 g = mp.sqrt(2) * (1 + M(2) ** -49); s11 = sum(g ** j for j in range(11)); s10 = sum(g ** j for j in range(10)); p = M(2) ** -1011

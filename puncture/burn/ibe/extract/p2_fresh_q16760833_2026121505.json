@@ -1,0 +1,262 @@
+{
+ "mode": "fresh",
+ "seed": 2026121505,
+ "N": 2048,
+ "q": 16760833,
+ "eta": 1.298280334344292,
+ "sigma": 6218.736279360681,
+ "revision": "E-1/C-1 (2026-12-11): reduced target, checked tree, exact output; sampler C-1 (2026-12-11): reject current proposal when raw_shift >= 64",
+ "generator": "P2: exact reduction at degrees (2, 4, 8, 16, 32, 64, 128, 256, 512, 1024, 2048), no pass limit",
+ "candidates": [
+  {
+   "returned": true,
+   "cert": {
+    "C0": true,
+    "C1": true,
+    "C2": true,
+    "C3": true,
+    "width_relerr_log2": -44.195450327769386,
+    "centre_bound_log2": -25.546470420904992
+   },
+   "setup_s": 31.885226398000214,
+   "keygen_s": 56.66842770000039,
+   "proposals": 10
+  }
+ ],
+ "proposal reasons, in order": [
+  "norm",
+  "norm",
+  "norm",
+  "norm",
+  "norm",
+  "norm",
+  "norm",
+  "norm",
+  "norm",
+  "ok"
+ ],
+ "generator_s": 88.55366729200023,
+ "setup": {
+  "returned": true,
+  "cert": {
+   "C0": true,
+   "C1": true,
+   "C2": true,
+   "C3": true,
+   "width_relerr_log2": -44.195450327769386,
+   "centre_bound_log2": -25.546470420904992
+  },
+  "setup_s": 31.885226398000214,
+  "keygen_s": 56.66842770000039,
+  "proposals": 10
+ },
+ "exact steps": 11,
+ "max |residual| by degree, all solver calls (recomputed from each output; asserted in [-1/2, 1/2))": {
+  "2": 0.367049936597254,
+  "4": 0.3638662575549399,
+  "8": 0.44250123253217705,
+  "16": 0.4770837268513608,
+  "32": 0.47638325405496734,
+  "64": 0.48760292091799046,
+  "128": 0.49917581106122844,
+  "256": 0.4963724482068105,
+  "512": 0.4980434023848699,
+  "1024": 0.4997406643331928,
+  "2048": 0.49989738570146475
+ },
+ "max gap bits by degree, all solver calls": {
+  "2": 23232,
+  "4": 11592,
+  "8": 5808,
+  "16": 2904,
+  "32": 1456,
+  "64": 736,
+  "128": 376,
+  "256": 184,
+  "512": 91,
+  "1024": 19,
+  "2048": 0
+ },
+ "tree_cert": {
+  "seed": 2026121505,
+  "shift_c": 0,
+  "prec_bits": 320,
+  "fG-gF=q_exact": true,
+  "||(f,g)||^2 / T": [
+   0.9931859274802587,
+   0.9931859274802587
+  ],
+  "q^2 mean(1/w) / T": [
+   0.9759996893439479,
+   0.9759996893439479
+  ],
+  "mean(w) vs integer norm, abs enclosure width": 1.5787644584397489e-86,
+  "C1_exact_norm_test": true,
+  "gs_norm_binary64/T": 0.9931859274802587,
+  "pinned_test_passes": true,
+  "gs_norm_binary64_relerr_log2": -300.0,
+  "w/q min, max": [
+   0.03319216982389586,
+   6.060185440119967
+  ],
+  "w max/min log2": 7.512375186523269,
+  "Babai k: max |coefficient|": 0.49989738570146475,
+  "Babai k: max |k(z_j)|": 36.660623056289474,
+  "kappa max log2": 14.198034019861202,
+  "root D11 vs q^2/w: max rel enclosure": 1.5690725850098735e-89,
+  "leaf enclosure rel width max log2": -295.7970889229072,
+  "binary64 leaf (squared norm) relerr max log2": -43.19391779490588,
+  "binary64 width relerr max log2": -44.195450327769386,
+  "min width - SIGMIN": 0.0044463333563995455,
+  "STOP - max width": 0.006149861936126877,
+  "C2_tree_test": true,
+  "certified": true,
+  "seconds": 13.36896276473999
+ },
+ "centre_cert": {
+  "seed": 2026121505,
+  "eps_w max / u": 6.538715401168562,
+  "c(N) / u": 6.889050633159532,
+  "rho(N) / u": 83.01966898686317,
+  "root: max |L10|": 36.660623056289474,
+  "root: max |L10' - L10| log2": -40.64014970959344,
+  "gain root": 66.76486448517912,
+  "max |f(z_j)|": 9051.585731927275,
+  "max |F(z_j)|": 164452.4564535981,
+  "basis FFT error log2 (f, F)": [
+   -36.53170724156058,
+   -32.79648196812328
+  ],
+  "all nodes: max |L10' - L10| log2": -38.235262291511894,
+  "max |L10| by node size": {
+   "2": 0.06019895290337702,
+   "4": 0.047789967048814976,
+   "8": 0.12599775976591077,
+   "16": 0.26360127281954593,
+   "32": 0.36271133720990284,
+   "64": 0.40084297876518066,
+   "128": 0.6095274450808845,
+   "256": 0.8457038509091583,
+   "512": 0.8817619483600885,
+   "1024": 0.9369915119294115,
+   "2048": 36.660623056289474
+  },
+  "reduced": {
+   "||t0||, ||t1|| bound log2": [
+    4.5,
+    4.5
+   ],
+   "target error bound log2 (t0, t1)": [
+    -42.107344803077204,
+    -42.107344803077204
+   ],
+   "centre error bound log2": -25.546470420904992,
+   "bound / 2^-23": 0.1711732987592563,
+   "bound (upper endpoint, hex of binary64 rounded up)": "0x1.5e901b40f49e6p-26",
+   "|mu'| bound log2": 16.27304407737416,
+   "largest intermediate norm log2": 16.274847540786617,
+   "largest single terms (node size, operation, log2)": [
+    [
+     1024,
+     "stored L10 error * residual",
+     -25.981413946241627
+    ],
+    [
+     512,
+     "stored L10 error * residual",
+     -27.777424348700492
+    ],
+    [
+     2048,
+     "stored L10 error * residual",
+     -28.12051510586281
+    ],
+    [
+     256,
+     "stored L10 error * residual",
+     -28.80081868288719
+    ],
+    [
+     2048,
+     "L10 * (error of merged z1)",
+     -28.893091873929503
+    ],
+    [
+     1024,
+     "L10 * (error of merged z1)",
+     -29.55272074483116
+    ]
+   ],
+   "C3": true
+  },
+  "seconds": 19.627964735031128
+ },
+ "max |F|, |G|": [
+  3872,
+  3238
+ ],
+ "max |f|, |g|": [
+  268,
+  297
+ ],
+ "extract": {
+  "ids": 32,
+  "preimage_relation_all (exact integers)": true,
+  "max_abs_z": 103,
+  "s2_max_abs": 25889,
+  "extract_s_mean": 0.26771054787501214,
+  "extract_s_median": 0.2677314555000976,
+  "extract_s_max": 0.2730426860002808,
+  "parts_s_mean (exact target, fft, sampling, exact output)": [
+   0.014198301375031974,
+   0.030312417687511584,
+   0.1950231902499553,
+   0.02817663856251329
+  ],
+  "products by path": {
+   "int64": 192,
+   "python": 0
+  },
+  "norm_ratio_mean": 1.0013757758615498,
+  "norm_ratio_max": 1.0235870801818052,
+  "s2_std_over_sigma": 1.0003092306195007,
+  "rice_k": 12,
+  "rice_bytes_mean": 3778.1875,
+  "rice_bytes_max": 3788,
+  "s2_gaussian_entropy_bytes": 3750.386525141359,
+  "pool_MiB": {
+   "131072": 472.2734375,
+   "65536": 236.13671875,
+   "32768": 118.068359375
+  },
+  "pool_extract_core_hours_python": {
+   "131072": 9.747043591964886,
+   "65536": 4.873521795982443,
+   "32768": 2.4367608979912214
+  }
+ },
+ "decrypt four-slot shared coins": {
+  "config 1: du 24, dv 3, rep 1": {
+   "bodies (one u, shared r, e1)": 64,
+   "slot decryptions": 256,
+   "distinct slots used": 32,
+   "bits": 65536,
+   "bit_errors": 0,
+   "slots with an error": 0,
+   "bodies with all four slots wrong": 0,
+   "worst_noise_over_q4": 0.6059059236494988,
+   "ciphertext_bytes": 6560
+  },
+  "config 2: du 24, dv 4, rep 1": {
+   "bodies (one u, shared r, e1)": 64,
+   "slot decryptions": 256,
+   "distinct slots used": 32,
+   "bits": 65536,
+   "bit_errors": 0,
+   "slots with an error": 0,
+   "bodies with all four slots wrong": 0,
+   "worst_noise_over_q4": 0.551118431882234,
+   "ciphertext_bytes": 6688
+  }
+ }
+}

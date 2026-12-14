@@ -1821,6 +1821,18 @@ the refused candidate is one unmodified falcon.py solves; the small width margin
 predict C2 refusals. The admitted law is defined by the concrete program and platform. Finite runs only; no
 N = 2048 parameter is adopted and N = 1024 row A remains the reference.
 
+### 4g. N = 2048 exact-reduction pilot P2 and the shared-coins four-slot correction (2026-12-14; exploratory, nothing adopted, one AI author)
+Full report: `PILOT2_N2048.md`. P1's four-slot figures (−142.61, −206.60, −138.62) were the fourth power of an averaged
+one-slot bound and are withdrawn (error found by Astra 6.3; 4b(c) at N = 1024 was not affected). With shared (r, e1)
+the Chernoff bounds after transfer are −139.79, −201.51, −135.79 and the Gaussian-tail bounds −156.40, −218.91,
+−151.95 (configuration 3: −152.60 with a V-dependent |a|_1 bound). P2 replaces the pass-limited binary64 reduction by
+one exact integer step at every degree; for f invertible mod q the output is then the unique solution with projection
+coefficients in [−1/2, 1/2), so the admitted law is the proposal law conditioned on solvability and C0-C3 only. Both
+seed-101 streams, P1's refused degree-8 candidate, seed 2026121491 proposal 123 (C3 2^-23.894) and the stalled F1
+candidate are reproduced; 16 + 8 fresh keys pass C0-C3 with no setup refusal; four-slot shared-coin decryption gave 0
+bit errors in 2,621,440 fresh-key bits. The exact solver took 17 to 22 s where P1's took 137 to 168 s. Finite runs
+only; pinned at `ibe-n2048-pilot-p2` for a fresh reader; N = 1024 row A remains the reference.
+
 ## 5. Costs carried over, and new ones
 - Everything in BURN_POOL.md section 7 still applies: one-packet kill of a ciphertext in transit, pool
   exhaustion by random packets, and key reuse on rollback, crash before erase, or concurrent decapsulation.

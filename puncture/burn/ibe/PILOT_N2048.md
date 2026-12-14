@@ -188,13 +188,18 @@ of two and through the call count; that reading has had no reviewer.
 Astra's projected 0.002558 and 65.5% are confirmed. The same figures hold for both primes (the θ(0, σ) term is
 below 10^−100000).
 
-Transferred failure bounds, log2, (p·R)^(512/513) per slot and four slots, from F1's forward Chernoff values:
+Transferred failure bounds, log2, (p·R)^(512/513) for one slot, from F1's forward Chernoff values:
 
-| Configuration | Forward | One slot | Four slots |
-|---|---|---|---|
-| 1 | −35.7229 | −35.653 | −142.61 |
-| 2 | −51.7518 | −51.650 | −206.60 |
-| 3 | −34.7229 | −34.655 | −138.62 |
+| Configuration | Forward | One slot |
+|---|---|---|
+| 1 | −35.7229 | −35.653 |
+| 2 | −51.7518 | −51.650 |
+| 3 | −34.7229 | −34.655 |
+
+**Corrected after the tag (Astra 6.3, 2026-12-14; see §9).** The pinned version had a fourth column "Four slots"
+(−142.61, −206.60, −138.62) equal to four times the one-slot figure. That is the fourth power of a bound already
+averaged over the sender's coins; the four slots share r and e1, so it is not a bound on the four-slot event. The
+column is withdrawn. The shared-coins bounds are in §9 and `fail/fail_2048_k.py`.
 
 **Underflow allowance.** With eleven merge levels the §3.10(b) recursion A_k ≤ √2 (1 + 2^−49) A_(k−1) + p,
 p = 2^−1011, gives A_11 ≤ 106.84 p < 107 p (ten levels: 74.84 p < 75 p). 107·1.01·p < 2^−1004 < ETA = 2^−1000,
@@ -246,3 +251,33 @@ provenance (§1, §3); the reading of the width margins and the pooled refusal b
 statement (§2); the capacity model (§5); bit-size units (§1); source-substitution wording (§7). `centre_cert.py`'s
 output labels `c(1024)`, `rho(1024)` are renamed `c(N)`, `rho(N)`. Not checked by the reader: §3.7, §3.10(a), §3.11
 at N = 2048, and the consequences of keeping η.
+
+## 9. Four-slot bound corrected for shared coins (2026-12-14, after the tag; no reader yet)
+
+Error found by Astra 6.3, missed by me and by the fresh reader. Given (r, e1) the slot keys are independent, so
+P(all k chosen slots fail) ≤ E_V[g(V)^k] with V = |r|² + |e1|² and g the one-slot bound given V; the pinned §4 used
+(E_V g(V))^k. The N = 1024 section (IBE_BURN.md 4b(c)) already used the correct form; the error was confined to
+`pilot_budget.py`. With the Chernoff g this is Astra's B_k = C^k e^(−kλT) M(ka)^4096, a = σ²λ²/2 (rep 2: σ²λ²),
+M(t) = (6 + 8e^t + 2e^(4t))/16. My recomputation (`fail/fail_2048_k.py`, binary64, not interval arithmetic), log2,
+four slots, after the transfer (B_4 R^4)^(512/513), R per extraction as in §4:
+
+| Configuration | Pinned (withdrawn) | Chernoff, shared coins | Astra | Gaussian tail, linearised | Gaussian tail, exact law of V | Astra |
+|---|---|---|---|---|---|---|
+| 1 | −142.61 | −139.786 | −139.78 | −156.401 | −156.461 | −156.39 |
+| 2 | −206.60 | −201.511 | −201.51 | −218.906 | −218.985 | −218.90 |
+| 3 | −138.62 | −135.793 | −135.79 | −151.953 | −152.013 | −152.40 |
+
+One slot, Gaussian tail, after transfer: −39.83, −56.02, −38.71 (Astra: configuration 2 below −56.02; confirmed).
+
+The Gaussian-tail columns use the comparison lemma of IBE_BURN.md 4c(b) with n = 4096, T′ = T − |a|₁/2 and the
+worst case |a|₁ ≤ 4N (rep 1) or 8N (rep 2, a = w₀ ± w₁). Configurations 1 and 2 agree with Astra. For configuration
+3 my worst-case figure is 0.4 bit weaker than Astra's. Astra's −152.40 is what the linearised bound gives with
+T′ = T − 2N (I get −152.408 that way), i.e. with |a|₁ ≤ 4N, which the worst case of w₀ ± w₁ does not satisfy. I
+could not see Astra's derivation, so this is my inference. The figure is nevertheless a valid upper bound by another
+route: |a|₁ ≤ √(2N)·|a|₂ = 64√(2V) for every V (Cauchy–Schwarz), and with that V-dependent shift the exact-law sum
+gives −156.68, −219.24, −152.60 for configurations 1–3. All are conditional on the §4 transfer premises, concern
+honest senders only, and are not security statements.
+
+P1's decryption regression drew fresh sender coins per identity, so it never exercised a shared-coin body. P2
+(`PILOT2_N2048.md`) replaces it with a four-slot shared-coin test.
+

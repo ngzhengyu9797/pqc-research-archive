@@ -1,0 +1,1 @@
+{"mode": "fresh", "seed": 2026121515, "q": 16760833, "setup": {"returned": true, "cert": {"C0": true, "C1": true, "C2": true, "C3": true, "width_relerr_log2": -43.70869010983245, "centre_bound_log2": -25.536624390525006}, "setup_s": 34.09459496499994, "keygen_s": 81.26979686000004, "proposals": 94}}

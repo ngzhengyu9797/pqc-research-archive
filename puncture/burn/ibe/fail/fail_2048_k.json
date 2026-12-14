@@ -1,0 +1,214 @@
+{
+ "rows": [
+  {
+   "config": "1",
+   "q": 16760833,
+   "du": 24,
+   "dv": 3,
+   "rep": 1,
+   "T": 3142653,
+   "T'": 3138557.0,
+   "ln R per extraction": 1.9514154462340223e-08,
+   "k=1": {
+    "Chernoff, forward / transferred": [
+     -35.722927546227744,
+     -35.65329218178223
+    ],
+    "Gaussian tail linearised (sqrt(Vmax), exp trick), forward": [
+     -38.91207379273664,
+     -39.90389254834812
+    ],
+    "Gaussian tail linearised, forward / transferred": [
+     -39.90389254834812,
+     -39.8261071546587
+    ],
+    "Gaussian tail, exact law of V, forward / transferred": [
+     -39.920041470935296,
+     -39.842224597864615
+    ],
+    "Gaussian tail, exact law of V, V-dependent |a|_1, forward / transferred": [
+     -39.97867823027795,
+     -39.900747055532136
+    ],
+    "NOT a bound for rep 2 by the worst-case rule (comparison only): linearised with T' = T - 2N, forward / transferred": [
+     -39.90389254834812,
+     -39.8261071546587
+    ],
+    "Chernoff given V (optimal lam per V), exact law of V, forward / transferred": [
+     -35.7389235472623,
+     -35.669257001528216
+    ]
+   },
+   "k=4": {
+    "Chernoff, forward / transferred": [
+     -140.05873830531112,
+     -139.78571920986744
+    ],
+    "Gaussian tail linearised (sqrt(Vmax), exp trick), forward": [
+     -152.82948146766645,
+     -156.7060632076782
+    ],
+    "Gaussian tail linearised, forward / transferred": [
+     -156.7060632076782,
+     -156.40059318649892
+    ],
+    "Gaussian tail, exact law of V, forward / transferred": [
+     -156.76610340350504,
+     -156.460516344907
+    ],
+    "Gaussian tail, exact law of V, V-dependent |a|_1, forward / transferred": [
+     -156.98946755261883,
+     -156.6834450863227
+    ],
+    "NOT a bound for rep 2 by the worst-case rule (comparison only): linearised with T' = T - 2N, forward / transferred": [
+     -156.7060632076782,
+     -156.40059318649892
+    ],
+    "Chernoff given V (optimal lam per V), exact law of V, forward / transferred": [
+     -140.1176410673064,
+     -139.84450715166392
+    ]
+   }
+  },
+  {
+   "config": "2",
+   "q": 16760833,
+   "du": 24,
+   "dv": 4,
+   "rep": 1,
+   "T": 3666429,
+   "T'": 3662333.0,
+   "ln R per extraction": 1.9514154462340223e-08,
+   "k=1": {
+    "Chernoff, forward / transferred": [
+     -51.75176955353941,
+     -51.65088888303676
+    ],
+    "Gaussian tail linearised (sqrt(Vmax), exp trick), forward": [
+     -55.14478463909608,
+     -56.13380650576574
+    ],
+    "Gaussian tail linearised, forward / transferred": [
+     -56.13380650576574,
+     -56.02438385290007
+    ],
+    "Gaussian tail, exact law of V, forward / transferred": [
+     -56.15546248799746,
+     -56.045997620741474
+    ],
+    "Gaussian tail, exact law of V, V-dependent |a|_1, forward / transferred": [
+     -56.223158657153014,
+     -56.11356182855364
+    ],
+    "NOT a bound for rep 2 by the worst-case rule (comparison only): linearised with T' = T - 2N, forward / transferred": [
+     -56.13380650576574,
+     -56.02438385290007
+    ],
+    "Chernoff given V (optimal lam per V), exact law of V, forward / transferred": [
+     -51.773314998069004,
+     -51.67239232864914
+    ]
+   },
+   "k=4": {
+    "Chernoff, forward / transferred": [
+     -201.90417464135166,
+     -201.51059913979483
+    ],
+    "Gaussian tail linearised (sqrt(Vmax), exp trick), forward": [
+     -215.49781894683076,
+     -219.33337109736448
+    ],
+    "Gaussian tail linearised, forward / transferred": [
+     -219.33337109736448,
+     -218.9058205539831
+    ],
+    "Gaussian tail, exact law of V, forward / transferred": [
+     -219.41300896518263,
+     -218.98530318229282
+    ],
+    "Gaussian tail, exact law of V, V-dependent |a|_1, forward / transferred": [
+     -219.66712771162764,
+     -219.23892657055762
+    ],
+    "NOT a bound for rep 2 by the worst-case rule (comparison only): linearised with T' = T - 2N, forward / transferred": [
+     -219.33337109736448,
+     -218.9058205539831
+    ],
+    "Chernoff given V (optimal lam per V), exact law of V, forward / transferred": [
+     -201.98145672766196,
+     -201.58773057876343
+    ]
+   }
+  },
+  {
+   "config": "3",
+   "q": 8380417,
+   "du": 23,
+   "dv": 3,
+   "rep": 2,
+   "T": 3142652,
+   "T'": 3134460.0,
+   "ln R per extraction": 1.9514154462340223e-08,
+   "k=1": {
+    "Chernoff, forward / transferred": [
+     -34.72289658862335,
+     -34.65521060226283
+    ],
+    "Gaussian tail linearised (sqrt(Vmax), exp trick), forward": [
+     -37.79444011463228,
+     -38.78627915573224
+    ],
+    "Gaussian tail linearised, forward / transferred": [
+     -38.78627915573224,
+     -38.71067234565416
+    ],
+    "Gaussian tail, exact law of V, forward / transferred": [
+     -38.80238796542191,
+     -38.72674975415535
+    ],
+    "Gaussian tail, exact law of V, V-dependent |a|_1, forward / transferred": [
+     -38.95402449404386,
+     -38.87809069500221
+    ],
+    "NOT a bound for rep 2 by the worst-case rule (comparison only): linearised with T' = T - 2N, forward / transferred": [
+     -38.903854769610156,
+     -38.8280187673023
+    ],
+    "Chernoff given V (optimal lam per V), exact law of V, forward / transferred": [
+     -34.73889257884948,
+     -34.67117541122146
+    ]
+   },
+   "k=4": {
+    "Chernoff, forward / transferred": [
+     -136.05861826236,
+     -135.79339667187335
+    ],
+    "Gaussian tail linearised (sqrt(Vmax), exp trick), forward": [
+     -148.37305763988329,
+     -152.24994077342095
+    ],
+    "Gaussian tail linearised, forward / transferred": [
+     -152.24994077342095,
+     -151.95315715074898
+    ],
+    "Gaussian tail, exact law of V, forward / transferred": [
+     -152.30983657169162,
+     -152.01293619307762
+    ],
+    "Gaussian tail, exact law of V, V-dependent |a|_1, forward / transferred": [
+     -152.8927230610983,
+     -152.5946864515108
+    ],
+    "NOT a bound for rep 2 by the worst-case rule (comparison only): linearised with T' = T - 2N, forward / transferred": [
+     -152.70591592494236,
+     -152.4082434618191
+    ],
+    "Chernoff given V (optimal lam per V), exact law of V, forward / transferred": [
+     -136.1175209876307,
+     -135.85218457701683
+    ]
+   }
+  }
+ ]
+}

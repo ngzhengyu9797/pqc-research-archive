@@ -1,0 +1,1 @@
+{"mode": "regress", "seed": 101, "q": 16760833, "setup": {"returned": true, "cert": {"C0": true, "C1": true, "C2": true, "C3": true, "width_relerr_log2": -44.417281280499466, "centre_bound_log2": -25.63219908869849}, "setup_s": 20.157024615999944}}
