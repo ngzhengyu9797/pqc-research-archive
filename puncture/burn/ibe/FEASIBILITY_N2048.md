@@ -87,8 +87,10 @@ swept over 1536, 1792, 2048, 2304, 2560 (best at 1,792 everywhere); ternary and 
 | ML-KEM-1024 (H1 run, m = n only) | 241.76 | 221.42 | 261.95 | 823 |
 | N = 1024 row A (H1) | 114.94 | 104.70 | 141.04 | 387 (at the MATZOV minimum) |
 
-Reading, within this model only: every N = 2048 row is above the ML-KEM-768 figures by 69 to 113 bits and above
-the ML-KEM-1024 figures by 7 to 47 bits. Memory is free in all three cost models; the plain dual attack's
+Reading, within this model only: every N = 2048 row is above the ML-KEM-768 figures by 68.92 to 114.58 bits
+and above the ML-KEM-1024 figures by 7.20 to 46.68 bits, column by column over the six rows and three conventions
+(corrected after Astra 6.3's check of the archived outputs; the first version said 69 to 113, which misstated the
+upper end). Memory is free in all three cost models; the plain dual attack's
 memory column is 2^196 to 2^225. This is one estimator at one commit and a rank-1 ring instance scored with an
 unstructured model; the caveats of H1 Part B apply unchanged (no reduction for the bounded error law, the
 dual-attack model is disputed, no second tool).
@@ -168,18 +170,32 @@ None of this was done. Each item is a certificate or proof step that is specific
 
 ML-KEM-768 for scale: public key 1,184 B, ciphertext 1,088 B.
 
-**Pool capacity against offline availability.** Each first message burns four slots, so messages available
-offline = slots / 4 at most.
+**Pool capacity against offline availability** (corrected after Astra 6.3's review; the first version called
+slots / 4 the number of messages available, which is wrong). Each first message spends four hashed slots, and the
+four slots of a new message can coincide with slots already spent, so slots / 4 is not a count of messages that
+succeed. Model: every message's four slots independent and uniform on S slots, honest senders only. After m
+messages the expected fraction of spent slots is 1 − (1 − 4/S)^m; the next message has every slot spent with
+probability about that fraction to the fourth power (`extract/pilot_budget.py`).
 
-| Slots | Messages (≤) | Receiver state at N = 2048 | Extraction, one core, Python | N = 1024 state for the same slots |
+| Slots S | Honest messages m | Slots spent | Next message: all four spent | Next message: at least one spent |
 |---|---|---|---|---|
-| 131,072 | 32,768 | 472.6 MiB | 4.6–5.1 h | 228.0 MiB |
-| 65,536 | 16,384 | 236.3 MiB | 2.3–2.6 h | 114.0 MiB |
-| 32,768 | 8,192 | 118.2 MiB | 1.1–1.3 h | 57.0 MiB |
-| 16,384 | 4,096 | 59.1 MiB | 0.6 h | 28.5 MiB |
+| 131,072 | 8,192 | 22.12% | 0.24% | 63.21% |
+| 131,072 | 16,384 | 39.35% | 2.40% | 86.47% |
+| 131,072 | 32,768 | 63.21% | 15.97% | 98.17% |
 
-So at equal storage N = 2048 halves the number of offline first messages, and at equal capacity it doubles
-storage and extraction time. Fewer slots also change the slot-collision terms of §3.2, which I did not re-evaluate.
+Whether a message with some but not all slots spent is still decryptable depends on the Dec rule of §2 (it tries
+the surviving slots); I did not re-derive a delivery probability here. Storage and extraction time for a given
+number of slots:
+
+| Slots | Receiver state at N = 2048 | Extraction, one core, Python | N = 1024 state for the same slots |
+|---|---|---|---|
+| 131,072 | 472.6 MiB | 4.6–5.1 h | 228.0 MiB |
+| 65,536 | 236.3 MiB | 2.3–2.6 h | 114.0 MiB |
+| 32,768 | 118.2 MiB | 1.1–1.3 h | 57.0 MiB |
+| 16,384 | 59.1 MiB | 0.6 h | 28.5 MiB |
+
+So at equal storage N = 2048 halves the number of slots, and at an equal number of slots it doubles storage and
+extraction time. Fewer slots also change the slot-collision terms of §3.2, which I did not re-evaluate.
 
 **q = 8,380,417 at N = 2048 (config 3):** three keys (`feas_2048_q8380417_keys.jsonl`), 96
 extractions, all preimages valid. Key generation 289, 537 and 537 s; extraction 126 ms; identity key 3,650 B mean

@@ -17,7 +17,9 @@ product underflows.  Underflow: a real product or quotient whose result is below
 error of at most 2^-1075 (sums and differences are exact there), so each complex operation gains at most 2^-1011
 in modulus (corrected after the second review: not 2^-1073, the sqrt(5) u theorem is not per-operation); ETA = 2^-1000
 is added to every error term below and covers all such contributions (per term at most 75 * 1.01 * 2^-1011 < 2^-1004
-at its point of creation, both children of every merge counted; IBE_BURN.md 3.10b).  st["maxabs"] bounds NORMS.
+at its point of creation, both children of every merge counted; IBE_BURN.md 3.10b).  The 75 is for the ten merge
+levels of N = 1024; when this file is loaded with N = 2048 (n2048.py) there are eleven levels and the same recursion
+gives 107 in place of 75 (sum_{j<11} (sqrt(2)(1 + 2^-49))^j = 106.84..., pilot_budget.py), still < 2^-1004 < ETA.  st["maxabs"] bounds NORMS.
 Revision 2 (3.10): every quantity of the bound recursion, the constants c(n), rho(n) and the comparisons with the
 tolerance are evaluated in mpmath interval arithmetic (outward rounding); the reported bound is an upper endpoint.
 usage: FALCON_PY=... SIGMA_MODE=falcon python3 centre_cert.py seed... [--test]"""

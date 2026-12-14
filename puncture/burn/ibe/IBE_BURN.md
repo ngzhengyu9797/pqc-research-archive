@@ -1805,6 +1805,17 @@ every N = 2048 row above the ML-KEM-768 figures; the estimator's NTRU model does
 Python pipeline generates valid keys and preimages at N = 2048 (sizes and extraction time about 2 times N = 1024),
 but falcon.py's NTRU solver hung on one of seven candidates. N = 1024 and row A remain the reference.
 
+### 4f. N = 2048 bounded generator and C0-C3 pilot P1 (2026-12-14; exploratory, nothing adopted, one AI author)
+Full report: `PILOT_N2048.md`. The stalled F1 candidate is reproduced (binary64 reduction at degree 4 diverges) and is
+solved by one exact integer reduction step; the pilot generator uses exact steps at degrees 2 and 4, a pass limit
+4 + floor(gap/16) at degrees >= 8 and redraws on any refusal, so its key law is the proposal law conditioned on
+those tests and on C0-C3. With the present width constant, 16 fresh keys at q = 16,760,833 and 8 at q = 8,380,417
+all pass C0-C3 (worst centre bound 2^-24.79; smallest width margin 0.0008), with one reduction-limit refusal in
+1,246 proposals. With 4,096 calls per extraction the pool budget ln R_513 is 0.002558 (65.5% of 2^-8), conditional
+on 3.7, 3.10(a) and 3.11 read at N = 2048, which was not re-reviewed. Eleven merge levels give an underflow sum
+below 107 p, still inside ETA. F1's capacity and estimator-gap wording are corrected there. Finite runs only; no
+N = 2048 parameter is adopted and N = 1024 row A remains the reference.
+
 ## 5. Costs carried over, and new ones
 - Everything in BURN_POOL.md section 7 still applies: one-packet kill of a ciphertext in transit, pool
   exhaustion by random packets, and key reuse on rollback, crash before erase, or concurrent decapsulation.

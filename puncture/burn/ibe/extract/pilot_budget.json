@@ -1,0 +1,76 @@
+{
+ "N": 2048,
+ "calls per extraction": 4096,
+ "pool extractions": 131068,
+ "per-call ln R_513 (3.7)": 4.757092411243042e-12,
+ "eps(tau_min)": 7.105455539238915e-15,
+ "q = 16760833": {
+  "exact vs forward, per extraction": 2.91039458887227e-11,
+  "ln R_513 per extraction": 1.9514154462340223e-08,
+  "pool: sampler": 0.0025538666010902654,
+  "pool: exact vs forward": 3.814595979743107e-06,
+  "pool total": 0.0025576811970700083,
+  "share of 2^-8": 0.6547663864499221,
+  "log2 pool total": -8.61094783438676,
+  "pool factor exp(total)": 1.0025609548540182,
+  "per-call target 2^-8 / (POOL * CALLS)": 7.276179665564821e-12,
+  "per-call bound / target": 0.6537898498791079,
+  "one-slot failure, log2: forward (Chernoff) -> after transfer (p R)^(512/513); four slots (p^4 R^4)^(512/513)": {
+   "config 1": [
+    -35.72292754631656,
+    -35.653292181870874,
+    -142.6131687274835
+   ],
+   "config 2": [
+    -51.75176955365983,
+    -51.65088888315694,
+    -206.60355553262775
+   ]
+  }
+ },
+ "q = 8380417": {
+  "exact vs forward, per extraction": 2.91039458887227e-11,
+  "ln R_513 per extraction": 1.9514154462340223e-08,
+  "pool: sampler": 0.0025538666010902654,
+  "pool: exact vs forward": 3.814595979743107e-06,
+  "pool total": 0.0025576811970700083,
+  "share of 2^-8": 0.6547663864499221,
+  "log2 pool total": -8.61094783438676,
+  "pool factor exp(total)": 1.0025609548540182,
+  "per-call target 2^-8 / (POOL * CALLS)": 7.276179665564821e-12,
+  "per-call bound / target": 0.6537898498791079,
+  "one-slot failure, log2: forward (Chernoff) -> after transfer (p R)^(512/513); four slots (p^4 R^4)^(512/513)": {
+   "config 3": [
+    -34.72289658871253,
+    -34.655210602351836,
+    -138.62084240940735
+   ]
+  }
+ },
+ "underflow": {
+  "sum over ten levels (N = 1024)": 74.84062043356687,
+  "sum over eleven levels (N = 2048)": 106.84062043356744,
+  "107 p log2": -1004.2585330135988,
+  "allowance ETA log2": -1000
+ },
+ "capacity S = 131072 after 32768 honest messages": {
+  "expected fraction of slots spent": 0.63212617229473,
+  "P(next message finds all four spent)": 0.1596669716341553,
+  "P(next message finds at least one spent)": 0.9816854789977751
+ },
+ "capacity S = 131072 after 8192 honest messages": {
+  "expected fraction of slots spent": 0.22120218787259033,
+  "P(next message finds all four spent)": 0.002394184819180484,
+  "P(next message finds at least one spent)": 0.63212617229473
+ },
+ "capacity S = 131072 after 16384 honest messages": {
+  "expected fraction of slots spent": 0.3934739678255599,
+  "P(next message finds all four spent)": 0.023969778408781943,
+  "P(next message finds at least one spent)": 0.8646688468894733
+ },
+ "capacity S = 65536 after 16384 honest messages": {
+  "expected fraction of slots spent": 0.6321317859036649,
+  "P(next message finds all four spent)": 0.15967264341246445,
+  "P(next message finds at least one spent)": 0.9816865968615398
+ }
+}
