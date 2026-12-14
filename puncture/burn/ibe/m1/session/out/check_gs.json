@@ -1,0 +1,14 @@
+{
+ "16760833": {
+  "n": 25,
+  "decisions agree": 25,
+  "max relative difference": 7.771561172376096e-15,
+  "closest |ratio - 1| seen": 0.008056201069090108
+ },
+ "8380417": {
+  "n": 25,
+  "decisions agree": 25,
+  "max relative difference": 7.327471962526033e-15,
+  "closest |ratio - 1| seen": 0.008022188554411391
+ }
+}

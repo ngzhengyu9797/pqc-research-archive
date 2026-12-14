@@ -1,0 +1,62 @@
+{
+ "16760833": {
+  "[0]": {
+   "nu(q-units, solvable, every shift refused)": 0.022665006309565423,
+   "given q-units and solvable": 0.030227908877520703
+  },
+  "[0, 1]": {
+   "nu(q-units, solvable, every shift refused)": 0.00309183332222675,
+   "given q-units and solvable": 0.004123522166826358
+  },
+  "[0, 1, -1]": {
+   "nu(q-units, solvable, every shift refused)": 0.0004798696661615283,
+   "given q-units and solvable": 0.000639993492333384
+  },
+  "[0, 1, -1, 2]": {
+   "nu(q-units, solvable, every shift refused)": 7.707285353279378e-05,
+   "given q-units and solvable": 0.00010279067041497155
+  },
+  "[0, 1, -1, 2, -2]": {
+   "nu(q-units, solvable, every shift refused)": 1.2573921995697432e-05,
+   "given q-units and solvable": 1.6769612288110717e-05
+  },
+  "[0, 1, -1, 2, -2, 3, -3]": {
+   "nu(q-units, solvable, every shift refused)": 3.4678290390812883e-07,
+   "given q-units and solvable": 4.6249808521751643e-07
+  },
+  "[0, 1, -1, 2, -2, 3, -3, 4, -4]": {
+   "nu(q-units, solvable, every shift refused)": 1.0060413149851717e-08,
+   "given q-units and solvable": 1.3417391012840163e-08
+  }
+ },
+ "8380417": {
+  "[0]": {
+   "nu(q-units, solvable, every shift refused)": 0.022659435593361806,
+   "given q-units and solvable": 0.030227865474128812
+  },
+  "[0, 1]": {
+   "nu(q-units, solvable, every shift refused)": 0.0030910760740579055,
+   "given q-units and solvable": 0.0041235198181323336
+  },
+  "[0, 1, -1]": {
+   "nu(q-units, solvable, every shift refused)": 0.0004797520590385515,
+   "given q-units and solvable": 0.0006399930237363033
+  },
+  "[0, 1, -1, 2]": {
+   "nu(q-units, solvable, every shift refused)": 7.705394856705536e-05,
+   "given q-units and solvable": 0.0001027905740166685
+  },
+  "[0, 1, -1, 2, -2]": {
+   "nu(q-units, solvable, every shift refused)": 1.2570835092430243e-05,
+   "given q-units and solvable": 1.6769592980628292e-05
+  },
+  "[0, 1, -1, 2, -2, 3, -3]": {
+   "nu(q-units, solvable, every shift refused)": 3.46697623777674e-07,
+   "given q-units and solvable": 4.624973595909776e-07
+  },
+  "[0, 1, -1, 2, -2, 3, -3, 4, -4]": {
+   "nu(q-units, solvable, every shift refused)": 1.0057935210761993e-08,
+   "given q-units and solvable": 1.3417364754993456e-08
+  }
+ }
+}

@@ -1,0 +1,15 @@
+{
+ "n": 16,
+ "q": 97,
+ "seed": 2,
+ "trials": 4000,
+ "D=1": 2767,
+ "(f,g)=R": 2767,
+ "D=1 <=> (f,g)=R violated": 0,
+ "solvable": 2773,
+ "both q-units": 2734,
+ "q-units: D=1 <=> solvable violated": 0,
+ "not both q-units: solvable with D != 1": 6,
+ "scalar gcd(n(f),n(g)) != 1 with (f,g)=R": 95,
+ "max shifts used when D = 1": 4
+}

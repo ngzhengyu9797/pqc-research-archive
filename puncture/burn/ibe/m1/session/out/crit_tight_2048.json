@@ -1,0 +1,14 @@
+{
+ "n": 2048,
+ "p": 12289,
+ "bump": 0,
+ "gcd(n(g), n(f+(n-1)g))": 1,
+ "(f,g) = R": true,
+ "running gcd over g and shifts 0..n-2": "12289",
+ "p divides it": true,
+ "it is a power of p": true,
+ "max |coefficient| of f, g": [
+  6144,
+  6132
+ ]
+}
