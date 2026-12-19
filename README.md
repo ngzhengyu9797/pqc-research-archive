@@ -61,10 +61,10 @@ Figures are from one cloud VM (Intel Xeon Platinum 8259CL, gcc 11.4.0); see `LAB
 - `dualkem/`, `selfimprove/`: original source.
 - `ticket-study-origin/`: the original two-ticket specification, harness and first-run results.
 - `reviews/`: the two external reviews that redirected the work.
-- `research-extracts/`: raw text of web searches and fetched sources. Several fetches are truncated. Third-party material, not for redistribution.
 
 ## Not included
 
+- Raw text of web searches and fetched sources (formerly `research-extracts/`). It is third-party material and was removed when the repository became public; the sources are cited in `LAB_NOTES.md` and in each page.
 - Signing keys, signatures and client state produced by the demo (`selfimprove/demo_out/`). The demo regenerates them.
 - Compiled binaries and third-party checkouts. Pinned versions: pq-crystals/kyber `3edd5af5991927164edd4aacebfcbee00b8064e7`,
   pq-crystals/security-estimates `75c26949a902ca297b181375bfb7cfaf22cce784`, liboqs `d6f82bfb3b3b3e15e8f981045186565eeda386d7`
