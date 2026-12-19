@@ -1,10 +1,12 @@
 # pqc-research-archive
 
-Private archive of shelved prototypes from a search for a key-encapsulation mechanism (KEM) better than ML-KEM-768 (Kyber).
-Nothing here is new mathematics, and nothing here is reviewed or safe to deploy. It is kept as research history.
+Public archive of shelved prototypes and design studies from a search for a key-encapsulation mechanism (KEM) better than ML-KEM-768 (Kyber).
+Nothing here has had human cryptographic review, and nothing here is safe to deploy. It is kept as research history.
 
-The one line of work that was completed is the TLS resumption-ticket case study:
-[tls-ticket-provenance-study](https://github.com/ngzhengyu9797/tls-ticket-provenance-study).
+Two lines of work continued in their own repositories:
+
+- [tls-ticket-provenance-study](https://github.com/ngzhengyu9797/tls-ticket-provenance-study): the TLS resumption-ticket case study, completed.
+- [shifted-norms](https://github.com/ngzhengyu9797/shifted-norms): the arithmetic of the NTRU equation that came out of the N = 2048 setup trials in `puncture/burn/ibe/`, as research drafts open for review.
 
 Baseline for every comparison (same machine, AVX2 build): ML-KEM-768 encapsulation about 35,000 cycles, core-SVP 183 bits classical,
 failure probability 2^-165, public key 1,184 B, ciphertext 1,088 B.
@@ -53,6 +55,9 @@ Figures are from one cloud VM (Intel Xeon Platinum 8259CL, gcc 11.4.0); see `LAB
 
 - `LAB_NOTES.md`: the running notes, including later corrections.
 - `primitive/`, `recovery/`, `ntruprime/`, `openq/`, `geom/`: the later feasibility pages, profilers and estimator scripts.
+- `ntruplus/`, `threshold/`: the NTRU+ encoding and threshold-decapsulation pages.
+- `puncture/`: the offline-first-message study, the four-slot and burn-on-attempt pools, and the identity-based design study in `puncture/burn/ibe/` with its N = 2048 pilots, review briefs and AI fresh-reader reports. Hardness assumptions there are symbolic; no parameter set is adopted.
+- `puncture/burn/ibe/m1/`: the M1 session comparing OpenAI's December 12 mathematics release with the setup arithmetic (`session/M1.md`, `session/ADDENDUM.md`).
 - `dualkem/`, `selfimprove/`: original source.
 - `ticket-study-origin/`: the original two-ticket specification, harness and first-run results.
 - `reviews/`: the two external reviews that redirected the work.
