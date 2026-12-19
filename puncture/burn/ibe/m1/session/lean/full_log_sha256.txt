@@ -1,0 +1,2 @@
+516106393c991432ed61f9f03f0964ca6313b93253ba26c4d27c72baa6ed4191  cmp_ExtendedRiemannHypothesis.log
+5484a33549bdf04d8ed71e41839a4bea89ce79ef8321890cede9db4b3148f250  cmp_HeckeArtin.log

@@ -1,0 +1,15 @@
+{
+ "n": 16,
+ "p": 97,
+ "bump": 0,
+ "gcd(n(g), n(f+(n-1)g))": 1,
+ "(f,g) = R": true,
+ "running gcd over g and shifts 0..n-2": "97",
+ "p divides it": true,
+ "it is a power of p": true,
+ "max |coefficient| of f, g": [
+  43,
+  48
+ ],
+ "(f,g) = R by HNF": true
+}

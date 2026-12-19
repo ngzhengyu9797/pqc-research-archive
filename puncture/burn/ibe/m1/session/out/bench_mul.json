@@ -1,0 +1,237 @@
+{
+ "A": [
+  {
+   "q": 16760833,
+   "seed": 2026121600,
+   "setup seconds (root tables, once per q)": 0.02003354499993293,
+   "twisted radix-2 NTT (NumPy), 1 product": 0.0007035630005702842,
+   "same, batch of 64, per product": 0.0005919961562455001,
+   "flint nmod_poly mul + reduce, 1 product": 0.0014887669995005126,
+   "same, 64 products, per product": 0.0014083372187485566,
+   "flint fmpz_poly integer product (unreduced), 1 product": 0.0002722629997151671,
+   "products needed to amortise NTT setup against flint nmod (batched NTT)": 24.5406557628086,
+   "peak bytes, NTT batch of 64": 6817692,
+   "all 64 products exactly equal across the three methods": true
+  },
+  {
+   "q": 8380417,
+   "seed": 2026121601,
+   "setup seconds (root tables, once per q)": 0.014223770999706176,
+   "twisted radix-2 NTT (NumPy), 1 product": 0.0008728740003789426,
+   "same, batch of 64, per product": 0.0005967610312467286,
+   "flint nmod_poly mul + reduce, 1 product": 0.001280296000004455,
+   "same, 64 products, per product": 0.001358230390621884,
+   "flint fmpz_poly integer product (unreduced), 1 product": 0.0002537079999456182,
+   "products needed to amortise NTT setup against flint nmod (batched NTT)": 18.6793740609312,
+   "peak bytes, NTT batch of 64": 6817276,
+   "all 64 products exactly equal across the three methods": true
+  }
+ ],
+ "B": [
+  {
+   "tower level k": 0,
+   "n": 2048,
+   "max coefficient bits": 9,
+   "ntrugen.karamul seconds": 0.4402858989997185,
+   "flint fmpz_poly seconds (product, before the x^n+1 fold)": 0.00025275400003010873,
+   "ratio": 1741.9542280132875,
+   "karamul tracemalloc peak bytes": null,
+   "exactly equal": true
+  },
+  {
+   "tower level k": 1,
+   "n": 1024,
+   "max coefficient bits": 21,
+   "ntrugen.karamul seconds": 0.19817697600046813,
+   "flint fmpz_poly seconds (product, before the x^n+1 fold)": 0.0001923219997479464,
+   "ratio": 1030.4436115483156,
+   "karamul tracemalloc peak bytes": null,
+   "exactly equal": true
+  },
+  {
+   "tower level k": 2,
+   "n": 512,
+   "max coefficient bits": 45,
+   "ntrugen.karamul seconds": 0.06096445799994399,
+   "flint fmpz_poly seconds (product, before the x^n+1 fold)": 0.00018848699983209372,
+   "ratio": 323.44118190778033,
+   "karamul tracemalloc peak bytes": null,
+   "exactly equal": true
+  },
+  {
+   "tower level k": 3,
+   "n": 256,
+   "max coefficient bits": 92,
+   "ntrugen.karamul seconds": 0.019696555000336957,
+   "flint fmpz_poly seconds (product, before the x^n+1 fold)": 0.00016149900056916522,
+   "ratio": 121.96084762705085,
+   "karamul tracemalloc peak bytes": 95932,
+   "exactly equal": true
+  },
+  {
+   "tower level k": 4,
+   "n": 128,
+   "max coefficient bits": 183,
+   "ntrugen.karamul seconds": 0.005263804000605887,
+   "flint fmpz_poly seconds (product, before the x^n+1 fold)": 0.00010449100045661908,
+   "ratio": 50.37566850353998,
+   "karamul tracemalloc peak bytes": 64796,
+   "exactly equal": true
+  },
+  {
+   "tower level k": 5,
+   "n": 64,
+   "max coefficient bits": 367,
+   "ntrugen.karamul seconds": 0.0019482050001897733,
+   "flint fmpz_poly seconds (product, before the x^n+1 fold)": 9.959599992725998e-05,
+   "ratio": 19.56107676626216,
+   "karamul tracemalloc peak bytes": 49208,
+   "exactly equal": true
+  },
+  {
+   "tower level k": 6,
+   "n": 32,
+   "max coefficient bits": 733,
+   "ntrugen.karamul seconds": 0.0008269970003311755,
+   "flint fmpz_poly seconds (product, before the x^n+1 fold)": 6.902899986016564e-05,
+   "ratio": 11.980428544618219,
+   "karamul tracemalloc peak bytes": 41140,
+   "exactly equal": true
+  },
+  {
+   "tower level k": 7,
+   "n": 16,
+   "max coefficient bits": 1453,
+   "ntrugen.karamul seconds": 0.0004440579996298766,
+   "flint fmpz_poly seconds (product, before the x^n+1 fold)": 6.705899977532681e-05,
+   "ratio": 6.621900134473225,
+   "karamul tracemalloc peak bytes": 36956,
+   "exactly equal": true
+  },
+  {
+   "tower level k": 8,
+   "n": 8,
+   "max coefficient bits": 2899,
+   "ntrugen.karamul seconds": 0.00030690899984620046,
+   "flint fmpz_poly seconds (product, before the x^n+1 fold)": 5.824200070492225e-05,
+   "ratio": 5.269547682627297,
+   "karamul tracemalloc peak bytes": 33780,
+   "exactly equal": true
+  },
+  {
+   "tower level k": 9,
+   "n": 4,
+   "max coefficient bits": 5789,
+   "ntrugen.karamul seconds": 0.00024352700074814493,
+   "flint fmpz_poly seconds (product, before the x^n+1 fold)": 6.942799973330693e-05,
+   "ratio": 3.5076194285245537,
+   "karamul tracemalloc peak bytes": 30456,
+   "exactly equal": true
+  },
+  {
+   "tower level k": 10,
+   "n": 2,
+   "max coefficient bits": 11568,
+   "ntrugen.karamul seconds": 0.0002514489997338387,
+   "flint fmpz_poly seconds (product, before the x^n+1 fold)": 4.2671999835874885e-05,
+   "ratio": 5.892599379006428,
+   "karamul tracemalloc peak bytes": 25384,
+   "exactly equal": true
+  },
+  {
+   "tower level k": 11,
+   "n": 1,
+   "max coefficient bits": 23135,
+   "ntrugen.karamul seconds": 0.0002292259996465873,
+   "flint fmpz_poly seconds (product, before the x^n+1 fold)": 0.0002292259996465873,
+   "ratio": 1.0,
+   "karamul tracemalloc peak bytes": 0,
+   "exactly equal": true
+  }
+ ],
+ "C": [
+  {
+   "level": 0,
+   "n": 2048,
+   "ntrugen.field_norm seconds": 0.2598867380002048,
+   "flint-based seconds": 0.0013317589991856948,
+   "exactly equal": true
+  },
+  {
+   "level": 1,
+   "n": 1024,
+   "ntrugen.field_norm seconds": 0.09402497400060383,
+   "flint-based seconds": 0.000823203999971156,
+   "exactly equal": true
+  },
+  {
+   "level": 2,
+   "n": 512,
+   "ntrugen.field_norm seconds": 0.021972616000311973,
+   "flint-based seconds": 0.00047796300077607157,
+   "exactly equal": true
+  },
+  {
+   "level": 3,
+   "n": 256,
+   "ntrugen.field_norm seconds": 0.009368864999487414,
+   "flint-based seconds": 0.0006469529998867074,
+   "exactly equal": true
+  },
+  {
+   "level": 4,
+   "n": 128,
+   "ntrugen.field_norm seconds": 0.003916528999980073,
+   "flint-based seconds": 0.0003467440001259092,
+   "exactly equal": true
+  },
+  {
+   "level": 5,
+   "n": 64,
+   "ntrugen.field_norm seconds": 0.0013214089995017275,
+   "flint-based seconds": 0.0002110069999616826,
+   "exactly equal": true
+  },
+  {
+   "level": 6,
+   "n": 32,
+   "ntrugen.field_norm seconds": 0.0005528600004254258,
+   "flint-based seconds": 0.00013492499965650495,
+   "exactly equal": true
+  },
+  {
+   "level": 7,
+   "n": 16,
+   "ntrugen.field_norm seconds": 0.0002859409996744944,
+   "flint-based seconds": 8.556499960832298e-05,
+   "exactly equal": true
+  },
+  {
+   "level": 8,
+   "n": 8,
+   "ntrugen.field_norm seconds": 0.00018898600046668435,
+   "flint-based seconds": 8.040600005188026e-05,
+   "exactly equal": true
+  },
+  {
+   "level": 9,
+   "n": 4,
+   "ntrugen.field_norm seconds": 0.0001444709996576421,
+   "flint-based seconds": 6.122499962657457e-05,
+   "exactly equal": true
+  },
+  {
+   "level": 10,
+   "n": 2,
+   "ntrugen.field_norm seconds": 0.00011835199984489009,
+   "flint-based seconds": 4.376299966679653e-05,
+   "exactly equal": true
+  }
+ ],
+ "note": "times are best of 5 wall-clock seconds on the session VM; memory = tracemalloc peak bytes (Python-level allocations only; FLINT's internal memory is not seen by tracemalloc)",
+ "C total": {
+  "ntrugen": 0.39178174100015895,
+  "flint": 0.004243513998517301
+ },
+ "max RSS kB of this process": 77768
+}

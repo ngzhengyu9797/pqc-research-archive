@@ -1,0 +1,372 @@
+{
+ "16760833": {
+  "table [fail, pass][12289|n(f)][12289|n(g)]": [
+   [
+    [
+     806978,
+     145344
+    ],
+    [
+     146142,
+     26651
+    ]
+   ],
+   [
+    [
+     28528,
+     5341
+    ],
+    [
+     5193,
+     938
+    ]
+   ]
+  ],
+  "norm passes k (fixed by design)": 40000,
+  "norm failures v (random)": 1125115,
+  "pass vs fail, two-proportion z": {
+   "12289 | n(f)": {
+    "pass": [
+     6131,
+     40000
+    ],
+    "fail": [
+     172793,
+     1125115
+    ],
+    "z": -0.16521650381924058,
+    "two-sided p": 0.8687735756060682,
+    "Bonferroni x6 (3 events x 2 moduli)": 1
+   },
+   "12289 | n(g)": {
+    "pass": [
+     6279,
+     40000
+    ],
+    "fail": [
+     171995,
+     1125115
+    ],
+    "z": 2.241730822846469,
+    "two-sided p": 0.024978774531643023,
+    "Bonferroni x6 (3 events x 2 moduli)": 0.14987264718985815
+   },
+   "both": {
+    "pass": [
+     938,
+     40000
+    ],
+    "fail": [
+     26651,
+     1125115
+    ],
+    "z": -0.306806924434456,
+    "two-sided p": 0.7589903373614215,
+    "Bonferroni x6 (3 events x 2 moduli)": 1
+   }
+  },
+  "label symmetry among norm passes (discordant pairs)": {
+   "f only": 5193,
+   "g only": 5341,
+   "exact two-sided binomial p": 0.15206713671045569
+  },
+  "label symmetry among norm failures (discordant pairs)": {
+   "f only": 146142,
+   "g only": 145344,
+   "exact two-sided binomial p": 0.1398861807018634
+  },
+  "symmetric score (I_f + I_g)/2, pass vs fail": {
+   "mean pass": 0.155125,
+   "mean fail": 0.15322344826973242,
+   "difference": 0.0019015517302675977,
+   "z (unpooled variance)": 1.4634308712724207,
+   "two-sided p": 0.14334951649194305,
+   "descriptive 95% interval for the difference": [
+    -0.0006452316296350889,
+    0.004448335090170284
+   ]
+  },
+  "0 / 1 / 2 hits, pass vs fail, Pearson chi-square (2 df)": {
+   "pass": [
+    28528,
+    10534,
+    938
+   ],
+   "fail": [
+    806978,
+    291486,
+    26651
+   ],
+   "chi2": 3.6981424800552314,
+   "p": 0.15738326973687417
+  },
+  "per stream": [
+   {
+    "seed": 2026121400,
+    "z for 12289 | n(g)": 0.19785588889675426,
+    "z for 12289 | n(f)": 0.8412798339593003
+   },
+   {
+    "seed": 2026121401,
+    "z for 12289 | n(g)": 0.8309770079411315,
+    "z for 12289 | n(f)": 1.11589697412001
+   },
+   {
+    "seed": 2026121402,
+    "z for 12289 | n(g)": 0.7440947683098007,
+    "z for 12289 | n(f)": -1.409995528251946
+   },
+   {
+    "seed": 2026121403,
+    "z for 12289 | n(g)": 3.1339910735339553,
+    "z for 12289 | n(f)": -1.0753114842019353
+   },
+   {
+    "seed": 2026121404,
+    "z for 12289 | n(g)": -0.7723342689570021,
+    "z for 12289 | n(f)": -0.8449454756035807
+   },
+   {
+    "seed": 2026121405,
+    "z for 12289 | n(g)": 2.19023097596194,
+    "z for 12289 | n(f)": 1.1475914103581624
+   },
+   {
+    "seed": 2026121406,
+    "z for 12289 | n(g)": 0.18871189615492368,
+    "z for 12289 | n(f)": 0.4849009640507042
+   },
+   {
+    "seed": 2026121407,
+    "z for 12289 | n(g)": -0.17528260520657482,
+    "z for 12289 | n(f)": -0.7254609638698116
+   }
+  ],
+  "streams with positive z for g": 6,
+  "stopping rule": {
+   "T among passes": [
+    908,
+    40000
+   ],
+   "T among failures": [
+    25816,
+    1125115
+   ],
+   "pooled estimate (kp+kf)/(k+v)": 0.02293679164717646,
+   "pass probability, negative-binomial inversion, tail 0.05/6 each": [
+    0.033928779865428256,
+    0.034736462261290485
+   ],
+   "inversion check (both should equal 0.05/6 = 0.00833333)": [
+    0.008333333333333554,
+    0.008333333333394253
+   ],
+   "T | pass, Clopper-Pearson, tail 0.05/6": [
+    0.020954364271737625,
+    0.02454571891401283
+   ],
+   "T | fail, Clopper-Pearson given v, tail 0.05/6": [
+    0.022608597492741318,
+    0.023285351687943663
+   ],
+   "conservative 95% interval for pi t1 + (1 - pi) t0, per modulus (8 corners, union bound)": [
+    0.022551135282888553,
+    0.023329132386527382
+   ],
+   "frozen fixed-n Clopper-Pearson for the same quantity (gs_summary.json)": [
+    0.022665722592610533,
+    0.02321023584216971
+   ],
+   "T | pass, ordinary 95% Clopper-Pearson (valid: k fixed)": [
+    0.021262590234406742,
+    0.02420726116341331
+   ],
+   "relative sd of the total count k + v under the stopping rule, sqrt((1-pi)/k)": 0.004913421987234347
+  }
+ },
+ "8380417": {
+  "table [fail, pass][12289|n(f)][12289|n(g)]": [
+   [
+    [
+     811303,
+     146928
+    ],
+    [
+     146958,
+     26892
+    ]
+   ],
+   [
+    [
+     28636,
+     5232
+    ],
+    [
+     5189,
+     943
+    ]
+   ]
+  ],
+  "norm passes k (fixed by design)": 40000,
+  "norm failures v (random)": 1132081,
+  "pass vs fail, two-proportion z": {
+   "12289 | n(f)": {
+    "pass": [
+     6132,
+     40000
+    ],
+    "fail": [
+     173850,
+     1132081
+    ],
+    "z": -0.1454320342504829,
+    "two-sided p": 0.8843697738459124,
+    "Bonferroni x6 (3 events x 2 moduli)": 1
+   },
+   "12289 | n(g)": {
+    "pass": [
+     6175,
+     40000
+    ],
+    "fail": [
+     173820,
+     1132081
+    ],
+    "z": 0.45509178480856477,
+    "two-sided p": 0.6490432079853736,
+    "Bonferroni x6 (3 events x 2 moduli)": 1
+   },
+   "both": {
+    "pass": [
+     943,
+     40000
+    ],
+    "fail": [
+     26892,
+     1132081
+    ],
+    "z": -0.2316957044679439,
+    "two-sided p": 0.8167743679492739,
+    "Bonferroni x6 (3 events x 2 moduli)": 1
+   }
+  },
+  "label symmetry among norm passes (discordant pairs)": {
+   "f only": 5189,
+   "g only": 5232,
+   "exact two-sided binomial p": 0.6807602107239239
+  },
+  "label symmetry among norm failures (discordant pairs)": {
+   "f only": 146958,
+   "g only": 146928,
+   "exact two-sided binomial p": 0.957337982067957
+  },
+  "symmetric score (I_f + I_g)/2, pass vs fail": {
+   "mean pass": 0.1538375,
+   "mean fail": 0.15355350014707428,
+   "difference": 0.0002839998529257093,
+   "z (unpooled variance)": 0.2188807793835946,
+   "two-sided p": 0.826742919273816,
+   "descriptive 95% interval for the difference": [
+    -0.002259118429556572,
+    0.0028271181354079904
+   ]
+  },
+  "0 / 1 / 2 hits, pass vs fail, Pearson chi-square (2 df)": {
+   "pass": [
+    28636,
+    10421,
+    943
+   ],
+   "fail": [
+    811303,
+    293886,
+    26892
+   ],
+   "chi2": 0.21039657575291823,
+   "p": 0.9001460168469048
+  },
+  "per stream": [
+   {
+    "seed": 2026121500,
+    "z for 12289 | n(g)": 0.08785849446648421,
+    "z for 12289 | n(f)": -0.04281664343252857
+   },
+   {
+    "seed": 2026121501,
+    "z for 12289 | n(g)": -0.07788653634141182,
+    "z for 12289 | n(f)": 0.9124062555676538
+   },
+   {
+    "seed": 2026121502,
+    "z for 12289 | n(g)": 0.344776506784245,
+    "z for 12289 | n(f)": 0.6472708084820368
+   },
+   {
+    "seed": 2026121503,
+    "z for 12289 | n(g)": 0.24437878474749714,
+    "z for 12289 | n(f)": 0.32293808171276667
+   },
+   {
+    "seed": 2026121504,
+    "z for 12289 | n(g)": -0.6501074490964266,
+    "z for 12289 | n(f)": -2.0837558987103866
+   },
+   {
+    "seed": 2026121505,
+    "z for 12289 | n(g)": 0.5301219601521953,
+    "z for 12289 | n(f)": -0.0332842320190819
+   },
+   {
+    "seed": 2026121506,
+    "z for 12289 | n(g)": 0.38628606080992245,
+    "z for 12289 | n(f)": -0.27282789793460466
+   },
+   {
+    "seed": 2026121507,
+    "z for 12289 | n(g)": 0.42294791493267975,
+    "z for 12289 | n(f)": 0.14352365113810062
+   }
+  ],
+  "streams with positive z for g": 6,
+  "stopping rule": {
+   "T among passes": [
+    915,
+    40000
+   ],
+   "T among failures": [
+    25660,
+    1132081
+   ],
+   "pooled estimate (kp+kf)/(k+v)": 0.02267334766112581,
+   "pass probability, negative-binomial inversion, tail 0.05/6 each": [
+    0.03372709009931453,
+    0.03453005686354467
+   ],
+   "inversion check (both should equal 0.05/6 = 0.00833333)": [
+    0.00833333333333428,
+    0.008333333333333184
+   ],
+   "T | pass, Clopper-Pearson, tail 0.05/6": [
+    0.02112264738166624,
+    0.024727395584355022
+   ],
+   "T | fail, Clopper-Pearson given v, tail 0.05/6": [
+    0.0223326508532924,
+    0.023003303884295064
+   ],
+   "conservative 95% interval for pi t1 + (1 - pi) t0, per modulus (8 corners, union bound)": [
+    0.022290869364612064,
+    0.023062836868736097
+   ],
+   "frozen fixed-n Clopper-Pearson for the same quantity (gs_summary.json)": [
+    0.02240460830524764,
+    0.02294444935827848
+   ],
+   "T | pass, ordinary 95% Clopper-Pearson (valid: k fixed)": [
+    0.02143209286835768,
+    0.024387730010085106
+   ],
+   "relative sd of the total count k + v under the stopping rule, sqrt((1-pi)/k)": 0.004913941050208551
+  }
+ }
+}

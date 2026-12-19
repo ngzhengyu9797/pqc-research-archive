@@ -1,0 +1,442 @@
+{
+ "1 - 1e-60 == 1.0 in binary64": true,
+ "frozen skip rule d*log(p) > 200": {
+  "primes skipped": 77687,
+  "smallest skipped Q (bits)": 289,
+  "exact bound count * (1024/minQ)^2 >= sum (r/Q)^2 over skipped, upper (float)": 1.43195974324357e-163,
+  "bound < 1e-60": true
+ },
+ "tail (exact rationals, floats rounded up)": {
+  "all integers = 1 mod 4096: 1 - NR_tail <=": 1.024004543847562e-06,
+  "that bound < 1e-6": false,
+  "wheel 4096*105 (48 classes): 1 - NR_tail <=": 4.683160484564635e-07,
+  "wheel bound < 1e-6": true,
+  "1 - S_tail <=": 5.00002389342746e-10
+ },
+ "16760833": {
+  "frozen tail": {
+   "q-unit factor (1-1/q)^(2N)": [
+    0.9997556505888342,
+    0.9997556505888343
+   ],
+   "solvable, product over p != q": [
+    0.7499872361206267,
+    0.7499872364956222
+   ],
+   "not refused, product over p != q": [
+    0.7273159458759114,
+    0.7273166906515076
+   ],
+   "nu(T): q-units, solvable, refused": [
+    0.022665005934683,
+    0.02266575090319735
+   ],
+   "nu(T) with the products truncated at XMAX (no tail)": [
+    0.022665006309586778,
+    0.02266500630958678
+   ],
+   "nu(q-units and impossible mod 2)": [
+    0.24993891264720855,
+    0.24993891264720858
+   ],
+   "nu(q-units and unsolvable)": [
+    0.24995167303283164,
+    0.24995167340773547
+   ],
+   "nu(q-units and refused)": [
+    0.2726166793424184,
+    0.27261742393602906
+   ],
+   "nu(refused | q-units, solvable)": [
+    0.030227908377546797,
+    0.03022890194369152
+   ],
+   "nu(T) / nu(q-units, not refused)  (expected refused-solvable per returned key)": [
+    0.03117011579757866,
+    0.03117117223713204
+   ],
+   "width of nu(T) (upper)": 7.449685143452881e-07,
+   "width of nu(T) < 1e-6": true
+  },
+  "comparison with the frozen export": {
+   "q-unit factor (1-1/q)^(2N)": {
+    "frozen": [
+     0.9997556505888342,
+     0.9997556505888342
+    ],
+    "frozen lower <= exact lower": true,
+    "frozen upper >= exact upper": false,
+    "outward minus frozen": [
+     0.0,
+     1.1102230246251565e-16
+    ]
+   },
+   "solvable, product over p != q": {
+    "frozen": [
+     0.7499872361206267,
+     0.7499872364956222
+    ],
+    "frozen lower <= exact lower": true,
+    "frozen upper >= exact upper": true,
+    "outward minus frozen": [
+     0.0,
+     0.0
+    ]
+   },
+   "not refused, product over p != q": {
+    "frozen": [
+     0.7273159458759114,
+     0.7273166906515075
+    ],
+    "frozen lower <= exact lower": true,
+    "frozen upper >= exact upper": false,
+    "outward minus frozen": [
+     0.0,
+     1.1102230246251565e-16
+    ]
+   },
+   "nu(T): q-units, solvable, refused": {
+    "frozen": [
+     0.022665005934683,
+     0.022665750903197345
+    ],
+    "frozen lower <= exact lower": true,
+    "frozen upper >= exact upper": false,
+    "outward minus frozen": [
+     0.0,
+     3.469446951953614e-18
+    ]
+   },
+   "nu(T) with the products truncated at XMAX (no tail)": {
+    "frozen": [
+     0.02266500630958678,
+     0.02266500630958678
+    ],
+    "frozen lower <= exact lower": false,
+    "frozen upper >= exact upper": true,
+    "outward minus frozen": [
+     -3.469446951953614e-18,
+     0.0
+    ]
+   },
+   "nu(q-units and impossible mod 2)": {
+    "frozen": [
+     0.24993891264720855,
+     0.24993891264720855
+    ],
+    "frozen lower <= exact lower": true,
+    "frozen upper >= exact upper": false,
+    "outward minus frozen": [
+     0.0,
+     2.7755575615628914e-17
+    ]
+   },
+   "nu(q-units and unsolvable)": {
+    "frozen": [
+     0.24995167303283167,
+     0.24995167340773544
+    ],
+    "frozen lower <= exact lower": false,
+    "frozen upper >= exact upper": false,
+    "outward minus frozen": [
+     -2.7755575615628914e-17,
+     2.7755575615628914e-17
+    ]
+   },
+   "nu(q-units and refused)": {
+    "frozen": [
+     0.27261667934241846,
+     0.272617423936029
+    ],
+    "frozen lower <= exact lower": false,
+    "frozen upper >= exact upper": false,
+    "outward minus frozen": [
+     -5.551115123125783e-17,
+     5.551115123125783e-17
+    ]
+   },
+   "nu(refused | q-units, solvable)": {
+    "frozen": [
+     0.030227908377546797,
+     0.030228901943691516
+    ],
+    "frozen lower <= exact lower": true,
+    "frozen upper >= exact upper": false,
+    "outward minus frozen": [
+     0.0,
+     3.469446951953614e-18
+    ]
+   },
+   "nu(T) / nu(q-units, not refused)  (expected refused-solvable per returned key)": {
+    "frozen": [
+     0.03117011579757866,
+     0.03117117223713204
+    ],
+    "frozen lower <= exact lower": true,
+    "frozen upper >= exact upper": true,
+    "outward minus frozen": [
+     0.0,
+     0.0
+    ]
+   }
+  },
+  "wheel tail": {
+   "q-unit factor (1-1/q)^(2N)": [
+    0.9997556505888342,
+    0.9997556505888343
+   ],
+   "solvable, product over p != q": [
+    0.7499872361206267,
+    0.7499872364956222
+   ],
+   "not refused, product over p != q": [
+    0.7273163500374289,
+    0.7273166906515076
+   ],
+   "nu(T): q-units, solvable, refused": [
+    0.022665005934683,
+    0.022665346840436477
+   ],
+   "nu(T) with the products truncated at XMAX (no tail)": [
+    0.022665006309586778,
+    0.02266500630958678
+   ],
+   "nu(q-units and impossible mod 2)": [
+    0.24993891264720855,
+    0.24993891264720858
+   ],
+   "nu(q-units and unsolvable)": [
+    0.24995167303283164,
+    0.24995167340773547
+   ],
+   "nu(q-units and refused)": [
+    0.2726166793424184,
+    0.27261701987326814
+   ],
+   "nu(refused | q-units, solvable)": [
+    0.030227908377546797,
+    0.03022836305249706
+   ],
+   "nu(T) / nu(q-units, not refused)  (expected refused-solvable per returned key)": [
+    0.03117011579757866,
+    0.0311705992269065
+   ],
+   "width of nu(T) (upper)": 3.4090575347313614e-07,
+   "width of nu(T) < 1e-6": true
+  }
+ },
+ "8380417": {
+  "frozen tail": {
+   "q-unit factor (1-1/q)^(2N)": [
+    0.9995113608988764,
+    0.9995113608988765
+   ],
+   "solvable, product over p != q": [
+    0.7499872361370293,
+    0.7499872365120248
+   ],
+   "not refused, product over p != q": [
+    0.7273159784437748,
+    0.7273167232194043
+   ],
+   "nu(T): q-units, solvable, refused": [
+    0.022659435218570986,
+    0.02266018000508606
+   ],
+   "nu(T) with the products truncated at XMAX (no tail)": [
+    0.022659435593383157,
+    0.02265943559338316
+   ],
+   "nu(q-units and impossible mod 2)": [
+    0.2498778402247191,
+    0.24987784022471912
+   ],
+   "nu(q-units and unsolvable)": [
+    0.24989059747595505,
+    0.24989059785076725
+   ],
+   "nu(q-units and refused)": [
+    0.27255003306933817,
+    0.2725507774810412
+   ],
+   "nu(refused | q-units, solvable)": [
+    0.030227864974154906,
+    0.03022885854034405
+   ],
+   "nu(T) / nu(q-units, not refused)  (expected refused-solvable per returned key)": [
+    0.03117006964624161,
+    0.03117112608574771
+   ],
+   "width of nu(T) (upper)": 7.447865150717165e-07,
+   "width of nu(T) < 1e-6": true
+  },
+  "comparison with the frozen export": {
+   "q-unit factor (1-1/q)^(2N)": {
+    "frozen": [
+     0.9995113608988764,
+     0.9995113608988764
+    ],
+    "frozen lower <= exact lower": true,
+    "frozen upper >= exact upper": false,
+    "outward minus frozen": [
+     0.0,
+     1.1102230246251565e-16
+    ]
+   },
+   "solvable, product over p != q": {
+    "frozen": [
+     0.7499872361370293,
+     0.7499872365120247
+    ],
+    "frozen lower <= exact lower": true,
+    "frozen upper >= exact upper": false,
+    "outward minus frozen": [
+     0.0,
+     1.1102230246251565e-16
+    ]
+   },
+   "not refused, product over p != q": {
+    "frozen": [
+     0.7273159784437748,
+     0.7273167232194042
+    ],
+    "frozen lower <= exact lower": true,
+    "frozen upper >= exact upper": false,
+    "outward minus frozen": [
+     0.0,
+     1.1102230246251565e-16
+    ]
+   },
+   "nu(T): q-units, solvable, refused": {
+    "frozen": [
+     0.022659435218570986,
+     0.02266018000508606
+    ],
+    "frozen lower <= exact lower": true,
+    "frozen upper >= exact upper": true,
+    "outward minus frozen": [
+     0.0,
+     0.0
+    ]
+   },
+   "nu(T) with the products truncated at XMAX (no tail)": {
+    "frozen": [
+     0.02265943559338316,
+     0.02265943559338316
+    ],
+    "frozen lower <= exact lower": false,
+    "frozen upper >= exact upper": true,
+    "outward minus frozen": [
+     -3.469446951953614e-18,
+     0.0
+    ]
+   },
+   "nu(q-units and impossible mod 2)": {
+    "frozen": [
+     0.2498778402247191,
+     0.2498778402247191
+    ],
+    "frozen lower <= exact lower": true,
+    "frozen upper >= exact upper": false,
+    "outward minus frozen": [
+     0.0,
+     2.7755575615628914e-17
+    ]
+   },
+   "nu(q-units and unsolvable)": {
+    "frozen": [
+     0.24989059747595507,
+     0.24989059785076723
+    ],
+    "frozen lower <= exact lower": false,
+    "frozen upper >= exact upper": false,
+    "outward minus frozen": [
+     -2.7755575615628914e-17,
+     2.7755575615628914e-17
+    ]
+   },
+   "nu(q-units and refused)": {
+    "frozen": [
+     0.2725500330693382,
+     0.2725507774810411
+    ],
+    "frozen lower <= exact lower": false,
+    "frozen upper >= exact upper": false,
+    "outward minus frozen": [
+     -5.551115123125783e-17,
+     5.551115123125783e-17
+    ]
+   },
+   "nu(refused | q-units, solvable)": {
+    "frozen": [
+     0.03022786497415491,
+     0.03022885854034405
+    ],
+    "frozen lower <= exact lower": false,
+    "frozen upper >= exact upper": true,
+    "outward minus frozen": [
+     -3.469446951953614e-18,
+     0.0
+    ]
+   },
+   "nu(T) / nu(q-units, not refused)  (expected refused-solvable per returned key)": {
+    "frozen": [
+     0.031170069646241614,
+     0.031171126085747708
+    ],
+    "frozen lower <= exact lower": false,
+    "frozen upper >= exact upper": false,
+    "outward minus frozen": [
+     -3.469446951953614e-18,
+     3.469446951953614e-18
+    ]
+   }
+  },
+  "wheel tail": {
+   "q-unit factor (1-1/q)^(2N)": [
+    0.9995113608988764,
+    0.9995113608988765
+   ],
+   "solvable, product over p != q": [
+    0.7499872361370293,
+    0.7499872365120248
+   ],
+   "not refused, product over p != q": [
+    0.7273163826053104,
+    0.7273167232194043
+   ],
+   "nu(T): q-units, solvable, refused": [
+    0.022659435218570986,
+    0.02265977604103959
+   ],
+   "nu(T) with the products truncated at XMAX (no tail)": [
+    0.022659435593383157,
+    0.02265943559338316
+   ],
+   "nu(q-units and impossible mod 2)": [
+    0.2498778402247191,
+    0.24987784022471912
+   ],
+   "nu(q-units and unsolvable)": [
+    0.24989059747595505,
+    0.24989059785076725
+   ],
+   "nu(q-units and refused)": [
+    0.27255003306933817,
+    0.2725503735169947
+   ],
+   "nu(refused | q-units, solvable)": [
+    0.030227864974154906,
+    0.030228319649125476
+   ],
+   "nu(T) / nu(q-units, not refused)  (expected refused-solvable per returned key)": [
+    0.03117006964624161,
+    0.031170553075547815
+   ],
+   "width of nu(T) (upper)": 3.4082246860260545e-07,
+   "width of nu(T) < 1e-6": true
+  }
+ },
+ "largest |outward endpoint - frozen endpoint|": 1.1102230246251565e-16,
+ "seconds": 14.048947811126709
+}
